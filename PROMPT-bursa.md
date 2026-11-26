@@ -1,29 +1,33 @@
-# Bursa: promptul pentru Claude Code
+# Bursa v2: promptul pentru Claude Code
 
-Același sistem ca la Labirint: mai multe cereri, una după alta, fiecare cu un singur skill. Firmele, știrile și scenariul sunt în `jocuri/bursa/CONTINUT.md`. Citiți-l înainte.
+Bursa v1 n-a mers: am testat-o cu 7 oameni și n-a fost intuitivă, semăna cu Cookie Clicker, iar interfața părea făcută de AI. O refacem de la idee:
+- **Joc pe ture:** o lună = o tură, fără cronometru.
+- **Doar lei:** fără acțiuni și fără prețuri pe acțiune.
+- **5 firme noi**, fără clicker și fără fond.
+- **Design după skill-ul apple-design.**
 
-Față de Labirint e un pas în plus: **Cererea 2 folosește `/tdd`**. Piața e matematică (prețuri, comisioane, profit), iar un inginer adevărat o testează înainte să o înfrumusețeze. Tot acolo jucăm automat 1.000 de partide, ca să fim siguri că jocul nu recompensează pariul.
+Prima pagină (intro și panouri) rămâne exact cum e. Toate textele jocului sunt în `jocuri/bursa/CONTINUT.md`.
 
 ## Înainte de prima cerere
-1. În PowerShell: `cd $HOME\claude`, apoi `claude`.
-2. Salvați Labirintul, care e gata:
-   ```
-   În equi5-site fă un commit cu tot ce e acum, mesaj: „Labirintul: jocul complet”.
-   ```
-3. Shift+Tab până la „plan mode”, înainte de fiecare cerere.
+În Claude Code (poți rămâne în sesiunea deschisă):
+```
+În equi5-site fă un commit cu tot ce e acum, mesaj: „Bursa v1 (o refacem)”. Așa putem reveni la ea dacă e nevoie.
+```
+Apoi Shift+Tab până apare „plan mode”.
 
 ---
 
-## Cererea 1: structura și jocul care merge (skill: impeccable)
+## Cererea 1: refacerea completă (skill: apple-design)
+```
+Folosește skill-ul apple-design. Citește equi5-site/CLAUDE.md, equi5-site/PROMPT-bursa.md (secțiunea „Specificația Bursa v2”) și equi5-site/jocuri/bursa/CONTINUT.md (versiunea 2).
 
+Refă jocul Bursa de la zero în equi5-site/jocuri/bursa/. Versiunea veche a fost testată cu 7 oameni și n-a fost intuitivă: nu o „repara”, gândește-o din nou ca un designer de la Apple care face o aplicație pentru un copil de 12 ani care n-a auzit de bursă. Poți refolosi din piata.js doar ce ajută la matematica pe ture. Restul (joc.js, bursa.css, index.html, grafic.js) rescrie-le.
+
+Nu atinge prima pagină (index.html din rădăcină, css/home.css, js/) și nici Labirintul.
+
+Înainte de cod arată-mi: schița ASCII a ecranului de joc pe telefon și pe proiector, ce vede jucătorul în primele 10 secunde și cum află singur, fără să citească instrucțiuni, ce are de făcut. La final explică-ne pe scurt ce face fiecare fișier.
 ```
-/impeccable shape jocul Bursa din equi5-site/jocuri/bursa, după equi5-site/PROMPT-bursa.md și jocuri/bursa/CONTINUT.md
-```
-Apoi lipiți:
-```
-Citește equi5-site/CLAUDE.md, equi5-site/PROMPT-bursa.md (secțiunea „Specificația jocului”) și equi5-site/jocuri/bursa/CONTINUT.md. Uită-te și la jocuri/labirintul ca să păstrezi același stil și aceleași obiceiuri (structura fișierelor, ?echipa, ?stand, card.js). Execută Cererea 1: construiește jocul Bursa complet, în equi5-site/jocuri/bursa/, cu skill-ul impeccable, aplicând brieful confirmat. Firmele, știrile și scenariul le iei exact din CONTINUT.md. Pune toată matematica pieței în piata.js, separat de desen, ca s-o putem testa. La final explică-ne pe scurt ce face fiecare fișier și unde schimbăm știrile.
-```
-Jucați o partidă în modul prezentare (`?prezentare`) și una liberă, apoi: „fă un commit”.
+Jucați o partidă, apoi: „fă un commit”.
 
 ## Cererea 2: testele și echilibrul (skill: /tdd)
 ```
@@ -31,102 +35,108 @@ Jucați o partidă în modul prezentare (`?prezentare`) și una liberă, apoi: �
 ```
 Apoi:
 ```
-Scrie teste pentru piata.js, în equi5-site/jocuri/bursa/teste/, rulate cu „node --test” (fără npm, fără pachete). Testează:
-1. Cumpărarea și vânzarea: comisionul de 1% (minimum 1 leu), nu poți cumpăra cu bani pe care nu-i ai, nu poți vinde ce nu ai, banii nu devin niciodată negativi.
-2. Banii de buzunar (+100/lună) și limita de 100 de lei/lună la „Muncește în weekend”.
-3. Fondul E5 e media celor 5 firme.
-4. Zvonul urmat de dezmințire readuce prețul aproape de unde era.
-5. Modul prezentare dă exact același rezultat la fiecare rulare.
-6. Echilibrul, cu 4 roboți care joacă singuri:
-   - Răbdătorul: pune tot în Fondul E5 în luna 1 și banii de buzunar în fiecare lună, nu vinde nimic.
-   - Panicatul: la fel, dar vinde tot după o scădere de peste 10% și cumpără la loc abia după 3 luni.
-   - Vânătorul: mută lunar tot în firma care a crescut cel mai mult luna trecută.
-   - Pariorul: pune tot în ZVÂC.
-   Pe 1.000 de seed-uri aleatoare, ținte: Răbdătorul termină pe plus în cel puțin 85% din jocuri (dar nu în 100%), bate Panicatul în cel puțin 75%, bate Vânătorul în cel puțin 70%, iar Pariorul termină sub suma investită în cel puțin 70%. În modul prezentare verifică punctele din „Ce trebuie să se întâmple în scenariu” din CONTINUT.md.
-Dacă o țintă nu iese, ajustează parametrii pieței (nu textele) până iese, și arată-mi un tabel cu procentele înainte și după.
+Scrie teste pentru piata.js în equi5-site/jocuri/bursa/teste/, rulate cu „node --test” (fără npm). Testează: mutarea costă 2 lei; nu poți pune bani pe care nu-i ai și nu poți scoate mai mult decât ai într-o firmă; banii nu devin negativi; +100 de lei la fiecare lună; zvonul urmat de dezmințire readuce prețul aproape de unde era; ?prezentare dă același rezultat la fiecare rulare.
+
+Echilibru, cu 4 roboți pe 1.000 de seed-uri aleatoare:
+- Calmul: împarte egal în toate 5 în luna 1 și la fel banii de buzunar, nu scoate nimic.
+- Panicatul: la fel, dar scoate tot după o scădere de peste 10% și pune înapoi abia după 3 luni.
+- Vânătorul: mută lunar tot în firma care a crescut cel mai mult luna trecută.
+- Pariorul: pune tot în ȘOC.
+Ținte: Calmul termină pe plus în cel puțin 85% din jocuri (nu 100%), bate Panicatul în cel puțin 75%, bate Vânătorul în cel puțin 70%, iar Pariorul termină sub ce a investit în cel puțin 70%. În ?prezentare verifică punctele din „Ce trebuie să se întâmple în scenariu” din CONTINUT.md. Dacă o țintă nu iese, ajustează parametrii pieței (nu textele) și arată-mi un tabel înainte și după.
 ```
 Apoi: „fă un commit”.
 
-## Cererea 3: aspectul (skill: design-taste-frontend)
+## Cererea 3: textele care sună a AI (skill: humanizer, apoi copy-editing)
 ```
-Folosește doar skill-ul design-taste-frontend, cu variație mică-medie, mișcare discretă și densitate medie (e un ecran de bursă, are mai multe cifre). Lucrează în equi5-site/jocuri/bursa.
-
-Rafinează aspectul ca să arate la nivelul paginii principale și al Labirintului: rândurile firmelor, graficele mici, banda de știri, bannerul BREAKING, ecranul de final cu graficul mare. Cifrele în Atkinson cu tabular-nums. Păstrează culorile din CLAUDE.md (Bursa e albastrul de 100 de lei) și ideea de gravură. Fără roșu-verde de aplicație de trading, fără fundal negru, fără neon. Pe proiector (1920x1080) totul se citește din fundul sălii. Spune-mi în 5-6 rânduri ce ai schimbat și de ce.
+Folosește skill-ul humanizer, apoi copy-editing, pe TOATE textele din interfața Bursei: butoane, etichete, ghidul din prima lună, mesaje, ecranul de final, ?echipa, inclusiv știrile din CONTINUT.md. Ținta: să sune ca un elev de clasa a X-a care îi explică unui coleg, nu ca o aplicație sau o broșură. Propoziții scurte, cuvinte de zi cu zi, fără „descoperă”, „explorează”, „călătorie”, fără liste de câte trei. Nu schimba cifrele și nu inventa altele. Aplică schimbările în cod, actualizează CONTINUT.md dacă schimbi știri, apoi arată-mi un tabel „înainte / după” cu tot ce ai schimbat.
 ```
 Apoi: „fă un commit”.
 
-## Cererea 4: mișcarea (skill: emil-design-eng)
+## Cererea 4: testarea în browser (Playwright)
 ```
-Folosește doar skill-ul emil-design-eng. Lucrează în equi5-site/jocuri/bursa.
-
-Șlefuiește: intrarea bannerului BREAKING (trebuie să sperie puțin, fără să fie strident), pauza de 2-3 secunde, pulsul scurt al prețului când se schimbă, banda de știri care curge, apăsarea pe Cumpără / Vinde (feedback clar că s-a întâmplat), umplerea butonului „Muncește în weekend”, trecerea la ecranul de final și desenarea graficului mare. Totul respectă prefers-reduced-motion: atunci bannerul apare fără mișcare, iar graficul apare direct.
-```
-Apoi: „fă un commit”.
-
-## Cererea 5: testarea în browser (Playwright)
-```
-Testează jocul Bursa din equi5-site cu Playwright, la 1920x1080 (proiector), 1440x900 și 390x844.
-1. Joacă o partidă întreagă în ?prezentare, pe viteză mare: cumpără Fondul E5 în luna 1, cumpără ZVÂC în luna 4, vinde tot în luna 8. Verifică că ecranul de final arată vânzarea în panică și ZVÂC cu cifre corecte. Fă capturi la start, la un BREAKING, în luna 12 și la final.
-2. Joacă pe telefon cu tap: cumpără, vinde, muncește, pauză.
-3. Verifică: tastatura merge peste tot, nu există scroll orizontal pe telefon, ?echipa arată răspunsurile de la început și de la final, cu reduce motion jocul merge, nu sunt erori în consolă, rulează și node --test din teste/.
+Testează Bursa din equi5-site cu Playwright, la 1920x1080, 1440x900, 390x844 și 360x640.
+1. Fă-te că ești cineva care deschide jocul prima dată și nu citește nimic: poți pune bani într-o firmă și trece la luna următoare doar uitându-te la ecran? Spune-mi sincer unde te-ai împotmolit.
+2. Joacă o partidă în ?prezentare: împarte egal în luna 1, pune 300 de lei în ȘOC în luna 3, scoate tot în luna 6. Verifică ecranul de final (scoaterea după criză și ȘOC, cu cifre corecte). Capturi la start, la un BREAKING, în luna 6 și la final.
+3. Verifică: tastatura merge peste tot, nu există scroll orizontal, butoanele au minimum 44px pe telefon, ?echipa și ?stand merg, reduce motion merge, nu sunt erori în consolă, node --test trece.
 Corectează ce nu merge, apoi spune-mi ce ai găsit.
 ```
 Apoi: „fă un commit”.
 
-## Cererea 6: textele (copy-editing, apoi humanizer)
-```
-Folosește skill-ul copy-editing, apoi humanizer, pe textele din interfața Bursei care NU sunt în CONTINUT.md (butoane, etichete, ghidul de la început, mesaje, ecranul ?echipa). Păstrează vocea unor elevi de clasa a X-a. Fără ton de lecție. Nu schimba cifrele. Arată-mi doar propunerile, nu modifica nimic până nu zic eu.
-```
+## După: testul cu oameni (îl faceți voi, fără Claude Code)
+Luați **aceiași 7 oameni** care au încercat versiunea 1. Le dați telefonul cu jocul deschis și le spuneți doar: „Pune bani într-o firmă și treci la luna următoare.” Nu-i ajutați. Notați pentru fiecare:
+- dacă reușește singur (da / nu);
+- în câte secunde;
+- unde se blochează.
+
+Apoi îi lăsați să joace până la final și îi întrebați un singur lucru: „Ce ai înțeles din joc?” Scrieți răspunsurile exact cum le zic.
+
+Rezultatele astea, versiunea 1 față de versiunea 2, intră direct în PDF la Fezabilitate și la Impact. Arată că ați testat cu oameni reali și ați schimbat ce nu mergea.
 
 ---
 
-## Specificația jocului
+## Specificația Bursa v2
 
-### Ce rezolvă
-Mulți colegi vor să învețe despre investiții (18 din 69 la întrebarea cu variante, 20 din 69 au scris-o singuri). Nu le ținem o lecție. Le dăm o piață care se mișcă, știri care îi sperie sau îi entuziasmează, și la final le arătăm ce au făcut, cu cifrele lor. Ideea care trebuie să rămână: **cine a stat liniștit, a împărțit banii și a ignorat hype-ul a ieșit mai bine decât cine a alergat după știri**. Nu o scriem nicăieri ca regulă. Jucătorul o vede în propriile cifre.
+### Ideea care trebuie să rămână
+Cine a stat liniștit, a împărțit banii și a ignorat hype-ul a ieșit mai bine decât cine a alergat după știri. Nu scriem asta nicăieri ca regulă. Jucătorul o vede în cifrele lui de la final.
 
-### Modelul pieței (după ideea minijocului de bursă din Cookie Clicker; nu copia cod, texte sau grafică de acolo)
-- Fiecare firmă are o **valoare de bază** care crește încet, în ritmul ei pe termen lung (vezi tabelul din CONTINUT.md), și un **preț** care oscilează în jurul ei.
-- Prețul are o **stare** care se schimbă din când în când: stabil, urcă încet, coboară încet, urcă repede, coboară repede, haotic. Fiecare stare are zgomotul ei. Prețul tinde mereu să se întoarcă spre valoarea de bază (așa scăderile mari, fără motiv real, își revin în timp).
-- **Știrile** schimbă prețul imediat, starea pentru o perioadă și, uneori, valoarea de bază:
-  - Știre: salt mic de prețul, fără schimbarea valorii de bază.
-  - FLASH: salt mediu, stare nouă pentru 1-2 luni.
-  - BREAKING: salt mare, stare nouă pentru 2-4 luni. Știrile BREAKING adevărate pot muta și valoarea de bază. Criza lovește toate firmele odată și își revine în câteva luni.
-  - Zvon: se mișcă precum o știre adevărată, dar nu schimbă valoarea de bază. Dezmințirea vine după 3-6 săptămâni și readuce prețul.
-  - Neutră: nu mișcă nimic.
-- **ZVÂC** are o poveste fixă: hype, vârf, declin, prăbușire. În modul liber momentele vin la întâmplare, dar ordinea e mereu aceeași. Pe termen lung pierde mereu.
-- **Fondul E5** e media celor 5 firme, cu greutăți egale.
-- Valorile exacte (cât de mare e saltul unei știri, cât durează o stare) le alegi tu, iar Cererea 2 le ajustează până ies țintele de echilibru.
-- Totul din piață e în `piata.js`: funcții fără DOM, cu un generator aleator cu seed. Fișierul e un script clasic (fără `type="module"`, ca jocul să meargă și deschis cu dublu click) și se poate folosi și din Node (`if (typeof module !== "undefined") module.exports = …`).
+### Design: apple-design are prioritate la Bursa
+- La Bursa, skill-ul apple-design decide **layout-ul, ierarhia, interacțiunile și mișcarea**. Culorile (Bursa = `--bursa`, Hârtie, Cerneală) și fonturile din `css/base.css` rămân, ca jocul să facă parte din același site.
+- Dacă o regulă din „Ce NU facem” din CLAUDE.md se bate cap în cap cu apple-design (de exemplu colțurile rotunjite), la Bursa câștigă apple-design, dacă alegerea are un motiv. Umbrele gri identice pe toate elementele, emoji-urile, săgețile „→”, gradienții decorativi și etichetele MAJUSCULE rămân interzise. Adaugă în CLAUDE.md o notă scurtă despre asta.
+- Senzația dorită: o aplicație bună de pe iPhone. Puține lucruri pe ecran, unul singur foarte clar de făcut, cifre mari, butoane mari, mișcare care arată ce s-a schimbat (spring, nu fade). Pe proiector se citește din fundul sălii.
+- Iconițele celor 5 firme sunt desenate în SVG, simple, prietenoase, toate în același stil: zmeu, floarea-soarelui, melc cu colet, covrig, doză cu fulger.
 
-### Timpul
-- 24 de luni. La viteza normală, o lună durează aproximativ 8 secunde, deci un joc ține cam 3-4 minute. Prețul se actualizează de mai multe ori pe lună, ca graficul să curgă.
-- Butoane: Pauză, Viteză ×1 / ×2. La BREAKING jocul stă singur 2-3 secunde, dar jucătorul poate cumpăra și vinde în timpul ăsta.
-- Sus se vede „Luna 7 din 24”.
+### Cum se joacă (pe ture)
+- **12 luni.** O lună: (1) știrea lunii, (2) tu decizi, (3) „Luna următoare”. Fără cronometru, fără prețuri care curg singure.
+- **Ecranul principal:**
+  - Sus, mare: „Ai în total: 1.284 lei”. Sub el, mic: „Bani liberi: 300 lei” și „Luna 4 din 12”.
+  - Cele 5 firme, fiecare cu iconița, numele, propoziția scurtă, „Banii tăi aici: 230 lei” (mare) și schimbarea din luna trecută (+12% sau −8%, cu semn și săgeată, nu doar culoare). Fără „acțiuni”, fără „preț pe acțiune”.
+  - Jos, un singur buton principal: „Luna următoare”.
+- **Mutarea banilor:** atingi o firmă și se deschide o foaie de jos (bottom sheet) cu „Pune” și „Scoate”, un control de sumă (slider plus butoane rapide: 50, 100, Tot) și costul („Mutarea costă 2 lei”). Confirmarea arată imediat noul total. O mutare se poate anula până apeși „Luna următoare”.
+- **Știrile:**
+  - Știrea lunii apare ca o carte, înainte să decizi.
+  - BREAKING ocupă tot ecranul, cu firma afectată (sau „Toată piața”) și direcția. Se închide cu „Am înțeles”.
+  - FLASH și Știre sunt mai mici și se pot închide.
+  - Firma afectată rămâne marcată pe ecranul principal în luna aceea.
+- **Trecerea lunii:** după „Luna următoare”, cifrele de pe fiecare firmă se schimbă animat (1-1,5 s), cu pulsul ușor în sus sau în jos. Așa vezi exact ce s-a întâmplat cu banii tăi.
+- **Prima lună e ghidul.** Fără ecran de instrucțiuni: 3 indicii scurte care arată spre elementele reale, unul după altul.
+  1. „Atinge o firmă ca să pui bani în ea.”
+  2. „Apasă Luna următoare.”
+  3. „Uite cât valorează acum banii tăi.”
+
+  Se pot sări.
+- **Început:** titlul, o propoziție, întrebarea cu cei 1.000 de lei reali (un tap, opțional) și butonul „Începe”.
+
+### Modelul pieței (pe ture)
+- Fiecare firmă are o valoare de bază care crește în ritmul ei pe termen lung și o stare (stabilă, urcă încet, coboară încet, urcă repede, coboară repede, haotică) care se schimbă din când în când. Prețul tinde să revină spre valoarea de bază.
+- Știrile schimbă prețul în luna respectivă și starea pentru câteva luni. BREAKING adevărat poate muta și valoarea de bază. Zvonul nu o mută, iar dezmințirea vine luna următoare.
+- ȘOC are mereu povestea: hype, vârf, declin, prăbușire.
+- Toată matematica e în `piata.js`: funcții fără DOM, generator aleator cu seed, script clasic (fără `type="module"`, ca să meargă cu dublu click), exportat și pentru Node (`if (typeof module !== "undefined") module.exports = …`).
+- Nu copia cod, texte sau grafică din Cookie Clicker.
 
 ### Moduri
-- **Liber** (implicit): seed aleator, știrile vin la întâmplare, cu frecvența potrivită (cam 1-2 pe lună, BREAKING rar).
-- **`?prezentare`**: seed fix și scenariul exact din CONTINUT.md. Pentru eveniment.
-- **`?stand`**: după ecranul de final, revine singur la început după 90 de secunde fără atingere.
-- **`?echipa`**: numerele anonime (vezi Măsurare).
-
-### Ecranul de joc
-- **Sus:** logo-ul Equi5 mic (link spre prima pagină), luna, pauza și viteza, **valoarea totală** (bani + acțiuni) și banii disponibili.
-- **Firmele:** un rând pentru fiecare dintre cele 5 firme, plus Fondul E5 separat, puțin evidențiat (nu „recomandat”, doar distinct). Fiecare rând are numele, propoziția scurtă, prețul, schimbarea din ultima lună, un grafic mic al ultimelor luni, câte acțiuni ai și cât valorează, butoanele Cumpără și Vinde (cu 1 / 10 / Tot), plus comisionul afișat înainte de confirmare.
-- **„Muncește în weekend”:** un buton mare cu un contor care se umple până la 100 de lei pe lună.
-- **Banda de știri:** jos, curge. FLASH-urile apar mai vizibil, pe deasupra benzii, câteva secunde.
-- **BREAKING:** banner pe toată lățimea, cu textul mare, firma afectată (sau „Toată piața”) și o săgeată în sus sau în jos. Rândul firmei afectate e marcat câteva secunde.
-- **Început:** 3 pași scurți, cu sărire („Cumperi când crezi că urcă”, „Știrile mișcă prețurile”, „Ai 24 de luni”), plus întrebarea „Dacă ai avea 1.000 de lei reali, ce ai face cu ei?” (un tap, opțional). Nu explicăm ce e diversificarea.
-- Pe telefon: rândurile firmelor se strâng (doar numele, prețul, graficul mic), iar la tap se deschid cu butoanele.
+- **Liber** (implicit): seed aleator, știrile vin la întâmplare (cam o știre pe lună, BREAKING rar), dar povestea ȘOC și criza apar în fiecare joc.
+- **`?prezentare`**: seed fix, scenariul exact din CONTINUT.md.
+- **`?stand`**: după final, revine singur la început după 90 de secunde fără atingere.
+- **`?echipa`**: numerele anonime.
 
 ### Ecranul de final
-Exact cum e descris în CONTINUT.md: comparația mare (tu / fondul neatins / pușculița), graficul tău față de fond, cu BREAKING-urile și tranzacțiile tale marcate, maximum 3 „Ce s-a întâmplat la tine”, cu cifrele tale, „Stilul tău de investitor”, întrebarea cu cei 1.000 de lei reali (a doua oară) și butoanele „Joacă din nou” și „Descarcă cardul” (refolosește ideea din card.js de la Labirint: imagine 1080×1920 cu stilul, rezultatul tău și comparația cu fondul). Pentru comparația cu fondul, banii de buzunar și cei munciți intră și ei în fond, în aceeași lună, altfel comparația nu e corectă.
+Ca în CONTINUT.md:
+- comparația mare (tu / împărțit egal / pușculița);
+- graficul cu lunile BREAKING și mutările tale;
+- maximum 3 „Ce s-a întâmplat la tine”;
+- stilul;
+- întrebarea cu 1.000 de lei (a doua oară);
+- „Joacă din nou” și „Descarcă cardul” (imagine 1080×1920, ca la Labirint).
+
+În comparația „împărțit egal”, banii de buzunar intră și ei egal, în aceeași lună.
 
 ### Măsurare (anonim, doar în browser)
-În `localStorage`: jocuri începute și terminate, stilul de investitor ieșit, câte vânzări în panică s-au făcut, răspunsurile la întrebarea cu 1.000 de lei la început și la final (numărate separat, ca să vedem dacă se schimbă ceva după joc). `?echipa` le arată într-un tabel, cu butonul „Șterge numerele”. Nimic personal.
+În `localStorage`: jocuri începute și terminate, stilul ieșit, câți au scos banii după criză, răspunsurile la întrebarea cu 1.000 de lei la început și la final (separat). `?echipa` le arată, cu „Șterge numerele”.
 
-### Accesibilitate și calitate
-- Merge cu tastatura (Tab, Enter, plus scurtături: Space pentru pauză). Cumpărările și știrile sunt anunțate cu `aria-live`, dar fără să inunde cititorul de ecran cu fiecare schimbare de preț.
-- Culoarea nu e singurul semn: urcă / coboară au și săgeată sau semn (+/−).
-- Responsive 360–1920px, fără scroll orizontal. `prefers-reduced-motion` respectat.
-- Comentarii scurte în română. Fără erori în consolă.
+### Calitate
+- Tastatură peste tot, cu focus vizibil.
+- `aria-live` pentru știri și pentru rezultatul lunii.
+- Butoane de minimum 44px.
+- Responsive 360–1920px, fără scroll orizontal.
+- `prefers-reduced-motion` respectat.
+- Comentarii în română. Fără erori în consolă.
