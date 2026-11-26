@@ -2,18 +2,132 @@
 <html lang="ro">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Labirintul · Equi5</title>
-  <meta name="theme-color" content="#5B3F8C">
+  <meta name="theme-color" content="#E6ECE4">
   <link rel="icon" href="data:,">
   <link rel="stylesheet" href="../../css/base.css">
+  <link rel="stylesheet" href="labirint.css">
 </head>
-<body class="pagina-joc joc-labirintul">
-  <main>
-    <h1>Labirintul</h1>
-    <p>Șase răscruci, patru uși la fiecare. La ieșire afli pentru ce strângi, de fapt, bani.</p>
-    <p class="stare">Jocul e în lucru.</p>
-    <a href="../../index.html">Înapoi la jocuri</a>
+<body class="labirint faza-joc">
+
+  <header class="antet">
+    <a class="marca" href="../../index.html">
+      <img src="../../assets/logo/equi5-logo-cerneala.png" alt="Equi5, înapoi la pagina principală" width="1044" height="453">
+    </a>
+    <p class="zona-nume" id="zona-nume">Labirintul</p>
+    <div class="progres-zona">
+      <ol class="progres" id="progres" aria-hidden="true"></ol>
+      <span class="ascuns-vizual" id="progres-text"></span>
+    </div>
+  </header>
+
+  <!-- Jocul: harta sus, cartea cu întrebarea jos -->
+  <main class="ecran-joc" id="ecran-joc">
+    <div class="harta" id="harta" role="img" aria-label="Harta labirintului"></div>
+    <div class="carte-loc">
+      <div class="carte" id="carte"></div>
+    </div>
   </main>
+
+  <!-- Rezultatul -->
+  <main class="rezultat" id="rezultat" hidden>
+    <div class="stand-bratara" aria-hidden="false">
+      <p>Brățara ta: <strong id="bratara-nume"></strong></p>
+    </div>
+
+    <section class="rez-cap">
+      <svg class="medalie" id="medalie" aria-hidden="true" focusable="false"></svg>
+      <div class="rez-cap-text">
+        <p class="rez-eticheta">Ai ieșit din labirint ca</p>
+        <h1 class="rez-nume" id="rez-nume" tabindex="-1"></h1>
+        <p class="rez-descriere" id="rez-descriere"></p>
+        <p class="rez-colegi"><strong>Ce spun colegii:</strong> <span id="rez-colegi"></span></p>
+      </div>
+    </section>
+
+    <section class="rez-sectiune">
+      <h2>Harta drumului tău</h2>
+      <ol class="bara-drum" id="bara-drum"></ol>
+      <p class="drum-cuvinte" id="drum-cuvinte"></p>
+    </section>
+
+    <section class="rez-sectiune">
+      <h2 id="titlu-scop">Alege-ți scopul</h2>
+      <div class="scopuri" id="scopuri-1" role="radiogroup" aria-labelledby="titlu-scop"></div>
+      <div class="al-doilea" id="al-doilea">
+        <p>Dacă scopurile de mai sus nu ți se potrivesc, uită-te și la <strong id="al-doilea-nume"></strong>:</p>
+        <div class="scopuri" id="scopuri-2" role="radiogroup" aria-labelledby="titlu-scop"></div>
+      </div>
+      <label class="camp">
+        <span>Sau scrie-l tu</span>
+        <input type="text" id="scop-liber" maxlength="80" autocomplete="off">
+      </label>
+      <div class="sume">
+        <label class="camp">
+          <span>Cât costă? (lei)</span>
+          <input type="text" id="cost" inputmode="decimal" autocomplete="off">
+        </label>
+        <label class="camp">
+          <span>Cât pui deoparte pe săptămână? (lei)</span>
+          <input type="text" id="pe-saptamana" inputmode="decimal" autocomplete="off" value="30">
+        </label>
+      </div>
+    </section>
+
+    <section class="card-scop" aria-labelledby="card-titlu">
+      <h2 id="card-titlu">Scopul meu de economisire</h2>
+      <div id="card-plin" hidden>
+        <p class="card-scop-nume" id="card-scop"></p>
+        <p class="card-cand" id="card-cand"></p>
+        <p id="card-luna"></p>
+        <p class="card-pas" id="card-pas"></p>
+        <div class="card-progres" aria-hidden="true"><span></span></div>
+        <p class="card-progres-text" id="card-progres-text"></p>
+      </div>
+      <p class="card-lipsa" id="card-lipsa" aria-live="polite"></p>
+    </section>
+
+    <section class="rez-sectiune">
+      <h2>Când îți vine să cumperi din impuls</h2>
+      <p class="rez-sfat" id="rez-sfat"></p>
+    </section>
+
+    <div class="actiuni">
+      <button type="button" class="buton buton-plin" id="descarca">Descarcă cardul</button>
+      <button type="button" class="buton" id="copiaza">Copiază scopul</button>
+      <button type="button" class="buton" id="joaca-din-nou">Joacă din nou</button>
+      <p class="stare-card" id="stare-card" role="status"></p>
+    </div>
+
+    <section class="rez-sectiune masurare" aria-labelledby="titlu-masurare">
+      <h2 id="titlu-masurare">Ți-ai ales un scop?</h2>
+      <div class="masurare-butoane">
+        <button type="button" class="buton" id="scop-da">Da</button>
+        <button type="button" class="buton" id="scop-nu">Încă nu</button>
+      </div>
+      <p id="scop-multumim" role="status" hidden>Mulțumim! Am numărat răspunsul, fără nume.</p>
+    </section>
+
+    <p class="nota">Datele vin din formularul Equi5, cu 69 de răspunsuri valide (noiembrie 2026). Jocul nu e sfat financiar.</p>
+  </main>
+
+  <!-- ?echipa: numerele anonime din acest browser -->
+  <main class="echipa" id="echipa" hidden>
+    <h1>Numerele din acest browser</h1>
+    <p>Se numără anonim, doar pe dispozitivul ăsta. Nu se salvează scopuri, sume sau nume.</p>
+    <table class="echipa-tabel"><tbody id="echipa-tabel"></tbody></table>
+    <div class="actiuni">
+      <button type="button" class="buton" id="echipa-sterge">Șterge numerele</button>
+      <a class="buton" href="index.html">Înapoi la joc</a>
+    </div>
+  </main>
+
+  <div class="ascuns-vizual" id="anunt" aria-live="polite"></div>
+
+  <script src="date.js"></script>
+  <script src="labirint.js"></script>
+  <script src="card.js"></script>
+  <script src="joc.js"></script>
 </body>
 </html>
