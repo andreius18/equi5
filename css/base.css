@@ -1,0 +1,119 @@
+/* base.css: fonturi, culori, reset. Comun pentru toate paginile. */
+
+/* ---------- Fonturi (locale, două subseturi: latin pentru î, â; latin-ext pentru ă, ș, ț) ---------- */
+@font-face {
+  font-family: "Anybody";
+  src: url("../assets/fonts/anybody-latin-ext.woff2") format("woff2");
+  font-weight: 100 900;
+  font-stretch: 50% 150%;
+  font-display: swap;
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: "Anybody";
+  src: url("../assets/fonts/anybody-latin.woff2") format("woff2");
+  font-weight: 100 900;
+  font-stretch: 50% 150%;
+  font-display: swap;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Atkinson Hyperlegible Next";
+  src: url("../assets/fonts/atkinson-next-latin-ext.woff2") format("woff2");
+  font-weight: 200 800;
+  font-display: swap;
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: "Atkinson Hyperlegible Next";
+  src: url("../assets/fonts/atkinson-next-latin.woff2") format("woff2");
+  font-weight: 200 800;
+  font-display: swap;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+/* ---------- Culori și fonturi (schimbă-le aici, se schimbă peste tot) ---------- */
+:root {
+  --hartie: #E6ECE4;     /* fundal intro, text pe panouri */
+  --cerneala: #1B2430;   /* text principal, logo */
+  --bursa: #23466E;      /* Albastru 100 */
+  --familia: #A8325E;    /* Carmin 10 */
+  --labirintul: #5B3F8C; /* Violet 5 */
+
+  --font-titlu: "Anybody", "Arial Narrow", sans-serif;
+  --font-text: "Atkinson Hyperlegible Next", system-ui, sans-serif;
+
+  --ease: cubic-bezier(0.77, 0, 0.175, 1);
+  --durata-panou: 0.6s;
+
+  color-scheme: light;
+}
+
+/* ---------- Reset ---------- */
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+body {
+  margin: 0;
+  font-family: var(--font-text);
+  font-size: 1rem;
+  line-height: 1.5;
+  color: var(--cerneala);
+  background: var(--hartie);
+  -webkit-font-smoothing: antialiased;
+}
+h1, h2, p { margin: 0; }
+img, svg { display: block; max-width: 100%; }
+a { color: inherit; }
+
+::selection { background: var(--cerneala); color: var(--hartie); }
+
+/* Focus vizibil la tastatură: contur Hârtie, cu spațiu față de element */
+:focus-visible {
+  outline: 2px solid var(--hartie);
+  outline-offset: 4px;
+}
+
+.ascuns-vizual {
+  position: absolute;
+  width: 1px; height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* ---------- Paginile jocurilor (în lucru) ---------- */
+.pagina-joc {
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: clamp(1.5rem, 5vw, 4rem);
+  background: var(--culoare-joc);
+  color: var(--hartie);
+}
+.pagina-joc main {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+.joc-bursa { --culoare-joc: var(--bursa); }
+.joc-familia { --culoare-joc: var(--familia); }
+.joc-labirintul { --culoare-joc: var(--labirintul); }
+
+.pagina-joc h1 {
+  font-family: var(--font-titlu);
+  font-weight: 700;
+  font-stretch: 125%;
+  font-size: clamp(2.5rem, 9vw, 6rem);
+  line-height: 0.95;
+  letter-spacing: -0.02em;
+}
+.pagina-joc p { max-width: 40ch; font-size: clamp(1.05rem, 2vw, 1.25rem); }
+.pagina-joc .stare { opacity: 0.85; }
+.pagina-joc a {
+  align-self: flex-start;
+  margin-top: 1.5rem;
+  text-underline-offset: 0.25em;
+  text-decoration-thickness: 1.5px;
+}

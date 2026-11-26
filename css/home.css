@@ -1,0 +1,280 @@
+/* home.css: pagina principală (intro + cele 3 panouri). */
+
+/* ---------- Pagina: exact un ecran, fără scroll ---------- */
+html, body.acasa { height: 100%; }
+body.acasa {
+  height: 100vh;
+  height: 100dvh;
+  overflow: hidden;
+  background: var(--cerneala);
+
+  --pad: clamp(1.25rem, 2.6vw, 2.75rem);  /* marginea interioară a panourilor */
+  --loc-logo: calc(var(--pad) + 28px + 1.25rem); /* spațiu sub logo-ul din colț */
+  --loc-credit: calc(var(--pad) + 2rem);  /* spațiu deasupra creditului */
+}
+
+/* ---------- Logo-ul din colț și creditul ---------- */
+.marca {
+  position: fixed;
+  top: var(--pad);
+  left: var(--pad);
+  z-index: 5;
+  pointer-events: none; /* click-ul trece la panoul de dedesubt */
+}
+.marca img { height: 28px; width: auto; }
+
+.credit {
+  position: fixed;
+  left: var(--pad);
+  bottom: calc(var(--pad) * 0.75);
+  z-index: 5;
+  font-size: 0.8125rem;
+  color: var(--hartie);
+  pointer-events: none;
+  transition: opacity 0.4s ease;
+}
+
+/* ---------- Panourile ---------- */
+.panouri {
+  display: flex;
+  height: 100%;
+}
+
+.panou {
+  /* Toate trei egale la început; flex-grow se schimbă când unul e activ */
+  flex: 1 1 0;
+  min-width: 0;
+  min-height: 0;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: var(--loc-logo) var(--pad) var(--loc-credit);
+  background: var(--culoare-joc);
+  color: var(--hartie);
+  text-decoration: none;
+  /* Panoul e „container”: titlul își ia mărimea din lățimea panoului (unitatea cqi) */
+  container-type: size;
+  transition: flex-grow var(--durata-panou) var(--ease);
+  -webkit-tap-highlight-color: transparent;
+}
+.panouri.are-activ .panou { flex-grow: 0.7; }
+.panouri.are-activ .panou.is-active { flex-grow: 1.6; }
+
+.panou:focus-visible { outline-offset: -10px; }
+
+.continut {
+  position: relative; /* deasupra emblemei */
+  transition: opacity 0.4s ease;
+}
+
+/* Titlul: îngust (75%) în panoul strâns, lat (125%) în cel activ.
+   Mărimea urmează lățimea panoului, deci crește odată cu el și nu iese niciodată din panou. */
+.titlu {
+  font-family: var(--font-titlu);
+  font-weight: 700;
+  font-stretch: 75%;
+  font-size: min(6rem, 13cqi, 30cqb);
+  line-height: 0.95;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+  transition: font-stretch var(--durata-panou) var(--ease);
+}
+.panou.is-active .titlu { font-stretch: 125%; }
+
+/* Propoziția și butonul: nu ocupă loc când panoul e strâns (rândul de grid e 0) */
+.detalii {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows var(--durata-panou) var(--ease);
+}
+.detalii-in {
+  min-height: 0;
+  overflow: hidden;
+  opacity: 0;
+  transition: opacity 0.25s ease;
+}
+.panou.is-active .detalii { grid-template-rows: 1fr; }
+.panou.is-active .detalii-in {
+  opacity: 1;
+  transition-delay: 0.2s;
+}
+
+.propozitie {
+  max-width: 34ch;
+  padding-top: 1rem;
+  font-size: clamp(1rem, 1.25vw, 1.1875rem);
+  line-height: 1.45;
+}
+
+.buton {
+  display: inline-block;
+  margin: 1.25rem 0 0.25rem;
+  padding: 0.75em 1.25em;
+  border: 1.5px solid var(--hartie);
+  font-weight: 600;
+  line-height: 1.2;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+.buton:hover {
+  background: var(--hartie);
+  color: var(--culoare-joc);
+}
+
+/* ---------- Emblemele (fasciculele de linii, desenate de js/emblems.js) ---------- */
+.emblema {
+  position: absolute;
+  top: var(--loc-logo);
+  left: 0;
+  width: 100%;
+  height: 40%;
+  max-width: none;
+  overflow: hidden; /* desenul nu iese din casetă */
+  opacity: 0.35;
+  transition:
+    opacity var(--durata-panou) var(--ease),
+    transform var(--durata-panou) var(--ease);
+}
+.emblema path {
+  fill: none;
+  stroke: var(--hartie);
+  stroke-width: 1;
+  vector-effect: non-scaling-stroke;
+}
+.panou.is-active .emblema {
+  opacity: 0.6;
+  transform: translateY(-6px);
+}
+
+/* ---------- Telefon: panouri stivuite vertical ---------- */
+@media (max-width: 760px) {
+  body.acasa { --pad: 1.25rem; }
+  .panouri { flex-direction: column; }
+  /* Padding egal la toate trei, ca panourile să rămână egale (și să cadă exact peste benzile din intro).
+     Locul pentru logo și credit îl fac marginile din interior, care nu schimbă înălțimea panoului. */
+  .panou { padding: 1rem var(--pad); }
+  .panou:first-child .emblema { margin-top: calc(var(--loc-logo) - 1rem); }
+  .panou:last-child .continut { margin-bottom: calc(var(--loc-credit) - 1rem); }
+  .titlu { font-size: min(4rem, 13cqi, 36cqb); }
+  .propozitie { padding-top: 0.625rem; }
+  .buton { margin-top: 0.875rem; }
+  /* Pe telefon emblema ocupă exact spațiul liber de deasupra textului, deci nu-l atinge niciodată */
+  .emblema {
+    position: static;
+    flex: 1 1 0;
+    min-height: 0;
+    width: auto;
+    height: auto;
+    margin: 0 calc(-1 * var(--pad)) 0.5rem;
+  }
+}
+
+/* ---------- Intro ---------- */
+.intro { display: none; }
+
+.cu-intro .intro {
+  display: flex;
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  align-items: center;
+  justify-content: center;
+  background: var(--hartie);
+  overflow: hidden;
+}
+
+/* Cât rulează intro-ul, conținutul paginii așteaptă ascuns */
+.cu-intro .marca,
+.cu-intro .credit,
+.cu-intro .continut,
+.cu-intro .emblema { opacity: 0; }
+
+/* Benzile au aceeași dispunere ca panourile egale, deci la final se suprapun exact */
+.intro-benzi {
+  position: absolute;
+  inset: 0;
+  display: flex;
+}
+.intro-benzi span {
+  flex: 1 1 0;
+  background: var(--culoare-joc);
+  transform: translateY(100vh);
+  animation: banda-urca 0.6s var(--ease) 2.2s both;
+}
+.intro-benzi span:nth-child(2) { animation-delay: 2.29s; }
+.intro-benzi span:nth-child(3) { animation-delay: 2.38s; }
+
+@keyframes banda-urca {
+  from { transform: translateY(100vh); }
+  to { transform: translateY(0); }
+}
+
+/* Logo-ul: .intro-logo zboară în colț, .intro-logo-in apare din neclar */
+.intro-logo {
+  position: relative;
+  width: min(60vw, 520px);
+  transform-origin: 0 0;
+  animation: logo-zboara 0.75s var(--ease) 2.2s both;
+}
+@keyframes logo-zboara {
+  from { transform: none; }
+  to { transform: translate(var(--dx, 0px), var(--dy, 0px)) scale(var(--s, 0.1)); }
+}
+
+.intro-logo-in {
+  position: relative;
+  aspect-ratio: 1044 / 453;
+  animation: logo-apare 1.3s cubic-bezier(0.16, 1, 0.3, 1) 0.3s both;
+}
+@keyframes logo-apare {
+  from { opacity: 0; filter: blur(14px); transform: scale(1.03); }
+  to { opacity: 1; filter: blur(0); transform: scale(1); }
+}
+
+.intro-logo-in img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+/* Banda de lumină: varianta Hârtie a logo-ului, văzută doar printr-o fâșie care trece de la stânga la dreapta */
+.logo-lumina {
+  opacity: 0.75;
+  -webkit-mask-image: linear-gradient(100deg, transparent 38%, #000 50%, transparent 62%);
+  mask-image: linear-gradient(100deg, transparent 38%, #000 50%, transparent 62%);
+  -webkit-mask-size: 300% 100%;
+  mask-size: 300% 100%;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-position: 100% 0;
+  mask-position: 100% 0;
+  animation: lumina-trece 0.9s cubic-bezier(0.45, 0, 0.55, 1) 0.75s both;
+}
+@keyframes lumina-trece {
+  from { -webkit-mask-position: 100% 0; mask-position: 100% 0; }
+  to { -webkit-mask-position: 0% 0; mask-position: 0% 0; }
+}
+
+/* Când benzile urcă, logo-ul trece din Cerneală în Hârtie */
+.logo-hartie {
+  opacity: 0;
+  animation: apare 0.35s ease 2.3s both;
+}
+.logo-cerneala { animation: dispare 0.35s ease 2.3s both; }
+@keyframes apare { from { opacity: 0; } to { opacity: 1; } }
+@keyframes dispare { from { opacity: 1; } to { opacity: 0; } }
+
+@media (max-width: 760px) {
+  .intro-benzi { flex-direction: column; }
+}
+
+/* ---------- Fără mișcare, pentru cine a cerut asta în sistem ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .panou, .titlu, .detalii, .detalii-in, .emblema, .continut, .credit, .buton {
+    transition-duration: 0.01s !important;
+    transition-delay: 0s !important;
+  }
+  .panou.is-active .emblema { transform: none; }
+}
