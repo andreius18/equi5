@@ -1,0 +1,357 @@
+// luna.js: noiembrie după coșul lunii: cele 4 săptămâni, „Câți pui în cont?” și „Unde au dispărut banii”.
+// Doar interfață. Banii se socotesc în logica.js (Familia.*), datele vin din date.js.
+// Starea jocului o ține cos.js (window.Cos).
+(function () {
+  var D = DATE_FAMILIA;
+  var $ = function (id) { return document.getElementById(id); };
+  var anunt = $('anunt');
+
+  // Textele butoanelor pentru variantele din noiembrie (din CONTINUT.md). În date.js sunt doar id-uri.
+  var VARIANTE = {
+    'ioana-mall': { da: 'Îi dai bani', 'mai-putin': 'Îi dai mai puțin', nu: 'Nu' },
+    'gaz-regularizare': { 'tot-acum': 'Plătești toată diferența acum', 'in-rate': 'Plătești în rate: o parte acum, restul luna viitoare' },
+    excursie: { acum: 'O plătești acum', 'saptamana-3': 'O plătești în săptămâna 3', nu: 'Ioana nu merge' },
+    invitatie: { 'pe-lista': 'Îl pui pe listă pentru săptămâna viitoare', acum: 'Îl cumperi acum', 'mai-tarziu': 'Hotărăști mai târziu' },
+    'ioana-casti': { da: 'Da', nu: 'Nu' },
+    'matei-racit': { 'medic-familie': 'Medic de familie + medicamente', 'clinica-privata': 'Clinică privată, fără așteptare' },
+    'petrecere-cadou': { 'cumpara-acum': 'Îl cumperi acum, în grabă' },
+    'masina-stricata': { 'service-acum': 'O duci la service acum', 'autobuz-apoi-repari': 'Mergi cu autobuzul o săptămână și o repari după' },
+    'abonament-vechi': { pastrezi: 'Îl păstrezi', anulezi: 'Îl anulezi' },
+    'abonament-proba': { pastrezi: 'O păstrezi', anulezi: 'O anulezi (plătești doar luna începută)' },
+    'black-friday-ghete': { da: 'Le iei', nu: 'Nu' },
+    'black-friday-oferta-2': { da: 'O iei', nu: 'Nu' },
+    'black-friday-oferta-3': { da: 'O iei', nu: 'Nu' },
+    'ioana-black-friday': { da: 'Îi dai', nu: 'Nu' }
+  };
+  // Două situații care pe ecran sunt o singură carte
+  var GRUPURI = { 'abonament-vechi': 'Abonamentele', 'abonament-proba': 'Abonamentele' };
+  var PARTI = { nevoi: 'nevoi', neplanificate: 'în afara planului', neprevazute: 'neprevăzute' };
+
+  var saptamana = 0;
+  var alese = {};        // { idSituatie: idVarianta } în săptămâna curentă
+  var alegeriLuna = {};  // toate alegerile din lună (pentru cărțile care depind una de alta)
+  var deRaspuns = [];    // amânatele care au revenit și așteaptă „Mai vrei?”
+  var liberiSfarsit = null;
+
+  function stare() { return Cos.stare(); }
+  function textCost(c) {
+    return c === null || c === undefined ? 'sumă lipsă' : (c === 0 ? 'nu costă nimic' : Cos.bani(c));
+  }
+  function costLipsa(c) { return c === null || c === undefined; }
+
+  // Situațiile din modul complet pentru o săptămână.
+  // „Petrecerea” apare doar dacă la invitație ai hotărât „mai târziu” (logica nu știe încă asta).
+  function situatiiSaptamana(n) {
+    return D.situatii.filter(function (s) {
+      if (s.saptamana !== n || s.complet === false) return false;
+      if (s.id === 'petrecere-cadou' && alegeriLuna.invitatie && alegeriLuna.invitatie !== 'mai-tarziu') return false;
+      return true;
+    });
+  }
+
+  // ---------- Desenul unei săptămâni ----------
+  function deseneazaSaptamana(rez) {
+    $('titlu-saptamana').textContent = 'Săptămâna ' + saptamana + (saptamana === 4 ? ': Black Friday' : '');
+    var semne = '';
+    for (var i = 1; i <= 4; i++) semne += '<li class="' + (i < saptamana ? 'facut' : i === saptamana ? 'acum' : '') + '"><span class="ascuns-vizual">Săptămâna ' + i + (i === saptamana ? ', acum' : '') + '</span></li>';
+    $('semne-saptamani').innerHTML = semne;
+
+    // Cămara: zilele rămase și ce s-a cumpărat forțat de la colț
+    var r = Familia.rezerve(stare());
+    var html = '';
+    D.rezerve.forEach(function (x) {
+      var z = r[x.id];
+      html += '<div class="rezerva' + (z === 0 ? ' gol' : '') + '"><dt>' + x.nume + '</dt><dd>' + (z === 1 ? '1 zi' : z + ' zile') + '</dd></div>';
+    });
+    $('rezerve-luna').innerHTML = html;
+    var colt = '';
+    if (rez.colt.length) {
+      colt += '<p class="colt-titlu">S-a terminat ceva, așa că ai cumpărat de la magazinul din colț, mai scump:</p><ul class="colt">';
+      rez.colt.forEach(function (c) {
+        var pret = D.colt[c.produs];
+        colt += '<li><span>' + Cos.nume(c.produs) + ' × ' + c.cant + '</span><span class="' + (costLipsa(pret) ? 'lipsa' : '') + '">' +
+          (costLipsa(pret) ? 'preț lipsă' : Cos.bani(c.cost)) + '</span></li>';
+      });
+      colt += '</ul>';
+    }
+    var faraColt = Familia.totaluri(stare()).lipsuri.coltLipsa.filter(function (id) { return r[id] === 0; });
+    if (faraColt.length) {
+      colt += '<p class="nota">La colț nu e trecut niciun produs pentru: ' + faraColt.map(function (id) {
+        return D.rezerve.filter(function (x) { return x.id === id; })[0].nume;
+      }).join(', ') + '.</p>';
+    }
+    $('colt-luna').innerHTML = colt;
+
+    // Ce revine după „Amână o săptămână”
+    deRaspuns = rez.revin;
+    $('bloc-revin').hidden = !deRaspuns.length;
+    deseneazaRevin();
+
+    // Cărțile săptămânii
+    alese = {};
+    var carti = '';
+    var grupDesenat = {};
+    situatiiSaptamana(saptamana).forEach(function (s) {
+      var grup = GRUPURI[s.id];
+      if (grup) {
+        if (grupDesenat[grup]) return;
+        grupDesenat[grup] = true;
+        var din = situatiiSaptamana(saptamana).filter(function (x) { return GRUPURI[x.id] === grup; });
+        carti += '<article class="carte" aria-labelledby="carte-' + s.id + '"><h3 class="carte-titlu" id="carte-' + s.id + '">' + grup + '</h3>';
+        din.forEach(function (x) { carti += '<div class="carte-parte">' + corpCarte(x) + '</div>'; });
+        carti += '</article>';
+        return;
+      }
+      carti += '<article class="carte' + (s.tip === 'neprevazut' ? ' carte-neprevazut' : '') + '" aria-labelledby="carte-' + s.id + '">' +
+        (s.tip === 'neprevazut' ? '<p class="carte-eticheta">Neprevăzut</p>' : '') +
+        corpCarte(s, true) + '</article>';
+    });
+    $('carti-luna').innerHTML = carti || '<p class="nota">Săptămână liniștită.</p>';
+
+    // Drumul scurt se poate face o dată pe săptămână
+    $('drum-scurt').hidden = false;
+    $('drum-facut').hidden = true;
+    actualizeazaBara();
+  }
+
+  function corpCarte(s, cuTitlu) {
+    var etichete = VARIANTE[s.id] || {};
+    var h = cuTitlu
+      ? '<h3 class="carte-titlu" id="carte-' + s.id + '">' + s.text + '</h3>'
+      : '<p class="carte-text">' + s.text + '</p>';
+    h += '<div class="carte-variante" role="group" aria-label="Ce alegi">';
+    s.variante.forEach(function (v) {
+      var tarziu = v.maiTarziu ? ' <small>' + (costLipsa(v.maiTarziu.cost) ? 'restul: sumă lipsă' : 'restul: ' + Cos.bani(v.maiTarziu.cost)) +
+        (v.maiTarziu.saptamana ? ', în săptămâna ' + v.maiTarziu.saptamana : ', luna viitoare') + '</small>' : '';
+      h += '<button type="button" class="varianta" data-act="alege" data-sit="' + s.id + '" data-var="' + v.id + '">' +
+        '<span>' + (etichete[v.id] || v.id) + '</span><small class="' + (costLipsa(v.cost) ? 'lipsa' : '') + '">' + textCost(v.cost) + '</small>' + tarziu + '</button>';
+    });
+    if (s.seAmana) {
+      h += '<button type="button" class="varianta varianta-amana" data-act="alege" data-sit="' + s.id + '" data-var="amana"><span>Amână o săptămână</span><small>vezi săptămâna viitoare dacă o mai vrei</small></button>';
+    }
+    h += '</div><p class="carte-rezultat" id="rez-' + s.id + '" hidden></p>';
+    return h;
+  }
+
+  function deseneazaRevin() {
+    var h = '';
+    deRaspuns.forEach(function (a) {
+      var titlu = a.tip === 'produs' ? Cos.nume(a.id) + (a.cant > 1 ? ' × ' + a.cant : '') : D.situatii.filter(function (s) { return s.id === a.id; })[0].text;
+      h += '<div class="revine"><p>Mai vrei: <b>' + titlu + '</b>?</p><div class="revine-actiuni">' +
+        '<button type="button" class="buton buton-mic" data-act="revine" data-id="' + a.id + '" data-vrea="da">Da, îl iau</button>' +
+        '<button type="button" class="buton buton-mic buton-linie" data-act="revine" data-id="' + a.id + '" data-vrea="nu">Nu mai vreau</button></div></div>';
+    });
+    $('revin-luna').innerHTML = h;
+  }
+
+  function cateRaman() {
+    return situatiiSaptamana(saptamana).filter(function (s) { return !alese[s.id]; }).length;
+  }
+
+  function actualizeazaBara() {
+    var n = cateRaman();
+    var b = $('saptamana-urmatoare');
+    b.textContent = saptamana < 4 ? 'Săptămâna ' + (saptamana + 1) : 'Încheie luna';
+    b.disabled = n > 0;
+    $('sumar-saptamana').innerHTML = n
+      ? '<span>Mai ai de ales la ' + (n === 1 ? '1 carte' : n + ' cărți') + '.</span>'
+      : '<span>Ai ales tot ce era de ales săptămâna asta.</span>';
+    Cos.antet();
+  }
+
+  // ---------- Pornirea lunii și trecerea săptămânilor ----------
+  function urmatoarea() {
+    saptamana++;
+    var rez = Familia.incepeSaptamana(stare());
+    Cos.mergiLa('luna');
+    deseneazaSaptamana(rez);
+    $('titlu-saptamana').focus({ preventScroll: true });
+  }
+
+  // ---------- Contul ----------
+  function catePeCont() {
+    Cos.mergiLa('cont');
+    var t = Familia.totaluriAn(stare());
+    var lipsuri = Familia.totaluri(stare()).lipsuri;
+    liberiSfarsit = t.liberi;
+    $('cont-rezultat').hidden = true;
+    $('cont-alegere').hidden = t.liberi <= 0;
+    $('cont-ramas').innerHTML = t.liberi > 0
+      ? 'Ți-au rămas <b>' + Cos.bani(t.liberi) + '</b>.'
+      : 'Nu ți-a rămas nimic luna asta.';
+    var note = [];
+    if (lipsuri.fixeFaraSuma.length || lipsuri.produseFaraPret.length || lipsuri.situatiiFaraCost.length) {
+      note.push('Atenție: unele sume sunt încă lipsă, așa că suma de mai sus nu e cea reală.');
+    }
+    note.push('În contul de economii primești o dobândă mică, 2,5% pe an. Pușculița și banii liberi nu primesc dobândă.');
+    $('cont-nota').textContent = note.join(' ');
+    if (t.liberi <= 0) arataRezultatCont(Familia.inchideLuna(stare(), 0));
+    $('titlu-cont').focus({ preventScroll: true });
+  }
+
+  function mutaInCont(sumaLei) {
+    var r = Familia.inchideLuna(stare(), sumaLei);
+    $('cont-alegere').hidden = true;
+    arataRezultatCont(r);
+  }
+
+  function arataRezultatCont(r) {
+    $('bon-cont').innerHTML =
+      '<div><dt>Ai mutat în cont</dt><dd>' + Cos.bani(r.mutat) + '</dd></div>' +
+      '<div><dt>Dobânda lunii</dt><dd>' + Cos.bani(r.dobanda) + '</dd></div>' +
+      '<div class="total"><dt>În contul de economii</dt><dd>' + Cos.bani(r.cont) + '</dd></div>';
+    $('cont-rezultat').hidden = false;
+    Cos.antet();
+    anunt.textContent = 'În cont: ' + Cos.bani(r.cont);
+  }
+
+  // Ce scrie jucătorul: „1.234,50” sau „1234.5”
+  function citesteSuma(text) {
+    var t = text.trim().replace(/\s|lei/g, '');
+    if (!t) return null;
+    if (t.indexOf(',') >= 0) t = t.replace(/\./g, '').replace(',', '.');
+    var n = Number(t);
+    return isFinite(n) ? n : NaN;
+  }
+
+  // ---------- Finalul lunii ----------
+  function finalul() {
+    Cos.mergiLa('final');
+    var s = stare();
+    var t = Familia.totaluriAn(s);
+    var lun = Familia.totaluri(s);
+    var L = lun.lipsuri;
+    var lipsaFixe = L.fixeFaraSuma.length > 0;
+    var lipsaAlte = L.produseFaraPret.length + L.situatiiFaraCost.length + L.coltFaraPret.length > 0;
+    // „sumă lipsă” când nu știm nimic; „X lei + sume lipsă” când știm doar o parte
+    function rand(dt, val, lipsa, cls) {
+      var text = !lipsa ? Cos.bani(val) : val === 0 ? 'sumă lipsă' : Cos.bani(val) + ' + sume lipsă';
+      return '<div class="' + (cls || '') + '"><dt>' + dt + '</dt><dd class="' + (lipsa ? 'lipsa' : '') + '">' + text + '</dd></div>';
+    }
+    // fixele pe grupe (din date, doar pentru afișare)
+    var grupe = {};
+    D.fixe.forEach(function (f) {
+      if (f.sezon === 'cald') return;
+      grupe[f.grupa] = grupe[f.grupa] || { suma: 0, lipsa: false };
+      if (typeof f.suma === 'number') grupe[f.grupa].suma += f.suma; else grupe[f.grupa].lipsa = true;
+    });
+    var subFixe = Object.keys(grupe).map(function (g) {
+      return '<div class="sub"><dt>' + g + '</dt><dd class="' + (grupe[g].lipsa ? 'lipsa' : '') + '">' +
+        (grupe[g].lipsa ? 'sumă lipsă' : Cos.bani(grupe[g].suma)) + '</dd></div>';
+    }).join('');
+    $('bon-luna').innerHTML =
+      rand('Cheltuieli fixe (casa, facturi, mașina, copiii)', t.fixe, lipsaFixe) + subFixe +
+      rand('Nevoi', t.nevoi, lipsaAlte) +
+      rand('Neplanificate', t.neplanificate, lipsaAlte, 'afara') +
+      rand('Neprevăzute reale', t.neprevazute, lipsaAlte) +
+      rand('În contul de economii', t.cont, false, 'total') +
+      rand('În pușculiță', t.pusculita, L.pusDeoparteLipsa) +
+      rand('Bani liberi', t.liberi, lipsaFixe);
+
+    // Fapte, fără lecție
+    var f = [];
+    var golit = lun.dinPusculita[0];
+    if (golit) f.push('Ai rămas fără bani liberi în săptămâna ' + golit.saptamana + '.');
+    else f.push('Ai ajuns la sfârșitul lunii cu ' + Cos.bani(liberiSfarsit) + '.');
+    var dinPusc = lun.dinPusculita.reduce(function (a, x) { return a + x.suma; }, 0);
+    if (dinPusc) f.push('Din pușculiță ai folosit ' + Cos.bani(dinPusc) + '.');
+    var dinCont = t.dinCont.reduce(function (a, x) { return a + x.suma; }, 0);
+    if (dinCont) f.push('Din contul de economii ai scos ' + Cos.bani(dinCont) + '.');
+    if (lun.extraColt > 0) f.push('Din nevoi, ' + Cos.bani(lun.extraColt) + ' în plus pentru că ai cumpărat de la colț.');
+    if (lun.amanate) f.push('Ai amânat ' + (lun.amanate === 1 ? '1 lucru' : lun.amanate + ' lucruri') + '. Ai mai cumpărat ' + lun.amanateCumparate + '.');
+    var m = Cos.matei();
+    f.push('Matei a pus în coș: ' + Cos.nume(m.id) + '. ' + (m.scos ? 'L-ai scos.' : 'A rămas acolo.'));
+    $('fapte-luna').innerHTML = f.map(function (x) { return '<li>' + x + '</li>'; }).join('');
+    $('final-lipsuri').textContent = lipsaFixe || lipsaAlte
+      ? 'Unele prețuri și sume sunt încă lipsă (le completăm înainte de predare), așa că cifrele de mai sus nu sunt încă cele reale.'
+      : '';
+    $('titlu-final').focus({ preventScroll: true });
+  }
+
+  // ---------- Clicuri ----------
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest('button');
+    if (!b) return;
+    var act = b.dataset.act;
+
+    if (b.id === 'porneste-luna') return urmatoarea();
+
+    if (act === 'alege') {
+      var idS = b.dataset.sit, idV = b.dataset.var;
+      if (alese[idS]) return;
+      var r = Familia.aplicaSituatie(stare(), idS, idV);
+      if (!r.ok) return;
+      alese[idS] = idV;
+      alegeriLuna[idS] = idV;
+      // marchează alegerea și blochează cartea
+      document.querySelectorAll('[data-act="alege"][data-sit="' + idS + '"]').forEach(function (x) {
+        x.disabled = true;
+        x.classList.toggle('aleasa', x === b);
+        if (x === b) x.setAttribute('aria-pressed', 'true');
+      });
+      var p = $('rez-' + idS);
+      p.hidden = false;
+      p.textContent = idV === 'amana' ? 'Amânat: revine săptămâna viitoare.'
+        : r.parte === null ? 'Nu ai cheltuit nimic.'
+        : r.parte === 'venit' ? 'Ai primit ' + (r.costLipsa ? 'o sumă încă lipsă' : Cos.bani(r.cost)) + '.'
+        : (r.costLipsa ? 'Sumă încă lipsă' : Cos.bani(r.cost)) + ', la ' + PARTI[r.parte] + '.';
+      anunt.textContent = p.textContent;
+      actualizeazaBara();
+      return;
+    }
+
+    if (act === 'revine') {
+      Familia.raspundeAmanat(stare(), b.dataset.id, b.dataset.vrea === 'da');
+      deRaspuns = deRaspuns.filter(function (a) { return a.id !== b.dataset.id; });
+      deseneazaRevin();
+      $('bloc-revin').hidden = !deRaspuns.length;
+      anunt.textContent = b.dataset.vrea === 'da' ? 'Cumpărat.' : 'Nu l-ai mai luat.';
+      // după ultimul răspuns, focusul merge pe titlul săptămânii (blocul dispare)
+      if (!deRaspuns.length) $('titlu-saptamana').focus({ preventScroll: true });
+      Cos.antet();
+      return;
+    }
+
+    if (b.id === 'drum-scurt') {
+      Cos.deschideDrum(function (valoareCos) {
+        Cos.mergiLa('luna');
+        $('drum-scurt').hidden = true;
+        $('drum-facut').hidden = false;
+        $('drum-facut').textContent = valoareCos.produse
+          ? 'Ai făcut drumul la magazin săptămâna asta.'
+          : 'Ai trecut pe la magazin, dar n-ai cumpărat nimic.';
+        actualizeazaBara();
+        $('titlu-drum').setAttribute('tabindex', '-1');
+        $('titlu-drum').focus();
+      });
+      return;
+    }
+
+    if (b.id === 'saptamana-urmatoare') {
+      if (cateRaman()) return;
+      if (saptamana < 4) urmatoarea(); else catePeCont();
+      return;
+    }
+
+    if (b.dataset.pune) {
+      var t = Familia.totaluriAn(stare());
+      var s = { nimic: 0, jumatate: Math.floor(t.liberi * 100 / 2) / 100, tot: t.liberi }[b.dataset.pune];
+      return mutaInCont(s);
+    }
+
+    if (b.id === 'vezi-final') return finalul();
+  });
+
+  $('suma-cont').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var n = citesteSuma($('suma-scrisa').value);
+    var max = Familia.totaluriAn(stare()).liberi;
+    var err = '';
+    if (n === null) err = 'Scrie o sumă, de exemplu 500.';
+    else if (isNaN(n) || n < 0) err = 'Suma trebuie să fie un număr, de exemplu 500 sau 250,50.';
+    else if (n > max) err = 'Ai doar ' + Cos.bani(max) + ' liberi. Scrie o sumă mai mică sau apasă „Tot”.';
+    $('suma-eroare').textContent = err;
+    $('suma-scrisa').setAttribute('aria-invalid', err ? 'true' : 'false');
+    if (!err) mutaInCont(n);
+  });
+})();

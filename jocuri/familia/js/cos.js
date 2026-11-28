@@ -9,6 +9,8 @@
   var stare = null;      // starea din logica.js, creată când intri în magazin
   var faza = 'lista';    // lista | magazin | casa | platit
   var amanate = [];      // ce ai amânat, ca să-l arătăm: { id, cant }
+  var drumInapoi = null; // în timpul lunii: unde te întorci după un drum scurt la magazin
+  var mateiScos = false; // pentru finalul lunii: ai scos ce a pus Matei?
   var mateiId = D.tentatiiMagazin.matei[0];
 
   var PRODUSE = {};
@@ -21,7 +23,9 @@
   var anunt = $('anunt');
 
   // ---------- Formatare ----------
-  function bani(n) { return lei.format(n) + ' lei'; }
+  // sume întregi fără zecimale; cu bani, mereu două zecimale (1.234,50 lei)
+  var leiBani = new Intl.NumberFormat('ro-RO', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  function bani(n) { return (Math.round(n * 100) % 100 === 0 ? lei.format(n) : leiBani.format(n)) + ' lei'; }
   function areP(id) { return typeof PRODUSE[id].pret === 'number'; }
 
   // Valoarea unui set de produse { id: cantitate }. Prețurile lipsă nu se adună, se numără.
@@ -117,6 +121,32 @@
   var alte = D.produse.filter(function (p) { return !p.nevoie; });
   var randuriLista = raftPeCategorii($('raft-lista'), nevoi, 'lista');
   Object.assign(randuriLista, raftPeCategorii($('raft-lista-alte'), alte, 'lista'));
+
+  // Cheltuielile fixe din noiembrie (sezonul rece), grupate pe ecran în 4, cu „Vezi detalii”.
+  // Doar pentru afișare: plata lor o face logica, la începutul lunii.
+  function deseneazaFixe() {
+    var sez = D.sezonRece.indexOf('noiembrie') >= 0 ? 'rece' : 'cald';
+    var grupe = [];
+    D.fixe.forEach(function (f) {
+      if (f.sezon && f.sezon !== sez) return;
+      var g = grupe.filter(function (x) { return x.nume === f.grupa; })[0];
+      if (!g) { g = { nume: f.grupa, randuri: [] }; grupe.push(g); }
+      g.randuri.push(f);
+    });
+    var html = '';
+    grupe.forEach(function (g) {
+      var lipsa = g.randuri.some(function (f) { return typeof f.suma !== 'number'; });
+      var suma = g.randuri.reduce(function (a, f) { return a + (typeof f.suma === 'number' ? f.suma : 0); }, 0);
+      html += '<details class="fix-grupa"><summary><span>' + g.nume + '</span><span class="' + (lipsa ? 'lipsa' : '') + '">' +
+        (lipsa ? 'sumă lipsă' : bani(suma)) + '</span></summary><ul>';
+      g.randuri.forEach(function (f) {
+        html += '<li><span>' + f.nume + '</span><span class="' + (typeof f.suma === 'number' ? '' : 'lipsa') + '">' +
+          (typeof f.suma === 'number' ? bani(f.suma) : 'sumă lipsă') + '</span></li>';
+      });
+      html += '</ul></details>';
+    });
+    $('fixe-luna').innerHTML = html;
+  }
 
   function deseneazaRezerve() {
     var html = '';
@@ -254,22 +284,33 @@
     deseneazaCos();
   }
 
-  // ---------- Bani liberi (antet) ----------
+  // ---------- Banii din antet: liberi, pușculiță, cont ----------
   function antet() {
-    var t = Familia.totaluri(stare || Familia.stareNoua(D, {}));
-    var lipsesc = t.lipsuri.fixeFaraSuma.length > 0 || t.lipsuri.pusDeoparteLipsa;
-    $('bani-liberi').textContent = lipsesc ? 'lipsesc sumele fixe' : bani(t.liberi);
-    $('bani-liberi').classList.toggle('lipsa', lipsesc);
+    var s = stare || Familia.anNou(D, {}, 1);
+    var t = Familia.totaluriAn(s);
+    var lipsuri = Familia.totaluri(s).lipsuri;
+    var faraFixe = lipsuri.fixeFaraSuma.length > 0;
+    $('bani-liberi').textContent = faraFixe ? 'lipsesc sumele fixe' : bani(t.liberi);
+    $('bani-liberi').classList.toggle('lipsa', faraFixe);
+    $('bani-liberi').classList.toggle('minus', !faraFixe && t.liberi < 0);
+    $('bani-pusculita').textContent = lipsuri.pusDeoparteLipsa ? 'sumă lipsă' : bani(t.pusculita);
+    $('bani-pusculita').classList.toggle('lipsa', lipsuri.pusDeoparteLipsa);
+    $('bani-cont').textContent = bani(t.cont);
   }
 
   // ---------- Fazele ----------
   var ACTIUNI = { magazin: 'Mergi la casă', casa: 'Plătește' };
+  // ce pas din antet e aprins pentru fiecare fază
+  var PAS = { lista: 'lista', magazin: 'magazin', casa: 'magazin', platit: 'magazin', luna: 'luna', cont: 'cont', final: 'cont' };
 
   function mergiLa(f) {
     faza = f;
-    document.body.className = 'familia faza-' + f;
+    document.body.className = 'familia faza-' + f + (drumInapoi ? ' drum' : '');
     $('pas-lista').hidden = f !== 'lista';
-    $('pas-magazin').hidden = f === 'lista';
+    $('pas-magazin').hidden = ['magazin', 'casa', 'platit'].indexOf(f) < 0;
+    $('pas-luna').hidden = f !== 'luna';
+    $('pas-cont').hidden = f !== 'cont';
+    $('pas-final').hidden = f !== 'final';
     $('raft-magazin').hidden = f !== 'magazin';
     $('caut').parentNode.hidden = f !== 'magazin';
     $('la-casa').hidden = f !== 'casa';
@@ -279,9 +320,9 @@
       b.textContent = ACTIUNI[f] || '';
       b.hidden = !ACTIUNI[f];
     });
+    var pas = drumInapoi ? 'luna' : PAS[f];
     document.querySelectorAll('.pasi li').forEach(function (li) {
-      var curent = li.dataset.faza === f || (f === 'platit' && li.dataset.faza === 'casa');
-      if (curent) li.setAttribute('aria-current', 'step'); else li.removeAttribute('aria-current');
+      if (li.dataset.pas === pas) li.setAttribute('aria-current', 'step'); else li.removeAttribute('aria-current');
     });
     inchideCos(false);
     window.scrollTo(0, 0);
@@ -291,7 +332,8 @@
   function intraInMagazin() {
     // lista se fixează aici: logica o primește o singură dată
     Object.keys(lista).forEach(function (id) { if (!lista[id]) delete lista[id]; });
-    stare = Familia.stareNoua(D, lista);
+    // anul începe cu noiembrie; seed-ul e aleatoriu, ca lunile scurte să fie diferite la fiecare joc
+    stare = Familia.anNou(D, lista, Math.floor(Math.random() * 2147483647));
     // Matei pune ceva în coș cât nu te uiți
     Familia.adaugaInCos(stare, mateiId, 1);
     $('matei-text').textContent = 'Matei a pus în coș: ' + nume(mateiId) + '.';
@@ -308,6 +350,13 @@
     var valPlan = {};
     Object.keys(c).forEach(function (id) { if (lista[id]) valPlan[id] = Math.min(c[id], lista[id]); });
     Familia.platesteCosul(stare);
+    // drum scurt în timpul lunii: după plată te întorci la săptămână
+    if (drumInapoi) {
+      var inapoi = drumInapoi;
+      drumInapoi = null;
+      inapoi(vTot);
+      return;
+    }
     mergiLa('platit');
     $('bon-final').innerHTML =
       '<div><dt>De pe listă</dt><dd>' + textValoare(valoare(valPlan)) + '</dd></div>' +
@@ -396,6 +445,7 @@
     if (b.id === 'cos-inchide') return inchideCos(true);
     if (b.id === 'matei-scoate') {
       Familia.scoateDinCos(stare, mateiId, 1);
+      mateiScos = true;
       $('matei').hidden = true;
       actualizeazaMagazin();
       anunt.textContent = 'Ai scos ' + PRODUSE[mateiId].nume + ' din coș';
@@ -412,6 +462,27 @@
   // Marcaj pentru pagina de probă cu prețuri fictive
   if (window.PRETURI_FICTIVE) document.body.dataset.fictiv = 'da';
 
+  // Ce folosește luna.js (săptămânile, contul, finalul)
+  window.Cos = {
+    stare: function () { return stare; },
+    lista: function () { return lista; },
+    amanate: function () { return amanate; },
+    matei: function () { return { id: mateiId, scos: mateiScos }; },
+    bani: bani,
+    nume: nume,
+    mergiLa: mergiLa,
+    antet: antet,
+    // drum scurt în timpul lunii: același magazin, apoi casa; după plată se cheamă inapoi(valoareCos)
+    deschideDrum: function (inapoi) {
+      drumInapoi = inapoi;
+      $('caut').value = '';
+      $('caut').dispatchEvent(new Event('input'));
+      mergiLa('magazin');
+      actualizeazaMagazin();
+    }
+  };
+
+  deseneazaFixe();
   actualizeazaLista();
   mergiLa('lista');
 })();

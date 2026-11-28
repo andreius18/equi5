@@ -18,12 +18,15 @@
     </a>
     <p class="nume-joc">Familia</p>
     <ol class="pasi" aria-label="Pașii">
-      <li data-faza="lista">Lista</li>
-      <li data-faza="magazin">Magazinul</li>
-      <li data-faza="casa">Casa</li>
+      <li data-pas="lista">Lista</li>
+      <li data-pas="magazin">Magazinul</li>
+      <li data-pas="luna">Luna</li>
+      <li data-pas="cont">Contul</li>
     </ol>
     <dl class="sume-antet">
       <div><dt>Bani liberi</dt><dd id="bani-liberi">…</dd></div>
+      <div><dt>Pușculiță</dt><dd id="bani-pusculita">…</dd></div>
+      <div><dt>Cont</dt><dd id="bani-cont">…</dd></div>
     </dl>
   </header>
 
@@ -32,6 +35,8 @@
     <section class="carte-start" aria-labelledby="titlu-lista">
       <h1 id="titlu-lista">Lista pentru noiembrie</h1>
       <p>Patru oameni: mama, tata, Matei (8 ani) și Ioana (15 ani). 13.000 de lei pe lună. Scrie ce cumperi pentru toată luna, înainte să intri în magazin.</p>
+      <h2 class="titlu-mic">Plătite automat la începutul lunii</h2>
+      <div class="fixe" id="fixe-luna"></div>
       <h2 class="titlu-mic">Ce trebuie să aibă familia în casă</h2>
       <dl class="rezerve" id="rezerve"></dl>
     </section>
@@ -81,9 +86,8 @@
         <h1 id="titlu-platit">Ai plătit coșul lunii</h1>
         <dl class="bon" id="bon-final"></dl>
         <p class="nota" id="platit-amanate"></p>
-        <div class="actiuni">
-          <a class="buton buton-plin" href="index.html">Joacă din nou</a>
-          <a class="buton" href="../../index.html">Înapoi la jocuri</a>
+        <div class="actiuni" id="platit-actiuni">
+          <button type="button" class="buton buton-plin" id="porneste-luna">Începe săptămâna 1</button>
         </div>
       </section>
     </main>
@@ -115,10 +119,95 @@
     </aside>
   </div>
 
+  <!-- Săptămânile lunii -->
+  <main class="pas-luna" id="pas-luna" hidden>
+    <header class="luna-cap">
+      <h1 id="titlu-saptamana" tabindex="-1">Săptămâna 1</h1>
+      <ol class="semne-saptamani" id="semne-saptamani" aria-label="Săptămânile lunii"></ol>
+    </header>
+
+    <section class="bloc" id="bloc-camara" aria-labelledby="titlu-camara">
+      <h2 class="titlu-bloc" id="titlu-camara">Cămara</h2>
+      <p class="nota">Familia a mai consumat o săptămână: 7 zile din fiecare rezervă.</p>
+      <dl class="rezerve rezerve-luna" id="rezerve-luna"></dl>
+      <div id="colt-luna"></div>
+    </section>
+
+    <section class="bloc" id="bloc-revin" aria-labelledby="titlu-revin" hidden>
+      <h2 class="titlu-bloc" id="titlu-revin">Ai amânat săptămâna trecută</h2>
+      <div id="revin-luna"></div>
+    </section>
+
+    <section class="bloc" aria-labelledby="titlu-carti">
+      <h2 class="titlu-bloc" id="titlu-carti">Ce se întâmplă săptămâna asta</h2>
+      <div class="carti" id="carti-luna"></div>
+    </section>
+
+    <section class="bloc" id="bloc-drum" aria-labelledby="titlu-drum">
+      <h2 class="titlu-bloc" id="titlu-drum">Drum scurt la magazin</h2>
+      <p class="nota">Dacă îți lipsește ceva. Același raft, aceleași prețuri, aceleași tentații.</p>
+      <button type="button" class="buton buton-linie" id="drum-scurt">Mergi la magazin</button>
+      <p class="nota" id="drum-facut" hidden></p>
+    </section>
+
+    <div class="bara-actiune">
+      <p class="bara-sumar" id="sumar-saptamana"></p>
+      <button type="button" class="buton buton-plin" id="saptamana-urmatoare"></button>
+    </div>
+  </main>
+
+  <!-- Sfârșitul lunii: câți pui în cont -->
+  <main class="pas-cont" id="pas-cont" hidden>
+    <section class="carte-start" aria-labelledby="titlu-cont">
+      <h1 id="titlu-cont" tabindex="-1">Câți pui în cont?</h1>
+      <p class="cont-ramas" id="cont-ramas"></p>
+      <p class="nota" id="cont-nota"></p>
+      <div id="cont-alegere">
+        <div class="variante-cont" role="group" aria-label="Cât muți în contul de economii">
+          <button type="button" class="buton buton-linie" data-pune="nimic">Nimic</button>
+          <button type="button" class="buton buton-linie" data-pune="jumatate">Jumătate</button>
+          <button type="button" class="buton buton-linie" data-pune="tot">Tot</button>
+        </div>
+        <form class="suma-cont" id="suma-cont">
+          <label for="suma-scrisa">Sau scrie o sumă</label>
+          <div class="suma-rand">
+            <input type="text" inputmode="decimal" id="suma-scrisa" autocomplete="off" aria-describedby="suma-eroare">
+            <span class="suma-lei" aria-hidden="true">lei</span>
+            <button type="submit" class="buton buton-plin">Mută în cont</button>
+          </div>
+          <p class="eroare" id="suma-eroare" role="alert"></p>
+        </form>
+      </div>
+      <div id="cont-rezultat" hidden>
+        <dl class="bon" id="bon-cont"></dl>
+        <div class="actiuni">
+          <button type="button" class="buton buton-plin" id="vezi-final">Unde au dispărut banii</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Finalul lunii -->
+  <main class="pas-final" id="pas-final" hidden>
+    <h1 id="titlu-final" tabindex="-1">Unde au dispărut banii</h1>
+    <p class="nota">Noiembrie, din cei 13.000 de lei.</p>
+    <dl class="bon bon-mare" id="bon-luna"></dl>
+    <h2 class="titlu-bloc">Ce s-a întâmplat la tine</h2>
+    <ul class="fapte" id="fapte-luna"></ul>
+    <p class="nota" id="final-lipsuri"></p>
+    <p class="nota">Lunile scurte, de la decembrie la octombrie, vin în pasul următor al jocului.</p>
+    <div class="actiuni">
+      <a class="buton buton-plin" href="index.html">Joacă din nou</a>
+      <a class="buton" href="../../index.html">Înapoi la jocuri</a>
+    </div>
+    <p class="nota jos-pagina">Familia, venitul și situațiile sunt inventate. Prețurile vin din magazine, facturi și anunțuri reale, cu sursă și dată, pe care le adăugăm înainte de predare.</p>
+  </main>
+
   <div class="ascuns-vizual" id="anunt" aria-live="polite"></div>
 
   <script src="js/date.js"></script>
   <script src="js/logica.js"></script>
   <script src="js/cos.js"></script>
+  <script src="js/luna.js"></script>
 </body>
 </html>
