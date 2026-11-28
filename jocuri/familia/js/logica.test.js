@@ -773,3 +773,25 @@ test('Cămara: zilele cu zecimale se adună fără erori de rotunjire', () => {
   Familia.platesteCosul(s);
   assert.equal(Familia.rezerve(s).lactate, 0.3);
 });
+
+// ---------- Indicatorul „X din 28 de zile” (Lista și coșul) ----------
+
+test('zileDin: câte zile acoperă o listă sau un coș, pe rezervă, cu rotunjire la sutimi', () => {
+  const d = dateTest();
+  assert.deepEqual(Familia.zileDin(d, {}), { lactate: 0, paine: 0 });
+  // lapte: 2 zile × 3 = 6; pâine: 1 zi × 5 = 5; chipsurile n-au rezervă și nu contează
+  assert.deepEqual(Familia.zileDin(d, { lapte: 3, paine: 5, chipsuri: 2 }), { lactate: 6, paine: 5 });
+  d.produse.find((p) => p.id === 'lapte').tine = 0.1;
+  assert.deepEqual(Familia.zileDin(d, { lapte: 3 }), { lactate: 0.3, paine: 0 });
+});
+
+test('zileDin pe datele reale: coșul normal din consum acoperă cel puțin 28 de zile în fiecare categorie', () => {
+  const D = require('./date.js');
+  const normal = { lapte: 20, iaurt: 8, telemea: 3, cascaval: 4, unt: 4, oua: 6, 'paine-alba': 36, 'paine-integrala': 12, cornuri: 8,
+    'piept-pui': 5, 'pulpe-pui': 5, 'carne-tocata': 8, carnati: 4, peste: 2, cartofi: 6, ceapa: 6, morcovi: 4, rosii: 10, castraveti: 8,
+    mere: 6, banane: 5, portocale: 4, ulei: 4, faina: 2, zahar: 3, orez: 2, paste: 8, malai: 2, fasole: 4, cafea: 2, apa: 4,
+    'detergent-rufe': 1, 'detergent-vase': 2, 'solutie-pardoseala': 1, 'saci-menajeri': 2, 'hartie-bucatarie': 2, 'hartie-igienica': 3,
+    'pasta-dinti': 2, sapun: 1, sampon: 1, 'gel-dus': 2, caiete: 1, pixuri: 1 };
+  const z = Familia.zileDin(D, normal);
+  D.rezerve.forEach((r) => assert.ok(z[r.id] >= 28, r.id + ': ' + z[r.id]));
+});

@@ -12,7 +12,7 @@ cd jocuri\familia\js
 node --test
 ```
 
-- [ ] La final scrie `pass 53` și `fail 0`.
+- [ ] La final scrie `pass 55` și `fail 0`.
 
 ## 2. Pornirea jocului
 
@@ -38,11 +38,21 @@ Jucați noiembrie de 4 ori. Jocul scrie sumele ca „285 lei”, fără „de”
 
 ## 4. Jocul întreg, cu cifrele noi
 
-- [ ] **Jucătorul atent:** listă completă, „nu” la tentații, medic de familie, service acum. Termină fără să intre pe minus și îi rămân bani în pușculiță (în jur de 2.000 de lei din 2.500; la ultima verificare: 1.978). **Nu** ajunge la colț nicio dată.
+- [ ] **Jucătorul atent:** listă completă, „nu” la tentații, medic de familie, service acum. Termină fără să intre pe minus și îi rămân bani în pușculiță (în jur de 2.000 de lei din 2.500; la ultima verificare: 1.978). **Nu** ajunge la magazinul din colț nicio dată.
 - [ ] **Jucătorul care zice „da” la tot:** termină cu 0 lei liberi și pușculița mult mai mică (în jur de 450 de lei).
-- [ ] **Lista prea mică:** pune pe listă doar câte un produs din fiecare rezervă. Măcar o dată în lună e trimis la colț, cu rânduri ca „Lactate și ouă, 7 zile: 155 lei (la supermarket: 115 lei)” și totalul „Dat la colț săptămâna asta”. Rezervele goale apar pe Carmin plin, cu „gol”; cele pe terminate pe Carmin deschis, cu „se termină”. La final are în pușculiță **mai puțin** decât jucătorul atent (în jur de 1.100 de lei).
+- [ ] **Lista prea mică:** pune pe listă doar câte un produs din fiecare rezervă. Măcar o dată în lună e trimis la magazinul din colț, cu rânduri ca „Lactate și ouă, 7 zile: 155 lei (la supermarket: 115 lei)” și totalul „Dat la magazinul din colț săptămâna asta”. Rezervele goale apar pe Carmin plin, cu „gol”; cele pe terminate pe Carmin deschis, cu „se termină”. La final are în pușculiță **mai puțin** decât jucătorul atent (în jur de 1.100 de lei).
 - [ ] Pe ecranul final nu apare „Unele prețuri și sume sunt încă lipsă”.
 - [ ] Jos, pe ecranul final, scrie: „Prețurile produselor sunt o medie a prețurilor din mai multe supermarketuri și magazine.”
+
+## 4b. Indicatorul „X din 28 de zile”
+
+- [ ] Pe Listă, sub „Ce trebuie să aibă familia în casă”, scrie regula: „Familia folosește în fiecare săptămână din fiecare categorie. Trebuie să ai în casă pentru 4 săptămâni, adică 28 de zile.”
+- [ ] Cu lista goală, fiecare categorie arată „0 din 28 de zile · mai trebuie 28 de zile”.
+- [ ] Pe măsură ce adaugi, bara se umple, iar la 28 de zile scrie „ajunge”.
+- [ ] În coș, „Cât ajunge ce ai în coș” arată același lucru, din ce ai în coș.
+- [ ] Dacă iei mult prea mult dintr-o categorie (de exemplu 3 detergenți 2+1), apare nota „ai pentru … zile. Ce rămâne după noiembrie a costat tot acum.”
+- [ ] La drumul scurt din săptămâna 2, indicatorul arată Cămara plus coșul, „din 14 zile”.
+- [ ] Nicăieri pe ecran nu apare „colț” singur, doar „magazinul din colț”.
 
 ## 5. Cărțile noi de Black Friday (săptămâna 4)
 

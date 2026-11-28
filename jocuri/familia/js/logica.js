@@ -156,6 +156,19 @@ var Familia = (function () {
 
   function rezerve(s) { return Object.assign({}, s.rezerve); }
 
+  // Câte zile acoperă o listă sau un coș ({ id: bucăți }), pe rezervă. Pentru indicatorul „X din 28 de zile”.
+  // Aceeași socoteală ca la plată (tine × bucăți), rotunjită la sutimi.
+  function zileDin(date, cantitati) {
+    var z = {};
+    date.rezerve.forEach(function (r) { z[r.id] = 0; });
+    Object.keys(cantitati).forEach(function (id) {
+      var p = date.produse.filter(function (x) { return x.id === id; })[0];
+      if (!p || !p.rezerva || typeof p.tine !== 'number') return;
+      z[p.rezerva] = Math.round((z[p.rezerva] + p.tine * cantitati[id]) * 100) / 100;
+    });
+    return z;
+  }
+
   // Plătește plățile amânate care au ajuns la termen (după săptămână sau după lună).
   function platesteScadente(s, cheie, valoare) {
     var ramase = [];
@@ -507,6 +520,7 @@ var Familia = (function () {
     raspundeAmanat: raspundeAmanat,
     incepeSaptamana: incepeSaptamana,
     rezerve: rezerve,
+    zileDin: zileDin,
     totaluri: totaluri,
     lunaViitoare: lunaViitoare,
     pretColt: pretColt,

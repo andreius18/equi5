@@ -52,6 +52,41 @@
   function textPret(id) { return areP(id) ? bani(PRODUSE[id].pret) : 'preț lipsă'; }
   function bucati(n) { return n === 1 ? '1 produs' : n + ' produse'; }
 
+  // Zile pe ecran. De la 20 în sus se scrie „de zile” (20 de zile), ca în română.
+  function zile(n) { return n === 1 ? '1 zi' : n + ((n > 0 && n % 100 === 0) || n % 100 >= 20 ? ' de zile' : ' zile'); }
+  // Zilele dintr-o rezervă: întregi, rotunjite în jos; sub o zi, dar nu zero: „sub 1 zi”.
+  function textZile(z) { var n = Math.floor(z); return z > 0 && n === 0 ? 'sub 1 zi' : zile(n); }
+  function mare(t) { return t.charAt(0).toUpperCase() + t.slice(1); }
+
+  // Indicatorul de acoperire: pe fiecare rezervă, „12 din 28 de zile · mai trebuie 16 zile”, cu o bară.
+  // tinta = câte zile trebuie să ai (28 la începutul lunii). Bara e doar decor: textul spune tot.
+  // cantitati = lista sau coșul din care vin zilele: nota „prea mult” apare doar dacă puteai lua o bucată mai puțin
+  // și tot îți ajungea (un caiet ține 25 de zile, deci un caiet + un set de pixuri nu e „prea mult”).
+  function acoperire(zileRez, tinta, cantitati) {
+    var html = '<dl class="acoperire">';
+    var preaMult = [];
+    D.rezerve.forEach(function (r) {
+      var z = zileRez[r.id] || 0, n = Math.floor(z);
+      var ajunge = z >= tinta;
+      // sub țintă: „12 din 28 de zile”; când ajunge: doar câte zile ai („34 de zile”), nu „34 din 28”
+      var cat = ajunge ? textZile(z) : (z > 0 && n === 0 ? 'sub 1' : n) + ' din ' + zile(tinta);
+      var stare = ajunge ? '<b>ajunge</b>' : 'mai trebuie ' + zile(Math.ceil(tinta - z - 1e-9));
+      var plin = Math.min(100, Math.round(z / tinta * 100));
+      html += '<div class="acoperire-rand' + (ajunge ? ' ajunge' : '') + '"><dt>' + mare(r.nume) + '</dt>' +
+        '<dd>' + cat + ' · ' + stare + '</dd>' +
+        '<span class="acoperire-bara" aria-hidden="true"><span style="width:' + plin + '%"></span></span></div>';
+      // mult peste ce trebuie (o dată și jumătate): o notă, fără să blocheze nimic
+      var oBucataInPlus = Object.keys(cantitati || {}).some(function (id) {
+        var p = PRODUSE[id];
+        return cantitati[id] > 0 && p.rezerva === r.id && typeof p.tine === 'number' && z - p.tine >= tinta;
+      });
+      if (z > tinta * 1.5 && oBucataInPlus) preaMult.push(mare(r.nume) + ': ai pentru ' + textZile(z) + '.');
+    });
+    html += '</dl>';
+    if (preaMult.length) html += '<p class="acoperire-nota">' + preaMult.join(' ') + ' Ce rămâne după noiembrie a costat tot acum.</p>';
+    return html;
+  }
+
   // „paine” găsește „Pâine”: comparăm fără diacritice și fără majuscule
   function simplu(t) { return t.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase(); }
 
@@ -148,15 +183,9 @@
     $('fixe-luna').innerHTML = html;
   }
 
+  // Lista: câte zile acoperă ce ai scris, pe fiecare categorie, din cele 28 ale lunii
   function deseneazaRezerve() {
-    var html = '';
-    D.rezerve.forEach(function (r) {
-      var n = 0;
-      D.produse.forEach(function (p) { if (p.rezerva === r.id && lista[p.id]) n++; });
-      html += '<div class="rezerva' + (n ? ' are' : '') + '"><dt>' + r.nume + '</dt><dd>' +
-        (n ? bucati(n) + ' pe listă' : 'nimic pe listă') + '</dd></div>';
-    });
-    $('rezerve').innerHTML = html;
+    $('rezerve').innerHTML = acoperire(Familia.zileDin(D, lista), 28, lista);
   }
 
   function actualizeazaLista() {
@@ -242,6 +271,22 @@
       '<div class="' + (vAfara.produse ? 'afara' : '') + '"><dt>În afara listei</dt><dd>' + textValoare(vAfara) + '</dd></div>' +
       '<div class="total"><dt>Total</dt><dd>' + textValoare(vTot) + '</dd></div>';
     $('cos-bara-sumar').textContent = bucati(vTot.buc) + ' · ' + textValoare(vTot);
+
+    // Cât ajunge ce ai în coș. La începutul lunii: doar coșul, față de 28 de zile.
+    // La drumul scurt: Cămara de acum + coșul, față de zilele rămase din lună (după săptămâna asta).
+    var sapt = stare ? stare.saptamana : 0;
+    if (drumInapoi && sapt > 0) {
+      var tinta = 7 * (4 - sapt);
+      if (tinta <= 0) {
+        $('acoperire-cos').innerHTML = '<h3 class="cos-grup">Cât ajunge</h3><p class="nota">E ultima săptămână din noiembrie: Cămara nu mai trebuie umplută.</p>';
+      } else {
+        var acum = Familia.rezerve(stare), dinCos = Familia.zileDin(D, c), suma = {};
+        D.rezerve.forEach(function (r) { suma[r.id] = Math.round(((acum[r.id] || 0) + (dinCos[r.id] || 0)) * 100) / 100; });
+        $('acoperire-cos').innerHTML = '<h3 class="cos-grup">Cât ajunge: Cămara și coșul, până la sfârșitul lunii</h3>' + acoperire(suma, tinta, c);
+      }
+    } else {
+      $('acoperire-cos').innerHTML = '<h3 class="cos-grup">Cât ajunge ce ai în coș</h3>' + acoperire(Familia.zileDin(D, c), 28, c);
+    }
 
     // „Lista ta”: se vede, dar nu se mai poate schimba după ce ai intrat în magazin
     var lt = '';
@@ -469,6 +514,7 @@
     matei: function () { return { id: mateiId, scos: mateiScos }; },
     bani: bani,
     nume: nume,
+    textZile: textZile,
     mergiLa: mergiLa,
     antet: antet,
     // drum scurt în timpul lunii: același magazin, apoi casa; după plată se cheamă inapoi(valoareCos)
