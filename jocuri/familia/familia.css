@@ -228,6 +228,18 @@ h1, h2, h3 { margin: 0; }
   border-bottom: 1px solid var(--linie);
 }
 .cautare[hidden] { display: none; }
+/* Ceasul magazinului, sub căutare. La 30 de secunde: Carmin plin, text Hârtie. Fără animații. */
+.cautare { flex-wrap: wrap; row-gap: 0.5rem; }
+.ceas { flex-basis: 100%; margin: 0; padding: 0.35rem 0.6rem; font-size: 0.9375rem; font-variant-numeric: tabular-nums; border: 1px solid var(--linie); }
+.ceas b { font-weight: 700; }
+.ceas.avertizare { background: var(--familia); border-color: var(--familia); color: var(--hartie); font-weight: 600; }
+.ceas[hidden] { display: none; }
+.magazin-inchis { margin: 0.5rem 0 0.75rem; padding: 0.5rem 0.75rem; background: var(--familia); color: var(--hartie); font-weight: 600; }
+.magazin-inchis[hidden] { display: none; }
+/* „Joc fără timer”, pe Listă */
+.timer-alegere { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 1rem; margin: 0.5rem 0 0.25rem; }
+.timer-alegere .nota { margin: 0; }
+#fara-timer[aria-pressed="true"] { background: var(--cerneala); border-color: var(--cerneala); color: var(--hartie); }
 .icon-caut { position: absolute; left: calc(var(--pad) + 0.8rem); width: 18px; height: 18px; fill: none; stroke: var(--familia); stroke-width: 1.8; pointer-events: none; }
 .cautare input {
   width: 100%;
@@ -436,6 +448,26 @@ body.familia .platit:focus-visible, body.familia #titlu-casa:focus-visible, body
 .rezerve-luna { margin-top: 0.25rem; grid-template-columns: repeat(2, minmax(0, 1fr)) !important; column-gap: 1rem; }
 .rezerve-luna .rezerva { font-size: 0.8125rem; padding: 0.3rem 0; }
 .rezerva.gol dd { color: var(--familia); font-weight: 700; }
+/* Indicatorul „X din 28 de zile” (Lista și coșul). Bara e Carmin pe o linie fină; „ajunge” e îngroșat. */
+.regula-lista { margin: 0.25rem 0 0.5rem; font-size: 0.9375rem; }
+.acoperire { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 1.25rem; margin: 0.25rem 0 0; }
+.acoperire-rand { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 0.5rem; align-items: baseline; padding: 0.45rem 0 0.5rem; font-size: 0.875rem; }
+.acoperire-rand dt { font-weight: 600; }
+.acoperire-rand dd { margin: 0; color: var(--estompat); text-align: right; font-variant-numeric: tabular-nums; }
+.acoperire-rand.ajunge dd { color: var(--cerneala); }
+.acoperire-rand.ajunge b { color: var(--familia); }
+.acoperire-bara { grid-column: 1 / -1; display: block; height: 4px; margin-top: 0.35rem; background: var(--linie-fina); }
+.acoperire-bara span { display: block; height: 100%; background: var(--familia); }
+.acoperire-nota { margin: 0.5rem 0 0; padding: 0.4rem 0.5rem; border-left: 3px solid var(--familia); font-size: 0.875rem; }
+.acoperire-cos { margin: 0.75rem 0; }
+.cos .acoperire { grid-template-columns: 1fr; }
+@media (max-width: 479px) {
+  .acoperire { grid-template-columns: 1fr; }
+  /* pe telefon, zilele trec sub numele categoriei, ca numele să nu se rupă pe mai multe rânduri */
+  .acoperire-rand { grid-template-columns: 1fr; }
+  .acoperire-rand dd { text-align: left; }
+}
+
 /* Starea fiecărei rezerve: doar culori din paletă (Carmin amestecat cu Hârtie), mereu cu un cuvânt lângă */
 .rezerve-luna .rezerva { padding: 0.3rem 0.5rem; align-items: baseline; }
 .rezerve-luna .rezerva dd { white-space: nowrap; }
@@ -507,6 +539,23 @@ body.familia .platit:focus-visible, body.familia #titlu-casa:focus-visible, body
 .cont-ramas b { font-family: var(--font-titlu); font-stretch: 105%; font-size: 1.375rem; }
 .bloc-cont .nota { margin-top: 0.5rem; max-width: 52ch; }
 .variante-cont { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.5rem; margin-top: 1.25rem; }
+/* Pușculița de la final: 4 butoane (0, 500, 1.000, Tot); pe telefon, 2 pe rând */
+#pusculita-alegere .variante-cont { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+#pusculita-alegere[hidden] { display: none; }
+#bloc-pusculita { margin: 1.25rem 0 1.5rem; }
+@media (max-width: 479px) { #pusculita-alegere .variante-cont { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+/* Cele 3 măsurători, pe ecranul final */
+.masuratori { margin: 1.25rem 0 0; }
+.masuratori .titlu-mic { margin: 1.25rem 0 0.35rem; }
+.masuratori .suma-cont { margin-top: 0.25rem; }
+.masura-rezultat { margin: 0.25rem 0 0; font-size: 1rem; font-variant-numeric: tabular-nums; }
+.masura-rezultat[hidden], #masuratori-rest[hidden], #final-detalii[hidden], #estimare-form[hidden] { display: none; }
+.nota-mica { color: var(--estompat); font-size: 0.875rem; }
+.regret-lista { margin: 0.25rem 0 0; padding: 0; list-style: none; }
+.regret-lista li { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.4rem 1rem; padding: 0.5rem 0; border-bottom: 1px solid var(--linie-fina); }
+.regret-butoane { display: flex; gap: 0.4rem; flex-wrap: wrap; }
+.regret-butoane [aria-pressed="true"] { background: var(--cerneala); border-color: var(--cerneala); color: var(--hartie); }
+#regret-rezultat { margin-top: 0.6rem; font-weight: 600; }
 .suma-cont { margin-top: 1.25rem; }
 .suma-cont label { display: block; font-weight: 600; font-size: 0.9375rem; margin-bottom: 0.35rem; }
 .suma-rand { display: flex; flex-wrap: wrap; align-items: stretch; gap: 0.5rem; }

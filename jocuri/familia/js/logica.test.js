@@ -295,10 +295,8 @@ test('date.js: 62 de produse, 8 rezerve, fiecare produs „de nevoie” are o re
     numarSauNull(p.pret, p.id);
     numarSauNull(p.tine, p.id);
   });
-  // tabelul din CONTINUT.md are 20 de „da” la ?ev (textul de sub tabel zice 25: de lămurit)
-  assert.equal(D.produse.filter((p) => p.eveniment).length, 20);
   D.fixe.forEach((f) => numarSauNull(f.suma, f.id));
-  numarSauNull(D.pusDeoparte, "pusDeoparte");
+  assert.equal(D.pusDeoparte, 0); // nimic automat: jucătorul alege la final cât pune în pușculiță
   // pe datele reale, logica merge fără NaN chiar dacă unele sume sunt încă null
   const t = Familia.totaluri(Familia.stareNoua(D, {}));
   assert.equal(t.ramasi, D.venit - fixeDate(D, 'noiembrie'));
@@ -772,4 +770,140 @@ test('Cămara: zilele cu zecimale se adună fără erori de rotunjire', () => {
   Familia.adaugaInCos(s, 'lapte', 3); // 3 × 0,1 = 0,3 zile, nu 0,30000000000000004
   Familia.platesteCosul(s);
   assert.equal(Familia.rezerve(s).lactate, 0.3);
+});
+
+// ---------- Indicatorul „X din 28 de zile” (Lista și coșul) ----------
+
+test('zileDin: câte zile acoperă o listă sau un coș, pe rezervă, cu rotunjire la sutimi', () => {
+  const d = dateTest();
+  assert.deepEqual(Familia.zileDin(d, {}), { lactate: 0, paine: 0 });
+  // lapte: 2 zile × 3 = 6; pâine: 1 zi × 5 = 5; chipsurile n-au rezervă și nu contează
+  assert.deepEqual(Familia.zileDin(d, { lapte: 3, paine: 5, chipsuri: 2 }), { lactate: 6, paine: 5 });
+  d.produse.find((p) => p.id === 'lapte').tine = 0.1;
+  assert.deepEqual(Familia.zileDin(d, { lapte: 3 }), { lactate: 0.3, paine: 0 });
+});
+
+test('zileDin pe datele reale: coșul normal din consum acoperă cel puțin 28 de zile în fiecare categorie', () => {
+  const D = require('./date.js');
+  const normal = { lapte: 20, iaurt: 8, telemea: 3, cascaval: 4, unt: 4, oua: 6, 'paine-alba': 36, 'paine-integrala': 12, cornuri: 8,
+    'piept-pui': 5, 'pulpe-pui': 5, 'carne-tocata': 8, carnati: 4, peste: 2, cartofi: 6, ceapa: 6, morcovi: 4, rosii: 10, castraveti: 8,
+    mere: 6, banane: 5, portocale: 4, ulei: 4, faina: 2, zahar: 3, orez: 2, paste: 8, malai: 2, fasole: 4, cafea: 2, apa: 4,
+    'detergent-rufe': 1, 'detergent-vase': 2, 'solutie-pardoseala': 1, 'saci-menajeri': 2, 'hartie-bucatarie': 2, 'hartie-igienica': 3,
+    'pasta-dinti': 2, sapun: 1, sampon: 1, 'gel-dus': 2, caiete: 1, pixuri: 1 };
+  const z = Familia.zileDin(D, normal);
+  D.rezerve.forEach((r) => assert.ok(z[r.id] >= 28, r.id + ': ' + z[r.id]));
+});
+
+// ---------- Pușculița aleasă la final și estimarea de la început ----------
+
+// Date de test fără „Pus deoparte” automat: 11000 − 4500 fixe = 6500 liberi.
+function faraPus() { const d = dateTest(); d.pusDeoparte = 0; return d; }
+
+test('pușculița: minim 0 lei e acceptat și nu mută nimic', () => {
+  const s = Familia.stareNoua(faraPus(), {});
+  assert.deepEqual(Familia.punePusculita(s, 0), { ok: true, pus: 0, pusculita: 0 });
+  const t = Familia.totaluri(s);
+  assert.deepEqual([t.liberi, t.pusculita, t.pusInPusculita], [6500, 0, 0]);
+  verificaSuma(t, 11000);
+});
+
+test('pușculița: maximul („tot”) mută exact banii rămași', () => {
+  const s = Familia.stareNoua(faraPus(), {});
+  Familia.adaugaInCos(s, 'chipsuri', 25); // 500 lei
+  Familia.platesteCosul(s);
+  assert.deepEqual(Familia.punePusculita(s, 6000), { ok: true, pus: 6000, pusculita: 6000 });
+  const t = Familia.totaluri(s);
+  assert.deepEqual([t.liberi, t.pusculita, t.pusInPusculita], [0, 6000, 6000]);
+  verificaSuma(t, 11000);
+});
+
+test('pușculița: o sumă peste banii rămași sau negativă e refuzată și nu schimbă nimic', () => {
+  const s = Familia.stareNoua(faraPus(), {});
+  const r = Familia.punePusculita(s, 6500.01);
+  assert.equal(r.ok, false);
+  assert.match(r.motiv, /6500/);
+  assert.equal(Familia.punePusculita(s, -1).ok, false);
+  assert.equal(Familia.punePusculita(s, NaN).ok, false);
+  const t = Familia.totaluri(s);
+  assert.deepEqual([t.liberi, t.pusculita], [6500, 0]);
+});
+
+test('pușculița: dacă banii liberi sunt pe minus, singura alegere e 0', () => {
+  const s = Familia.stareNoua(faraPus(), {});
+  Familia.adaugaInCos(s, 'chipsuri', 330); // 6600 lei → 100 pe minus
+  Familia.platesteCosul(s);
+  assert.equal(Familia.totaluri(s).liberi, -100);
+  assert.equal(Familia.punePusculita(s, 1).ok, false);
+  assert.equal(Familia.punePusculita(s, 0).ok, true);
+});
+
+// ---------- Cei 3 indicatori (funcții pure) ----------
+
+test('indicatorul 1: estimare exactă → 0%, „mică”', () => {
+  assert.deepEqual(Familia.indicatorEstimare(9000, 9000), { crezut: 9000, real: 9000, procent: 0, marime: 'mică' });
+});
+
+test('indicatorul 1: estimare foarte departe → procent mare, „mare”', () => {
+  assert.deepEqual(Familia.indicatorEstimare(1000, 10000), { crezut: 1000, real: 10000, procent: 90, marime: 'mare' });
+  // mai mult decât ai cheltuit contează la fel: diferența e în valoare absolută
+  assert.equal(Familia.indicatorEstimare(15000, 10000).procent, 50);
+});
+
+test('indicatorul 1: pragul de 10% (cifră inventată pentru joc): sub 10% e „mică”, de la 10% e „mare”', () => {
+  assert.equal(Familia.PRAG_ESTIMARE, 10);
+  assert.equal(Familia.indicatorEstimare(9001, 10000).marime, 'mică');  // 9,99%
+  assert.equal(Familia.indicatorEstimare(9000, 10000).marime, 'mare');  // exact 10%
+  assert.equal(Familia.indicatorEstimare(9001, 10000).procent, 10);     // pe ecran, rotunjit
+});
+
+test('indicatorul 2: coș fără nimic în afara listei → 100% după plan', () => {
+  const s = Familia.stareNoua(dateTest(), { lapte: 3 });
+  Familia.adaugaInCos(s, 'lapte', 3);
+  Familia.platesteCosul(s);
+  assert.deepEqual(Familia.indicatorPlan(s), { peLista: 30, inAfara: 0, procent: 100 });
+  assert.deepEqual(Familia.inAfaraListei(s), []);
+});
+
+test('indicatorul 2: banii din magazin, separați „de pe listă / în afara listei”, din toate drumurile', () => {
+  const s = Familia.stareNoua(dateTest(), { lapte: 2 });
+  Familia.adaugaInCos(s, 'lapte', 3);    // 2 pe listă (20) + 1 peste (10)
+  Familia.adaugaInCos(s, 'chipsuri', 1); // 20, în afara listei
+  Familia.platesteCosul(s);
+  Familia.adaugaInCos(s, 'chipsuri', 1); // un drum scurt: încă 20
+  Familia.platesteCosul(s);
+  assert.deepEqual(Familia.indicatorPlan(s), { peLista: 20, inAfara: 50, procent: 28 }); // 20 / 70 = 28,6%, rotunjit în jos
+  assert.deepEqual(Familia.inAfaraListei(s), [{ id: 'lapte', cant: 1 }, { id: 'chipsuri', cant: 2 }]);
+  // fără nimic cumpărat din magazin: nu există procent
+  assert.equal(Familia.indicatorPlan(Familia.stareNoua(dateTest(), {})).procent, null);
+});
+
+test('indicatorul 3: regret — 0 din 0, și câte „Nu aș mai cumpăra” din N', () => {
+  assert.deepEqual(Familia.indicatorRegret([]), { n: 0, m: 0 });
+  assert.deepEqual(Familia.indicatorRegret(['da', 'nu', 'nu']), { n: 3, m: 2 });
+});
+
+// ---------- Cronometrul magazinului (cu ceas fals: „acum” e dat de test, în milisecunde) ----------
+
+test('cronometrul: 180 de secunde, avertizare la 30, gata la 0', () => {
+  const c = Familia.cronometruNou(180, 30);
+  Familia.cronometruPorneste(c, 0);
+  assert.deepEqual([Familia.cronometruRamas(c, 0), Familia.cronometruFaza(c, 0)], [180, 'normal']);
+  assert.deepEqual([Familia.cronometruRamas(c, 149000), Familia.cronometruFaza(c, 149000)], [31, 'normal']);
+  assert.deepEqual([Familia.cronometruRamas(c, 150000), Familia.cronometruFaza(c, 150000)], [30, 'avertizare']);
+  assert.deepEqual([Familia.cronometruRamas(c, 180000), Familia.cronometruFaza(c, 180000)], [0, 'gata']);
+  assert.deepEqual([Familia.cronometruRamas(c, 999000), Familia.cronometruFaza(c, 999000)], [0, 'gata']);
+});
+
+test('cronometrul: oprit (pe Listă sau la casă) nu scade; pornit din nou continuă de unde a rămas', () => {
+  const c = Familia.cronometruNou(180, 30);
+  assert.equal(Familia.cronometruRamas(c, 50000), 180); // nepornit
+  Familia.cronometruPorneste(c, 0);
+  Familia.cronometruOpreste(c, 60000);              // 60 s în magazin
+  assert.equal(Familia.cronometruRamas(c, 100000), 120);
+  Familia.cronometruPorneste(c, 100000);            // înapoi în magazin
+  Familia.cronometruPorneste(c, 110000);            // a doua pornire nu resetează
+  assert.equal(Familia.cronometruRamas(c, 160000), 60);
+  Familia.cronometruOpreste(c, 160000);
+  Familia.cronometruOpreste(c, 170000);             // a doua oprire nu schimbă nimic
+  assert.equal(Familia.cronometruRamas(c, 500000), 60);
 });

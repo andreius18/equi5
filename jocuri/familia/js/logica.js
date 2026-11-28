@@ -64,6 +64,11 @@ var Familia = (function () {
       tepe: 0,               // cât s-a pierdut pe țepe
       dePlatit: [],          // plăți amânate: { suma, parte, saptamana } sau { suma, parte, luna }
       pusInCont: 0,          // cât ai mutat în cont în luna asta, în total
+      pusInPusculita: 0,     // cât ai ales la final să pui în pușculiță
+      // pentru indicatorul 2 și 3: banii dați în magazin (de pe listă / în afara listei) și ce ai luat în afara listei
+      magazinPeLista: 0,
+      magazinInAfara: 0,
+      inAfara: [],           // [{ id, cant }], în ordinea în care le-ai cumpărat
       dinCont: []            // { saptamana, suma }: cât s-a luat din cont când s-a golit pușculița
     };
   }
@@ -142,6 +147,13 @@ var Familia = (function () {
     s.listaRamasa[id] = (s.listaRamasa[id] || 0) - peLista;
     plateste(s, peLista * pret, 'nevoi');
     plateste(s, (cant - peLista) * pret, 'neplanificate');
+    // pentru indicatori: cât din magazin a fost de pe listă și ce ai luat în afara ei
+    s.magazinPeLista += peLista * pret;
+    s.magazinInAfara += (cant - peLista) * pret;
+    if (cant - peLista > 0) {
+      var deja = s.inAfara.filter(function (x) { return x.id === id; })[0];
+      if (deja) deja.cant += cant - peLista; else s.inAfara.push({ id: id, cant: cant - peLista });
+    }
     umpleRezerva(s, id, cant);
   }
 
@@ -155,6 +167,39 @@ var Familia = (function () {
   }
 
   function rezerve(s) { return Object.assign({}, s.rezerve); }
+
+  // ---------- Cronometrul magazinului ----------
+  // Nu citește ceasul: „acum” (în milisecunde) îl dă cine îl folosește. Așa, testele nu depind de timpul real.
+  function cronometruNou(durataSec, avertizareSec) {
+    return { durata: durataSec * 1000, avertizare: avertizareSec, folosit: 0, pornitLa: null };
+  }
+  function cronometruPorneste(c, acum) { if (c.pornitLa === null) c.pornitLa = acum; return c; }
+  function cronometruOpreste(c, acum) {
+    if (c.pornitLa !== null) { c.folosit += acum - c.pornitLa; c.pornitLa = null; }
+    return c;
+  }
+  // secunde rămase, rotunjite în sus (la 179,2 s arată 180), niciodată sub 0
+  function cronometruRamas(c, acum) {
+    var folosit = c.folosit + (c.pornitLa === null ? 0 : acum - c.pornitLa);
+    return Math.max(0, Math.ceil((c.durata - folosit) / 1000));
+  }
+  function cronometruFaza(c, acum) {
+    var r = cronometruRamas(c, acum);
+    return r === 0 ? 'gata' : r <= c.avertizare ? 'avertizare' : 'normal';
+  }
+
+  // Câte zile acoperă o listă sau un coș ({ id: bucăți }), pe rezervă. Pentru indicatorul „X din 28 de zile”.
+  // Aceeași socoteală ca la plată (tine × bucăți), rotunjită la sutimi.
+  function zileDin(date, cantitati) {
+    var z = {};
+    date.rezerve.forEach(function (r) { z[r.id] = 0; });
+    Object.keys(cantitati).forEach(function (id) {
+      var p = date.produse.filter(function (x) { return x.id === id; })[0];
+      if (!p || !p.rezerva || typeof p.tine !== 'number') return;
+      z[p.rezerva] = Math.round((z[p.rezerva] + p.tine * cantitati[id]) * 100) / 100;
+    });
+    return z;
+  }
 
   // Plătește plățile amânate care au ajuns la termen (după săptămână sau după lună).
   function platesteScadente(s, cheie, valoare) {
@@ -350,6 +395,45 @@ var Familia = (function () {
     return { mutat: lei(mutat), cont: lei(s.cont) };
   }
 
+  // O sumă scrisă de jucător: număr, cel puțin 0.
+  function sumaBuna(sumaLei) { return typeof sumaLei === 'number' && isFinite(sumaLei) && sumaLei >= 0; }
+
+  // La final, jucătorul alege cât pune în pușculiță din banii rămași: între 0 și tot (niciodată mai mult).
+  function punePusculita(s, sumaLei) {
+    if (!sumaBuna(sumaLei)) return { ok: false, motiv: 'suma trebuie să fie un număr, cel puțin 0' };
+    var b = bani(sumaLei);
+    var max = Math.max(0, s.liberi);
+    if (b > max) return { ok: false, motiv: 'ai doar ' + lei(max) + ' lei rămași' };
+    s.liberi -= b;
+    s.pusculita += b;
+    s.pusInPusculita += b;
+    return { ok: true, pus: lei(b), pusculita: lei(s.pusculita) };
+  }
+
+  // ---------- Cei 3 indicatori (pe ecranul final) ----------
+  // Pragul pentru „mică” / „mare” la estimare, în procente. Cifră inventată pentru joc.
+  var PRAG_ESTIMARE = 10;
+
+  // 1. Estimarea cheltuielilor: cât de departe a fost „cât crezi că ai cheltuit” de ce ai cheltuit de fapt.
+  // Diferența se socotește din cheltuiala reală, în valoare absolută; sub prag = „mică”.
+  function indicatorEstimare(crezutLei, realLei) {
+    var exact = realLei === 0 ? (crezutLei === 0 ? 0 : 100) : Math.abs(crezutLei - realLei) / realLei * 100;
+    return { crezut: crezutLei, real: realLei, procent: Math.round(exact), marime: exact < PRAG_ESTIMARE ? 'mică' : 'mare' };
+  }
+
+  // 2. Cumpărat după plan: ce procent din banii dați în magazin au fost pe produse de pe listă, rotunjit în jos
+  // (100% doar dacă chiar totul a fost de pe listă). null = n-ai cumpărat nimic.
+  function indicatorPlan(s) {
+    var total = s.magazinPeLista + s.magazinInAfara;
+    return { peLista: lei(s.magazinPeLista), inAfara: lei(s.magazinInAfara), procent: total ? Math.floor(s.magazinPeLista / total * 100) : null };
+  }
+  function inAfaraListei(s) { return s.inAfara.map(function (x) { return { id: x.id, cant: x.cant }; }); }
+
+  // 3. Regret: din N cumpărături în afara listei, la câte ai răspuns „Nu aș mai cumpăra” („nu”).
+  function indicatorRegret(raspunsuri) {
+    return { n: raspunsuri.length, m: raspunsuri.filter(function (r) { return r === 'nu'; }).length };
+  }
+
   // Ce ai deja de plătit luna viitoare: restul plăților în rate + ce se repetă lunar (abonamente păstrate).
   // Pentru ecranul final: arată de ce „în rate” sau „îl păstrezi” nu e gratis, chiar dacă jocul se oprește aici.
   function lunaViitoare(s) {
@@ -370,6 +454,7 @@ var Familia = (function () {
       ramasi: lei(s.liberi + s.pusculita + s.cont),
       cont: lei(s.cont),
       pusInCont: lei(s.pusInCont),
+      pusInPusculita: lei(s.pusInPusculita),
       dinCont: s.dinCont,
       liberi: lei(s.liberi),
       pusculita: lei(s.pusculita),
@@ -507,8 +592,20 @@ var Familia = (function () {
     raspundeAmanat: raspundeAmanat,
     incepeSaptamana: incepeSaptamana,
     rezerve: rezerve,
+    zileDin: zileDin,
+    cronometruNou: cronometruNou,
+    cronometruPorneste: cronometruPorneste,
+    cronometruOpreste: cronometruOpreste,
+    cronometruRamas: cronometruRamas,
+    cronometruFaza: cronometruFaza,
     totaluri: totaluri,
     lunaViitoare: lunaViitoare,
+    punePusculita: punePusculita,
+    PRAG_ESTIMARE: PRAG_ESTIMARE,
+    indicatorEstimare: indicatorEstimare,
+    indicatorPlan: indicatorPlan,
+    inAfaraListei: inAfaraListei,
+    indicatorRegret: indicatorRegret,
     pretColt: pretColt,
     pretSupermarket: pretSupermarket,
     puneInCont: puneInCont,

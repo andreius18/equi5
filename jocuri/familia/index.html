@@ -35,10 +35,15 @@
     <section class="carte-start" aria-labelledby="titlu-lista">
       <h1 id="titlu-lista">Lista pentru noiembrie</h1>
       <p>Patru oameni: mama, tata, Matei (8 ani) și Ioana (15 ani). 11.700 de lei pe lună. Scrie ce cumperi pentru toată luna, înainte să intri în magazin.</p>
+      <div class="timer-alegere">
+        <p class="nota" id="timer-nota">În magazin ai 3 minute la fiecare drum. Lista o faci fără grabă.</p>
+        <button type="button" class="buton buton-mic buton-linie" id="fara-timer" aria-pressed="false">Joc fără timer</button>
+      </div>
       <h2 class="titlu-mic">Plătite automat la începutul lunii</h2>
       <div class="fixe" id="fixe-luna"></div>
       <h2 class="titlu-mic">Ce trebuie să aibă familia în casă</h2>
-      <dl class="rezerve" id="rezerve"></dl>
+      <p class="regula-lista">Familia folosește în fiecare săptămână din fiecare categorie. Trebuie să ai în casă pentru 4 săptămâni, adică 28 de zile.</p>
+      <div id="rezerve"></div>
     </section>
 
     <div class="raft-lista" id="raft-lista"></div>
@@ -62,6 +67,7 @@
         <label for="caut" class="ascuns-vizual">Caută în magazin</label>
         <svg class="icon-caut" viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5"/><path d="M12.6 12.6 17 17"/></svg>
         <input type="search" id="caut" placeholder="Caută: lapte, pâine, detergent…" autocomplete="off" spellcheck="false">
+        <p class="ceas" id="ceas" hidden></p>
       </div>
 
       <div class="matei" id="matei" hidden>
@@ -77,6 +83,7 @@
 
       <section class="la-casa" id="la-casa" aria-labelledby="titlu-casa" hidden>
         <h1 id="titlu-casa">La casă</h1>
+        <p class="magazin-inchis" id="magazin-inchis" hidden>S-a închis magazinul. Mergi la casă cu ce ai în coș.</p>
         <p>Lângă casă stau batoane, gumă și ouă cu jucărie. Cât aștepți la rând, Matei le vede primul.</p>
         <div id="raft-casa"></div>
         <button type="button" class="buton buton-linie" id="inapoi-raft">Înapoi la rafturi</button>
@@ -107,6 +114,7 @@
           <button type="button" class="buton buton-mic buton-linie cos-inchide" id="cos-inchide">Înapoi la raft</button>
         </div>
         <div class="cos-continut" id="cos-continut"></div>
+        <div class="acoperire-cos" id="acoperire-cos"></div>
         <details class="lista-ta">
           <summary>Lista ta</summary>
           <div id="lista-ta"></div>
@@ -189,10 +197,61 @@
   <main class="pas-final" id="pas-final" hidden>
     <h1 id="titlu-final" tabindex="-1">Unde au dispărut banii</h1>
     <p class="nota">Noiembrie, din cei 11.700 de lei.</p>
-    <dl class="bon bon-mare" id="bon-luna"></dl>
-    <h2 class="titlu-bloc">Ce s-a întâmplat la tine</h2>
-    <ul class="fapte" id="fapte-luna"></ul>
-    <p class="nota" id="final-lipsuri"></p>
+
+    <!-- Cei 3 indicatori. Estimarea vine înainte de total: bonul lunii apare abia după răspuns. -->
+    <section class="bloc masuratori" id="bloc-masuratori" aria-labelledby="titlu-masuratori">
+      <h2 class="titlu-bloc" id="titlu-masuratori">Cele 3 măsurători ale lunii tale</h2>
+
+      <h3 class="titlu-mic">1. Cât crezi că ai cheltuit</h3>
+      <form class="suma-cont" id="estimare-form">
+        <label for="estimare-suma">Cât crezi că ai cheltuit în noiembrie? (în lei)</label>
+        <div class="suma-rand">
+          <input type="text" inputmode="decimal" id="estimare-suma" autocomplete="off" aria-describedby="estimare-eroare">
+          <span class="suma-lei" aria-hidden="true">lei</span>
+          <button type="submit" class="buton buton-plin">Vezi cât ai cheltuit</button>
+        </div>
+        <p class="eroare" id="estimare-eroare" role="alert"></p>
+      </form>
+      <p class="masura-rezultat" id="estimare-rezultat" hidden></p>
+
+      <div id="masuratori-rest" hidden>
+        <h3 class="titlu-mic">2. Cumpărat după plan</h3>
+        <p class="masura-rezultat" id="plan-rezultat"></p>
+        <h3 class="titlu-mic">3. Ce ai fi regretat</h3>
+        <div id="regret"></div>
+      </div>
+    </section>
+
+    <!-- Pușculița: jucătorul alege cât pune deoparte din banii rămași (între 0 și tot) -->
+    <section class="bloc bloc-cont" id="bloc-pusculita" aria-labelledby="titlu-pusculita">
+      <h2 class="titlu-bloc" id="titlu-pusculita" tabindex="-1">Cât pui deoparte în pușculiță?</h2>
+      <p class="cont-ramas" id="pusculita-ramas"></p>
+      <div id="pusculita-alegere">
+        <div class="variante-cont" role="group" aria-label="Cât pui în pușculiță">
+          <button type="button" class="buton buton-linie" data-pusculita="0">0 lei</button>
+          <button type="button" class="buton buton-linie" data-pusculita="500">500 lei</button>
+          <button type="button" class="buton buton-linie" data-pusculita="1000">1.000 lei</button>
+          <button type="button" class="buton buton-linie" data-pusculita="tot" id="pusculita-tot">Tot</button>
+        </div>
+        <form class="suma-cont" id="pusculita-form">
+          <label for="pusculita-suma">Sau scrie o sumă</label>
+          <div class="suma-rand">
+            <input type="text" inputmode="decimal" id="pusculita-suma" autocomplete="off" aria-describedby="pusculita-eroare">
+            <span class="suma-lei" aria-hidden="true">lei</span>
+            <button type="submit" class="buton buton-plin">Pune în pușculiță</button>
+          </div>
+          <p class="eroare" id="pusculita-eroare" role="alert"></p>
+        </form>
+      </div>
+      <p class="cont-ales" id="pusculita-ales" hidden></p>
+    </section>
+
+    <div id="final-detalii" hidden>
+      <dl class="bon bon-mare" id="bon-luna"></dl>
+      <h2 class="titlu-bloc">Ce s-a întâmplat la tine</h2>
+      <ul class="fapte" id="fapte-luna"></ul>
+      <p class="nota" id="final-lipsuri"></p>
+    </div>
     <div class="actiuni">
       <a class="buton buton-plin" href="index.html">Joacă din nou</a>
       <a class="buton" href="../../index.html">Înapoi la jocuri</a>
