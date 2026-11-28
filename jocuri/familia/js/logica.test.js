@@ -295,8 +295,6 @@ test('date.js: 62 de produse, 8 rezerve, fiecare produs „de nevoie” are o re
     numarSauNull(p.pret, p.id);
     numarSauNull(p.tine, p.id);
   });
-  // tabelul din CONTINUT.md are 20 de „da” la ?ev (textul de sub tabel zice 25: de lămurit)
-  assert.equal(D.produse.filter((p) => p.eveniment).length, 20);
   D.fixe.forEach((f) => numarSauNull(f.suma, f.id));
   assert.equal(D.pusDeoparte, 0); // nimic automat: jucătorul alege la final cât pune în pușculiță
   // pe datele reale, logica merge fără NaN chiar dacă unele sume sunt încă null

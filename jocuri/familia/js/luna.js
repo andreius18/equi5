@@ -45,11 +45,11 @@
   }
   function costLipsa(c) { return c === null || c === undefined; }
 
-  // Situațiile din modul complet pentru o săptămână.
+  // Situațiile unei săptămâni.
   // „Petrecerea” apare doar dacă la invitație ai hotărât „mai târziu” (logica nu știe încă asta).
   function situatiiSaptamana(n) {
     return D.situatii.filter(function (s) {
-      if (s.saptamana !== n || s.complet === false) return false;
+      if (s.saptamana !== n) return false;
       if (s.id === 'petrecere-cadou' && alegeriLuna.invitatie && alegeriLuna.invitatie !== 'mai-tarziu') return false;
       return true;
     });

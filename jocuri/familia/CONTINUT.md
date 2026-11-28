@@ -21,7 +21,6 @@ Ce s-a schimbat în discuția de dinainte (utilitățile și anul de joc):
 - Familia locuiește într-o **casă cumpărată cu credit (rată)**, nu cu chirie la bloc. Întreținerea de la bloc a dispărut, facturile sunt separate.
 - Jocul ține **un an**: noiembrie se joacă întreg, celelalte 11 luni sunt **luni scurte**, cu cărți trase la sorți, ca fiecare final să fie diferit.
 - „Pus deoparte” e **pușculița** (banii de la ciorap): la final, jucătorul alege cât pune în ea din ce i-a rămas. Pe lângă ea există un **cont de economii** cu dobândă mică, în care pui bani la începutul fiecărei săptămâni.
-- ?eveniment rămâne doar noiembrie, 15–20 de minute.
 
 Semne folosite în fișier:
 - **?** = nu știm încă. **DE VERIFICAT**: luați cifra dintr-o sursă reală (factură, catalog, anunț, raft) și treceți sursa și data.
@@ -40,7 +39,7 @@ Dilema: cheltuielile impulsive și „unde dispar banii”. Din formular (72 de 
 - 32% au regretat o cumpărătură văzută în reclame.
 - 36% vor să învețe să-și facă un buget.
 
-Legătura cu evenimentul The Mind Lab: jucătorul e **părintele**. În modul complet (site-ul) joacă o singură persoană, pe propriul dispozitiv, și decide pentru toată familia. Textele îi vorbesc la persoana a doua singular („Ai pus în coș…”).
+Legătura cu evenimentul The Mind Lab: jucătorul e **părintele**. Joacă o singură persoană, pe propriul dispozitiv, și decide pentru toată familia. Textele îi vorbesc la persoana a doua singular („Ai pus în coș…”).
 
 ## Familia
 - 4 persoane: mama, tata, **Matei (8 ani)** și **Ioana (15 ani)** (fictiv, de confirmat).
@@ -54,7 +53,6 @@ PROPUNERE (după testele cu interfața): **jocul se termină după noiembrie.** 
 Un an de joc, **din noiembrie până în octombrie** (12 luni). PROPUNERE: ordinea noiembrie → octombrie, ca luna întreagă să fie prima și jucătorul să învețe jocul pe ea.
 - **Noiembrie** se joacă întreg: lista, magazinul, 4 săptămâni cu cărți. Black Friday pică în săptămâna 4.
 - **Decembrie–octombrie** sunt **luni scurte** (vezi „Lunile scurte”), cam 1–2 minute fiecare.
-- **?eveniment** = doar noiembrie.
 
 Sumele fixe sunt **aceleași în fiecare lună** și nu se schimbă singure în timpul lunii. Excepție: **gazul și curentul au două sume**, una pe sezonul rece (noiembrie–martie) și una pe sezonul cald (aprilie–octombrie), fiecare dintr-o factură reală din sezonul ei (PROPUNERE). E o simplificare: în realitate facturile variază de la lună la lună, iar o factură plătită în noiembrie e de obicei pentru consumul din octombrie.
 
@@ -149,76 +147,75 @@ Câte zile ține fiecare produs pentru 4 persoane stabiliți voi, după ce se co
 Coloane:
 - **Nevoie?** da = umple Cămara. nu = tentație, nu umple nimic.
 - **Ține** = câte zile ajunge pentru 4 persoane.
-- **?ev** = apare și în catalogul redus din modul ?eveniment (PROPUNERE).
 
 Fără mărci. Produsele sunt descrise generic.
 
-| Produs | Categorie | Nevoie? | Ține (zile) | Preț (lei) | Sursă și dată | ?ev |
-|---|---|---|---|---|---|---|
-| Lapte 1 L | Lactate și ouă | da | ? | ? | DE VERIFICAT | da |
-| Iaurt 4 × 140 g | Lactate și ouă | da | ? | ? | DE VERIFICAT | |
-| Brânză telemea 1 kg | Lactate și ouă | da | ? | ? | DE VERIFICAT | |
-| Cașcaval 400 g | Lactate și ouă | da | ? | ? | DE VERIFICAT | |
-| Unt 200 g | Lactate și ouă | da | ? | ? | DE VERIFICAT | |
-| Ouă 10 buc. | Lactate și ouă | da | ? | ? | DE VERIFICAT | da |
-| Pâine albă 500 g | Pâine | da | ? | ? | DE VERIFICAT | da |
-| Pâine integrală 500 g | Pâine | da | ? | ? | DE VERIFICAT | |
-| Cornuri 6 buc. | Pâine | da | ? | ? | DE VERIFICAT | |
-| Piept de pui 1 kg | Carne și pește | da | ? | ? | DE VERIFICAT | da |
-| Pulpe de pui 1 kg | Carne și pește | da | ? | ? | DE VERIFICAT | |
-| Carne tocată 500 g | Carne și pește | da | ? | ? | DE VERIFICAT | |
-| Cârnați 500 g | Carne și pește | da | ? | ? | DE VERIFICAT | |
-| Pește congelat 800 g | Carne și pește | da | ? | ? | DE VERIFICAT | |
-| Cartofi 2 kg | Legume și fructe | da | ? | ? | DE VERIFICAT | da |
-| Ceapă 1 kg | Legume și fructe | da | ? | ? | DE VERIFICAT | |
-| Morcovi 1 kg | Legume și fructe | da | ? | ? | DE VERIFICAT | |
-| Roșii 1 kg | Legume și fructe | da | ? | ? | DE VERIFICAT | |
-| Castraveți 1 kg | Legume și fructe | da | ? | ? | DE VERIFICAT | |
-| Mere 1 kg | Legume și fructe | da | ? | ? | DE VERIFICAT | da |
-| Banane 1 kg | Legume și fructe | da | ? | ? | DE VERIFICAT | |
-| Portocale 1 kg | Legume și fructe | da | ? | ? | DE VERIFICAT | |
-| Ulei 1 L | Alimente de bază | da | ? | ? | DE VERIFICAT | |
-| Făină 1 kg | Alimente de bază | da | ? | ? | DE VERIFICAT | |
-| Zahăr 1 kg | Alimente de bază | da | ? | ? | DE VERIFICAT | |
-| Orez 1 kg | Alimente de bază | da | ? | ? | DE VERIFICAT | |
-| Paste 500 g | Alimente de bază | da | ? | ? | DE VERIFICAT | da |
-| Mălai 1 kg | Alimente de bază | da | ? | ? | DE VERIFICAT | |
-| Fasole la conservă 400 g | Alimente de bază | da | ? | ? | DE VERIFICAT | |
-| Cafea 500 g | Alimente de bază | da | ? | ? | DE VERIFICAT | |
-| Apă plată 6 × 2 L | Băuturi | da | ? | ? | DE VERIFICAT | da |
-| Detergent rufe 2 L | Curățenie | da | ? | ? | DE VERIFICAT | da |
-| Detergent vase 500 ml | Curățenie | da | ? | ? | DE VERIFICAT | |
-| Soluție pentru pardoseală 1 L | Curățenie | da | ? | ? | DE VERIFICAT | |
-| Saci menajeri, rolă | Curățenie | da | ? | ? | DE VERIFICAT | |
-| Hârtie de bucătărie, 2 role | Curățenie | da | ? | ? | DE VERIFICAT | |
-| Hârtie igienică, 10 role | Igienă | da | ? | ? | DE VERIFICAT | da |
-| Pastă de dinți | Igienă | da | ? | ? | DE VERIFICAT | |
-| Săpun lichid | Igienă | da | ? | ? | DE VERIFICAT | |
-| Șampon | Igienă | da | ? | ? | DE VERIFICAT | |
-| Gel de duș | Igienă | da | ? | ? | DE VERIFICAT | |
-| Caiete, 5 buc. | Școală | da | ? | ? | DE VERIFICAT | da |
-| Pixuri și creioane, set | Școală | da | ? | ? | DE VERIFICAT | |
-| Detergent rufe, ofertă 2+1 (3 × 2 L) | Curățenie | da | ? | ? | DE VERIFICAT | |
-| Suc carbogazos 2 L | Băuturi | nu | — | ? | DE VERIFICAT | da |
-| Suc carbogazos, ofertă 2+1 (3 × 2 L) | Băuturi | nu | — | ? | DE VERIFICAT | da |
-| Energizant 250 ml | Băuturi | nu | — | ? | DE VERIFICAT | |
-| Chipsuri 150 g | Snackuri și dulciuri | nu | — | ? | DE VERIFICAT | da |
-| Ciocolată 100 g | Snackuri și dulciuri | nu | — | ? | DE VERIFICAT | da |
-| Biscuiți 200 g | Snackuri și dulciuri | nu | — | ? | DE VERIFICAT | |
-| Biscuiți, ofertă 2+1 | Snackuri și dulciuri | nu | — | ? | DE VERIFICAT | |
-| Napolitane 3 buc. | Snackuri și dulciuri | nu | — | ? | DE VERIFICAT | |
-| Înghețată 1 L | Snackuri și dulciuri | nu | — | ? | DE VERIFICAT | |
-| Baton de ciocolată (la casă) | Snackuri și dulciuri | nu | — | ? | DE VERIFICAT | da |
-| Gumă de mestecat (la casă) | Snackuri și dulciuri | nu | — | ? | DE VERIFICAT | da |
-| Ou de ciocolată cu jucărie (la casă) | Snackuri și dulciuri | nu | — | ? | DE VERIFICAT | da |
-| Cartonașe cu fotbaliști, plic | Diverse | nu | — | ? | DE VERIFICAT | da |
-| Jucărie mică | Diverse | nu | — | ? | DE VERIFICAT | |
-| Carte de colorat | Diverse | nu | — | ? | DE VERIFICAT | |
-| Lumânare parfumată | Diverse | nu | — | ? | DE VERIFICAT | |
-| Husă de telefon | Diverse | nu | — | ? | DE VERIFICAT | |
-| Pizza congelată | Diverse | nu | — | ? | DE VERIFICAT | da |
+| Produs | Categorie | Nevoie? | Ține (zile) | Preț (lei) | Sursă și dată |
+|---|---|---|---|---|---|
+| Lapte 1 L | Lactate și ouă | da | ? | ? | DE VERIFICAT |
+| Iaurt 4 × 140 g | Lactate și ouă | da | ? | ? | DE VERIFICAT |
+| Brânză telemea 1 kg | Lactate și ouă | da | ? | ? | DE VERIFICAT |
+| Cașcaval 400 g | Lactate și ouă | da | ? | ? | DE VERIFICAT |
+| Unt 200 g | Lactate și ouă | da | ? | ? | DE VERIFICAT |
+| Ouă 10 buc. | Lactate și ouă | da | ? | ? | DE VERIFICAT |
+| Pâine albă 500 g | Pâine | da | ? | ? | DE VERIFICAT |
+| Pâine integrală 500 g | Pâine | da | ? | ? | DE VERIFICAT |
+| Cornuri 6 buc. | Pâine | da | ? | ? | DE VERIFICAT |
+| Piept de pui 1 kg | Carne și pește | da | ? | ? | DE VERIFICAT |
+| Pulpe de pui 1 kg | Carne și pește | da | ? | ? | DE VERIFICAT |
+| Carne tocată 500 g | Carne și pește | da | ? | ? | DE VERIFICAT |
+| Cârnați 500 g | Carne și pește | da | ? | ? | DE VERIFICAT |
+| Pește congelat 800 g | Carne și pește | da | ? | ? | DE VERIFICAT |
+| Cartofi 2 kg | Legume și fructe | da | ? | ? | DE VERIFICAT |
+| Ceapă 1 kg | Legume și fructe | da | ? | ? | DE VERIFICAT |
+| Morcovi 1 kg | Legume și fructe | da | ? | ? | DE VERIFICAT |
+| Roșii 1 kg | Legume și fructe | da | ? | ? | DE VERIFICAT |
+| Castraveți 1 kg | Legume și fructe | da | ? | ? | DE VERIFICAT |
+| Mere 1 kg | Legume și fructe | da | ? | ? | DE VERIFICAT |
+| Banane 1 kg | Legume și fructe | da | ? | ? | DE VERIFICAT |
+| Portocale 1 kg | Legume și fructe | da | ? | ? | DE VERIFICAT |
+| Ulei 1 L | Alimente de bază | da | ? | ? | DE VERIFICAT |
+| Făină 1 kg | Alimente de bază | da | ? | ? | DE VERIFICAT |
+| Zahăr 1 kg | Alimente de bază | da | ? | ? | DE VERIFICAT |
+| Orez 1 kg | Alimente de bază | da | ? | ? | DE VERIFICAT |
+| Paste 500 g | Alimente de bază | da | ? | ? | DE VERIFICAT |
+| Mălai 1 kg | Alimente de bază | da | ? | ? | DE VERIFICAT |
+| Fasole la conservă 400 g | Alimente de bază | da | ? | ? | DE VERIFICAT |
+| Cafea 500 g | Alimente de bază | da | ? | ? | DE VERIFICAT |
+| Apă plată 6 × 2 L | Băuturi | da | ? | ? | DE VERIFICAT |
+| Detergent rufe 2 L | Curățenie | da | ? | ? | DE VERIFICAT |
+| Detergent vase 500 ml | Curățenie | da | ? | ? | DE VERIFICAT |
+| Soluție pentru pardoseală 1 L | Curățenie | da | ? | ? | DE VERIFICAT |
+| Saci menajeri, rolă | Curățenie | da | ? | ? | DE VERIFICAT |
+| Hârtie de bucătărie, 2 role | Curățenie | da | ? | ? | DE VERIFICAT |
+| Hârtie igienică, 10 role | Igienă | da | ? | ? | DE VERIFICAT |
+| Pastă de dinți | Igienă | da | ? | ? | DE VERIFICAT |
+| Săpun lichid | Igienă | da | ? | ? | DE VERIFICAT |
+| Șampon | Igienă | da | ? | ? | DE VERIFICAT |
+| Gel de duș | Igienă | da | ? | ? | DE VERIFICAT |
+| Caiete, 5 buc. | Școală | da | ? | ? | DE VERIFICAT |
+| Pixuri și creioane, set | Școală | da | ? | ? | DE VERIFICAT |
+| Detergent rufe, ofertă 2+1 (3 × 2 L) | Curățenie | da | ? | ? | DE VERIFICAT |
+| Suc carbogazos 2 L | Băuturi | nu | — | ? | DE VERIFICAT |
+| Suc carbogazos, ofertă 2+1 (3 × 2 L) | Băuturi | nu | — | ? | DE VERIFICAT |
+| Energizant 250 ml | Băuturi | nu | — | ? | DE VERIFICAT |
+| Chipsuri 150 g | Snackuri și dulciuri | nu | — | ? | DE VERIFICAT |
+| Ciocolată 100 g | Snackuri și dulciuri | nu | — | ? | DE VERIFICAT |
+| Biscuiți 200 g | Snackuri și dulciuri | nu | — | ? | DE VERIFICAT |
+| Biscuiți, ofertă 2+1 | Snackuri și dulciuri | nu | — | ? | DE VERIFICAT |
+| Napolitane 3 buc. | Snackuri și dulciuri | nu | — | ? | DE VERIFICAT |
+| Înghețată 1 L | Snackuri și dulciuri | nu | — | ? | DE VERIFICAT |
+| Baton de ciocolată (la casă) | Snackuri și dulciuri | nu | — | ? | DE VERIFICAT |
+| Gumă de mestecat (la casă) | Snackuri și dulciuri | nu | — | ? | DE VERIFICAT |
+| Ou de ciocolată cu jucărie (la casă) | Snackuri și dulciuri | nu | — | ? | DE VERIFICAT |
+| Cartonașe cu fotbaliști, plic | Diverse | nu | — | ? | DE VERIFICAT |
+| Jucărie mică | Diverse | nu | — | ? | DE VERIFICAT |
+| Carte de colorat | Diverse | nu | — | ? | DE VERIFICAT |
+| Lumânare parfumată | Diverse | nu | — | ? | DE VERIFICAT |
+| Husă de telefon | Diverse | nu | — | ? | DE VERIFICAT |
+| Pizza congelată | Diverse | nu | — | ? | DE VERIFICAT |
 
-Total: 62 de produse, 25 în ?eveniment (PROPUNERE).
+Total: 62 de produse.
 
 Observații:
 - Detergentul 2+1 e o ofertă **bună** dacă ai nevoie de el: dacă pui 3 pe listă, nu e neplanificat. Sucul și biscuiții 2+1 sunt tentații.
@@ -290,16 +287,15 @@ Fiecare neprevăzut real are **2 variante, ambele cu cost**. Ce alegi intră tot
 3. 2–3 situații, câte o carte.
 4. Opțional: un drum scurt la magazin (același catalog, prețuri normale, dar și tentații).
 
-## Situațiile pe săptămâni (modul complet)
+## Situațiile pe săptămâni
 PROPUNERE: în noiembrie, situațiile sunt aceleași la fiecare joc (cele de mai jos). Tragerea la sorți vine doar în lunile scurte.
 
 Toate sumele sunt ? DE VERIFICAT.
 
 ### Săptămâna 1
 - **Ioana:** „Ies sâmbătă cu prietenii la mall. Îmi dai bani?” Variante: îi dai ? lei · îi dai mai puțin · nu · amână o săptămână. (neplanificat)
-- **Neprevăzut: factura de regularizare la gaz.** Furnizorul a facturat după o estimare, iar consumul real e mai mare. Variante: „Plătești toată diferența acum” (? lei) · „Plătești în rate: o parte acum, restul luna viitoare” (? lei + ? lei). DE VERIFICAT dacă un furnizor real permite eșalonarea și cum. Dacă nu se poate verifica, a doua variantă devine „Plătești acum și reduci încălzirea până la final de lună” (? lei). (neprevăzut real; doar în modul complet)
-- **Excursia școlară** (PROPUNERE): „Ioana: clasa merge în excursie în săptămâna 4. Plata până în săptămâna 3.” Variante: o plătești acum (? lei) · o plătești în săptămâna 3 (? lei) · Ioana nu merge (0 lei). (neplanificat; doar în modul complet)
-- **Fluturașul** 2+1 la sucuri și la detergent: PROPUNERE, se mută la raft, în magazin, ca săptămâna 1 să nu aibă 4 cărți. (neplanificat, cu excepția detergentului dacă era pe listă)
+- **Neprevăzut: factura de regularizare la gaz.** Furnizorul a facturat după o estimare, iar consumul real e mai mare. Variante: „Plătești toată diferența acum” (? lei) · „Plătești în rate: o parte acum, restul luna viitoare” (? lei + ? lei). DE VERIFICAT dacă un furnizor real permite eșalonarea și cum. Dacă nu se poate verifica, a doua variantă devine „Plătești acum și reduci încălzirea până la final de lună” (? lei). (neprevăzut real)
+- **Excursia școlară** (PROPUNERE): „Ioana: clasa merge în excursie în săptămâna 4. Plata până în săptămâna 3.” Variante: o plătești acum (? lei) · o plătești în săptămâna 3 (? lei) · Ioana nu merge (0 lei). (neplanificat)
 
 ### Săptămâna 2
 - **Invitația:** Matei e invitat sâmbăta viitoare la ziua unui coleg. „Trebuie să-i luăm un cadou.” Variante: îl pui pe listă pentru săptămâna viitoare (? lei) · îl cumperi acum · hotărăști mai târziu.
@@ -309,7 +305,7 @@ Toate sumele sunt ? DE VERIFICAT.
 ### Săptămâna 3
 - **Petrecerea:** dacă n-ai luat cadoul, îl cumperi acum, în grabă (? lei, mai scump decât planificat). (neplanificat)
 - **Neprevăzut: mașina s-a stricat** (PROPUNERE, în locul penei: mai ușor de crezut, fără o carte în plus). Variante: „O duci la service acum” (? lei) · „Mergi cu autobuzul o săptămână (? lei) și o repari după” (? lei). (neprevăzut real)
-- **Abonamentele** (doar în modul complet): „Un abonament vechi al familiei se reînnoiește, iar proba gratuită pe care a pornit-o Ioana s-a transformat în plată. Ce păstrezi?” Abonamentul vechi: îl păstrezi (? lei, la **nevoi**) · îl anulezi (0 lei). Proba: o păstrezi (? lei, la **neplanificate**) · o anulezi (plătești doar luna începută, ? lei, la neplanificate). Fără „Amână”: plata a trecut deja.
+- **Abonamentele**: „Un abonament vechi al familiei se reînnoiește, iar proba gratuită pe care a pornit-o Ioana s-a transformat în plată. Ce păstrezi?” Abonamentul vechi: îl păstrezi (? lei, la **nevoi**) · îl anulezi (0 lei). Proba: o păstrezi (? lei, la **neplanificate**) · o anulezi (plătești doar luna începută, ? lei, la neplanificate). Fără „Amână”: plata a trecut deja.
 - **Snackuri la casă** în drumul scurt la magazin, dacă îl faci.
 
 ### Săptămâna 4 (Black Friday)
@@ -319,7 +315,7 @@ Toate sumele sunt ? DE VERIFICAT.
 
 Neprevăzutele din noiembrie: regularizarea la gaz în săptămâna 1 (o lovitură devreme), apoi răceala și mașina aproape una după alta, ca pușculița să fie testată când s-a împuținat. E intenționat.
 
-## Lunile scurte (decembrie–octombrie, doar în modul complet) — păstrate pentru mai târziu, nu apar în joc
+## Lunile scurte (decembrie–octombrie) — păstrate pentru mai târziu, nu apar în joc
 Se joacă puțin, dar în fiecare lună se întâmplă ceva. Ca finalurile să difere de la jucător la jucător, varietatea vine din alegeri și din tragerea la sorți.
 
 **O lună scurtă (cam 1–2 minute):**
@@ -450,36 +446,17 @@ Toate sumele sunt ? DE VERIFICAT. Le marcați pe cele verificate. Jocul foloseș
 - Împrumutul dat unui prieten → poate reveni ca venit în plus, sau nu.
 - Abonamentul la sală → „Mai mergeți la sală?” într-o lună de mai târziu.
 
-## Scenariul ?eveniment
-Doar noiembrie (luna întreagă). Fără lunile scurte, fără tragere la sorți, fără cartea anului.
+## Cronometrul magazinului
+Cronometrul (3 minute) stă doar la magazin. Când expiră, mergi la casă cu ce ai deja în coș: jocul nu adaugă și nu scoate nimic în locul tău. La casă decizi tu, fără cronometru. Pe cărțile de situație nu e cronometru, ca jocul să nu fie nevoit să aleagă în locul tău.
 
-Un elev joacă singur, pe telefonul lui, 15–20 de minute, cu aceleași mecanici ca pe site, fără sincronizare între telefoane, iar ecranul de final e al jucătorului.
-
-| Pas | Timp | Ce e diferit față de modul complet |
-|---|---|---|
-
-De completat.
-
-Cronometrul (3 minute) stă doar la magazin. Când expiră, mergi la casă cu ce ai deja în coș: jocul nu adaugă și nu scoate nimic în locul tău. La casă decizi tu, fără cronometru. În ?eveniment nu există drum scurt la magazin. Pe cărțile de situație nu e cronometru, ca jocul să nu fie nevoit să aleagă în locul tău.
-
-Situațiile fixe în ?eveniment:
-
-| Săpt. | Situațiile |
-|---|---|
-| 1 | Ioana la mall · 2+1 la sucuri |
-| 2 | Invitația la ziua de naștere · Matei e răcit |
-| 3 | Cadoul · Mașina s-a stricat (PROPUNERE, în locul penei) |
-| 4 | Black Friday · parfumul Ioanei |
-
-De completat.
-
-Ce trebuie să se întâmple în scenariu (verificăm după ce avem prețurile):
+## Ce trebuie să se întâmple în noiembrie
+Verificăm cu simulările din `VERIFICARE.md`:
 - Cine face o listă potrivită pentru familie, ia doar ce e pe ea și spune „nu” sau „amână o săptămână” la tentații ajunge la final fără să atingă banii puși deoparte, sau îi atinge doar pentru neprevăzute.
 - Cine spune „da” la toate tentațiile rămâne fără bani liberi cel târziu în săptămâna 3.
 - Cine face o listă prea mică ajunge la magazinul din colț de cel puțin două ori.
 
 ## Ecranul de final al lunii: „Unde au dispărut banii”
-E ecranul de final al jocului, la sfârșitul lui noiembrie (și în modul complet, și în ?eveniment).
+E ecranul de final al jocului, la sfârșitul lui noiembrie.
 
 Cele patru părți, în lei și din cei 11.700:
 - **Cheltuieli fixe** (casa, facturi, mașina, copiii), cu 4 rânduri mici, câte unul pe grupă. „Pus deoparte” **nu** intră aici: e pușculița, nu o cheltuială.
@@ -503,7 +480,7 @@ Sub ele, doar fapte cu cifrele tale (fără lecție):
 
 Jos pe pagină: „Familia, venitul și situațiile sunt inventate. Prețurile vin din magazine, facturi și anunțuri reale, cu sursă și dată, pe care le adăugăm înainte de predare.”
 
-## Cartea de final a anului (doar în modul complet) — păstrată pentru mai târziu, nu apare în joc
+## Cartea de final a anului — păstrată pentru mai târziu, nu apare în joc
 E ecranul pe care elevii îl arată altora și pe care juriul îl vede ca o captură de ecran. Se citește dintr-o privire. Fără lecție, fără verdict („Bravo!”), fără profil (ca la Banking sau la The Maze), fără comparație cu alți jucători.
 
 De sus în jos:
