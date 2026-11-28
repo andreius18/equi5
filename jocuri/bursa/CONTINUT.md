@@ -153,6 +153,8 @@ De 3 ori în scenariu vine o cheltuială pe care trebuie s-o plătești:
 
 Surpriza din luna 8 vine imediat după criză, intenționat: cine n-are bani în Pușculiță vinde ceva aflat pe minus.
 
+În cod, surpriza se plătește **înainte** să intre banii de buzunar ai lunii (PROPUNERE, de confirmat): altfel cei 100 de lei de buzunar ar acoperi mereu surpriza din luna 8.
+
 ## Cum decurge o lună
 1. **Știrea lunii.** Apare o carte cu știrea (sau „Lună liniștită. Nicio știre.”). BREAKING ocupă tot ecranul și se închide cu „Am înțeles”.
 2. **Deblocare sau surpriză**, dacă e cazul în luna asta.

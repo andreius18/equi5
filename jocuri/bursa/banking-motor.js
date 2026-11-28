@@ -87,7 +87,11 @@ var BankingMotor = (function () {
       investitCripto: {},
       jurnal: [],        // { luna, fel: 'pune'|'scoate'|'surpriza', tinta, lei }
       buzunarPrimit: D.bani.buzunar,
-      dobandaPrimita: 0
+      dobandaPrimita: 0,
+      scop: null,
+      surprize: [],      // surprizele plătite: { luna, suma, din: [{ grupa, lei, procent }], textPlata }
+      instantanee: {},   // luna → cât aveai pe tipuri la începutul ei (după mișcare), pentru final
+      masurare: { start: null, final: null }
     };
     cuPret().forEach(function (id) { s.unitati[id] = 0; s.investit[id] = 0; s.pret[id] = null; s.istoric[id] = []; });
     Z.MONEDE.forEach(function (m) { s.investitCripto[m.id] = 0; });
@@ -178,8 +182,8 @@ var BankingMotor = (function () {
   // Apeși „Luna următoare”. Ordinea:
   // 1. Depozitul primește dobânda lunii care s-a încheiat, pe banii care au stat în el (ce ai scos n-o mai primește).
   // 2. Dacă era luna 12, jocul se termină.
-  // 3. Luna nouă: prețurile se mișcă (odată cu știrile ei), apar tipurile/firmele/monedele noi, vin banii de buzunar.
-  // 4. Surpriza lunii, dacă e una (etapa 2: platesteSurpriza).
+  // 3. Luna nouă: prețurile se mișcă (odată cu știrile ei), apar tipurile/firmele/monedele noi.
+  // 4. Surpriza lunii, dacă e una, apoi banii de buzunar.
   function lunaUrmatoare(s) {
     if (s.terminat) return null;
     var dob = r2(s.depozit.lei * D.parametri.depozitDobandaLuna);
@@ -199,17 +203,114 @@ var BankingMotor = (function () {
     Z.lunaUrmatoare(s.zona, L, s.zonaParam);
     deschide(s, L);
     s.luna = L;
-    s.buget.pusculita = r2(s.buget.pusculita + D.bani.buzunar);
-    s.buzunarPrimit += D.bani.buzunar;
+    // cât s-a schimbat fiecare poziție din cauza pieței (înainte de surpriză, care poate vinde ceva)
     var schimbari = {};
     Object.keys(inainte).forEach(function (id) {
       var acum = valoare(s, id);
       schimbari[id] = { inainte: inainte[id], acum: acum, procent: Math.round((acum - inainte[id]) / inainte[id] * 1000) / 10 };
     });
+    // cât valorau acțiunile înainte și după mișcarea lunii (pentru „Au scăzut cu X%” la final)
+    var actInainte = D.firme.reduce(function (a, f) { return a + (inainte[f.id] || 0); }, 0);
+    s.instantanee[L] = { tipuri: peTipuri(s), actiuniInainte: r2(actInainte) };
+    // Surpriza vine înaintea banilor de buzunar: altfel surpriza de 100 de lei din luna 8 s-ar plăti mereu din buzunar
+    // și n-ar mai fi nimeni nevoit să vândă pe minus după criză (CONTINUT.md o vrea intenționat). DE CONFIRMAT de echipă.
+    var surpriza = platesteSurpriza(s, L);
+    s.buget.pusculita = r2(s.buget.pusculita + D.bani.buzunar);
+    s.buzunarPrimit += D.bani.buzunar;
     var stiri = stiriLuna(L);
-    var ev = { luna: L, stiri: stiri, linistit: !stiri.length, carti: cartiLuna(L), schimbari: schimbari, dobanda: dob };
-    if (BankingMotor.platesteSurpriza) ev.surpriza = BankingMotor.platesteSurpriza(s, L);
-    return ev;
+    return { luna: L, stiri: stiri, linistit: !stiri.length, carti: cartiLuna(L), schimbari: schimbari, dobanda: dob,
+      surpriza: surpriza };
+  }
+
+  // ---------- Etapa 2: surprizele ----------
+  // Grupa de pe cartea surprizei („din Acțiuni”, „din Cripto”)
+  function grupa(id) {
+    if (id === 'pusculita' || id === 'depozit' || id === 'titluri' || id === 'aur') return id;
+    return firma(id) ? 'actiuni' : 'cripto';
+  }
+  var NUME_GRUPA = { pusculita: 'Pușculiță', depozit: 'Depozit', titluri: 'Titluri de stat', aur: 'Aur', actiuni: 'Acțiuni', cripto: 'Cripto' };
+
+  // Ordinea din care se iau banii când Pușculița nu ajunge (hotărâtă de echipă):
+  // Depozit → Titluri → Aur → Acțiuni → Cripto; la Acțiuni și Cripto, întâi unde ai cei mai mulți bani.
+  function ordineVanzare(s) {
+    var dupaValoare = function (ids) {
+      return ids.filter(function (id) { return valoare(s, id) > 0; })
+        .sort(function (a, b) { return valoare(s, b) - valoare(s, a); });
+    };
+    return ['depozit', 'titluri', 'aur'].filter(function (id) { return valoare(s, id) > 0; })
+      .concat(dupaValoare(D.firme.map(function (f) { return f.id; })), dupaValoare(Z.MONEDE.map(function (m) { return m.id; })));
+  }
+
+  // Surpriza lunii: se plătește din Pușculiță; ce lipsește, jocul scoate singur, la valoarea din luna asta (și pe minus).
+  // Suma null (DE VERIFICAT) = nu costă nimic încă.
+  function platesteSurpriza(s, luna) {
+    var sur = D.surprize[luna];
+    if (!sur) return null;
+    var suma = typeof sur.suma === 'number' ? sur.suma : 0;
+    var rest = suma, din = {};
+    var adauga = function (g, lei, cost) {
+      din[g] = din[g] || { lei: 0, cost: 0 };
+      din[g].lei = r2(din[g].lei + lei); din[g].cost = r2(din[g].cost + cost);
+    };
+    var dinP = Math.min(rest, Math.max(0, s.buget.pusculita));
+    if (dinP > 0) { adauga('pusculita', dinP, dinP); rest = r2(rest - dinP); }
+    ordineVanzare(s).forEach(function (id) {
+      if (rest <= 0) return;
+      var x = Math.min(rest, valoare(s, id));
+      var rez = scoate(s, id, x, 'surpriza'); // banii intră în Pușculiță, de unde se plătește mai jos
+      adauga(grupa(id), x, rez.cost);
+      rest = r2(rest - x);
+    });
+    s.buget.pusculita = r2(s.buget.pusculita - suma); // dacă n-a ajuns nimic, Pușculița intră pe minus (lipsa)
+    var parti = Object.keys(din).map(function (g) {
+      var p = din[g];
+      var procent = g === 'pusculita' || g === 'depozit' || !(p.cost > 0) ? null : Math.round((p.lei - p.cost) / p.cost * 100);
+      return { grupa: g, nume: NUME_GRUPA[g], lei: p.lei, procent: procent };
+    });
+    var plata = { luna: luna, id: sur.id, text: sur.text, suma: sur.suma, din: parti, lipsa: rest > 0 ? rest : 0,
+      doarPusculita: parti.every(function (p) { return p.grupa === 'pusculita'; }) };
+    plata.textPlata = textPlata(plata);
+    s.surprize.push(plata);
+    return plata;
+  }
+
+  function leiText(n) {
+    return Math.round(n).toLocaleString('de-DE') + ' lei';
+  }
+  function procentText(p) { return p > 0 ? 'pe plus ' + p + '%' : 'pe minus ' + Math.abs(p) + '%'; }
+  // „Am luat 150 lei din Pușculiță și 100 lei din Acțiuni (pe minus 18%). (cifră inventată pentru joc)”
+  function textPlata(plata) {
+    if (!plata.din.length) return 'Suma e încă de stabilit. (cifră inventată pentru joc)';
+    var bucati = plata.din.map(function (p) {
+      return leiText(p.lei) + ' din ' + p.nume + (p.procent ? ' (' + procentText(p.procent) + ')' : '');
+    });
+    var lista = bucati.length > 1 ? bucati.slice(0, -1).join(', ') + ' și ' + bucati[bucati.length - 1] : bucati[0];
+    return 'Am luat ' + lista + '. ' + D.texte.marcaj;
+  }
+
+  // ---------- Etapa 2: scopul ----------
+  function alegeScop(s, id) {
+    var sc = D.scopuri.filter(function (x) { return x.id === id; })[0];
+    if (!sc) return { ok: false, motiv: 'scop' };
+    s.scop = id;
+    return { ok: true };
+  }
+  // Bara „Spre scop: 62%”. procent null dacă suma e încă necunoscută (DE VERIFICAT).
+  function progresScop(s) {
+    var sc = D.scopuri.filter(function (x) { return x.id === s.scop; })[0];
+    if (!sc) return null;
+    var t = total(s);
+    if (typeof sc.suma !== 'number') return { scop: sc, total: t, procent: null, atins: false, lipsesc: null };
+    return { scop: sc, total: t, procent: Math.min(100, Math.floor(t / sc.suma * 100)), atins: t >= sc.suma,
+      lipsesc: t >= sc.suma ? 0 : r2(sc.suma - t) };
+  }
+
+  // ---------- Etapa 2: întrebarea de măsurare (la început și la final) ----------
+  function raspundeMasurare(s, moment, idRaspuns) {
+    if (moment !== 'start' && moment !== 'final') return { ok: false, motiv: 'moment' };
+    if (!D.texte.raspunsuri.some(function (x) { return x.id === idRaspuns; })) return { ok: false, motiv: 'raspuns' };
+    s.masurare[moment] = idRaspuns;
+    return { ok: true };
   }
 
   // Ce s-a schimbat față de luna trecută la o țintă cu preț, în procente (pentru „+3%” / „−8%” pe ecran)
@@ -240,7 +341,13 @@ var BankingMotor = (function () {
     lunaUrmatoare: lunaUrmatoare,
     schimbareLuna: schimbareLuna,
     stiriLuna: stiriLuna,
-    cartiLuna: cartiLuna
+    cartiLuna: cartiLuna,
+    platesteSurpriza: platesteSurpriza,
+    alegeScop: alegeScop,
+    progresScop: progresScop,
+    raspundeMasurare: raspundeMasurare,
+    leiText: leiText,
+    NUME_GRUPA: NUME_GRUPA
   };
 })();
 

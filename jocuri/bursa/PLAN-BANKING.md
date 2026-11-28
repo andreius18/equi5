@@ -48,14 +48,18 @@ Un înmulțitor se aplică la începutul lunii, odată cu știrile ei. Totul st�
 | Avertizarea | X = 80, Y = 50 |
 
 ## Rămas de făcut
-**Etapa 2 (ziua 1):**
-- [ ] Scopul ales la start și bara „Spre scop: 62%”.
-- [ ] Surprizele din lunile 4, 8 și 11, cu vânzarea automată și textul „Am luat … din …”.
-- [ ] Tabelul final: Depozit, Titluri, 5 domenii, Aur, 4 monede.
-- [ ] „Ce s-a întâmplat la tine” (maximum 3).
-- [ ] Comparația cu Pușculița.
-- [ ] Întrebarea de măsurare la început și la final.
-- [ ] Testele regulii scopului.
+**Etapa 2 (ziua 1): făcută** în `banking-motor.js` (surprize, scop, întrebarea de măsurare) și `banking-final.js` (ecranul de final), cu `teste/banking-final.test.js`.
+- [x] Scopul ales la start și bara „Spre scop”.
+- [x] Surprizele din lunile 4, 8 și 11, cu vânzarea automată și textul „Am luat … din …”.
+- [x] Tabelul final: Depozit, Titluri, 5 domenii, Aur, 4 monede.
+- [x] „Ce s-a întâmplat la tine” (maximum 3).
+- [x] Comparația cu Pușculița.
+- [x] Întrebarea de măsurare (motorul o ține minte; `localStorage` vine cu interfața).
+- [x] Testele regulii scopului.
+
+**De confirmat de echipă (etapa 2):**
+- [ ] Surpriza vine **înaintea** banilor de buzunar din luna ei. Altfel surpriza de 100 de lei din luna 8 s-ar plăti mereu din cei 100 de lei de buzunar, și nimeni n-ar mai vinde pe minus după criză, deși CONTINUT.md o vrea intenționat. Alternativa: surpriza din luna 8 mai mare de 100 de lei.
+- [ ] Jucătorul „sigur” (ține 250 de lei în Pușculiță, restul în Depozit și Titluri) ajunge la 1.706 lei, la doar 6 lei peste scop. Dacă schimbați sumele, reverificați regula (testul o face singur).
 
 **Etapa 3 (ziua 2):**
 - [ ] Interfața simplă în fișiere noi: ecranele lunii, cardurile, lista de firme, cărțile, BREAKING pe tot ecranul, finalul, marcajul scurt o dată pe ecran, subsolul.
@@ -77,3 +81,6 @@ Un înmulțitor se aplică la începutul lunii, odată cu știrile ei. Totul st�
 - Cartea Aurului spune „cea mai proastă lună: −8%”, dar în scenariu aurul scade cel mult 3%. Cifra de pe carte e „în joc”, în general (și pentru modul aleator de mai târziu), nu doar în scenariu. Rămâne așa până hotărâți.
 - Știrea din luna 5 („Covrigul de Aur deschide în trei orașe”) apare în luna în care firma abia apare, deci n-are ce mișca. Efectul ei se vede la trecerea în luna 6.
 - Tabelul final are rânduri pe domenii („Acțiuni: Consum” …), nu pe firme. Le calculez cu 100 de lei împărțiți egal între firmele domeniului.
+- „Cum decurge o lună” nu spune dacă surpriza vine înainte sau după banii de buzunar. Am pus-o înainte (vezi „De confirmat”).
+- „Cine a rămas până la final a pierdut X%” (Zbang Coin): X e socotit de la prețul din luna în care ai ieșit tu până la final.
+- „Peste 60% din bani au stat într-un singur tip” e socotit la final, fără Pușculiță. Pentru Pușculiță e rândul separat „Mare parte din bani au stat în Pușculiță tot anul” (media pe luni).

@@ -160,9 +160,9 @@ var BANKING_DATE = {
 
   // Scopul (îl alegi la început). Sumele: ? DE VERIFICAT (PROPUNERE 1.700 la toate trei, ca regula scopului să iasă).
   scopuri: [
-    { id: 'casti', nume: 'Căști noi', suma: 1700 },            // ? DE VERIFICAT
-    { id: 'excursie', nume: 'Excursia cu clasa', suma: 1700 }, // ? DE VERIFICAT
-    { id: 'telefon', nume: 'Un telefon', suma: 1700 }          // ? DE VERIFICAT
+    { id: 'casti', nume: 'Căști noi', pentru: 'căști', suma: 1700 },            // ? DE VERIFICAT
+    { id: 'excursie', nume: 'Excursia cu clasa', pentru: 'excursia cu clasa', suma: 1700 }, // ? DE VERIFICAT
+    { id: 'telefon', nume: 'Un telefon', pentru: 'telefon', suma: 1700 }          // ? DE VERIFICAT
   ],
 
   // Surprizele (rezerva). Sumele: ? DE VERIFICAT (PROPUNERE 200 / 100 / 250).
