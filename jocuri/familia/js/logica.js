@@ -226,7 +226,7 @@ var Familia = (function () {
     if (v.maiTarziu) {
       if (typeof v.maiTarziu.cost !== 'number') noteazaLipsa(s, 'situatiiFaraCost', sit.id + '/' + v.id + '/mai-tarziu');
       s.dePlatit.push({
-        suma: bani(v.maiTarziu.cost), parte: parte,
+        id: sit.id, suma: bani(v.maiTarziu.cost), parte: parte,
         saptamana: v.maiTarziu.saptamana,
         luna: v.maiTarziu.luni ? (s.an ? s.an.luna : 0) + v.maiTarziu.luni : undefined
       });
@@ -326,6 +326,17 @@ var Familia = (function () {
     s.cont += mutat;
     s.pusInCont += mutat;
     return { mutat: lei(mutat), cont: lei(s.cont) };
+  }
+
+  // Ce ai deja de plătit luna viitoare: restul plăților în rate + ce se repetă lunar (abonamente păstrate).
+  // Pentru ecranul final: arată de ce „în rate” sau „îl păstrezi” nu e gratis, chiar dacă jocul se oprește aici.
+  function lunaViitoare(s) {
+    var luna = (s.an ? s.an.luna : 0) + 1;
+    var randuri = [];
+    s.dePlatit.forEach(function (p) { if (p.luna === luna) randuri.push({ id: p.id, suma: lei(p.suma), fel: 'rest' }); });
+    s.repetate.forEach(function (r) { randuri.push({ id: r.id, suma: lei(r.suma), fel: 'lunar' }); });
+    var total = randuri.reduce(function (a, r) { return a + bani(r.suma); }, 0);
+    return { total: lei(total), randuri: randuri };
   }
 
   function totaluri(s) {
@@ -475,6 +486,7 @@ var Familia = (function () {
     incepeSaptamana: incepeSaptamana,
     rezerve: rezerve,
     totaluri: totaluri,
+    lunaViitoare: lunaViitoare,
     puneInCont: puneInCont,
     anNou: anNou,
     inchideLuna: inchideLuna,

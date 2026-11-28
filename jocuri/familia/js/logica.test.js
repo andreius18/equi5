@@ -658,3 +658,41 @@ test('fără an: când se golește pușculița, plata se ia din cont, apoi soldu
   assert.deepEqual([t.liberi, t.cont], [-500, 0]);
   verificaSuma(t, 11000);
 });
+
+// ---------- Ce ai deja de plătit luna viitoare (pe ecranul final) ----------
+
+function dateLunaViitoare() {
+  const d = dateTest();
+  d.situatii.push(
+    { id: 'gaz', tip: 'neprevazut', variante: [{ id: 'tot', cost: 400 }, { id: 'rate', cost: 200, maiTarziu: { cost: 200, luni: 1 } }] },
+    { id: 'abo', tip: 'tentatie', variante: [{ id: 'pastrezi', cost: 26, seRepeta: true }, { id: 'anulezi', cost: 26 }] }
+  );
+  return d;
+}
+
+test('luna viitoare: restul plătit în rate și abonamentul păstrat apar ca datorii pentru luna viitoare', () => {
+  const s = Familia.stareNoua(dateLunaViitoare(), {});
+  Familia.aplicaSituatie(s, 'gaz', 'rate');
+  Familia.aplicaSituatie(s, 'abo', 'pastrezi');
+  assert.deepEqual(Familia.lunaViitoare(s), {
+    total: 226,
+    randuri: [{ id: 'gaz', suma: 200, fel: 'rest' }, { id: 'abo', suma: 26, fel: 'lunar' }]
+  });
+});
+
+test('luna viitoare: dacă plătești tot acum și anulezi abonamentul, nu ai nimic de plătit', () => {
+  const s = Familia.stareNoua(dateLunaViitoare(), {});
+  Familia.aplicaSituatie(s, 'gaz', 'tot');
+  Familia.aplicaSituatie(s, 'abo', 'anulezi');
+  assert.deepEqual(Familia.lunaViitoare(s), { total: 0, randuri: [] });
+  // în noiembrie, ambele variante costă la fel; diferența e doar luna viitoare
+  assert.equal(Familia.totaluri(s).neplanificate, 26);
+});
+
+test('date.js: abonamentele păstrate din noiembrie se repetă, cele anulate nu', () => {
+  const D = require('./date.js');
+  const v = (id, vid) => D.situatii.find((x) => x.id === id).variante.find((x) => x.id === vid);
+  assert.equal(v('abonament-vechi', 'pastrezi').seRepeta, true);
+  assert.equal(v('abonament-proba', 'pastrezi').seRepeta, true);
+  assert.ok(!v('abonament-proba', 'anulezi').seRepeta);
+});

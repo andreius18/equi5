@@ -23,6 +23,12 @@
     'black-friday-oferta-3': { da: 'O iei', nu: 'Nu' },
     'ioana-black-friday': { da: 'I-l iei', nu: 'Nu' }
   };
+  // Cum se numește, pe ecranul final, fiecare plată care trece în luna următoare.
+  var DATORII = {
+    'gaz-regularizare': 'pentru restul facturii la gaz',
+    'abonament-vechi': 'pentru abonamentul vechi, pe care l-ai păstrat',
+    'abonament-proba': 'pentru abonamentul Ioanei, pe care l-ai păstrat'
+  };
   // Două situații care pe ecran sunt o singură carte
   var GRUPURI = { 'abonament-vechi': 'Abonamentele', 'abonament-proba': 'Abonamentele' };
   var PARTI = { nevoi: 'nevoi', neplanificate: 'în afara planului', neprevazute: 'neprevăzute' };
@@ -271,6 +277,15 @@
     if (lun.amanate) f.push('Ai amânat ' + (lun.amanate === 1 ? '1 lucru' : lun.amanate + ' lucruri') + '. Ai mai cumpărat ' + lun.amanateCumparate + '.');
     var m = Cos.matei();
     f.push('Matei a pus în coș: ' + Cos.nume(m.id) + '. ' + (m.scos ? 'L-ai scos.' : 'A rămas acolo.'));
+    // Ce rămâne de plătit în decembrie: rata a doua la gaz, abonamentele păstrate.
+    var urm = Familia.lunaViitoare(s);
+    if (urm.total > 0) {
+      f.push('În ' + D.luni[1] + ' ai deja de plătit ' + Cos.bani(urm.total) + ': ' + urm.randuri.map(function (r) {
+        return Cos.bani(r.suma) + ' ' + (DATORII[r.id] || 'pentru o plată amânată');
+      }).join('; ') + '.');
+    } else {
+      f.push('În ' + D.luni[1] + ' nu ai nimic de plătit în plus din luna asta.');
+    }
     $('fapte-luna').innerHTML = f.map(function (x) { return '<li>' + x + '</li>'; }).join('');
     $('final-lipsuri').textContent = lipsaFixe || lipsaAlte
       ? 'Unele prețuri și sume sunt încă lipsă (le completăm înainte de predare), așa că cifrele de mai sus nu sunt încă cele reale.'

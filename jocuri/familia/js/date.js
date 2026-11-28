@@ -211,10 +211,10 @@ var DATE_FAMILIA = {
     // Cartea „Abonamentele” are două decizii: pe ecran apar împreună, în date sunt două situații.
     { id: 'abonament-vechi', saptamana: 3, tip: 'tentatie', eveniment: false,
       text: 'Un abonament vechi al familiei se reînnoiește.',
-      variante: [{ id: 'pastrezi', cost: 59, parte: 'nevoi' }, { id: 'anulezi', cost: 0 }] }, // streaming, cât Netflix Standard
+      variante: [{ id: 'pastrezi', cost: 59, parte: 'nevoi', seRepeta: true }, { id: 'anulezi', cost: 0 }] }, // streaming, cât Netflix Standard
     { id: 'abonament-proba', saptamana: 3, tip: 'tentatie', eveniment: false,
       text: 'Proba gratuită pe care a pornit-o Ioana s-a transformat în plată.',
-      variante: [{ id: 'pastrezi', cost: 26 }, { id: 'anulezi', cost: 26 }] }, // muzică, cât Spotify Individual; luna începută se plătește oricum
+      variante: [{ id: 'pastrezi', cost: 26, seRepeta: true }, { id: 'anulezi', cost: 26 }] }, // muzică, cât Spotify Individual; luna începută se plătește oricum
     { id: 'black-friday-ghete', saptamana: 4, tip: 'tentatie', eveniment: true, seAmana: 'da',
       text: 'Black Friday: ghete de iarnă pentru Matei, de care oricum era nevoie.',
       variante: [{ id: 'da', cost: 150 }, { id: 'nu', cost: 0 }] },

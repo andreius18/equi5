@@ -10,6 +10,7 @@ Ce s-a schimbat la completarea cifrelor (noiembrie 2026):
 - Ofertele 2+1 sunt 2+1 adevărate: detergentul 46 de lei, sucul 14 lei.
 - Black Friday: a doua ofertă e o friteuză cu aer cald (400 de lei), a treia o cutie-surpriză (99 de lei). Cartea Ioanei e acum parfumul (180 de lei), nu „bani în plus”.
 - Colțul are produs și pentru alimente de bază și apă: apa plată.
+- Ecranul final are un rând pentru decembrie: restul facturii la gaz, dacă ai plătit în rate, și abonamentele păstrate. Ele se plătesc în fiecare lună, iar cele anulate nu.
 
 Ce s-a schimbat după testele cu interfața:
 - **Jocul se termină după noiembrie.** Ecranul final e „Unde au dispărut banii”. Lunile scurte și cartea anului rămân mai jos, păstrate pentru mai târziu: nu apar în joc.
