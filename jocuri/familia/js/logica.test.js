@@ -938,3 +938,21 @@ test('cronometrul: oprit (pe Listă sau la casă) nu scade; pornit din nou conti
   Familia.cronometruOpreste(c, 170000);             // a doua oprire nu schimbă nimic
   assert.equal(Familia.cronometruRamas(c, 500000), 60);
 });
+
+// Pe ecran se spune „magazinul de lângă casă”, niciodată „colț” (în nicio formă). Numele din cod (colt, coltAdaos) rămân.
+// Caută în tot ce poate ajunge pe ecran: textul din index.html și șirurile din cos.js, luna.js, date.js (fără comentarii).
+test('textul vizibil nu conține «colț»', () => {
+  const fs = require('fs');
+  const path = require('path');
+  const citeste = (f) => fs.readFileSync(path.join(__dirname, f), 'utf8');
+  const html = citeste('../index.html').replace(/<script[\s\S]*?<\/script>/g, '').replace(/<style[\s\S]*?<\/style>/g, '')
+    .replace(/<!--[\s\S]*?-->/g, '');
+  // comentariile JS: /* … */ și // până la capătul rândului (dar nu „//” din „https://”)
+  const faraComentarii = (js) => js.replace(/\/\*[\s\S]*?\*\//g, '').replace(/(^|[^:'"])\/\/.*$/gm, '$1');
+  const surse = { 'index.html': html, 'cos.js': faraComentarii(citeste('cos.js')), 'luna.js': faraComentarii(citeste('luna.js')),
+    'date.js': faraComentarii(citeste('date.js')) };
+  Object.entries(surse).forEach(([f, text]) => {
+    const gasit = text.match(/.{0,30}colț.{0,30}/i);
+    assert.equal(gasit, null, f + ': „' + (gasit && gasit[0]) + '”');
+  });
+});

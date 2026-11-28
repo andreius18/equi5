@@ -38,7 +38,7 @@ Jucați noiembrie de 4 ori. Jocul scrie sumele ca „285 lei”, fără „de”
 
 ## 4. Jocul întreg, cu cifrele noi
 
-Cei 3 jucători de mai jos sunt jucați la fel și de testul „cei 3 jucători pe datele reale” din `js/logica.test.js`. Cifrele sunt cele de pe ecran pe 29.11.2026 (prețurile din `SURSE-PRETURI.md`, adaosul magazinului din colț 20%, pentru joc, nu o măsurare). Dacă schimbați prețurile, rejucați-i și actualizați cifrele aici și în test.
+Cei 3 jucători de mai jos sunt jucați la fel și de testul „cei 3 jucători pe datele reale” din `js/logica.test.js`. Cifrele sunt cele de pe ecran pe 29.11.2026 (prețurile din `SURSE-PRETURI.md`, adaosul magazinului de lângă casă 20%, pentru joc, nu o măsurare). Dacă schimbați prețurile, rejucați-i și actualizați cifrele aici și în test.
 
 **Ce fac toți trei:** apasă „Joc fără timer”. În fiecare săptămână, la „Câți pui în cont?” apasă „Nimic” (sau „Mai departe”, dacă nu au bani). Nu fac drumul scurt la magazin. La final apasă „Tot” la pușculiță. Pușculița = „Ți-au rămas X lei”.
 
@@ -46,8 +46,8 @@ Cei 3 jucători de mai jos sunt jucați la fel și de testul „cei 3 jucători 
 
 **Alegerile „atent”:** Ioana la mall: Nu · regularizarea la gaz: tot acum · excursia: Nu · invitația: cadoul pe listă · căștile: Nu · Matei răcit: medicul de familie · mașina: service acum · abonamentul vechi: îl anulezi · proba Ioanei: o anulezi · toate cele 4 cărți de Black Friday: Nu.
 
-- [ ] **Jucătorul atent:** lista normală, alegerile „atent”. Scoate din coș ce a pus Matei („Scoate-l din coș”). **Pușculița: 2.221 de lei** (nevoi 2.659, neplanificate 106, neprevăzute 960). **Nu** ajunge la magazinul din colț nicio dată.
-- [ ] **Lista prea mică:** pe listă (și în coș) câte un singur produs din fiecare categorie: lapte, pâine albă, piept de pui, cartofi, ulei, detergent rufe, hârtie igienică, caiete. Scoate ce a pus Matei. Alegerile „atent”. În fiecare săptămână e trimis la magazinul din colț, cu rânduri ca „Lactate și ouă, 7 zile: 198 de lei (la supermarket: 165 de lei)” și totalul „Dat la magazinul din colț săptămâna asta”. Rezervele goale apar pe Carmin plin, cu „gol”; cele pe terminate pe Carmin deschis, cu „se termină”. **Pușculița: 1.773 de lei** (nevoi 3.107, din care 2.947 la colț), mai puțin decât jucătorul atent.
+- [ ] **Jucătorul atent:** lista normală, alegerile „atent”. Scoate din coș ce a pus Matei („Scoate-l din coș”). **Pușculița: 2.221 de lei** (nevoi 2.659, neplanificate 106, neprevăzute 960). **Nu** ajunge la magazinul de lângă casă nicio dată.
+- [ ] **Lista prea mică:** pe listă (și în coș) câte un singur produs din fiecare categorie: lapte, pâine albă, piept de pui, cartofi, ulei, detergent rufe, hârtie igienică, caiete. Scoate ce a pus Matei. Alegerile „atent”. În fiecare săptămână e trimis la magazinul de lângă casă, cu rânduri ca „Lactate și ouă, 7 zile: 198 de lei (la supermarket: 165 de lei)” și totalul „Dat la magazinul de lângă casă săptămâna asta”. Rezervele goale apar pe Carmin plin, cu „gol”; cele pe terminate pe Carmin deschis, cu „se termină”. **Pușculița: 1.773 de lei** (nevoi 3.107, din care 2.947 la magazinul de lângă casă), mai puțin decât jucătorul atent.
 - [ ] **Jucătorul care zice „da” la tot:** lista normală, plus în magazin sucul 2+1 și biscuiții 2+1, plus la casă batonul, guma și oul cu jucărie. Lasă în coș ce a pus Matei („Lasă-l”). Alegeri: Ioana la mall: Da · gaz: tot acum · excursia: acum · invitația: cumperi cadoul acum · căștile: Da · Matei răcit: clinica privată · mașina: service acum · abonamentul vechi: îl păstrezi · proba Ioanei: o păstrezi · toate cele 4 cărți de Black Friday: Da. **Pușculița: 417 lei** (nevoi 2.718, neplanificate 1.601, neprevăzute 1.210). La pușculiță, butoanele 500 și 1.000 sunt dezactivate.
 - [ ] Pe ecranul final nu apare „Unele prețuri și sume sunt încă lipsă”.
 - [ ] Jos, pe ecranul final, scrie: „Prețurile sunt orientative, luate din magazine online din România, în noiembrie 2026.”
@@ -60,7 +60,7 @@ Cei 3 jucători de mai jos sunt jucați la fel și de testul „cei 3 jucători 
 - [ ] În coș, „Cât ajunge ce ai în coș” arată același lucru, din ce ai în coș.
 - [ ] Dacă iei mult prea mult dintr-o categorie (de exemplu 3 detergenți 2+1), apare nota „ai pentru … zile. Ce rămâne după noiembrie a costat tot acum.”
 - [ ] La drumul scurt din săptămâna 2, indicatorul arată Cămara plus coșul, „din 14 zile”.
-- [ ] Nicăieri pe ecran nu apare „colț” singur, doar „magazinul din colț”.
+- [ ] Nicăieri pe ecran nu apare „colț” (în orice formă: colț, colțul, Colț…). Se spune „magazinul de lângă casă”. Verificat automat de testul „textul vizibil nu conține «colț»” din `js/logica.test.js`; la simulările pe ecran se caută și în textul paginii, la fiecare pas.
 
 ## 4c. Pușculița aleasă la final
 
