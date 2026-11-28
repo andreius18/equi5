@@ -4,6 +4,13 @@ Fișierul ăsta e al echipei. Familia, prețurile, tentațiile și situațiile v
 
 E un document de lucru. Jocul se va schimba mult până la forma finală: adăugați, ștergeți, mutați.
 
+Ce s-a schimbat la completarea cifrelor (noiembrie 2026):
+- **Toate cifrele din noiembrie sunt în `js/date.js`**: prețurile, zilele din Cămară, colțul, fixele, „Pus deoparte” (2.500 de lei) și costurile cărților. Semnele „?” din tabelele de mai jos au rămas din versiunea 1; cifra bună e cea din `date.js`.
+- Prețurile produselor sunt o medie a prețurilor din mai multe supermarketuri și magazine. Costurile cărților, ale colțului și ale mașinii sunt căutate pe internet și rotunjite.
+- Ofertele 2+1 sunt 2+1 adevărate: detergentul 46 de lei, sucul 14 lei.
+- Black Friday: a doua ofertă e o friteuză cu aer cald (400 de lei), a treia o cutie-surpriză (99 de lei). Cartea Ioanei e acum parfumul (180 de lei), nu „bani în plus”.
+- Colțul are produs și pentru alimente de bază și apă: apa plată.
+
 Ce s-a schimbat după testele cu interfața:
 - **Jocul se termină după noiembrie.** Ecranul final e „Unde au dispărut banii”. Lunile scurte și cartea anului rămân mai jos, păstrate pentru mai târziu: nu apar în joc.
 - **Venitul e 11.000 de lei pe lună.**
@@ -231,6 +238,7 @@ Doar pentru produsele cumpărate forțat când se golește Cămara. Prețul e ce
 | Hârtie igienică, 10 role | ? | DE VERIFICAT |
 | Detergent vase 500 ml | ? | DE VERIFICAT |
 | Caiete, 5 buc. | ? | DE VERIFICAT |
+| Apă plată 6 × 2 L | ? | DE VERIFICAT |
 
 ## Tentațiile
 
@@ -303,8 +311,8 @@ Toate sumele sunt ? DE VERIFICAT.
 - **Snackuri la casă** în drumul scurt la magazin, dacă îl faci.
 
 ### Săptămâna 4 (Black Friday)
-- **Black Friday:** reclame pe telefon toată săptămâna. 3 oferte: **una chiar utilă** (de exemplu ghetele de iarnă pentru Matei, de care oricum era nevoie, ? lei), două nu (? lei, ? lei). Fiecare se poate amâna o săptămână. Nu toate reducerile sunt capcane.
-- **Ioana:** „Toți au primit bani în plus de Black Friday.” Variante: da (? lei) · nu · amână o săptămână.
+- **Black Friday:** reclame pe telefon toată săptămâna. 3 oferte: **una chiar utilă** (ghetele de iarnă pentru Matei, de care oricum era nevoie, 150 de lei), două nu: o friteuză cu aer cald, „−50%, doar azi” (400 de lei), și o cutie-surpriză cu 3–4 produse, „valorează de trei ori mai mult” (99 de lei). Fiecare se poate amâna o săptămână. Nu toate reducerile sunt capcane.
+- **Ioana:** „Parfumul pe care îl au toate fetele din clasă e la reducere de Black Friday. Doar azi.” Variante: i-l iei (180 de lei) · nu · amână o săptămână.
 - E ultima săptămână, cu cei mai puțini bani.
 
 Neprevăzutele din noiembrie: regularizarea la gaz în săptămâna 1 (o lovitură devreme), apoi răceala și mașina aproape una după alta, ca pușculița să fie testată când s-a împuținat. E intenționat.
@@ -459,7 +467,7 @@ Situațiile fixe în ?eveniment:
 | 1 | Ioana la mall · 2+1 la sucuri |
 | 2 | Invitația la ziua de naștere · Matei e răcit |
 | 3 | Cadoul · Mașina s-a stricat (PROPUNERE, în locul penei) |
-| 4 | Black Friday · „Toți au primit bani în plus” |
+| 4 | Black Friday · parfumul Ioanei |
 
 De completat.
 

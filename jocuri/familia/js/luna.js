@@ -21,7 +21,7 @@
     'black-friday-ghete': { da: 'Le iei', nu: 'Nu' },
     'black-friday-oferta-2': { da: 'O iei', nu: 'Nu' },
     'black-friday-oferta-3': { da: 'O iei', nu: 'Nu' },
-    'ioana-black-friday': { da: 'Îi dai', nu: 'Nu' }
+    'ioana-black-friday': { da: 'I-l iei', nu: 'Nu' }
   };
   // Două situații care pe ecran sunt o singură carte
   var GRUPURI = { 'abonament-vechi': 'Abonamentele', 'abonament-proba': 'Abonamentele' };
