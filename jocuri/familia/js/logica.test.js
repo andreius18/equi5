@@ -242,7 +242,15 @@ test('luna cu rezerve la zero (coș gol): colțul intră la nevoi, 4 părți + r
 });
 
 // Singurul test pe date.js: verifică doar forma datelor, nu cifrele (care sunt încă „?” în CONTINUT.md).
-test('date.js: 62 de produse, 8 rezerve, fiecare produs „de nevoie” are o rezervă, sumele necunoscute sunt null', () => {
+// O sumă din date.js e fie un număr pozitiv, fie null (încă necunoscută, DE VERIFICAT).
+function numarSauNull(x, id) { assert.ok(x === null || (typeof x === 'number' && x > 0), id); }
+// Fixele unei luni din date.js, adunate (null = 0), în lei.
+function fixeDate(D, luna) {
+  const sez = D.sezonRece.includes(luna) ? 'rece' : 'cald';
+  return D.fixe.filter((f) => !f.sezon || f.sezon === sez).reduce((a, f) => a + (f.suma || 0), 0);
+}
+
+test('date.js: 62 de produse, 8 rezerve, fiecare produs „de nevoie” are o rezervă, sumele sunt număr sau null', () => {
   const D = require('./date.js');
   assert.equal(D.venit, 11000);
   assert.equal(D.produse.length, 62);
@@ -250,16 +258,16 @@ test('date.js: 62 de produse, 8 rezerve, fiecare produs „de nevoie” are o re
   const rezerve = D.rezerve.map((r) => r.id);
   D.produse.forEach((p) => {
     if (p.nevoie) assert.ok(rezerve.includes(p.rezerva), p.id);
-    assert.equal(p.pret, null, p.id);
+    numarSauNull(p.pret, p.id);
     assert.equal(p.tine, null, p.id);
   });
   // tabelul din CONTINUT.md are 20 de „da” la ?ev (textul de sub tabel zice 25: de lămurit)
   assert.equal(D.produse.filter((p) => p.eveniment).length, 20);
-  D.fixe.forEach((f) => assert.equal(f.suma, null, f.id));
+  D.fixe.forEach((f) => numarSauNull(f.suma, f.id));
   assert.equal(D.pusDeoparte, null);
-  // pe datele reale, logica merge fără NaN chiar dacă totul e încă null
+  // pe datele reale, logica merge fără NaN chiar dacă unele sume sunt încă null
   const t = Familia.totaluri(Familia.stareNoua(D, {}));
-  assert.equal(t.ramasi, 11000);
+  assert.equal(t.ramasi, 11000 - fixeDate(D, 'noiembrie'));
 });
 
 // ---------- Anul (noiembrie + lunile scurte) ----------
@@ -597,7 +605,7 @@ test('o variantă poate împărți banii în două părți (masa de Paște: norm
 test('date.js pentru an: fixele pe grupe și sezoane, lunile, cărțile lunii, pachetul, urmările duc la cărți care există', () => {
   const D = require('./date.js');
   assert.deepEqual(D.fixe.map((f) => f.id), ['rata', 'impozit', 'asigurare-casa', 'curent-rece', 'curent-cald', 'gaz-rece', 'gaz-cald',
-    'apa-canal', 'gunoi', 'internet-telefoane', 'masina', 'sport-matei', 'meditatii-ioana', 'buzunar-ioana']);
+    'apa-canal', 'gunoi', 'internet-telefoane', 'masina', 'sport-matei', 'spaniola-matei', 'meditatii-ioana', 'pian-ioana', 'buzunar-ioana']);
   D.fixe.forEach((f) => assert.ok(['Casa', 'Facturi', 'Mașina', 'Copiii'].includes(f.grupa), f.id));
   assert.equal(D.luni.length, 12);
   assert.equal(D.luni[0], 'noiembrie');
@@ -618,10 +626,11 @@ test('date.js pentru an: fixele pe grupe și sezoane, lunile, cărțile lunii, p
   // noiembrie: situațiile noi; pana a devenit „mașina s-a stricat”
   ['gaz-regularizare', 'excursie', 'masina-stricata', 'abonament-vechi', 'abonament-proba'].forEach((id) => assert.ok(ids.includes(id), id));
   assert.ok(!ids.includes('pana-masina'));
-  // pe datele reale, un an întreg merge fără NaN chiar dacă totul e încă null
+  // pe datele reale, un an întreg merge fără NaN chiar dacă unele sume sunt încă null
   const s = Familia.anNou(D, {}, 1);
   for (let i = 0; i < 11; i++) { Familia.inchideLuna(s, 0); Familia.incepeLuna(s); }
-  assert.equal(Familia.totaluriAn(s).bani.liberi, 12 * 1100000);
+  const asteptat = D.luni.reduce((a, l) => a + (11000 - fixeDate(D, l)) * 100, 0); // în bani
+  assert.equal(Familia.totaluriAn(s).bani.liberi, asteptat);
 });
 
 // ---------- Contul săptămânal, doar în noiembrie (fără an, fără dobândă) ----------
