@@ -154,23 +154,54 @@ test('colțul: media pe zi a unei rezerve nu ia în calcul ofertele 2+1', () => 
   assert.deepEqual(Familia.pretColt(d, 'lactate'), { zile: 7, cost: 49 });
 });
 
-test('colțul pe datele reale: lista prea mică iese mai scump decât lista făcută bine', () => {
+// Cei 3 jucători din VERIFICARE.md („Jocul întreg”), jucați pe datele reale ca pe ecran.
+// Compară ce vede jucătorul la final: „Ți-au rămas X lei” (ce poate pune în pușculiță).
+test('cei 3 jucători pe datele reale: atent > listă prea mică > „da” la tot, la pușculiță', () => {
   const D = require('./date.js');
-  // fiecare rezervă are preț la colț, mai mare pe zi decât media de la supermarket
+  // fiecare rezervă are preț la magazinul de lângă casă
   D.rezerve.forEach((r) => assert.ok(Familia.pretColt(D, r.id), r.id));
-  const buna = { lapte: 10, iaurt: 4, telemea: 1, cascaval: 1, unt: 1, oua: 2, 'paine-alba': 20, 'paine-integrala': 8, 'piept-pui': 6,
-    'pulpe-pui': 4, 'carne-tocata': 4, carnati: 2, peste: 2, cartofi: 2, ceapa: 1, morcovi: 1, rosii: 3, castraveti: 2, mere: 2, banane: 2,
-    portocale: 2, ulei: 1, faina: 1, zahar: 1, orez: 1, paste: 4, malai: 1, fasole: 2, apa: 3, 'detergent-rufe': 1, 'detergent-vase': 1,
-    'hartie-igienica': 2, 'pasta-dinti': 1, sapun: 1, caiete: 1, pixuri: 1 };
-  const mica = { lapte: 1, 'paine-alba': 1, 'piept-pui': 1, cartofi: 1, 'hartie-igienica': 1, 'detergent-vase': 1, caiete: 1, apa: 1 };
-  const nevoi = (cos) => {
-    const s = Familia.stareNoua(D, cos);
-    Object.entries(cos).forEach(([id, n]) => Familia.adaugaInCos(s, id, n));
+  // lista normală: consumul pe săptămână × 4, în bucăți întregi (DE-COMPLETAT-CANTITATI.md)
+  const normala = { lapte: 20, iaurt: 8, telemea: 3, cascaval: 4, unt: 4, oua: 6, 'paine-alba': 36, 'paine-integrala': 12, cornuri: 8,
+    'piept-pui': 5, 'pulpe-pui': 5, 'carne-tocata': 8, carnati: 4, peste: 2, cartofi: 6, ceapa: 6, morcovi: 4, rosii: 10, castraveti: 8,
+    mere: 6, banane: 5, portocale: 4, ulei: 4, faina: 2, zahar: 3, orez: 2, paste: 8, malai: 2, fasole: 4, cafea: 2, apa: 4,
+    'detergent-rufe': 1, 'detergent-vase': 2, 'solutie-pardoseala': 1, 'saci-menajeri': 2, 'hartie-bucatarie': 2, 'hartie-igienica': 3,
+    'pasta-dinti': 2, sapun: 1, sampon: 1, 'gel-dus': 2, caiete: 1, pixuri: 1 };
+  // dacă se schimbă prețurile și lista normală nu mai ține 28 de zile, testul spune asta, nu compară două liste proaste
+  const z = Familia.zileDin(D, normala);
+  D.rezerve.forEach((r) => assert.ok(z[r.id] >= 28, r.id + ': ' + z[r.id] + ' zile'));
+  // lista prea mică: primul produs din fiecare rezervă, câte unul
+  const mica = { lapte: 1, 'paine-alba': 1, 'piept-pui': 1, cartofi: 1, ulei: 1, 'detergent-rufe': 1, 'hartie-igienica': 1, caiete: 1 };
+  const atent = { 'ioana-mall': 'nu', 'gaz-regularizare': 'tot-acum', excursie: 'nu', invitatie: 'pe-lista', 'ioana-casti': 'nu',
+    'matei-racit': 'medic-familie', 'masina-stricata': 'service-acum', 'abonament-vechi': 'anulezi', 'abonament-proba': 'anulezi',
+    'black-friday-ghete': 'nu', 'black-friday-oferta-2': 'nu', 'black-friday-oferta-3': 'nu', 'ioana-black-friday': 'nu' };
+  const daLaTot = { 'ioana-mall': 'da', 'gaz-regularizare': 'tot-acum', excursie: 'acum', invitatie: 'acum', 'ioana-casti': 'da',
+    'matei-racit': 'clinica-privata', 'masina-stricata': 'service-acum', 'abonament-vechi': 'pastrezi', 'abonament-proba': 'pastrezi',
+    'black-friday-ghete': 'da', 'black-friday-oferta-2': 'da', 'black-friday-oferta-3': 'da', 'ioana-black-friday': 'da' };
+  // ca pe ecran: coșul (Matei pune oul cu jucărie; atentul îl scoate), plata, 4 săptămâni cu cărțile lor, „Nimic” în cont
+  const joaca = (lista, alegeri, inPlus, lasaMatei) => {
+    const s = Familia.stareNoua(D, lista);
+    Familia.adaugaInCos(s, 'ou-jucarie', 1);
+    if (!lasaMatei) Familia.scoateDinCos(s, 'ou-jucarie', 1);
+    Object.entries(lista).forEach(([id, n]) => Familia.adaugaInCos(s, id, n));
+    inPlus.forEach((id) => Familia.adaugaInCos(s, id, 1));
     Familia.platesteCosul(s);
-    for (let i = 0; i < 4; i++) Familia.incepeSaptamana(s);
-    return Familia.totaluri(s).nevoi;
+    for (let w = 1; w <= 4; w++) {
+      Familia.incepeSaptamana(s);
+      D.situatii.filter((x) => x.saptamana === w).forEach((x) => {
+        if (x.id === 'petrecere-cadou' && alegeri.invitatie !== 'mai-tarziu') return; // apare doar dacă ai amânat cadoul
+        assert.ok(Familia.aplicaSituatie(s, x.id, alegeri[x.id]).ok, x.id);
+      });
+    }
+    return Familia.totaluri(s);
   };
-  assert.ok(nevoi(mica) > nevoi(buna), nevoi(mica) + ' > ' + nevoi(buna));
+  const a = joaca(normala, atent, [], false);
+  const m = joaca(mica, atent, [], false);
+  const d = joaca(normala, daLaTot, ['suc-2plus1', 'biscuiti-2plus1', 'baton', 'guma', 'ou-jucarie'], true);
+  assert.equal(a.extraColt, 0); // atentul nu ajunge niciodată la magazinul de lângă casă
+  assert.ok(m.extraColt > 0);
+  assert.ok(a.liberi > m.liberi && m.liberi > d.liberi, a.liberi + ' > ' + m.liberi + ' > ' + d.liberi);
+  // cifrele de pe ecran la prețurile din 29.11.2026 și adaosul de 20%; dacă se schimbă prețurile, se actualizează aici și în VERIFICARE.md
+  assert.deepEqual([a.liberi, m.liberi, d.liberi], [2221, 1773, 417]);
 });
 
 test('situații: tentația acceptată → neplanificate, refuzată → nimic, neprevăzutul → neprevăzute reale', () => {

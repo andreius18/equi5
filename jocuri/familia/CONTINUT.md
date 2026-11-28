@@ -6,10 +6,10 @@ E un document de lucru. Jocul se va schimba mult până la forma finală: adăug
 
 Ce s-a schimbat la completarea cifrelor (noiembrie 2026):
 - **Toate cifrele din noiembrie sunt în `js/date.js`**: prețurile, zilele din Cămară, magazinul din colț, fixele și costurile cărților. „Pus deoparte” automat e 0: jucătorul alege la final cât pune în pușculiță. Semnele „?” din tabelele de mai jos au rămas din versiunea 1; cifra bună e cea din `date.js`.
-- Prețurile produselor sunt o medie a prețurilor din mai multe supermarketuri și magazine. Costurile cărților, ale magazinului din colț și ale mașinii sunt căutate pe internet și rotunjite.
-- Ofertele 2+1 sunt 2+1 adevărate: detergentul 46 de lei, sucul 14 lei.
+- Prețurile produselor sunt orientative, luate din magazine online din România, în noiembrie 2026 (surse în `SURSE-PRETURI.md`). Costurile cărților, ale magazinului din colț și ale mașinii sunt căutate pe internet și rotunjite.
+- Ofertele 2+1 sunt 2+1 adevărate: detergentul 102 lei, sucul 26 de lei.
 - Black Friday: a doua ofertă e o friteuză cu aer cald (400 de lei), a treia o cutie-surpriză (99 de lei). Cartea Ioanei e acum parfumul (180 de lei), nu „bani în plus”.
-- Magazinul din colț vinde un coș de urgență pe rezervă (7 zile, +35% față de supermarket). Vezi „Prețuri la magazinul din colț”.
+- Magazinul din colț vinde un coș de urgență pe rezervă (7 zile, +20% față de supermarket, adaos pentru joc, nu o măsurare). Vezi „Prețuri la magazinul din colț”.
 - Ecranul final are un rând pentru decembrie: restul facturii la gaz, dacă ai plătit în rate, și abonamentele păstrate. Ele se plătesc în fiecare lună, iar cele anulate nu.
 
 Ce s-a schimbat după testele cu interfața:
@@ -222,7 +222,7 @@ Observații:
 - Pizza congelată e „nu” fiindcă nu umple Cămara. Dacă vreți s-o socotiți mâncare, schimbați-o în „da”.
 
 ### Prețuri la magazinul din colț
-**Schimbat (noiembrie 2026):** magazinul din colț vinde acum un „coș de urgență”: 7 zile din rezerva goală, nu un singur produs. Prețul = cât costă 7 zile din rezervă la supermarket (media produselor ei, fără 2+1) + 35% (cât e mai scump un coș la un magazin de proximitate, money.ro, oct. 2026). Cu un singur produs ieftin, lista prea mică ieșea mai ieftină decât lista bună. Tabelul de mai jos nu se mai folosește.
+**Schimbat (noiembrie 2026):** magazinul din colț vinde acum un „coș de urgență”: 7 zile din rezerva goală, nu un singur produs. Prețul = cât costă 7 zile din rezervă la supermarket (media produselor ei, fără 2+1) + 20% (adaos pentru joc, nu o măsurare). Cu un singur produs ieftin, lista prea mică ieșea mai ieftină decât lista bună. Tabelul de mai jos nu se mai folosește.
 
 Doar pentru produsele cumpărate forțat când se golește Cămara. Prețul e cel real de la un magazin mic, nu unul inventat cu un procent în plus.
 
