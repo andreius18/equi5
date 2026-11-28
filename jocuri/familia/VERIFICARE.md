@@ -22,14 +22,14 @@ node --test
 
 ## 3. Rândul pentru decembrie (ce am adăugat acum)
 
-Jucați noiembrie de 4 ori. Restul alegerilor nu contează; doar cele de mai jos.
+Jucați noiembrie de 4 ori. Jocul scrie sumele ca „285 lei”, fără „de”, ca în tot restul jocului. Restul alegerilor nu contează; doar cele de mai jos.
 
 | Joc | Gaz (săptămâna 1) | Abonamentul vechi (săpt. 3) | Abonamentul Ioanei (săpt. 3) | Pe ecranul final trebuie să scrie |
 |---|---|---|---|---|
-| A | în rate | îl păstrezi | o păstrezi | „În decembrie ai deja de plătit 285 de lei: 200 de lei pentru restul facturii la gaz; 59 de lei pentru abonamentul vechi, pe care l-ai păstrat; 26 de lei pentru abonamentul Ioanei, pe care l-ai păstrat.” |
+| A | în rate | îl păstrezi | o păstrezi | „În decembrie ai deja de plătit 285 lei: 200 lei pentru restul facturii la gaz; 59 lei pentru abonamentul vechi, pe care l-ai păstrat; 26 lei pentru abonamentul Ioanei, pe care l-ai păstrat.” |
 | B | toată diferența acum | îl anulezi | o anulezi | „În decembrie nu ai nimic de plătit în plus din luna asta.” |
-| C | toată diferența acum | îl anulezi | o păstrezi | „În decembrie ai deja de plătit 26 de lei: 26 de lei pentru abonamentul Ioanei, pe care l-ai păstrat.” |
-| D | în rate | îl anulezi | o anulezi | „În decembrie ai deja de plătit 200 de lei: 200 de lei pentru restul facturii la gaz.” |
+| C | toată diferența acum | îl anulezi | o păstrezi | „În decembrie ai deja de plătit 26 lei: 26 lei pentru abonamentul Ioanei, pe care l-ai păstrat.” |
+| D | în rate | îl anulezi | o anulezi | „În decembrie ai deja de plătit 200 lei: 200 lei pentru restul facturii la gaz.” |
 
 - [ ] A
 - [ ] B
