@@ -447,7 +447,12 @@ Toate sumele sunt ? DE VERIFICAT. Le marcați pe cele verificate. Jocul foloseș
 - Abonamentul la sală → „Mai mergeți la sală?” într-o lună de mai târziu.
 
 ## Cronometrul magazinului
-Cronometrul (3 minute) stă doar la magazin. Când expiră, mergi la casă cu ce ai deja în coș: jocul nu adaugă și nu scoate nimic în locul tău. La casă decizi tu, fără cronometru. Pe cărțile de situație nu e cronometru, ca jocul să nu fie nevoit să aleagă în locul tău.
+- **3 minute (180 de secunde) la fiecare drum la magazin**, și la cumpărăturile lunii, și la drumurile scurte din timpul lunii. Pornește când intri pe raft. Stă pe loc cât ești pe Listă sau la casă.
+- La 30 de secunde: „Mai ai 30 de secunde”, iar ceasul trece pe Carmin plin. Fără sunet, fără animații.
+- La 0: „S-a închis magazinul. Mergi la casă cu ce ai în coș.” La casă poți scoate produse, dar nu mai poți adăuga.
+- Pe Listă e butonul „Joc fără timer”, pentru cine vrea să joace fără grabă.
+
+Cronometrul stă doar la magazin. Când expiră, mergi la casă cu ce ai deja în coș: jocul nu adaugă și nu scoate nimic în locul tău. La casă decizi tu, fără cronometru. Pe cărțile de situație nu e cronometru, ca jocul să nu fie nevoit să aleagă în locul tău.
 
 ## Ce trebuie să se întâmple în noiembrie
 Verificăm cu simulările din `VERIFICARE.md`:

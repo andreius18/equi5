@@ -845,3 +845,29 @@ test('estimarea: „cât crezi că îți rămâne” se salvează; o sumă negat
   assert.deepEqual(Familia.estimeaza(s, 2000), { ok: true, estimare: 2000 });
   assert.equal(Familia.totaluri(s).estimare, 2000);
 });
+
+// ---------- Cronometrul magazinului (cu ceas fals: „acum” e dat de test, în milisecunde) ----------
+
+test('cronometrul: 180 de secunde, avertizare la 30, gata la 0', () => {
+  const c = Familia.cronometruNou(180, 30);
+  Familia.cronometruPorneste(c, 0);
+  assert.deepEqual([Familia.cronometruRamas(c, 0), Familia.cronometruFaza(c, 0)], [180, 'normal']);
+  assert.deepEqual([Familia.cronometruRamas(c, 149000), Familia.cronometruFaza(c, 149000)], [31, 'normal']);
+  assert.deepEqual([Familia.cronometruRamas(c, 150000), Familia.cronometruFaza(c, 150000)], [30, 'avertizare']);
+  assert.deepEqual([Familia.cronometruRamas(c, 180000), Familia.cronometruFaza(c, 180000)], [0, 'gata']);
+  assert.deepEqual([Familia.cronometruRamas(c, 999000), Familia.cronometruFaza(c, 999000)], [0, 'gata']);
+});
+
+test('cronometrul: oprit (pe Listă sau la casă) nu scade; pornit din nou continuă de unde a rămas', () => {
+  const c = Familia.cronometruNou(180, 30);
+  assert.equal(Familia.cronometruRamas(c, 50000), 180); // nepornit
+  Familia.cronometruPorneste(c, 0);
+  Familia.cronometruOpreste(c, 60000);              // 60 s în magazin
+  assert.equal(Familia.cronometruRamas(c, 100000), 120);
+  Familia.cronometruPorneste(c, 100000);            // înapoi în magazin
+  Familia.cronometruPorneste(c, 110000);            // a doua pornire nu resetează
+  assert.equal(Familia.cronometruRamas(c, 160000), 60);
+  Familia.cronometruOpreste(c, 160000);
+  Familia.cronometruOpreste(c, 170000);             // a doua oprire nu schimbă nimic
+  assert.equal(Familia.cronometruRamas(c, 500000), 60);
+});

@@ -336,6 +336,9 @@
     actualizeazaRaft(randuriMagazin);
     actualizeazaRaft(randuriCasa);
     deseneazaCos();
+    // magazin închis: butoanele de adăugat (la casă și în coș) nu mai merg
+    document.querySelectorAll('#raft-casa [data-act="plus"], #cos-continut [data-act="plus"], #raft-magazin [data-act="plus"]')
+      .forEach(function (b) { b.disabled = inchis; });
   }
 
   // ---------- Banii din antet: liberi, pușculiță, cont ----------
@@ -357,8 +360,66 @@
   // ce pas din antet e aprins pentru fiecare fază
   var PAS = { lista: 'lista', magazin: 'magazin', casa: 'magazin', platit: 'magazin', luna: 'luna', final: 'final' };
 
+  // ---------- Cronometrul magazinului: 3 minute la fiecare drum ----------
+  // Pornește când intri pe raft, stă cât ești la casă sau pe alt ecran. La 0, te duce la casă.
+  // Socoteala e în logica.js (Familia.cronometru…); aici doar citim ora și desenăm.
+  var DURATA_MAGAZIN = 180, AVERTIZARE = 30;
+  var faraTimer = false;   // „Joc fără timer”, ales pe Listă
+  var ceas = null;         // cronometrul drumului de acum (null = fără timer)
+  var ticaie = null;       // intervalul care redesenează ceasul
+  var avertizat = false, inchis = false;
+
+  function drumNouLaMagazin() {
+    ceas = faraTimer ? null : Familia.cronometruNou(DURATA_MAGAZIN, AVERTIZARE);
+    avertizat = false;
+    inchis = false;
+    $('magazin-inchis').hidden = true;
+    $('inapoi-raft').disabled = false;
+  }
+  function timpText(sec) { return Math.floor(sec / 60) + ':' + String(sec % 60).padStart(2, '0'); }
+  function deseneazaCeas() {
+    var el = $('ceas');
+    if (!ceas) { el.hidden = true; return; }
+    var acum = Date.now();
+    var r = Familia.cronometruRamas(ceas, acum), fz = Familia.cronometruFaza(ceas, acum);
+    el.hidden = false;
+    el.classList.toggle('avertizare', fz !== 'normal');
+    el.innerHTML = fz === 'normal'
+      ? 'Magazinul se închide în <b>' + timpText(r) + '</b>'
+      : 'Mai ai 30 de secunde. Se închide în <b>' + timpText(r) + '</b>';
+    if (fz !== 'normal' && !avertizat) { avertizat = true; anunt.textContent = 'Mai ai 30 de secunde.'; }
+    if (fz === 'gata') inchideMagazinul();
+  }
+  // La 0: casa, cu coșul așa cum e. Acolo poți scoate produse, dar nu mai poți adăuga.
+  function inchideMagazinul() {
+    if (inchis) return;
+    inchis = true;
+    mergiLa('casa');
+    $('magazin-inchis').hidden = false;
+    $('inapoi-raft').disabled = true;
+    actualizeazaMagazin();
+    anunt.textContent = 'S-a închis magazinul. Mergi la casă cu ce ai în coș.';
+    $('titlu-casa').setAttribute('tabindex', '-1');
+    $('titlu-casa').focus();
+  }
+  // Cronometrul merge doar cât ești pe raft
+  function ceasPeEcran(f) {
+    if (!ceas) return;
+    var acum = Date.now();
+    if (f === 'magazin' && !inchis) {
+      Familia.cronometruPorneste(ceas, acum);
+      if (!ticaie) ticaie = setInterval(deseneazaCeas, 250);
+      deseneazaCeas();
+    } else {
+      Familia.cronometruOpreste(ceas, acum);
+      clearInterval(ticaie);
+      ticaie = null;
+    }
+  }
+
   function mergiLa(f) {
     faza = f;
+    ceasPeEcran(f);
     document.body.className = 'familia faza-' + f + (drumInapoi ? ' drum' : '');
     $('pas-lista').hidden = f !== 'lista';
     $('pas-magazin').hidden = ['magazin', 'casa', 'platit'].indexOf(f) < 0;
@@ -397,6 +458,7 @@
     // Matei pune ceva în coș cât nu te uiți
     Familia.adaugaInCos(stare, mateiId, 1);
     $('matei-text').textContent = 'Matei a pus în coș: ' + nume(mateiId) + '.';
+    drumNouLaMagazin();
     mergiLa('magazin');
     $('matei').hidden = false;
     actualizeazaMagazin();
@@ -410,6 +472,11 @@
     var valPlan = {};
     Object.keys(c).forEach(function (id) { if (lista[id]) valPlan[id] = Math.min(c[id], lista[id]); });
     Familia.platesteCosul(stare);
+    // drumul s-a terminat: cronometrul se oprește de tot
+    ceasPeEcran('platit');
+    ceas = null;
+    inchis = false;
+    $('ceas').hidden = true;
     // drum scurt în timpul lunii: după plată te întorci la săptămână
     if (drumInapoi) {
       var inapoi = drumInapoi;
@@ -469,6 +536,8 @@
     var id = b.dataset.id, act = b.dataset.act;
 
     if (act === 'plus' || act === 'minus') {
+      // după ce s-a închis magazinul, la casă poți doar scoate
+      if (act === 'plus' && inchis && faza !== 'lista') return;
       var p = PRODUSE[id];
       if (faza === 'lista') {
         lista[id] = Math.max(0, (lista[id] || 0) + (act === 'plus' ? 1 : -1));
@@ -497,7 +566,15 @@
       else if (faza === 'casa') plateste();
       return;
     }
-    if (b.id === 'inapoi-raft') { mergiLa('magazin'); actualizeazaMagazin(); return; }
+    if (b.id === 'inapoi-raft') { if (inchis) return; mergiLa('magazin'); actualizeazaMagazin(); return; }
+    if (b.id === 'fara-timer') {
+      faraTimer = !faraTimer;
+      b.setAttribute('aria-pressed', faraTimer ? 'true' : 'false');
+      $('timer-nota').textContent = faraTimer
+        ? 'Fără timer: stai în magazin cât vrei.'
+        : 'În magazin ai 3 minute la fiecare drum. Lista o faci fără grabă.';
+      return;
+    }
     if (b.id === 'cos-comutator') {
       if (document.body.classList.contains('cos-deschis')) inchideCos(true); else deschideCos();
       return;
@@ -537,6 +614,7 @@
     // drum scurt în timpul lunii: același magazin, apoi casa; după plată se cheamă inapoi(valoareCos)
     deschideDrum: function (inapoi) {
       drumInapoi = inapoi;
+      drumNouLaMagazin();
       $('caut').value = '';
       $('caut').dispatchEvent(new Event('input'));
       mergiLa('magazin');

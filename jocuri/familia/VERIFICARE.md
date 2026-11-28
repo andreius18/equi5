@@ -12,7 +12,7 @@ cd jocuri\familia\js
 node --test
 ```
 
-- [ ] La final scrie `pass 60` și `fail 0`.
+- [ ] La final scrie `pass 62` și `fail 0`.
 
 ## 2. Pornirea jocului
 
@@ -61,6 +61,15 @@ Jucați noiembrie de 4 ori. Jocul scrie sumele ca „285 lei”, fără „de”
 - [ ] Pe ecranul final, „Cât pui deoparte în pușculiță?” arată cât ți-a rămas. Scrie 2000: dacă ți-a rămas mai puțin, apare „Ți-au rămas doar X lei…” și nu se mută nimic.
 - [ ] „Tot” mută exact cât ți-a rămas, iar apoi scrie „Ai pus X lei deoparte. Ai crezut că vei avea 2.000 lei.”
 - [ ] Fără estimare și cu „0 lei”: „Ai pus 0 lei deoparte.”
+
+## 4d. Timerul magazinului (3 minute)
+
+- [ ] La intrarea în magazin scrie „Magazinul se închide în 3:00”. Pe Listă nu merge.
+- [ ] La 30 de secunde: „Mai ai 30 de secunde”, ceasul devine Carmin plin. Fără sunet sau clipiri.
+- [ ] La 0: ajungi la casă cu „S-a închis magazinul. Mergi la casă cu ce ai în coș.” Poți scoate produse, nu poți adăuga; „Înapoi la rafturi” nu merge.
+- [ ] Dacă mergi singur la casă și apoi înapoi la raft, ceasul a stat pe loc cât ai fost la casă.
+- [ ] La drumul scurt din timpul lunii, ceasul pornește iar de la 3:00.
+- [ ] Cu „Joc fără timer” apăsat pe Listă, în magazin nu apare niciun ceas.
 
 ## 5. Cărțile noi de Black Friday (săptămâna 4)
 

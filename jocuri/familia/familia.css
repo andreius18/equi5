@@ -228,6 +228,18 @@ h1, h2, h3 { margin: 0; }
   border-bottom: 1px solid var(--linie);
 }
 .cautare[hidden] { display: none; }
+/* Ceasul magazinului, sub căutare. La 30 de secunde: Carmin plin, text Hârtie. Fără animații. */
+.cautare { flex-wrap: wrap; row-gap: 0.5rem; }
+.ceas { flex-basis: 100%; margin: 0; padding: 0.35rem 0.6rem; font-size: 0.9375rem; font-variant-numeric: tabular-nums; border: 1px solid var(--linie); }
+.ceas b { font-weight: 700; }
+.ceas.avertizare { background: var(--familia); border-color: var(--familia); color: var(--hartie); font-weight: 600; }
+.ceas[hidden] { display: none; }
+.magazin-inchis { margin: 0.5rem 0 0.75rem; padding: 0.5rem 0.75rem; background: var(--familia); color: var(--hartie); font-weight: 600; }
+.magazin-inchis[hidden] { display: none; }
+/* „Joc fără timer”, pe Listă */
+.timer-alegere { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 1rem; margin: 0.5rem 0 0.25rem; }
+.timer-alegere .nota { margin: 0; }
+#fara-timer[aria-pressed="true"] { background: var(--cerneala); border-color: var(--cerneala); color: var(--hartie); }
 .icon-caut { position: absolute; left: calc(var(--pad) + 0.8rem); width: 18px; height: 18px; fill: none; stroke: var(--familia); stroke-width: 1.8; pointer-events: none; }
 .cautare input {
   width: 100%;

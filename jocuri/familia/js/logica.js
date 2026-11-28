@@ -158,6 +158,26 @@ var Familia = (function () {
 
   function rezerve(s) { return Object.assign({}, s.rezerve); }
 
+  // ---------- Cronometrul magazinului ----------
+  // Nu citește ceasul: „acum” (în milisecunde) îl dă cine îl folosește. Așa, testele nu depind de timpul real.
+  function cronometruNou(durataSec, avertizareSec) {
+    return { durata: durataSec * 1000, avertizare: avertizareSec, folosit: 0, pornitLa: null };
+  }
+  function cronometruPorneste(c, acum) { if (c.pornitLa === null) c.pornitLa = acum; return c; }
+  function cronometruOpreste(c, acum) {
+    if (c.pornitLa !== null) { c.folosit += acum - c.pornitLa; c.pornitLa = null; }
+    return c;
+  }
+  // secunde rămase, rotunjite în sus (la 179,2 s arată 180), niciodată sub 0
+  function cronometruRamas(c, acum) {
+    var folosit = c.folosit + (c.pornitLa === null ? 0 : acum - c.pornitLa);
+    return Math.max(0, Math.ceil((c.durata - folosit) / 1000));
+  }
+  function cronometruFaza(c, acum) {
+    var r = cronometruRamas(c, acum);
+    return r === 0 ? 'gata' : r <= c.avertizare ? 'avertizare' : 'normal';
+  }
+
   // Câte zile acoperă o listă sau un coș ({ id: bucăți }), pe rezervă. Pentru indicatorul „X din 28 de zile”.
   // Aceeași socoteală ca la plată (tine × bucăți), rotunjită la sutimi.
   function zileDin(date, cantitati) {
@@ -547,6 +567,11 @@ var Familia = (function () {
     incepeSaptamana: incepeSaptamana,
     rezerve: rezerve,
     zileDin: zileDin,
+    cronometruNou: cronometruNou,
+    cronometruPorneste: cronometruPorneste,
+    cronometruOpreste: cronometruOpreste,
+    cronometruRamas: cronometruRamas,
+    cronometruFaza: cronometruFaza,
     totaluri: totaluri,
     lunaViitoare: lunaViitoare,
     punePusculita: punePusculita,

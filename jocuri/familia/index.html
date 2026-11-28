@@ -35,6 +35,10 @@
     <section class="carte-start" aria-labelledby="titlu-lista">
       <h1 id="titlu-lista">Lista pentru noiembrie</h1>
       <p>Patru oameni: mama, tata, Matei (8 ani) și Ioana (15 ani). 11.700 de lei pe lună. Scrie ce cumperi pentru toată luna, înainte să intri în magazin.</p>
+      <div class="timer-alegere">
+        <p class="nota" id="timer-nota">În magazin ai 3 minute la fiecare drum. Lista o faci fără grabă.</p>
+        <button type="button" class="buton buton-mic buton-linie" id="fara-timer" aria-pressed="false">Joc fără timer</button>
+      </div>
       <h2 class="titlu-mic">Plătite automat la începutul lunii</h2>
       <div class="fixe" id="fixe-luna"></div>
       <h2 class="titlu-mic">Ce trebuie să aibă familia în casă</h2>
@@ -74,6 +78,7 @@
         <label for="caut" class="ascuns-vizual">Caută în magazin</label>
         <svg class="icon-caut" viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5"/><path d="M12.6 12.6 17 17"/></svg>
         <input type="search" id="caut" placeholder="Caută: lapte, pâine, detergent…" autocomplete="off" spellcheck="false">
+        <p class="ceas" id="ceas" hidden></p>
       </div>
 
       <div class="matei" id="matei" hidden>
@@ -89,6 +94,7 @@
 
       <section class="la-casa" id="la-casa" aria-labelledby="titlu-casa" hidden>
         <h1 id="titlu-casa">La casă</h1>
+        <p class="magazin-inchis" id="magazin-inchis" hidden>S-a închis magazinul. Mergi la casă cu ce ai în coș.</p>
         <p>Lângă casă stau batoane, gumă și ouă cu jucărie. Cât aștepți la rând, Matei le vede primul.</p>
         <div id="raft-casa"></div>
         <button type="button" class="buton buton-linie" id="inapoi-raft">Înapoi la rafturi</button>
