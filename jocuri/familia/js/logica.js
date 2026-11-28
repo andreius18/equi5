@@ -64,6 +64,8 @@ var Familia = (function () {
       tepe: 0,               // cât s-a pierdut pe țepe
       dePlatit: [],          // plăți amânate: { suma, parte, saptamana } sau { suma, parte, luna }
       pusInCont: 0,          // cât ai mutat în cont în luna asta, în total
+      pusInPusculita: 0,     // cât ai ales la final să pui în pușculiță
+      estimare: null,        // „Cât crezi că îți rămâne la sfârșitul lunii?” (în bani); null = n-ai răspuns
       dinCont: []            // { saptamana, suma }: cât s-a luat din cont când s-a golit pușculița
     };
   }
@@ -363,6 +365,28 @@ var Familia = (function () {
     return { mutat: lei(mutat), cont: lei(s.cont) };
   }
 
+  // O sumă scrisă de jucător: număr, cel puțin 0.
+  function sumaBuna(sumaLei) { return typeof sumaLei === 'number' && isFinite(sumaLei) && sumaLei >= 0; }
+
+  // La final, jucătorul alege cât pune în pușculiță din banii rămași: între 0 și tot (niciodată mai mult).
+  function punePusculita(s, sumaLei) {
+    if (!sumaBuna(sumaLei)) return { ok: false, motiv: 'suma trebuie să fie un număr, cel puțin 0' };
+    var b = bani(sumaLei);
+    var max = Math.max(0, s.liberi);
+    if (b > max) return { ok: false, motiv: 'ai doar ' + lei(max) + ' lei rămași' };
+    s.liberi -= b;
+    s.pusculita += b;
+    s.pusInPusculita += b;
+    return { ok: true, pus: lei(b), pusculita: lei(s.pusculita) };
+  }
+
+  // La început: „Cât crezi că îți rămâne la sfârșitul lunii?”. Se compară la final cu ce ai pus deoparte.
+  function estimeaza(s, sumaLei) {
+    if (!sumaBuna(sumaLei)) return { ok: false, motiv: 'suma trebuie să fie un număr, cel puțin 0' };
+    s.estimare = bani(sumaLei);
+    return { ok: true, estimare: lei(s.estimare) };
+  }
+
   // Ce ai deja de plătit luna viitoare: restul plăților în rate + ce se repetă lunar (abonamente păstrate).
   // Pentru ecranul final: arată de ce „în rate” sau „îl păstrezi” nu e gratis, chiar dacă jocul se oprește aici.
   function lunaViitoare(s) {
@@ -383,6 +407,8 @@ var Familia = (function () {
       ramasi: lei(s.liberi + s.pusculita + s.cont),
       cont: lei(s.cont),
       pusInCont: lei(s.pusInCont),
+      pusInPusculita: lei(s.pusInPusculita),
+      estimare: s.estimare === null ? null : lei(s.estimare),
       dinCont: s.dinCont,
       liberi: lei(s.liberi),
       pusculita: lei(s.pusculita),
@@ -523,6 +549,8 @@ var Familia = (function () {
     zileDin: zileDin,
     totaluri: totaluri,
     lunaViitoare: lunaViitoare,
+    punePusculita: punePusculita,
+    estimeaza: estimeaza,
     pretColt: pretColt,
     pretSupermarket: pretSupermarket,
     puneInCont: puneInCont,

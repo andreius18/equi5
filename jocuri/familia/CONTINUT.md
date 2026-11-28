@@ -5,7 +5,7 @@ Fișierul ăsta e al echipei. Familia, prețurile, tentațiile și situațiile v
 E un document de lucru. Jocul se va schimba mult până la forma finală: adăugați, ștergeți, mutați.
 
 Ce s-a schimbat la completarea cifrelor (noiembrie 2026):
-- **Toate cifrele din noiembrie sunt în `js/date.js`**: prețurile, zilele din Cămară, magazinul din colț, fixele, „Pus deoparte” (2.500 de lei) și costurile cărților. Semnele „?” din tabelele de mai jos au rămas din versiunea 1; cifra bună e cea din `date.js`.
+- **Toate cifrele din noiembrie sunt în `js/date.js`**: prețurile, zilele din Cămară, magazinul din colț, fixele și costurile cărților. „Pus deoparte” automat e 0: jucătorul alege la final cât pune în pușculiță. Semnele „?” din tabelele de mai jos au rămas din versiunea 1; cifra bună e cea din `date.js`.
 - Prețurile produselor sunt o medie a prețurilor din mai multe supermarketuri și magazine. Costurile cărților, ale magazinului din colț și ale mașinii sunt căutate pe internet și rotunjite.
 - Ofertele 2+1 sunt 2+1 adevărate: detergentul 46 de lei, sucul 14 lei.
 - Black Friday: a doua ofertă e o friteuză cu aer cald (400 de lei), a treia o cutie-surpriză (99 de lei). Cartea Ioanei e acum parfumul (180 de lei), nu „bani în plus”.
@@ -20,7 +20,7 @@ Ce s-a schimbat după testele cu interfața:
 Ce s-a schimbat în discuția de dinainte (utilitățile și anul de joc):
 - Familia locuiește într-o **casă cumpărată cu credit (rată)**, nu cu chirie la bloc. Întreținerea de la bloc a dispărut, facturile sunt separate.
 - Jocul ține **un an**: noiembrie se joacă întreg, celelalte 11 luni sunt **luni scurte**, cu cărți trase la sorți, ca fiecare final să fie diferit.
-- „Pus deoparte” e **pușculița** (banii de la ciorap). Pe lângă ea există un **cont de economii** cu dobândă mică, unde muți ce îți rămâne la sfârșitul lunii.
+- „Pus deoparte” e **pușculița** (banii de la ciorap): la final, jucătorul alege cât pune în ea din ce i-a rămas. Pe lângă ea există un **cont de economii** cu dobândă mică, în care pui bani la începutul fiecărei săptămâni.
 - ?eveniment rămâne doar noiembrie, 15–20 de minute.
 
 Semne folosite în fișier:
@@ -93,19 +93,18 @@ Numele băncii apare doar aici, la sursă. În joc se vede doar „Rata la casă
 
 **Abonamentele digitale** (streaming, muzică) **nu sunt** cheltuieli fixe: nu sunt utilități și apar în timpul lunii, ca o carte (vezi „Abonamentele” în săptămâna 3).
 
-**„Pus deoparte”** nu e o cheltuială: e suma care intră la începutul fiecărei luni în pușculiță (vezi „Pușculița și contul de economii”). Suma: ?, se alege după ce avem prețurile reale.
+**„Pus deoparte”** nu e o cheltuială. **Schimbat (noiembrie 2026):** nu se mai mută automat nimic la începutul lunii. Pe ecranul final, jucătorul alege cât pune în pușculiță din banii rămași: între 0 și tot (butoane 0, 500, 1.000, „Tot” și un câmp liber). O sumă peste banii rămași e refuzată. Apoi vede: „Ai pus X lei deoparte. Ai crezut că vei avea Y.” (Y = estimarea de la început, vezi „Cei 3 indicatori”).
 
 ### Cum reglăm banii liberi
-- **Banii liberi** = 11.700 + banii liberi rămași de luna trecută − cheltuielile fixe − „Pus deoparte”.
+- **Banii liberi** = 11.700 + banii liberi rămași de luna trecută − cheltuielile fixe. Pușculița se alege abia la final, din ce a rămas.
 - Din banii liberi se plătesc coșul, cumpărăturile de peste lună și tentațiile.
 - **Regula de design (PROPUNERE: e o propunere, nu o regulă confirmată):** toate tentațiile din lună, adunate, sunt cam **de două ori cât rămâne** după un coș normal pentru o familie de 4. Cine spune „da” la tot intră pe minus. Cine alege se descurcă.
-- Suma „Pus deoparte” o alegem **după** ce avem prețurile reale, ca regula să fie respectată. Venitul a fost reglat (vezi mai sus), „Pus deoparte” a rămas 2.500.
+- Venitul a fost reglat (vezi mai sus) ca jucătorul atent să termine noiembrie cu ~2.000 de lei rămași, pe care îi poate pune în pușculiță.
 
 ### Când se termină banii
-1. Plățile se iau automat din **pușculiță**, iar jocul notează asta: „Ai luat 180 de lei din pușculiță, în săptămâna 3.”
-2. Dacă se golește pușculița, se iau automat din **contul de economii**, tot cu notă: „În martie ai scos 400 de lei din cont.”
-3. Dacă e gol și contul, soldul trece pe minus, cu roșu. Jocul nu se oprește. Minusul trece în luna următoare și se scade din cei 11.700.
-4. Nu există „Ai câștigat” sau „Ai pierdut”.
+1. Pușculița e goală în timpul lunii (se umple abia la final), deci plățile se iau automat din **contul de economii**, dacă ai pus ceva în el la „Câți pui în cont?”, tot cu notă: „În martie ai scos 400 de lei din cont.”
+2. Dacă e gol și contul, soldul trece pe minus, cu roșu. Jocul nu se oprește. Minusul trece în luna următoare și se scade din cei 11.700.
+3. Nu există „Ai câștigat” sau „Ai pierdut”.
 
 ### Pușculița și contul de economii
 Sunt două lucruri diferite:
@@ -113,10 +112,10 @@ Sunt două lucruri diferite:
 | | Pușculița („Pus deoparte”) | Contul de economii |
 |---|---|---|
 | Ce e | banii de la ciorap | un cont la bancă |
-| Cum intră banii | automat, la începutul fiecărei luni, aceeași sumă (?) | jucătorul alege cât pune, la sfârșitul fiecărei luni |
+| Cum intră banii | jucătorul alege la final cât pune, din banii rămași (între 0 și tot) | jucătorul alege cât pune, la începutul fiecărei săptămâni |
 | Se adună de la o lună la alta | da: ce nu folosești rămâne acolo | da |
 | Dobândă | nu | **2,5% pe an** (ales de echipă), adăugată la sfârșitul fiecărei luni: sold × 2,5% ÷ 12 |
-| Când se iau bani din el | primul, când se termină banii liberi | al doilea, după pușculiță |
+| Când se iau bani din el | nu, în noiembrie (se umple abia la final) | când se termină banii liberi |
 
 - Dobânda de 2,5% e aleasă de echipă. DE VERIFICAT: comparați cu dobânda unui cont real de economii (sursă și dată), ca să puteți spune juriului că e realistă.
 - Doar banii din cont primesc dobândă. Pușculița și banii liberi nu.
@@ -324,7 +323,7 @@ Neprevăzutele din noiembrie: regularizarea la gaz în săptămâna 1 (o lovitur
 Se joacă puțin, dar în fiecare lună se întâmplă ceva. Ca finalurile să difere de la jucător la jucător, varietatea vine din alegeri și din tragerea la sorți.
 
 **O lună scurtă (cam 1–2 minute):**
-1. Intră 11.700 de lei, se plătesc fixele, „Pus deoparte” intră în pușculiță. Se plătesc și cheltuielile care se repetă (leasing, credit, sală, abonamente noi), dacă ai semnat pentru ele.
+1. Intră 11.700 de lei, se plătesc fixele. Se plătesc și cheltuielile care se repetă (leasing, credit, sală, abonamente noi), dacă ai semnat pentru ele.
 2. **Coșul lunii se repetă automat, la costul din noiembrie.** Cine a făcut o listă bună în noiembrie câștigă tot anul. Fără Cămară în lunile scurte.
 3. **2 cărți:** **cartea lunii** (legată de calendar) și **o carte trasă la sorți** din pachet.
 4. Sfârșitul lunii: cât muți în contul de economii, plus dobânda.
@@ -526,7 +525,9 @@ Socoteala care trebuie să iasă mereu, la leu (e și testul pentru logica.js):
 Dobânda se adaugă separat, peste.
 
 ## Cei 3 indicatori
-De completat. Îi adăugăm, împreună cu prețurile, într-un prompt viitor.
+1. **Estimarea.** Pe ecranul Lista, înainte de magazin: „Cât crezi că îți rămâne la sfârșitul lunii?” (opțional, un câmp de lei). Pe ecranul final: „Ai pus X lei deoparte. Ai crezut că vei avea Y.” Răspunsul stă doar în pagină: fără cookie-uri, nu se trimite nicăieri.
+2. De completat.
+3. De completat.
 
 ## De făcut de echipă înainte de cod
 1. Strângeți prețurile din catalog și de la magazinul din colț (sursă + dată pe fiecare).
@@ -535,6 +536,6 @@ De completat. Îi adăugăm, împreună cu prețurile, într-un prompt viitor.
 2c. Puneți sume pe cărțile din lunile scurte. Începeți cu cele mai grele (operația, aparatul dentar, centrala, acoperișul): câte o sursă și un singur preț, cu dată.
 3. Estimați cât ține fiecare produs pentru 4 persoane (coloana „Ține”).
 4. Puneți sume pe tentații și pe neprevăzute.
-5. Abia apoi alegem suma „Pus deoparte” (vezi „Cum reglăm banii liberi”).
+5. „Pus deoparte” nu se mai alege de echipă: îl alege jucătorul la final.
 6. Confirmați sau schimbați tot ce e marcat PROPUNERE.
 7. Jocul nu cere date de pe internet în timpul jocului: fonturile, imaginile și datele sunt în folderul proiectului. Pentru eveniment, folderul se copiază pe un laptop, iar telefoanele se conectează la un hotspot.

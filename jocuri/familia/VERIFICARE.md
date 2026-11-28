@@ -12,7 +12,7 @@ cd jocuri\familia\js
 node --test
 ```
 
-- [ ] La final scrie `pass 55` și `fail 0`.
+- [ ] La final scrie `pass 60` și `fail 0`.
 
 ## 2. Pornirea jocului
 
@@ -38,9 +38,9 @@ Jucați noiembrie de 4 ori. Jocul scrie sumele ca „285 lei”, fără „de”
 
 ## 4. Jocul întreg, cu cifrele noi
 
-- [ ] **Jucătorul atent:** listă completă, „nu” la tentații, medic de familie, service acum. Termină fără să intre pe minus și îi rămân bani în pușculiță (în jur de 2.000 de lei din 2.500; la ultima verificare: 1.978). **Nu** ajunge la magazinul din colț nicio dată.
-- [ ] **Jucătorul care zice „da” la tot:** termină cu 0 lei liberi și pușculița mult mai mică (în jur de 450 de lei).
-- [ ] **Lista prea mică:** pune pe listă doar câte un produs din fiecare rezervă. Măcar o dată în lună e trimis la magazinul din colț, cu rânduri ca „Lactate și ouă, 7 zile: 155 lei (la supermarket: 115 lei)” și totalul „Dat la magazinul din colț săptămâna asta”. Rezervele goale apar pe Carmin plin, cu „gol”; cele pe terminate pe Carmin deschis, cu „se termină”. La final are în pușculiță **mai puțin** decât jucătorul atent (în jur de 1.100 de lei).
+- [ ] **Jucătorul atent:** listă completă, „nu” la tentații, medic de familie, service acum. Termină fără să intre pe minus și îi rămân în jur de 2.000 de lei (la ultima verificare: 1.978). **Nu** ajunge la magazinul din colț nicio dată.
+- [ ] **Jucătorul care zice „da” la tot:** îi rămân mult mai puțini bani (în jur de 450 de lei); la pușculiță, butoanele 500 și 1.000 sunt dezactivate.
+- [ ] **Lista prea mică:** pune pe listă doar câte un produs din fiecare rezervă. Măcar o dată în lună e trimis la magazinul din colț, cu rânduri ca „Lactate și ouă, 7 zile: 155 lei (la supermarket: 115 lei)” și totalul „Dat la magazinul din colț săptămâna asta”. Rezervele goale apar pe Carmin plin, cu „gol”; cele pe terminate pe Carmin deschis, cu „se termină”. La final îi rămân **mai puțini** bani decât jucătorului atent (în jur de 1.100 de lei).
 - [ ] Pe ecranul final nu apare „Unele prețuri și sume sunt încă lipsă”.
 - [ ] Jos, pe ecranul final, scrie: „Prețurile produselor sunt o medie a prețurilor din mai multe supermarketuri și magazine.”
 
@@ -53,6 +53,14 @@ Jucați noiembrie de 4 ori. Jocul scrie sumele ca „285 lei”, fără „de”
 - [ ] Dacă iei mult prea mult dintr-o categorie (de exemplu 3 detergenți 2+1), apare nota „ai pentru … zile. Ce rămâne după noiembrie a costat tot acum.”
 - [ ] La drumul scurt din săptămâna 2, indicatorul arată Cămara plus coșul, „din 14 zile”.
 - [ ] Nicăieri pe ecran nu apare „colț” singur, doar „magazinul din colț”.
+
+## 4c. Pușculița aleasă la final și estimarea
+
+- [ ] Pe Listă, „Cât crezi că îți rămâne la sfârșitul lunii?”: scrie 2000. Cu -5, jocul te oprește pe Listă cu un mesaj.
+- [ ] Antetul arată „Pușculiță 0 lei” toată luna (nu se mai mută nimic automat).
+- [ ] Pe ecranul final, „Cât pui deoparte în pușculiță?” arată cât ți-a rămas. Scrie 2000: dacă ți-a rămas mai puțin, apare „Ți-au rămas doar X lei…” și nu se mută nimic.
+- [ ] „Tot” mută exact cât ți-a rămas, iar apoi scrie „Ai pus X lei deoparte. Ai crezut că vei avea 2.000 lei.”
+- [ ] Fără estimare și cu „0 lei”: „Ai pus 0 lei deoparte.”
 
 ## 5. Cărțile noi de Black Friday (săptămâna 4)
 

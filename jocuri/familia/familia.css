@@ -527,6 +527,14 @@ body.familia .platit:focus-visible, body.familia #titlu-casa:focus-visible, body
 .cont-ramas b { font-family: var(--font-titlu); font-stretch: 105%; font-size: 1.375rem; }
 .bloc-cont .nota { margin-top: 0.5rem; max-width: 52ch; }
 .variante-cont { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.5rem; margin-top: 1.25rem; }
+/* Pușculița de la final: 4 butoane (0, 500, 1.000, Tot); pe telefon, 2 pe rând */
+#pusculita-alegere .variante-cont { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+#pusculita-alegere[hidden] { display: none; }
+#bloc-pusculita { margin: 1.25rem 0 1.5rem; }
+@media (max-width: 479px) { #pusculita-alegere .variante-cont { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+/* Estimarea de pe Listă: „Cât crezi că îți rămâne la sfârșitul lunii?” */
+.estimare { margin: 1.5rem 0 0; padding-top: 1rem; border-top: 1px solid var(--linie); }
+.estimare .suma-rand { max-width: 20rem; margin-top: 0.5rem; }
 .suma-cont { margin-top: 1.25rem; }
 .suma-cont label { display: block; font-weight: 600; font-size: 0.9375rem; margin-bottom: 0.35rem; }
 .suma-rand { display: flex; flex-wrap: wrap; align-items: stretch; gap: 0.5rem; }

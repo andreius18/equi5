@@ -298,7 +298,7 @@ test('date.js: 62 de produse, 8 rezerve, fiecare produs „de nevoie” are o re
   // tabelul din CONTINUT.md are 20 de „da” la ?ev (textul de sub tabel zice 25: de lămurit)
   assert.equal(D.produse.filter((p) => p.eveniment).length, 20);
   D.fixe.forEach((f) => numarSauNull(f.suma, f.id));
-  numarSauNull(D.pusDeoparte, "pusDeoparte");
+  assert.equal(D.pusDeoparte, 0); // nimic automat: jucătorul alege la final cât pune în pușculiță
   // pe datele reale, logica merge fără NaN chiar dacă unele sume sunt încă null
   const t = Familia.totaluri(Familia.stareNoua(D, {}));
   assert.equal(t.ramasi, D.venit - fixeDate(D, 'noiembrie'));
@@ -794,4 +794,56 @@ test('zileDin pe datele reale: coșul normal din consum acoperă cel puțin 28 d
     'pasta-dinti': 2, sapun: 1, sampon: 1, 'gel-dus': 2, caiete: 1, pixuri: 1 };
   const z = Familia.zileDin(D, normal);
   D.rezerve.forEach((r) => assert.ok(z[r.id] >= 28, r.id + ': ' + z[r.id]));
+});
+
+// ---------- Pușculița aleasă la final și estimarea de la început ----------
+
+// Date de test fără „Pus deoparte” automat: 11000 − 4500 fixe = 6500 liberi.
+function faraPus() { const d = dateTest(); d.pusDeoparte = 0; return d; }
+
+test('pușculița: minim 0 lei e acceptat și nu mută nimic', () => {
+  const s = Familia.stareNoua(faraPus(), {});
+  assert.deepEqual(Familia.punePusculita(s, 0), { ok: true, pus: 0, pusculita: 0 });
+  const t = Familia.totaluri(s);
+  assert.deepEqual([t.liberi, t.pusculita, t.pusInPusculita], [6500, 0, 0]);
+  verificaSuma(t, 11000);
+});
+
+test('pușculița: maximul („tot”) mută exact banii rămași', () => {
+  const s = Familia.stareNoua(faraPus(), {});
+  Familia.adaugaInCos(s, 'chipsuri', 25); // 500 lei
+  Familia.platesteCosul(s);
+  assert.deepEqual(Familia.punePusculita(s, 6000), { ok: true, pus: 6000, pusculita: 6000 });
+  const t = Familia.totaluri(s);
+  assert.deepEqual([t.liberi, t.pusculita, t.pusInPusculita], [0, 6000, 6000]);
+  verificaSuma(t, 11000);
+});
+
+test('pușculița: o sumă peste banii rămași sau negativă e refuzată și nu schimbă nimic', () => {
+  const s = Familia.stareNoua(faraPus(), {});
+  const r = Familia.punePusculita(s, 6500.01);
+  assert.equal(r.ok, false);
+  assert.match(r.motiv, /6500/);
+  assert.equal(Familia.punePusculita(s, -1).ok, false);
+  assert.equal(Familia.punePusculita(s, NaN).ok, false);
+  const t = Familia.totaluri(s);
+  assert.deepEqual([t.liberi, t.pusculita], [6500, 0]);
+});
+
+test('pușculița: dacă banii liberi sunt pe minus, singura alegere e 0', () => {
+  const s = Familia.stareNoua(faraPus(), {});
+  Familia.adaugaInCos(s, 'chipsuri', 330); // 6600 lei → 100 pe minus
+  Familia.platesteCosul(s);
+  assert.equal(Familia.totaluri(s).liberi, -100);
+  assert.equal(Familia.punePusculita(s, 1).ok, false);
+  assert.equal(Familia.punePusculita(s, 0).ok, true);
+});
+
+test('estimarea: „cât crezi că îți rămâne” se salvează; o sumă negativă e refuzată; fără estimare = null', () => {
+  const s = Familia.stareNoua(faraPus(), {});
+  assert.equal(Familia.totaluri(s).estimare, null);
+  assert.equal(Familia.estimeaza(s, -5).ok, false);
+  assert.equal(Familia.totaluri(s).estimare, null);
+  assert.deepEqual(Familia.estimeaza(s, 2000), { ok: true, estimare: 2000 });
+  assert.equal(Familia.totaluri(s).estimare, 2000);
 });

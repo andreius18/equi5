@@ -39,10 +39,9 @@ var DATE_FAMILIA = {
   // Cifrele de pornire pentru rată (doar pentru prezentare, nu le folosește jocul).
   notaRata: { pretCasa: null, avans: null, ani: null, dobandaCredit: null },
 
-  // „Pus deoparte”: suma care intră în pușculiță la începutul fiecărei luni.
-  // Cu venitul de 11.700, fixele din noiembrie (5.754), un coș normal pe o lună (~2.685) și neprevăzutele (~960),
-  // jucătorul atent folosește ~500 de lei din pușculiță; cine zice „da” la tot o golește aproape de tot.
-  pusDeoparte: 2500,
+  // „Pus deoparte” automat la începutul lunii: 0. Pușculița începe goală.
+  // La final, jucătorul alege el cât pune în pușculiță din banii rămași (între 0 și tot), pe ecranul final.
+  pusDeoparte: 0,
 
   // Dobânda contului de economii, pe an (2,5%, aleasă de echipă; de comparat cu un cont real).
   dobandaAn: 0.025,

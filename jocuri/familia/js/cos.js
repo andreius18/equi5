@@ -58,6 +58,15 @@
   function textZile(z) { var n = Math.floor(z); return z > 0 && n === 0 ? 'sub 1 zi' : zile(n); }
   function mare(t) { return t.charAt(0).toUpperCase() + t.slice(1); }
 
+  // Ce scrie jucătorul: „1.234,50” sau „1234.5”. null = n-a scris nimic; NaN = nu e un număr.
+  function citesteSuma(text) {
+    var t = text.trim().replace(/\s|lei/g, '');
+    if (!t) return null;
+    if (t.indexOf(',') >= 0) t = t.replace(/\./g, '').replace(',', '.');
+    var n = Number(t);
+    return isFinite(n) ? n : NaN;
+  }
+
   // Indicatorul de acoperire: pe fiecare rezervă, „12 din 28 de zile · mai trebuie 16 zile”, cu o bară.
   // tinta = câte zile trebuie să ai (28 la începutul lunii). Bara e doar decor: textul spune tot.
   // cantitati = lista sau coșul din care vin zilele: nota „prea mult” apare doar dacă puteai lua o bucată mai puțin
@@ -374,10 +383,17 @@
   }
 
   function intraInMagazin() {
+    // estimarea e opțională: goală = mergi mai departe; scrisă greșit = te oprește cu un mesaj
+    var est = citesteSuma($('estimare-suma').value);
+    var err = est === null ? '' : isNaN(est) || est < 0 ? 'Scrie o sumă de cel puțin 0, de exemplu 1.500, sau lasă câmpul gol.' : '';
+    $('estimare-eroare').textContent = err;
+    $('estimare-suma').setAttribute('aria-invalid', err ? 'true' : 'false');
+    if (err) { $('estimare-suma').focus(); return; }
     // lista se fixează aici: logica o primește o singură dată
     Object.keys(lista).forEach(function (id) { if (!lista[id]) delete lista[id]; });
     // jocul ține o singură lună: noiembrie
     stare = Familia.stareNoua(D, lista);
+    if (est !== null) Familia.estimeaza(stare, est);
     // Matei pune ceva în coș cât nu te uiți
     Familia.adaugaInCos(stare, mateiId, 1);
     $('matei-text').textContent = 'Matei a pus în coș: ' + nume(mateiId) + '.';
@@ -515,6 +531,7 @@
     bani: bani,
     nume: nume,
     textZile: textZile,
+    citesteSuma: citesteSuma,
     mergiLa: mergiLa,
     antet: antet,
     // drum scurt în timpul lunii: același magazin, apoi casa; după plată se cheamă inapoi(valoareCos)

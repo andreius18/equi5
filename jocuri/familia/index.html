@@ -50,6 +50,17 @@
       <div id="raft-lista-alte"></div>
     </details>
 
+    <section class="estimare" aria-labelledby="titlu-estimare">
+      <h2 class="titlu-mic" id="titlu-estimare">Cât crezi că îți rămâne la sfârșitul lunii?</h2>
+      <p class="nota">Nu e obligatoriu. La final vezi cât ți-a rămas de fapt.</p>
+      <div class="suma-rand">
+        <label class="ascuns-vizual" for="estimare-suma">Cât crezi că îți rămâne, în lei</label>
+        <input type="text" inputmode="decimal" id="estimare-suma" autocomplete="off" aria-describedby="estimare-eroare">
+        <span class="suma-lei" aria-hidden="true">lei</span>
+      </div>
+      <p class="eroare" id="estimare-eroare" role="alert"></p>
+    </section>
+
     <div class="bara-actiune">
       <p class="bara-sumar" id="sumar-lista"></p>
       <button type="button" class="buton buton-plin" id="intra-magazin">Intră în magazin</button>
@@ -191,6 +202,31 @@
   <main class="pas-final" id="pas-final" hidden>
     <h1 id="titlu-final" tabindex="-1">Unde au dispărut banii</h1>
     <p class="nota">Noiembrie, din cei 11.700 de lei.</p>
+
+    <!-- Pușculița: jucătorul alege cât pune deoparte din banii rămași (între 0 și tot) -->
+    <section class="bloc bloc-cont" id="bloc-pusculita" aria-labelledby="titlu-pusculita">
+      <h2 class="titlu-bloc" id="titlu-pusculita" tabindex="-1">Cât pui deoparte în pușculiță?</h2>
+      <p class="cont-ramas" id="pusculita-ramas"></p>
+      <div id="pusculita-alegere">
+        <div class="variante-cont" role="group" aria-label="Cât pui în pușculiță">
+          <button type="button" class="buton buton-linie" data-pusculita="0">0 lei</button>
+          <button type="button" class="buton buton-linie" data-pusculita="500">500 lei</button>
+          <button type="button" class="buton buton-linie" data-pusculita="1000">1.000 lei</button>
+          <button type="button" class="buton buton-linie" data-pusculita="tot" id="pusculita-tot">Tot</button>
+        </div>
+        <form class="suma-cont" id="pusculita-form">
+          <label for="pusculita-suma">Sau scrie o sumă</label>
+          <div class="suma-rand">
+            <input type="text" inputmode="decimal" id="pusculita-suma" autocomplete="off" aria-describedby="pusculita-eroare">
+            <span class="suma-lei" aria-hidden="true">lei</span>
+            <button type="submit" class="buton buton-plin">Pune în pușculiță</button>
+          </div>
+          <p class="eroare" id="pusculita-eroare" role="alert"></p>
+        </form>
+      </div>
+      <p class="cont-ales" id="pusculita-ales" hidden></p>
+    </section>
+
     <dl class="bon bon-mare" id="bon-luna"></dl>
     <h2 class="titlu-bloc">Ce s-a întâmplat la tine</h2>
     <ul class="fapte" id="fapte-luna"></ul>

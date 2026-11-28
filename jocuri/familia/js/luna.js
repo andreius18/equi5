@@ -206,7 +206,7 @@
       : 'Nu ai bani liberi de pus în cont săptămâna asta.';
     $('cont-nota').textContent = lipsuri.fixeFaraSuma.length || lipsuri.produseFaraPret.length || lipsuri.situatiiFaraCost.length
       ? 'Atenție: unele sume sunt încă lipsă, așa că suma de mai sus nu e cea reală.'
-      : 'Ce pui în cont rămâne acolo. Dacă se golește pușculița, plățile se iau și din cont.';
+      : 'Ce pui în cont rămâne acolo. Dacă rămâi fără bani liberi, plățile se iau din cont.';
   }
 
   // După alegere apar cărțile săptămânii (și restul blocurilor)
@@ -230,18 +230,53 @@
       : 'Săptămâna asta n-ai pus nimic în cont.');
   }
 
-  // Ce scrie jucătorul: „1.234,50” sau „1234.5”
-  function citesteSuma(text) {
-    var t = text.trim().replace(/\s|lei/g, '');
-    if (!t) return null;
-    if (t.indexOf(',') >= 0) t = t.replace(/\./g, '').replace(',', '.');
-    var n = Number(t);
-    return isFinite(n) ? n : NaN;
-  }
+  // Ce scrie jucătorul: „1.234,50” sau „1234.5” (aceeași funcție ca pe Listă, din cos.js)
+  var citesteSuma = Cos.citesteSuma;
 
   // ---------- Finalul lunii ----------
   function finalul() {
     Cos.mergiLa('final');
+    pornestePusculita();
+    deseneazaFinal();
+    $('titlu-final').focus({ preventScroll: true });
+  }
+
+  // „Cât pui deoparte în pușculiță?”: între 0 și banii rămași. Ce trece de bani e dezactivat sau refuzat.
+  function ramasi() { return Math.max(0, Familia.totaluri(stare()).liberi); }
+  function pornestePusculita() {
+    var max = ramasi();
+    $('pusculita-ramas').innerHTML = max > 0
+      ? 'Ți-au rămas <b>' + Cos.bani(max) + '</b>. Cât pui deoparte, din ei?'
+      : 'Nu ți-au rămas bani de pus deoparte luna asta.';
+    document.querySelectorAll('[data-pusculita]').forEach(function (b) {
+      var v = b.dataset.pusculita;
+      b.disabled = v !== 'tot' && Number(v) > max;
+    });
+    $('pusculita-tot').textContent = 'Tot (' + Cos.bani(max) + ')';
+    $('pusculita-alegere').hidden = false;
+    $('pusculita-ales').hidden = true;
+    $('pusculita-suma').value = '';
+    $('pusculita-eroare').textContent = '';
+    $('pusculita-suma').setAttribute('aria-invalid', 'false');
+  }
+  function punePusculita(sumaLei) {
+    var r = Familia.punePusculita(stare(), sumaLei);
+    if (!r.ok) return r;
+    var est = Familia.totaluri(stare()).estimare;
+    var text = 'Ai pus ' + Cos.bani(r.pus) + ' deoparte.' + (est === null ? '' : ' Ai crezut că vei avea ' + Cos.bani(est) + '.');
+    // după alegere, întrebarea dispare; rămâne doar cât ai avut
+    var t = Familia.totaluri(stare());
+    $('pusculita-ramas').innerHTML = 'Ți-au rămas <b>' + Cos.bani(Math.max(0, t.liberi + t.pusInPusculita)) + '</b> la sfârșitul lunii.';
+    $('pusculita-alegere').hidden = true;
+    $('pusculita-ales').hidden = false;
+    $('pusculita-ales').textContent = text;
+    anunt.textContent = text;
+    deseneazaFinal();
+    Cos.antet();
+    return r;
+  }
+
+  function deseneazaFinal() {
     var s = stare();
     var t = Familia.totaluri(s);
     var lun = t;
@@ -276,11 +311,9 @@
 
     // Fapte, fără lecție
     var f = [];
-    var golit = lun.dinPusculita[0];
-    if (golit) f.push('Ai rămas fără bani liberi în săptămâna ' + golit.saptamana + '.');
-    else f.push('Ai ajuns la sfârșitul lunii cu ' + Cos.bani(liberiSfarsit) + '.');
-    var dinPusc = lun.dinPusculita.reduce(function (a, x) { return a + x.suma; }, 0);
-    if (dinPusc) f.push('Din pușculiță ai folosit ' + Cos.bani(dinPusc) + '.');
+    // cât ai avut la sfârșit, înainte să alegi pușculița (pușculița nu mai plătește nimic în timpul lunii)
+    var avut = liberiSfarsit + t.pusInPusculita;
+    f.push(avut < 0 ? 'Ai terminat luna pe minus: ' + Cos.bani(-avut) + '.' : 'Ai ajuns la sfârșitul lunii cu ' + Cos.bani(avut) + '.');
     f.push(t.pusInCont ? 'Ai pus în cont, în total: ' + Cos.bani(t.pusInCont) + '.' : 'N-ai pus nimic în cont luna asta.');
     var dinCont = t.dinCont.reduce(function (a, x) { return a + x.suma; }, 0);
     if (dinCont) f.push('Din contul de economii ai scos ' + Cos.bani(dinCont) + '.');
@@ -301,7 +334,6 @@
     $('final-lipsuri').textContent = lipsaFixe || lipsaAlte
       ? 'Unele prețuri și sume sunt încă lipsă (le completăm înainte de predare), așa că cifrele de mai sus nu sunt încă cele reale.'
       : '';
-    $('titlu-final').focus({ preventScroll: true });
   }
 
   // ---------- Clicuri ----------
@@ -377,6 +409,25 @@
     }
 
     if (b.id === 'cont-mai-departe') return gataCont('Săptămâna asta n-ai avut ce pune în cont.');
+
+    // pușculița, pe ecranul final: 0, 500, 1.000 sau tot
+    if (b.dataset.pusculita) {
+      var v = b.dataset.pusculita;
+      return punePusculita(v === 'tot' ? ramasi() : Number(v));
+    }
+  });
+
+  $('pusculita-form').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var n = citesteSuma($('pusculita-suma').value);
+    var max = ramasi();
+    var err = '';
+    if (n === null) err = 'Scrie o sumă, de exemplu 500.';
+    else if (isNaN(n) || n < 0) err = 'Suma trebuie să fie un număr de cel puțin 0, de exemplu 500 sau 250,50.';
+    else if (n > max) err = 'Ți-au rămas doar ' + Cos.bani(max) + '. Scrie o sumă mai mică sau apasă „Tot”.';
+    $('pusculita-eroare').textContent = err;
+    $('pusculita-suma').setAttribute('aria-invalid', err ? 'true' : 'false');
+    if (!err) punePusculita(n);
   });
 
   $('suma-cont').addEventListener('submit', function (e) {
