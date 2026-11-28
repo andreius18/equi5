@@ -1,0 +1,79 @@
+# Planul pentru Banking v3
+
+Fișierul ăsta ține evidența: ce am hotărât și ce n-a intrat încă în cod. Sursa de adevăr pentru conținut rămâne `CONTINUT.md`.
+
+## Etapele
+1. **Motorul** (fără DOM, cu teste): ture, 12 luni, deblocări, un singur buget, cele 6 tipuri, Zona de risc legată de buget. Fișierele `banking-date.js`, `banking-motor.js`, `teste/banking-motor.test.js`.
+2. **Scopul, surprizele, finalul** (fără DOM, cu teste).
+3. **Interfața simplă**, în fișiere noi (`v3.html`, `banking-ui.js`, `banking.css`). Dacă merge cap-coadă, v1 se mută în `v1/`, iar `index.html` devine v3.
+4. **Zona de risc pe ecran.**
+
+Ziua 1: etapele 1 și 2. Ziua 2: etapele 3 și 4.
+
+## Decizii luate
+- banking-v2 a fost adus la zi din origin (fast-forward 2906a6f → 6bbd79b, cu cele 2 merge-uri Familia). Push face doar echipa.
+- Acțiuni: rămân **15 firme în 5 domenii, cu valuri** (luna 5: Consum și Tehnologie; luna 6: Energie, Bănci, Sănătate).
+- Numele firmelor sunt provizorii și **NEVERIFICATE** (`neverificat: true` în date). Echipa le verifică și vine cu numele finale.
+- Numele monedelor sunt **finale**: Zbang Coin, Krawel, Bism Coin, Nexus.
+- Parametrii de mișcare: valorile propuse de Claude, marcate „cifră inventată pentru joc” (tabelul de mai jos).
+- Krawel: **scade treptat** (ca în CONTINUT.md).
+- Luna 9 are carte: „A apărut Zona de risc: două monede digitale inventate, Zbang Coin și Krawel.”
+- Din BREAKING-ul din luna 8 se taie „Cripto scade și el”, pentru că monedele apar abia în luna 9.
+- Luna 10: FLASH „criza trece” s-a mutat în **luna 11**. FOMO reiese doar din cifre, fără text de lecție.
+- Regula „toate 4 monedele sub Acțiuni” se compară **pe aceeași perioadă**: 100 de lei în fiecare monedă când apare, față de 100 de lei în Acțiuni (15 firme, egal) în aceeași lună. Tabelul de final rămâne cum e în CONTINUT.md.
+- Surprize: 200 (luna 4), 100 (luna 8), 250 (luna 11), adică 550 de lei. Toate „? DE VERIFICAT”.
+- Scopul: **1.700 de lei** la toate trei (căști, excursie, telefon), „? DE VERIFICAT”. Doar Pușculiță: 1.000 + 12 × 100 − 550 = 1.650 de lei.
+- v1 la predare: se înlocuiește cu v3, doar dacă v3 merge cap-coadă. v1 se mută în `jocuri/bursa/v1/`, fără să fie șters și fără link spre el.
+- Ideile tăiate în CONTINUT.md (graficul, „stilul”, „împărțit egal”) **rămân tăiate**. Zvonurile cu dezmințire vin după 15 decembrie.
+- Surprize fără bani destui în Pușculiță: ordinea e Depozit → Titluri → Aur → Acțiuni → Cripto. La Acțiuni și Cripto, întâi din firma sau moneda cu cei mai mulți bani.
+- Depozit: dobânda se adaugă la trecerea lunii, doar pe banii care au stat în el. Ce scoți în luna aceea nu o primește.
+
+## Parametrii (cifre inventate pentru joc, nu o prognoză)
+Un înmulțitor se aplică la începutul lunii, odată cu știrile ei. Totul stă în `banking-date.js` (`parametri`) și `zona-risc-date.js` (`PARAMETRI_CRIPTO`, `AVERTIZARE_PARAM`).
+
+| Ce | Valoare |
+|---|---|
+| Depozit | +0,4% pe lună (propus +0,3%; ridicat ca să iasă regula scopului) |
+| Titluri de stat | +0,5% pe lună; −1% în luna 8 |
+| Aur | stă în luna 8; −3% în luna 10; mic plus în rest |
+| Piața de acțiuni | +2% în lunile 5–7, +4% în 9, +5% în 10, +3% în 12 |
+| Criza (luna 8) | Tehnologie și Bănci −20%, Energie −12%, Consum −6%, Sănătate −5% |
+| Revenirea (luna 11) | Tehnologie și Bănci +15%, Energie +8%, Sănătate +3% |
+| Firmele | calma urmează domeniul pe jumătate, medie la fel, sare de 1,5 ori |
+| Știri pe firme | Covrigul de Aur +5% (luna 6), Zmeu Games +12% (luna 6) și −22% (luna 11), Ghiocel Bio +12% (luna 9) |
+| Zbang Coin | 100 → 160 (luna 10) → 120 → 60 (luna 12) |
+| Krawel | 100 → 92 → 78 → 70 |
+| Bism Coin | 100 → 65 (luna 11) → 114 |
+| Nexus | 100 → 125 → 100 |
+| Avertizarea | X = 80, Y = 50 |
+
+## Rămas de făcut
+**Etapa 2 (ziua 1):**
+- [ ] Scopul ales la start și bara „Spre scop: 62%”.
+- [ ] Surprizele din lunile 4, 8 și 11, cu vânzarea automată și textul „Am luat … din …”.
+- [ ] Tabelul final: Depozit, Titluri, 5 domenii, Aur, 4 monede.
+- [ ] „Ce s-a întâmplat la tine” (maximum 3).
+- [ ] Comparația cu Pușculița.
+- [ ] Întrebarea de măsurare la început și la final.
+- [ ] Testele regulii scopului.
+
+**Etapa 3 (ziua 2):**
+- [ ] Interfața simplă în fișiere noi: ecranele lunii, cardurile, lista de firme, cărțile, BREAKING pe tot ecranul, finalul, marcajul scurt o dată pe ecran, subsolul.
+- [ ] `?prezentare`.
+- [ ] Întrebarea de măsurare în `localStorage`; `?echipa`.
+- [ ] Iconițe SVG desenate în cod (nu emoji).
+- [ ] Dacă merge cap-coadă: v1 în `v1/`, `index.html` = v3.
+
+**Etapa 4 (ziua 2):**
+- [ ] Cardul Cripto sub linie, cu bordură întreruptă și eticheta „Zona de risc”.
+- [ ] Lista de monede, avertizarea o singură dată, butoanele „Intru” și „Mă mai gândesc”.
+- [ ] Rândurile cripto în tabelul final.
+
+**De la echipă:**
+- [ ] Numele finale ale celor 15 firme (acum NEVERIFICATE).
+- [ ] Sumele scopurilor și ale surprizelor (acum PROPUNERE, „? DE VERIFICAT”).
+
+## Neclarități în CONTINUT.md (găsite la etapa 1)
+- Cartea Aurului spune „cea mai proastă lună: −8%”, dar în scenariu aurul scade cel mult 3%. Cifra de pe carte e „în joc”, în general (și pentru modul aleator de mai târziu), nu doar în scenariu. Rămâne așa până hotărâți.
+- Știrea din luna 5 („Covrigul de Aur deschide în trei orașe”) apare în luna în care firma abia apare, deci n-are ce mișca. Efectul ei se vede la trecerea în luna 6.
+- Tabelul final are rânduri pe domenii („Acțiuni: Consum” …), nu pe firme. Le calculez cu 100 de lei împărțiți egal între firmele domeniului.

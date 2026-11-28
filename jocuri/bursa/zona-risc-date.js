@@ -19,14 +19,14 @@ var MONEDE = [
     ceaMaiProastaLuna: null } // TODO DE VERIFICAT
 ];
 
-// Cum se mișcă fiecare monedă în scenariu: moneda → { luna: înmulțitorul prețului în luna aceea }.
-// TODO DE VERIFICAT: CONTINUT.md nu dă cifre. Până le puneți, toate sunt null și prețurile stau pe loc.
-// Când le completați, trebuie să respecte regula jocului: toate 4 la un loc termină sub Acțiuni (vezi zona-risc.js).
+// Cum se mișcă fiecare monedă în scenariu: moneda → { luna: înmulțitorul prețului la începutul lunii aceleia }.
+// Cifre inventate pentru joc, nu o prognoză (PROPUNERE acceptată, vezi PLAN-BANKING.md). Prețul de start e 100.
+// Trebuie să respecte regula jocului: toate 4 la un loc termină sub Acțiuni, pe aceeași perioadă (testat).
 var PARAMETRI_CRIPTO = {
-  zbangCoin: null, // TODO DE VERIFICAT
-  krawel: null,    // TODO DE VERIFICAT
-  bismCoin: null,  // TODO DE VERIFICAT
-  nexus: null      // TODO DE VERIFICAT
+  zbangCoin: { 10: 1.6, 11: 0.75, 12: 0.5 }, // 100 → 160 (viral) → 120 → 60 (prăbușire): sub prețul din luna 9
+  krawel: { 10: 0.92, 11: 0.85, 12: 0.9 },   // scade treptat: 100 → 70
+  bismCoin: { 11: 0.65, 12: 1.75 },          // −35%, apoi termină pe plus: 100 → 65 → 114
+  nexus: { 11: 1.25, 12: 0.8 }               // sare și termină de unde a pornit: 100 → 125 → 100
 };
 
 // Știrile. nivel: stire | flash | breaking. directie: 1 (↑), -1 (↓), 0 (= nu mișcă).
@@ -63,15 +63,17 @@ var TEXTE_ZONA = {
   avertizare: 'Monedele de aici sunt inventate pentru joc. În joc, într-o singură lună pot urca până la +{X}% sau scădea până la −{Y}%. Banii puși aici pot să scadă mult. (cifră inventată pentru joc)',
   intru: 'Intru în Zona de risc',
   maiGandesc: 'Mă mai gândesc',
-  // Cartea din luna 10. Pentru luna 9, CONTINUT.md nu are o carte (TODO DE VERIFICAT).
+  // Cărțile de deblocare: luna 9 (hotărâtă de echipă, vezi PLAN-BANKING.md) și luna 10 (CONTINUT.md).
+  carteLuna9: 'A apărut Zona de risc: două monede digitale inventate, Zbang Coin și Krawel.',
   carteLuna10: 'În Zona de risc au apărut încă 2 monede: Bism Coin și Nexus.',
   randFinal: '100 de lei puși aici când a apărut au ajuns la',
   reguli: 'Firmele, monedele cripto (Krawel, Zbang Coin, Bism Coin, Nexus), oamenii și știrile sunt inventate.',
   subsol: 'Tipurile de investiții sunt reale. Firmele, monedele cripto (Krawel, Zbang Coin, Bism Coin, Nexus), știrile și toate cifrele din joc sunt inventate pentru joc, nu o prognoză. Nu e sfat financiar. Ca să investești cu bani reali înainte de 18 ani ai nevoie de părinți.'
 };
 
-// Parametrii avertizării (X și Y din text). TODO DE VERIFICAT.
-var AVERTIZARE_PARAM = { X: null, Y: null };
+// Parametrii avertizării (X și Y din text). Cifre inventate pentru joc: cea mai mare urcare și cea mai mare scădere
+// dintr-o lună în joc (testat că scenariul nu le depășește).
+var AVERTIZARE_PARAM = { X: 80, Y: 50 };
 
 if (typeof module !== 'undefined') {
   module.exports = { MONEDE: MONEDE, PARAMETRI_CRIPTO: PARAMETRI_CRIPTO, STIRI_CRIPTO: STIRI_CRIPTO,

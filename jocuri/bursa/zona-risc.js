@@ -25,10 +25,9 @@ var ZonaRisc = (function () {
     return D.MONEDE.filter(function (m) { return luna >= m.apareLuna; });
   }
 
-  // Cartea de deblocare. CONTINUT.md are text doar pentru luna 10.
-  // TODO DE VERIFICAT: luna 9 nu are carte în CONTINUT.md (acolo jucătorul vede avertizarea la prima intrare).
+  // Cartea de deblocare: luna 9 (apare Zona de risc) și luna 10 (încă 2 monede). Avertizarea vine separat, la prima intrare.
   function carteDeblocare(luna) {
-    return luna === 10 ? D.TEXTE_ZONA.carteLuna10 : null;
+    return luna === 9 ? D.TEXTE_ZONA.carteLuna9 : luna === 10 ? D.TEXTE_ZONA.carteLuna10 : null;
   }
 
   function creeaza() {

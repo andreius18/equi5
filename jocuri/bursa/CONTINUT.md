@@ -40,13 +40,13 @@ Un tap pe unul din trei:
 
 | Scop | Suma |
 |---|---|
-| Căști noi | ? DE VERIFICAT |
-| Excursia cu clasa | ? DE VERIFICAT |
-| Un telefon | ? DE VERIFICAT |
+| Căști noi | ? DE VERIFICAT (PROPUNERE 1.700 lei) |
+| Excursia cu clasa | ? DE VERIFICAT (PROPUNERE 1.700 lei) |
+| Un telefon | ? DE VERIFICAT (PROPUNERE 1.700 lei) |
 
 Sub total apare bara „Spre scop: 62%”.
 
-Regula pentru sume (PROPUNERE): scopul se poate atinge în 12 luni **fără risc mare**. Cine ține totul în Pușculiță ajunge aproape, dar nu chiar. Cine pune banii în locuri care cresc încet și plătește surprizele din rezervă ajunge. Așa scopul nu împinge pe nimeni spre Cripto. Sumele exacte se aleg după ce Claude Code face calculul pe scenariu.
+Regula pentru sume (PROPUNERE): scopul se poate atinge în 12 luni **fără risc mare**. Cine ține totul în Pușculiță ajunge aproape, dar nu chiar. Cine pune banii în locuri care cresc încet și plătește surprizele din rezervă ajunge. Așa scopul nu împinge pe nimeni spre Cripto. Sumele exacte se aleg după ce Claude Code face calculul pe scenariu. Calculul (PROPUNERE): 1.000 + 12 × 100 − 550 de lei de surprize = 1.650 de lei doar în Pușculiță; scopul e 1.700 de lei la toate trei, ca regula să iasă la oricare (inventat pentru joc, nu o prognoză).
 
 ## Cele 6 tipuri
 
@@ -70,13 +70,14 @@ Notă pentru Claude Code: în modul aleator de după eveniment (nu acum), Cripto
 - **Acțiuni** (luna 5): „Acum poți cumpăra bucăți din firme. Primele 6: Consum și Tehnologie. Crește mai mult, dar poate și să scadă. În joc, cea mai proastă lună: −20%. (cifră inventată pentru joc)”
 - **Acțiuni, valul 2** (luna 6): „Au apărut încă 9 firme: Energie, Sănătate și Bănci. Domeniile nu se mișcă la fel.”
 - **Aur** (luna 7): „Acum poți pune bani în aur. Se mișcă și el, dar mai puțin decât acțiunile. În joc, cea mai proastă lună: −8%. (cifră inventată pentru joc)”
-- **Cripto** (lunile 9 și 10): vezi Zona de risc.
+- **Cripto** (luna 9): „A apărut Zona de risc: două monede digitale inventate, Zbang Coin și Krawel.” (hotărât de echipă; avertizarea cu riscul vine la prima intrare)
+- **Cripto** (luna 10): vezi Zona de risc.
 
 ## Acțiunile: 15 firme în 5 domenii
 
 Atingi cardul Acțiuni și se deschide lista, grupată pe domenii, cu scroll. Pe fiecare rând: iconița (SVG, nu emoji), numele, ce face, „Banii tăi aici” și schimbarea din luna trecută (+/−%, cu semn). Atingi o firmă și pui sau scoți bani, ca la celelalte tipuri. Pe listă stă un singur marcaj scurt: „(cifră inventată pentru joc)”.
 
-Numele noi sunt toate **PROPUNERE**. Nu le pot verifica pe internet, deci niciunul nu e declarat „liber”. Am evitat nume care sună ca firme cunoscute de la BVB sau din SUA.
+Numele noi sunt toate **PROPUNERE**. Nu le pot verifica pe internet, deci niciunul nu e declarat „liber”. **Toate cele 15 sunt NEVERIFICATE** (în date: `neverificat: true`); echipa le verifică și vine cu numele finale. Rămân 15 firme, cu valuri (hotărât de echipă). Am evitat nume care sună ca firme cunoscute de la BVB sau din SUA.
 
 În fiecare domeniu e o firmă **calmă**, una **medie** și una care **sare mult**.
 
@@ -104,7 +105,7 @@ De verificat de voi la nume: nume de plante și animale (Mușețel, Ghiocel, Lic
 - **Tehnologie și Bănci:** scad mult. Revin și ele cel mai repede când trece criza.
 - **Energie:** scade mediu.
 - **Consum și Sănătate:** scad puțin.
-- Cât scade fiecare: ? DE VERIFICAT după calcul (inventat pentru joc, nu o prognoză).
+- Cât scade fiecare (PROPUNERE acceptată): Tehnologie și Bănci −20%, Energie −12%, Consum −6%, Sănătate −5%; pe tot anul, fiecare domeniu termină pe plus (inventat pentru joc, nu o prognoză).
 - În modul aleator de după eveniment, ordinea domeniilor lovite se schimbă de la un joc la altul, ca să nu devină o „regulă” de învățat pe de rost.
 
 ## Zona de risc (Cripto)
@@ -112,7 +113,7 @@ De verificat de voi la nume: nume de plante și animale (Mușețel, Ghiocel, Lic
 - Atingi cardul și se deschide lista monedelor, ca la Acțiuni: iconița (SVG, nu emoji), numele, „Banii tăi aici” și +/−% față de luna trecută. Pe listă stă un singur marcaj scurt: „(cifră inventată pentru joc)”.
 - Prima dată când intri în zonă (o singură dată, nu la fiecare monedă) apare un ecran:
   „Monedele de aici sunt inventate pentru joc. În joc, într-o singură lună pot urca până la +X% sau scădea până la −Y%. Banii puși aici pot să scadă mult. (cifră inventată pentru joc)”
-  Butoane: „Intru în Zona de risc” și „Mă mai gândesc”. (X și Y: ? DE VERIFICAT, după calcul; inventat pentru joc, nu o prognoză)
+  Butoane: „Intru în Zona de risc” și „Mă mai gândesc”. (X = 80 și Y = 50, PROPUNERE acceptată; inventat pentru joc, nu o prognoză)
 - Nu există limită de sumă și nici buget separat: banii vin din aceiași bani ca restul (1.000 de lei la start și banii de buzunar). Jucătorul decide.
 
 ### Cele 4 monede
@@ -125,7 +126,11 @@ Fără tickere (prescurtări de 3–4 litere): doar numele întregi.
 | **Bism Coin** | luna 10 | Urcă și termină pe plus, dar cu scăderi mari pe drum. Doar știri neutre: mișcarea vine din piață, nu din știri. | ? DE VERIFICAT (inventat pentru joc, nu o prognoză) |
 | **Nexus** | luna 10 | Sare mult în sus și în jos și termină aproape de unde a pornit. Doar știri neutre și de piață. | ? DE VERIFICAT (inventat pentru joc, nu o prognoză) |
 
-Regula jocului (nu o afirmație despre lumea reală): toate 4 la un loc, în jocul ăsta, termină sub Acțiuni.
+Regula jocului (nu o afirmație despre lumea reală): toate 4 la un loc, în jocul ăsta, termină sub Acțiuni. Se compară **pe aceeași perioadă** (hotărât de echipă): 100 de lei puși în fiecare monedă când a apărut, față de 100 de lei puși în Acțiuni (în toate cele 15 firme, egal) în aceeași lună.
+
+Numele celor 4 monede sunt **finale** (hotărât de echipă). Krawel rămâne „scade treptat”.
+
+Cum se mișcă în scenariu (PROPUNERE acceptată, inventat pentru joc, nu o prognoză): Zbang Coin 100 → 160 (luna 10) → 120 → 60 (luna 12); Krawel 100 → 70, treptat; Bism Coin 100 → 65 (luna 11) → 114; Nexus 100 → 125 → 100.
 
 **Notă despre Nexus și Bism Coin:** „Nexus” e și numele unor proiecte cripto reale (de exemplu o monedă Nexus și „Nexus Mutual”), iar echipa spune că și „Bism Coin” e apropiat de un proiect real. Le-am păstrat pentru că așa a decis echipa. Ca să nu pară că facem trimitere la ele, amândouă primesc în joc doar știri neutre. Dacă vreți să fiți siguri, schimbați numele.
 
@@ -136,14 +141,15 @@ Regula jocului (nu o afirmație despre lumea reală): toate 4 la un loc, în joc
 
 De 3 ori în scenariu vine o cheltuială pe care trebuie s-o plătești:
 1. Se ia din **Pușculiță**.
-2. Dacă în Pușculiță nu sunt destui bani, jocul scoate restul singur: întâi din Depozit (pierzi dobânda lunii), apoi din celelalte, la valoarea din luna aceea, chiar dacă e pe minus.
+2. Dacă în Pușculiță nu sunt destui bani, jocul scoate restul singur: întâi din Depozit (pierzi dobânda lunii), apoi din celelalte, la valoarea din luna aceea, chiar dacă e pe minus. Ordinea (hotărâtă de echipă): Depozit → Titluri de stat → Aur → Acțiuni → Cripto; la Acțiuni și Cripto, întâi din firma sau moneda în care ai cei mai mulți bani.
+   La Depozit, dobânda se adaugă la trecerea lunii doar pe banii care au stat în el toată luna: ce scoți în luna aceea nu primește dobânda ei.
 3. Pe cartea surprizei scrie de unde s-au luat banii: „Am luat 150 lei din Pușculiță și 100 lei din Acțiuni (pe minus 18%). (cifră inventată pentru joc)”
 
 | Luna | Surpriza (PROPUNERE) | Suma |
 |---|---|---|
-| 4 | Ți-ai spart ecranul la telefon. | ? DE VERIFICAT |
-| 8 | Ziua mamei: vrei să-i iei un cadou. | ? DE VERIFICAT |
-| 11 | Ți s-a rupt geaca și e iarnă. | ? DE VERIFICAT |
+| 4 | Ți-ai spart ecranul la telefon. | ? DE VERIFICAT (PROPUNERE 200 lei) |
+| 8 | Ziua mamei: vrei să-i iei un cadou. | ? DE VERIFICAT (PROPUNERE 100 lei) |
+| 11 | Ți s-a rupt geaca și e iarnă. | ? DE VERIFICAT (PROPUNERE 250 lei) |
 
 Surpriza din luna 8 vine imediat după criză, intenționat: cine n-are bani în Pușculiță vinde ceva aflat pe minus.
 
@@ -208,7 +214,7 @@ O știre despre o **firmă** mișcă doar firma aceea. O știre despre un **dome
 - Domeniu ↑ Iarnă cu multe răceli: se vând mai multe medicamente.
 
 ### Toată piața
-- BREAKING ↓ Criză: piețele din toată lumea scad. Tehnologia și Băncile pierd mult, Energia mediu, Consumul și Sănătatea puțin. Cripto scade și el.
+- BREAKING ↓ Criză: piețele din toată lumea scad. Tehnologia și Băncile pierd mult, Energia mediu, Consumul și Sănătatea puțin. (Tăiat „Cripto scade și el”: monedele apar abia în luna 9.)
 - FLASH ↑ Semne bune: criza trece. Băncile și Tehnologia revin cel mai repede.
 
 ### Depozit și titluri
@@ -257,9 +263,9 @@ O știre despre o **firmă** mișcă doar firma aceea. O știre despre un **dome
 | 6 | **Apar Energie, Sănătate și Bănci.** FLASH ↑ Trailerul Zmeu Games, un milion de vizualizări. |
 | 7 | **Apare Aurul.** Domeniu ↓ Energie: o toamnă înnorată și fără vânt. |
 | 8 | **BREAKING ↓ Criză: Tehnologia și Băncile pierd mult, Energia mediu, Consumul și Sănătatea puțin.** Apoi **Surpriza 2:** cadoul pentru mama. |
-| 9 | **Apare Zona de risc: Zbang Coin și Krawel.** FLASH ↑ @tavi.trending postează despre Zbang Coin. FLASH ↑ Ghiocel Bio: medicamentul nou a fost aprobat. |
-| 10 | **Apar Bism Coin și Nexus.** **BREAKING ↑ Zbang Coin e viral.** FLASH ↑ Criza trece: Băncile și Tehnologia revin cel mai repede. |
-| 11 | FLASH ↓ @tavi.trending a fost plătit și n-a spus. FLASH ↓ Lansare cu probleme la jocul Zmeu. Știre ↓ Echipa Krawel nu mai postează nimic. **Surpriza 3:** geaca. |
+| 9 | **Apare Zona de risc: Zbang Coin și Krawel** (cartea: „A apărut Zona de risc: două monede digitale inventate, Zbang Coin și Krawel.”). FLASH ↑ @tavi.trending postează despre Zbang Coin. FLASH ↑ Ghiocel Bio: medicamentul nou a fost aprobat. |
+| 10 | **Apar Bism Coin și Nexus.** **BREAKING ↑ Zbang Coin e viral.** (FLASH „criza trece” s-a mutat în luna 11: luna 10 era prea aglomerată.) |
+| 11 | FLASH ↑ Criza trece: Băncile și Tehnologia revin cel mai repede. FLASH ↓ @tavi.trending a fost plătit și n-a spus. FLASH ↓ Lansare cu probleme la jocul Zmeu. Știre ↓ Echipa Krawel nu mai postează nimic. **Surpriza 3:** geaca. |
 | 12 | **BREAKING ↓ Zbang Coin se prăbușește.** Știre = Bism Coin urcă și coboară mult săptămâna asta, fără o știre anume. Domeniu ↑ Consum: oamenii cumpără mai mult de sărbători. Final. |
 
 Știrile despre celelalte firme rămân pregătite pentru modul aleator de după eveniment.

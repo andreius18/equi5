@@ -1,6 +1,6 @@
 // zona-risc.test.js: testele Zonei de risc. Rulează cu: node --test jocuri/bursa/teste/
-// Parametrii de mișcare de mai jos sunt FICTIVI, doar pentru teste. Nu sunt ai jocului
-// (ai jocului sunt încă null, DE VERIFICAT în CONTINUT.md).
+// PARAM_FICTIV de mai jos e FICTIV, doar pentru teste. Parametrii jocului sunt în zona-risc-date.js
+// (regula cu parametrii reali e testată în banking-motor.test.js, pe aceeași perioadă cu Acțiunile).
 const test = require('node:test');
 const assert = require('node:assert/strict');
 const Z = require('../zona-risc.js');
@@ -31,9 +31,10 @@ test('luna 9: Zbang Coin și Krawel; luna 10: toate 4', () => {
   assert.equal(Z.deblocate(12).length, 4);
 });
 
-test('cartea „au apărut încă 2 monede” apare doar în luna 10', () => {
+test('cărțile: „A apărut Zona de risc” în luna 9, „au apărut încă 2 monede” în luna 10, altfel niciuna', () => {
   for (let l = 1; l <= 12; l++) {
-    if (l === 10) assert.match(Z.carteDeblocare(l), /au apărut încă 2 monede: Bism Coin și Nexus/);
+    if (l === 9) assert.match(Z.carteDeblocare(l), /A apărut Zona de risc: .*Zbang Coin și Krawel/);
+    else if (l === 10) assert.match(Z.carteDeblocare(l), /au apărut încă 2 monede: Bism Coin și Nexus/);
     else assert.equal(Z.carteDeblocare(l), null);
   }
 });
@@ -70,10 +71,10 @@ test('un singur buget: banii ies din Pușculiță și se întorc acolo', () => {
   assert.ok(!('bani' in z) && !('buget' in z) && !('pusculita' in z));
 });
 
-test('fără parametri (DE VERIFICAT) jocul merge: prețurile stau pe loc, avertizarea arată „?”', () => {
-  const z = joaca(D.PARAMETRI_CRIPTO);
+test('fără parametri (null) jocul merge: prețurile stau pe loc, avertizarea arată „?”', () => {
+  const z = joaca({ zbangCoin: null, krawel: null, bismCoin: null, nexus: null });
   D.MONEDE.forEach(m => assert.equal(z.pret[m.id], Z.PRET_START));
-  const t = Z.textAvertizare(D.AVERTIZARE_PARAM);
+  const t = Z.textAvertizare({ X: null, Y: null });
   assert.match(t, /\+\?% sau scădea până la −\?%/);
   assert.ok(!t.includes('{'));
   const f = Z.randuriFinal(z);
@@ -91,7 +92,9 @@ test('regula jocului: cu parametri fictivi, toate 4 la un loc termină sub Acți
   assert.equal(Z.respectaRegula({ zbangCoin: 10 }, ACTIUNI_FICTIV), false);
 });
 
-test.todo('regula jocului cu parametrii reali (după ce completați PARAMETRI_CRIPTO și Acțiunile v3)');
+test('avertizarea cu cifrele jocului: +80% și −50%', () => {
+  assert.match(Z.textAvertizare(), /până la \+80% sau scădea până la −50%/);
+});
 
 test('tabelul final are exact 4 rânduri, unul pentru fiecare monedă, și un singur marcaj', () => {
   const f = Z.randuriFinal(joaca(PARAM_FICTIV));
