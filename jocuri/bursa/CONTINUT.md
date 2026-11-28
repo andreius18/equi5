@@ -14,9 +14,10 @@ Semne folosite în fișier:
 - **Versiunea 3** (asta) păstrează din v2 turele și leii. Schimbă piața: în loc de 5 firme, jucătorul vede **tipuri de investiții** (depozit, titluri de stat, acțiuni, aur, cripto). Firmele inventate rămân doar în știri.
 - Am adăugat **un scop** (pentru ce strângi) și **surprize** (cheltuieli neașteptate), ca să aibă rost rezerva.
 - Cardul **Acțiuni** se deschide: înăuntru sunt **15 firme inventate în 5 domenii** (Tehnologie, Energie, Bănci, Sănătate, Consum), ca la o bursă adevărată. Alegi singur în ce firme pui banii.
+- **Zona de risc** are **4 criptomonede inventate**: Krawel, Zbang Coin, Bism Coin și Nexus. Sunt aceiași bani pentru tot: cripto nu are buget separat.
 
 ## Reguli
-- Firmele, moneda Zbang Coin, oamenii și știrile sunt inventate. Nu folosim nume de firme, bănci, platforme, branduri, influenceri sau programe de stat reale.
+- Firmele, monedele cripto (Krawel, Zbang Coin, Bism Coin, Nexus), oamenii și știrile sunt inventate. Nu folosim nume de firme, bănci, platforme, branduri, influenceri sau programe de stat reale.
 - **Tipurile** de investiții sunt reale. **Cifrele** din joc (dobânzi, creșteri, scăderi) sunt inventate pentru joc și nu arată ce se întâmplă în realitate. Scriem asta în joc.
 - Jocul nu e sfat financiar. Arată riscul în cifre și nu spune nicăieri „fă așa”.
 - Nu explicăm nimic sub formă de lecție. Elevul învață din ce i se întâmplă și din cifrele lui de la final.
@@ -60,7 +61,7 @@ Toate cifrele de risc de mai jos sunt **parametri de joc** (PROPUNERE), nu date 
 | **Titluri de stat** | luna 3 | Împrumuți bani statului și primești dobândă. | Crește puțin, ceva mai mult decât depozitul. Valoarea se mișcă foarte puțin. | Oricând, la valoarea din luna aceea. | ? (PROPUNERE −1%, inventat pentru joc, nu o prognoză) |
 | **Acțiuni** | lunile 5–6 | Bucăți mici din firme. Câștigi când firmele merg bine. | 15 firme în 5 domenii (vezi mai jos). Atingi cardul și alegi firma. Pe cardul de pe ecranul principal vezi toți banii din acțiuni la un loc. Urcă și coboară cu știrile despre firme, domenii și piață. În scenariu, pe tot anul, urcă. | Oricând, din fiecare firmă, la valoarea din luna aceea. | ? (PROPUNERE −20%, inventat pentru joc, nu o prognoză) |
 | **Aur** | luna 7 | Aur, fără să-l ții în casă. | Se mișcă mai puțin decât acțiunile. În criza din joc scade puțin sau stă. | Oricând, la valoarea din luna aceea. | ? (PROPUNERE −8%, inventat pentru joc, nu o prognoză) |
-| **Cripto: Zbang Coin** | luna 9 | O monedă digitală inventată pentru joc. | Sare foarte mult în sus și în jos. În scenariu urcă mult, apoi cade sub prețul de start. | Oricând, la valoarea din luna aceea. | ? (PROPUNERE −50%, inventat pentru joc, nu o prognoză) |
+| **Cripto (Zona de risc)** | lunile 9–10 | Monede digitale inventate pentru joc. | 4 monede (vezi Zona de risc). Toate sar foarte mult în sus și în jos, dar termină diferit. | Oricând, din fiecare monedă, la valoarea din luna aceea. | ? (PROPUNERE −50%, inventat pentru joc, nu o prognoză) |
 
 Notă pentru Claude Code: în modul aleator de după eveniment (nu acum), Cripto trebuie să câștige uneori, dar în jocul ăsta, în medie, să nu bată Acțiunile. E o regulă a jocului, nu o afirmație despre lumea reală. Nu vrem nici un joc în care cripto câștigă mereu, nici unul în care pierde mereu.
 
@@ -69,7 +70,7 @@ Notă pentru Claude Code: în modul aleator de după eveniment (nu acum), Cripto
 - **Acțiuni** (luna 5): „Acum poți cumpăra bucăți din firme. Primele 6: Consum și Tehnologie. Crește mai mult, dar poate și să scadă. În joc, cea mai proastă lună: −20%. (cifră inventată pentru joc)”
 - **Acțiuni, valul 2** (luna 6): „Au apărut încă 9 firme: Energie, Sănătate și Bănci. Domeniile nu se mișcă la fel.”
 - **Aur** (luna 7): „Acum poți pune bani în aur. Se mișcă și el, dar mai puțin decât acțiunile. În joc, cea mai proastă lună: −8%. (cifră inventată pentru joc)”
-- **Cripto** (luna 9): vezi Zona de risc.
+- **Cripto** (lunile 9 și 10): vezi Zona de risc.
 
 ## Acțiunile: 15 firme în 5 domenii
 
@@ -108,10 +109,27 @@ De verificat de voi la nume: nume de plante și animale (Mușețel, Ghiocel, Lic
 
 ## Zona de risc (Cripto)
 - Cardul Cripto stă **sub o linie**, separat de celelalte, cu bordură întreruptă și eticheta „Zona de risc”.
-- Prima dată când vrei să pui bani acolo apare un ecran:
-  „Zbang Coin e o monedă inventată pentru joc. În joc, într-o singură lună poate urca până la +X% sau scădea până la −Y%. Banii puși aici pot să scadă mult. (cifră inventată pentru joc)”
+- Atingi cardul și se deschide lista monedelor, ca la Acțiuni: iconița (SVG, nu emoji), numele, „Banii tăi aici” și +/−% față de luna trecută. Pe listă stă un singur marcaj scurt: „(cifră inventată pentru joc)”.
+- Prima dată când intri în zonă (o singură dată, nu la fiecare monedă) apare un ecran:
+  „Monedele de aici sunt inventate pentru joc. În joc, într-o singură lună pot urca până la +X% sau scădea până la −Y%. Banii puși aici pot să scadă mult. (cifră inventată pentru joc)”
   Butoane: „Intru în Zona de risc” și „Mă mai gândesc”. (X și Y: ? DE VERIFICAT, după calcul; inventat pentru joc, nu o prognoză)
-- Nu există limită de sumă. Jucătorul decide.
+- Nu există limită de sumă și nici buget separat: banii vin din aceiași bani ca restul (1.000 de lei la start și banii de buzunar). Jucătorul decide.
+
+### Cele 4 monede
+Fără tickere (prescurtări de 3–4 litere): doar numele întregi.
+
+| Moneda | Apare în | Povestea în scenariu | Cea mai proastă lună în joc |
+|---|---|---|---|
+| **Zbang Coin** | luna 9 | Promovată de @tavi.trending. Urcă foarte mult, apoi se prăbușește și termină sub prețul de start. | ? DE VERIFICAT (inventat pentru joc, nu o prognoză) |
+| **Krawel** | luna 9 | Scade treptat. Echipa care a făcut-o nu mai postează nimic. Termină sub prețul de start. | ? DE VERIFICAT (inventat pentru joc, nu o prognoză) |
+| **Bism Coin** | luna 10 | Urcă și termină pe plus, dar cu scăderi mari pe drum. | ? DE VERIFICAT (inventat pentru joc, nu o prognoză) |
+| **Nexus** | luna 10 | Sare mult în sus și în jos și termină aproape de unde a pornit. Doar știri neutre și de piață. | ? DE VERIFICAT (inventat pentru joc, nu o prognoză) |
+
+Regula jocului (nu o afirmație despre lumea reală): toate 4 la un loc, în jocul ăsta, termină sub Acțiuni.
+
+**Notă despre Nexus:** „Nexus” e și numele unor proiecte cripto reale (de exemplu o monedă Nexus și „Nexus Mutual”). L-am păstrat pentru că așa a decis echipa. Ca să nu pară că facem trimitere la ele, Nexus primește în joc doar o poveste neutră. Dacă vreți să fiți siguri, schimbați numele.
+
+**Cartea din luna 10:** „În Zona de risc au apărut încă 2 monede: Bism Coin și Nexus.”
 - Nimic din joc nu laudă intrarea în Zona de risc și nimic nu o pedepsește cu mesaje. Doar cifrele.
 
 ## Surprizele (rezerva)
@@ -203,11 +221,26 @@ O știre despre o **firmă** mișcă doar firma aceea. O știre despre un **dome
 - Știre ↑ Mai mulți oameni cumpără aur, iar prețul urcă puțin.
 - Știre ↓ Prețul aurului scade puțin luna asta.
 
-### Cripto: Zbang Coin (povestea cu influencerul)
+### Cripto
+**Zbang Coin** (povestea cu influencerul)
 - FLASH ↑ @tavi.trending a postat despre Zbang Coin: „Moneda anului. Cine nu intră acum, regretă.”
 - BREAKING ↑ Zbang Coin e viral. Toată lumea vorbește despre moneda asta.
 - FLASH ↓ @tavi.trending recunoaște că a fost plătit să facă reclamă și n-a spus.
 - BREAKING ↓ Zbang Coin se prăbușește. Mulți au cumpărat la vârf.
+
+**Krawel**
+- Știre ↓ Echipa Krawel nu mai postează nimic de două luni.
+- FLASH ↓ Site-ul Krawel nu mai merge. Nimeni nu răspunde la mesaje.
+- Știre ↑ Krawel urcă o zi, fără niciun motiv anunțat.
+
+**Bism Coin**
+- Știre ↑ Tot mai multe magazine din joc acceptă plata cu Bism Coin.
+- FLASH ↓ Bism Coin scade mult într-o singură zi. Apoi își revine încet.
+- Știre ↑ Echipa Bism Coin publică lunar ce a lucrat.
+
+**Nexus** (doar știri neutre, ca să nu semene cu proiectele reale cu același nume)
+- Știre = Nexus urcă și coboară mult săptămâna asta, fără o știre anume.
+- Știre = Un analist zice că Nexus va crește. Altul zice că va scădea.
 
 ### Neutre
 - Știre = Un analist zice că acțiunile vor crește. Altul zice că vor scădea.
@@ -225,10 +258,10 @@ O știre despre o **firmă** mișcă doar firma aceea. O știre despre un **dome
 | 6 | **Apar Energie, Sănătate și Bănci.** FLASH ↑ Trailerul Zmeu Games, un milion de vizualizări. |
 | 7 | **Apare Aurul.** Domeniu ↓ Energie: o toamnă înnorată și fără vânt. |
 | 8 | **BREAKING ↓ Criză: Tehnologia și Băncile pierd mult, Energia mediu, Consumul și Sănătatea puțin.** Apoi **Surpriza 2:** cadoul pentru mama. |
-| 9 | **Apare Cripto (Zona de risc).** FLASH ↑ @tavi.trending postează despre Zbang Coin. FLASH ↑ Ghiocel Bio: medicamentul nou a fost aprobat. |
-| 10 | **BREAKING ↑ Zbang Coin e viral.** FLASH ↑ Criza trece: Băncile și Tehnologia revin cel mai repede. |
-| 11 | FLASH ↓ @tavi.trending a fost plătit și n-a spus. FLASH ↓ Lansare cu probleme la jocul Zmeu. **Surpriza 3:** geaca. |
-| 12 | **BREAKING ↓ Zbang Coin se prăbușește.** Domeniu ↑ Consum: oamenii cumpără mai mult de sărbători. Final. |
+| 9 | **Apare Zona de risc: Zbang Coin și Krawel.** FLASH ↑ @tavi.trending postează despre Zbang Coin. FLASH ↑ Ghiocel Bio: medicamentul nou a fost aprobat. |
+| 10 | **Apar Bism Coin și Nexus.** **BREAKING ↑ Zbang Coin e viral.** FLASH ↑ Criza trece: Băncile și Tehnologia revin cel mai repede. |
+| 11 | FLASH ↓ @tavi.trending a fost plătit și n-a spus. FLASH ↓ Lansare cu probleme la jocul Zmeu. Știre ↓ Echipa Krawel nu mai postează nimic. **Surpriza 3:** geaca. |
+| 12 | **BREAKING ↓ Zbang Coin se prăbușește.** Știre ↑ Tot mai multe magazine acceptă Bism Coin. Domeniu ↑ Consum: oamenii cumpără mai mult de sărbători. Final. |
 
 Știrile despre celelalte firme rămân pregătite pentru modul aleator de după eveniment.
 
@@ -236,6 +269,8 @@ Ce trebuie să iasă din cifre (Claude Code verifică cu teste; toate rezultatel
 - Cine pune banii în locurile sigure și ține ceva în Pușculiță atinge scopul.
 - Cine ține totul în Pușculiță nu atinge scopul, dar e aproape.
 - Zbang Coin urcă mult în luna 10 și termină **sub prețul din luna 9**.
+- Krawel termină sub prețul de start. Bism Coin termină pe plus. Nexus termină aproape de prețul de start.
+- Toate 4 monedele la un loc termină, în jocul ăsta, sub Acțiuni.
 - Acțiunile termină anul **pe plus**, deși scad mult în luna 8.
 - Cine scoate tot din Acțiuni în luna 8 și nu mai pune înapoi termină cu mai puțin decât cine le-a lăsat.
 - Cine are bani în 3 sau mai multe domenii pierde în criză mai puțin, în procente, decât cine are bani doar în Tehnologie sau doar în Bănci.
@@ -260,12 +295,15 @@ Sus, sub titlu, un singur marcaj scurt pentru tot ecranul: „(cifră inventată
    | Acțiuni: Sănătate | … lei | … |
    | Aur | … lei | … |
    | Cripto: Zbang Coin | … lei | … |
+   | Cripto: Krawel | … lei | … |
+   | Cripto: Bism Coin | … lei | … |
+   | Cripto: Nexus | … lei | … |
 
    Fără „cel mai bun”, fără culoare de câștigător. Doar cifrele.
 4. **Ce s-a întâmplat la tine** (maximum 3, cu cifrele tale, fără lecție):
    - Surpriza: „În luna 8 n-aveai destui bani în Pușculiță. Am vândut 120 de lei din Acțiuni, pe minus 18%.” / „Ai plătit toate surprizele din Pușculiță.”
    - Criza: „Ai scos banii din Acțiuni după criză. Dacă îi lăsai, acum aveai X lei în plus.” / „Ai lăsat banii în Acțiuni în criză. Au scăzut cu X%, apoi au revenit.”
-   - Zbang Coin: „Ai intrat în Zona de risc cu X lei. Au ajuns la Y lei.” Dacă ai ieșit aproape de vârf: „Ai ieșit în luna 10. Cine a rămas până la final a pierdut X%.”
+   - Zona de risc: „Ai intrat în Zona de risc cu X lei (în Zbang Coin și Krawel). Au ajuns la Y lei.” La Zbang Coin, dacă ai ieșit aproape de vârf: „Ai ieșit în luna 10. Cine a rămas până la final a pierdut X%.”
    - Totul într-un singur loc: „Peste 60% din bani au stat într-un singur tip.” / „Toate acțiunile tale au fost într-un singur domeniu. În criză au scăzut cu X%.”
    - O firmă după știre: „Ai pus 200 de lei în Zmeu Games după trailer. În luna 11 au scăzut cu X%.”
    - Bani care au stat: „Mare parte din bani au stat în Pușculiță tot anul.”
@@ -286,7 +324,7 @@ Tăiat: graficul, „Stilul tău”, comparația cu „împărțit egal” (spun
 Numerele stau doar pe telefonul fiecăruia (`localStorage`, anonim). `?echipa` arată numerele de pe telefonul pe care e deschis, nu pe ale sălii.
 
 ## Textul de jos (subsolul, pe fiecare ecran al jocului)
-„Tipurile de investiții sunt reale. Firmele, moneda Zbang Coin, știrile și toate cifrele din joc sunt inventate pentru joc, nu o prognoză. Nu e sfat financiar. Ca să investești cu bani reali înainte de 18 ani ai nevoie de părinți.”
+„Tipurile de investiții sunt reale. Firmele, monedele cripto (Krawel, Zbang Coin, Bism Coin, Nexus), știrile și toate cifrele din joc sunt inventate pentru joc, nu o prognoză. Nu e sfat financiar. Ca să investești cu bani reali înainte de 18 ani ai nevoie de părinți.”
 
 ## La eveniment (15–20 de minute)
 | Minute | Ce facem |
