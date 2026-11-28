@@ -6,21 +6,41 @@
 var DATE_FAMILIA = {
   venit: 13000, // ipotetic, ambii părinți la un loc
 
-  // Cheltuielile fixe, plătite automat la începutul lunii. suma în lei.
+  // Lunile anului de joc. Noiembrie se joacă întreg, celelalte sunt luni scurte.
+  luni: ['noiembrie', 'decembrie', 'ianuarie', 'februarie', 'martie', 'aprilie', 'mai', 'iunie', 'iulie', 'august', 'septembrie', 'octombrie'],
+  // Sezonul rece (pentru gaz și curent). Restul lunilor sunt sezonul cald.
+  sezonRece: ['noiembrie', 'decembrie', 'ianuarie', 'februarie', 'martie'],
+
+  // Cheltuielile fixe, plătite automat la începutul fiecărei luni. suma în lei.
+  // grupa = cum apar pe ecran. sezon: 'rece' / 'cald' = se plătește doar în sezonul lui; fără sezon = tot anul.
   fixe: [
-    { id: 'chirie', nume: 'Chirie, apartament cu 3 camere, Pitești', suma: null },
-    { id: 'intretinere', nume: 'Întreținere bloc (apă, căldură, scară)', suma: null },
-    { id: 'curent', nume: 'Curent', suma: null },
-    { id: 'gaz', nume: 'Gaz', suma: null },
-    { id: 'internet-telefoane', nume: 'Internet + 4 abonamente de telefon', suma: null },
-    { id: 'masina', nume: 'Mașina: benzină + asigurare (cota pe o lună)', suma: null },
-    { id: 'sport-matei', nume: 'Sportul lui Matei', suma: null },
-    { id: 'meditatii-ioana', nume: 'Meditațiile Ioanei', suma: null },
-    { id: 'buzunar-ioana', nume: 'Banii de buzunar ai Ioanei', suma: null }
+    { id: 'rata', grupa: 'Casa', nume: 'Rata la casă', suma: null },
+    { id: 'impozit', grupa: 'Casa', nume: 'Impozitul pe casă și teren, pe o lună', suma: null },
+    { id: 'asigurare-casa', grupa: 'Casa', nume: 'Asigurarea casei, pe o lună', suma: null },
+    { id: 'curent-rece', grupa: 'Facturi', sezon: 'rece', nume: 'Curent', suma: null },
+    { id: 'curent-cald', grupa: 'Facturi', sezon: 'cald', nume: 'Curent', suma: null },
+    { id: 'gaz-rece', grupa: 'Facturi', sezon: 'rece', nume: 'Gaz (încălzire + aragaz)', suma: null },
+    { id: 'gaz-cald', grupa: 'Facturi', sezon: 'cald', nume: 'Gaz (încălzire + aragaz)', suma: null },
+    { id: 'apa-canal', grupa: 'Facturi', nume: 'Apă și canalizare', suma: null },
+    { id: 'gunoi', grupa: 'Facturi', nume: 'Gunoi (salubrizare)', suma: null },
+    { id: 'internet-telefoane', grupa: 'Facturi', nume: 'Internet + 4 abonamente de telefon', suma: null },
+    { id: 'masina', grupa: 'Mașina', nume: 'Benzină + asigurare (cota pe o lună)', suma: null },
+    { id: 'sport-matei', grupa: 'Copiii', nume: 'Sportul lui Matei', suma: null },
+    { id: 'meditatii-ioana', grupa: 'Copiii', nume: 'Meditațiile Ioanei', suma: null },
+    { id: 'buzunar-ioana', grupa: 'Copiii', nume: 'Banii de buzunar ai Ioanei', suma: null }
   ],
 
-  // „Pus deoparte la începutul lunii”: pușculița separată. Se alege după ce avem prețurile.
+  // Cifrele de pornire pentru rată (doar pentru prezentare, nu le folosește jocul).
+  notaRata: { pretCasa: null, avans: null, ani: null, dobandaCredit: null },
+
+  // „Pus deoparte”: suma care intră în pușculiță la începutul fiecărei luni. Se alege după ce avem prețurile.
   pusDeoparte: null,
+
+  // Dobânda contului de economii, pe an (2,5%, aleasă de echipă; de comparat cu un cont real).
+  dobandaAn: 0.025,
+
+  // true = se trag la sorți doar cărțile cu sume verificate (pentru predare). false = toate (ca să se poată încerca).
+  doarVerificate: false,
 
   // Cele 8 rezerve ale Cămării (elemente ale jocului, NU cei 3 indicatori de măsurare).
   rezerve: [
@@ -136,14 +156,29 @@ var DATE_FAMILIA = {
 
   // Situațiile pe săptămâni. tip: 'tentatie' (→ neplanificate) sau 'neprevazut' (→ neprevăzute reale).
   // seAmana: varianta care se plătește dacă amâni și apoi spui „da”. Neprevăzutele nu se amână.
-  // eveniment: true = e în scenariul fix ?eveniment. cost în lei.
+  // eveniment: true = e în scenariul fix ?eveniment. complet: false = NU apare în modul complet (lipsă = apare). cost în lei.
   situatii: [
     { id: 'ioana-mall', saptamana: 1, tip: 'tentatie', eveniment: true, seAmana: 'da',
       text: 'Ioana: „Ies sâmbătă cu prietenii la mall. Îmi dai bani?”',
       variante: [{ id: 'da', cost: null }, { id: 'mai-putin', cost: null }, { id: 'nu', cost: 0 }] },
-    { id: 'fluturas-2plus1', saptamana: 1, tip: 'tentatie', eveniment: true, seAmana: 'da',
+    // PROPUNERE: în modul complet fluturașul se mută la raft (ofertele 2+1 din magazin); rămâne doar în ?eveniment.
+    { id: 'fluturas-2plus1', saptamana: 1, tip: 'tentatie', eveniment: true, complet: false, seAmana: 'da',
       text: 'Fluturașul: 2+1 la sucuri și la detergent.',
       variante: [{ id: 'da', cost: null }, { id: 'nu', cost: 0 }] },
+    { id: 'gaz-regularizare', saptamana: 1, tip: 'neprevazut', eveniment: false,
+      text: 'Factura de regularizare la gaz: furnizorul a facturat după o estimare, iar consumul real e mai mare.',
+      // DE VERIFICAT dacă un furnizor real permite eșalonarea. Dacă nu, a doua variantă devine
+      // „Plătești acum și reduci încălzirea până la final de lună” (vezi CONTINUT.md).
+      variante: [
+        { id: 'tot-acum', cost: null },
+        { id: 'in-rate', cost: null, maiTarziu: { cost: null, luni: 1 } }] },
+    // PROPUNERE: excursia e neplanificată (anunțată din timp, ca și cadoul).
+    { id: 'excursie', saptamana: 1, tip: 'tentatie', eveniment: false,
+      text: 'Ioana: clasa merge în excursie în săptămâna 4. Plata până în săptămâna 3.',
+      variante: [
+        { id: 'acum', cost: null },
+        { id: 'saptamana-3', cost: 0, maiTarziu: { cost: null, saptamana: 3 } },
+        { id: 'nu', cost: 0 }] },
     { id: 'invitatie', saptamana: 2, tip: 'tentatie', eveniment: true,
       text: 'Matei e invitat sâmbăta viitoare la ziua unui coleg. „Trebuie să-i luăm un cadou.”',
       variante: [{ id: 'pe-lista', cost: null }, { id: 'acum', cost: null }, { id: 'mai-tarziu', cost: 0 }] },
@@ -156,9 +191,19 @@ var DATE_FAMILIA = {
     { id: 'petrecere-cadou', saptamana: 3, tip: 'tentatie', eveniment: true,
       text: 'Petrecerea: dacă n-ai luat cadoul, îl cumperi acum, în grabă.',
       variante: [{ id: 'cumpara-acum', cost: null }] },
-    { id: 'pana-masina', saptamana: 3, tip: 'neprevazut', eveniment: true,
-      text: 'Pană la mașină.',
-      variante: [{ id: 'repari-acum', cost: null }, { id: 'autobuz-apoi-repari', cost: null }] },
+    // PROPUNERE: în locul penei.
+    { id: 'masina-stricata', saptamana: 3, tip: 'neprevazut', eveniment: true,
+      text: 'Mașina s-a stricat.',
+      variante: [
+        { id: 'service-acum', cost: null },
+        { id: 'autobuz-apoi-repari', cost: null, maiTarziu: { cost: null, saptamana: 4 } }] },
+    // Cartea „Abonamentele” are două decizii: pe ecran apar împreună, în date sunt două situații.
+    { id: 'abonament-vechi', saptamana: 3, tip: 'tentatie', eveniment: false,
+      text: 'Un abonament vechi al familiei se reînnoiește.',
+      variante: [{ id: 'pastrezi', cost: null, parte: 'nevoi' }, { id: 'anulezi', cost: 0 }] },
+    { id: 'abonament-proba', saptamana: 3, tip: 'tentatie', eveniment: false,
+      text: 'Proba gratuită pe care a pornit-o Ioana s-a transformat în plată.',
+      variante: [{ id: 'pastrezi', cost: null }, { id: 'anulezi', cost: null }] },
     { id: 'black-friday-ghete', saptamana: 4, tip: 'tentatie', eveniment: true, seAmana: 'da',
       text: 'Black Friday: ghete de iarnă pentru Matei, de care oricum era nevoie.',
       variante: [{ id: 'da', cost: null }, { id: 'nu', cost: 0 }] },
@@ -171,6 +216,180 @@ var DATE_FAMILIA = {
     { id: 'ioana-black-friday', saptamana: 4, tip: 'tentatie', eveniment: true, seAmana: 'da',
       text: 'Ioana: „Toți au primit bani în plus de Black Friday.”',
       variante: [{ id: 'da', cost: null }, { id: 'nu', cost: 0 }] }
+  ],
+
+  // ---------- Lunile scurte ----------
+  // Cum se citește o carte (la fel pentru cărțile lunii și pentru pachet):
+  //   tip: 'tentatie' (→ neplanificate) · 'neprevazut' (→ neprevăzute reale) · 'nevoie' (→ nevoi) · 'venit' (→ venit în plus)
+  //   o variantă poate avea: parte (alege singură partea) · seRepeta (se plătește și în fiecare lună rămasă)
+  //   · tepa (rând separat la final) · maiTarziu { cost, luni / saptamana } (o parte se plătește mai târziu)
+  //   · siPeste { cost, parte } (o parte din bani merge în altă parte) · anuleaza: 'id' (oprește o plată lunară)
+  //   · urmare { carte, sansa, luna / laSorti }: sansa null = nu apare (de completat de echipă)
+  //   seAmana: varianta plătită dacă amâni o lună și apoi spui „da”.
+  //   cand: lunile în care poate ieși (null = oricând). mare: neprevăzut mare (cel mult 4 pe an).
+  //   verificat: true doar când toate sumele cărții au sursă și dată. doarUrmare: nu se trage, vine doar ca urmare.
+
+  // Cartea fiecărei luni scurte.
+  cartiLuna: {
+    decembrie: { id: 'craciun', tip: 'tentatie', text: 'Cadourile de Crăciun.',
+      variante: [{ id: 'cadouri-mari', cost: null }, { id: 'cadouri-mici', cost: null }, { id: 'cadou-comun', cost: null }] },
+    ianuarie: { id: 'reduceri-iarna', tip: 'tentatie', text: 'Reducerile de după sărbători.',
+      variante: [{ id: 'geaca', cost: null, parte: 'nevoi' }, { id: 'ce-e-la-reducere', cost: null }, { id: 'nimic', cost: 0 }] },
+    februarie: { id: 'ziua-matei', tip: 'tentatie', text: 'Ziua lui Matei.',
+      variante: [{ id: 'acasa', cost: null }, { id: 'loc-de-joaca', cost: null }, { id: 'doar-tortul', cost: null }] },
+    martie: { id: 'martisor', tip: 'tentatie', text: 'Mărțișor și 8 Martie.',
+      variante: [{ id: 'flori-cadou', cost: null }, { id: 'doar-flori', cost: null }, { id: 'nimic', cost: 0 }] },
+    aprilie: { id: 'paste', tip: 'nevoie', text: 'Masa de Paște.',
+      variante: [
+        { id: 'masa-mare', cost: null, parte: 'nevoi', siPeste: { cost: null, parte: 'neplanificate' } },
+        { id: 'in-familie', cost: null }] },
+    mai: { id: 'minivacanta', tip: 'tentatie', text: 'Minivacanța de 1 Mai.',
+      variante: [{ id: 'munte', cost: null }, { id: 'iarba-verde', cost: null }, { id: 'acasa', cost: 0 }] },
+    iunie: { id: 'sfarsit-scoala', tip: 'tentatie', text: 'Sfârșitul anului școlar.',
+      variante: [{ id: 'tabara-matei', cost: null }, { id: 'fara-tabara', cost: 0 }] },
+    iulie: { id: 'vacanta', tip: 'tentatie', text: 'Vacanța de vară.',
+      variante: [{ id: 'strainatate', cost: null }, { id: 'mare-tara', cost: null }, { id: 'acasa', cost: 0 }] },
+    august: { id: 'revizie-centrala', tip: 'nevoie', text: 'Revizia centralei înainte de iarnă.',
+      variante: [
+        { id: 'faci', cost: null },
+        { id: 'amani', cost: 0, urmare: { carte: 'centrala-strica', sansa: null, luna: 'octombrie' } }] },
+    septembrie: { id: 'rechizite', tip: 'tentatie', text: 'Rechizitele și hainele de școală.',
+      variante: [{ id: 'ce-trebuie', cost: null, parte: 'nevoi' }, { id: 'ce-vrea-ioana', cost: null }] },
+    octombrie: { id: 'ziua-ioanei', tip: 'tentatie', text: 'Ziua Ioanei.',
+      variante: [{ id: 'iesire', cost: null }, { id: 'cadoul-dorit', cost: null }, { id: 'ceva-mic', cost: null }] }
+  },
+
+  // Pachetul de cărți trase la sorți (46) + cărțile care vin doar ca urmare.
+  pachet: [
+    // Neprevăzute mari (cel mult 4 pe an)
+    { id: 'operatie-matei', tip: 'neprevazut', mare: true, cand: null, verificat: false, text: 'Operație la medic (Matei).',
+      variante: [{ id: 'stat', cost: null }, { id: 'clinica-privata', cost: null }] },
+    { id: 'aparat-dentar', tip: 'neprevazut', mare: true, cand: null, verificat: false, text: 'Ioana are nevoie de aparat dentar.',
+      variante: [{ id: 'tot-odata', cost: null }, { id: 'in-rate', cost: null }] },
+    { id: 'masina-defect', tip: 'neprevazut', mare: true, cand: null, verificat: false, text: 'Mașina: defect mare.',
+      variante: [{ id: 'repari-acum', cost: null }, { id: 'autobuz-apoi-repari', cost: null, maiTarziu: { cost: null, luni: 1 } }] },
+    { id: 'centrala-strica', tip: 'neprevazut', mare: true, verificat: false, text: 'Se strică centrala.',
+      cand: ['octombrie', 'noiembrie', 'decembrie', 'ianuarie', 'februarie', 'martie'],
+      variante: [{ id: 'repari', cost: null }, { id: 'inlocuiesti', cost: null }] },
+    { id: 'teava-sparta', tip: 'neprevazut', mare: true, cand: null, verificat: false, text: 'Se sparge o țeavă.',
+      variante: [{ id: 'instalator', cost: null }, { id: 'repari-tu', cost: null }] },
+    { id: 'frigider', tip: 'neprevazut', mare: true, cand: null, verificat: false, text: 'Se strică frigiderul.',
+      variante: [{ id: 'repari', cost: null }, { id: 'nou', cost: null }] },
+    { id: 'masina-spalat', tip: 'neprevazut', mare: true, cand: null, verificat: false, text: 'Se strică mașina de spălat.',
+      variante: [{ id: 'repari', cost: null }, { id: 'noua', cost: null }] },
+    { id: 'laptop-serviciu', tip: 'neprevazut', mare: true, cand: null, verificat: false, text: 'Laptopul de serviciu al unui părinte se strică.',
+      variante: [{ id: 'reparatie', cost: null }, { id: 'altul-nou', cost: null }] },
+    { id: 'acoperis', tip: 'neprevazut', mare: true, verificat: false, text: 'Furtuna strică o parte din acoperiș.',
+      cand: ['aprilie', 'mai', 'iunie', 'iulie', 'august', 'septembrie'],
+      variante: [{ id: 'repari-tot', cost: null }, { id: 'provizoriu', cost: null }] },
+
+    // Neprevăzute mici
+    { id: 'ochelari-ioana', tip: 'neprevazut', cand: null, verificat: false, text: 'Ochelarii Ioanei s-au spart.',
+      variante: [{ id: 'rame-ieftine', cost: null }, { id: 'aceleasi-rame', cost: null }] },
+    { id: 'amenda-parcare', tip: 'neprevazut', cand: null, verificat: false, text: 'Amendă de parcare.',
+      variante: [{ id: 'termen-redus', cost: null }, { id: 'mai-tarziu', cost: null }] },
+    { id: 'gripa', tip: 'neprevazut', verificat: false, text: 'Medicamente pentru o gripă în familie.',
+      cand: ['octombrie', 'noiembrie', 'decembrie', 'ianuarie', 'februarie', 'martie'],
+      variante: [{ id: 'dupa-reteta', cost: null }, { id: 'si-recomandari', cost: null }] },
+    { id: 'zapada', tip: 'neprevazut', verificat: false, text: 'Zăpada blochează curtea.',
+      cand: ['decembrie', 'ianuarie', 'februarie'],
+      variante: [{ id: 'lopata-sare', cost: null }, { id: 'platesti-pe-cineva', cost: null }] },
+    { id: 'bunica', tip: 'neprevazut', cand: null, verificat: false, text: 'Bunica are nevoie de bani pentru medicamente.',
+      variante: [{ id: 'lunar', cost: null, seRepeta: true }, { id: 'o-data', cost: null }, { id: 'nu-puteti', cost: 0 }] },
+
+    // Acte și obligații
+    { id: 'itp', tip: 'nevoie', cand: null, verificat: false, text: 'ITP-ul mașinii (inspecția tehnică obligatorie).',
+      variante: [
+        { id: 'la-timp', cost: null },
+        { id: 'amani', cost: 0, urmare: { carte: 'amenda-itp', sansa: null, laSorti: true } }] },
+    { id: 'rovinieta', tip: 'nevoie', cand: ['ianuarie'], verificat: false, text: 'Rovinieta pe un an.',
+      variante: [{ id: 'cumperi', cost: null }, { id: 'nu-iesiti', cost: 0 }] },
+
+    // Tentații
+    { id: 'telefon-ioana', tip: 'tentatie', cand: null, verificat: false, seAmana: 'da', text: 'Ioana vrea un telefon nou, văzut în reclame.',
+      variante: [{ id: 'da', cost: null }, { id: 'mai-ieftin', cost: null }, { id: 'nu', cost: 0 }] },
+    { id: 'consola', tip: 'tentatie', cand: null, verificat: false, seAmana: 'da', text: 'Consolă de jocuri la reducere.',
+      variante: [{ id: 'da', cost: null }, { id: 'nu', cost: 0 }] },
+    { id: 'concert', tip: 'tentatie', cand: null, verificat: false, text: 'Concert cu prietenii (Ioana).',
+      variante: [{ id: 'da', cost: null }, { id: 'nu', cost: 0 }] },
+    { id: 'mancare-comandata', tip: 'tentatie', cand: null, verificat: false, text: 'Mâncare comandată în fiecare weekend.',
+      variante: [{ id: 'toata-luna', cost: null }, { id: 'o-data', cost: null }, { id: 'nu', cost: 0 }] },
+    { id: 'televizor', tip: 'tentatie', cand: null, verificat: false, seAmana: 'da', text: 'Televizor mai mare, „ofertă de o zi”.',
+      variante: [{ id: 'da', cost: null }, { id: 'nu', cost: 0 }] },
+    { id: 'trotineta', tip: 'tentatie', verificat: false, seAmana: 'da', text: 'Trotinetă electrică pentru Ioana.',
+      cand: ['aprilie', 'mai', 'iunie', 'iulie', 'august', 'septembrie'],
+      variante: [{ id: 'da', cost: null }, { id: 'second-hand', cost: null }, { id: 'nu', cost: 0 }] },
+    { id: 'haine-tiktok', tip: 'tentatie', cand: null, verificat: false, seAmana: 'da', text: 'Haine la modă, văzute pe TikTok.',
+      variante: [{ id: 'da', cost: null }, { id: 'nu', cost: 0 }] },
+    { id: 'skinuri-joc', tip: 'tentatie', cand: null, verificat: false, text: 'Ioana: monede și skin-uri într-un joc.',
+      variante: [{ id: 'da', cost: null }, { id: 'suma-mica', cost: null }, { id: 'nu', cost: 0 }] },
+    { id: 'jucarie-youtube', tip: 'tentatie', cand: null, verificat: false, seAmana: 'da', text: 'Matei: jucăria din reclama de pe YouTube.',
+      variante: [{ id: 'da', cost: null }, { id: 'nu', cost: 0 }] },
+    { id: 'pantofi-editie', tip: 'tentatie', cand: null, verificat: false, seAmana: 'da', text: 'Pantofi sport „ediție limitată”.',
+      variante: [{ id: 'da', cost: null }, { id: 'nu', cost: 0 }] },
+    { id: 'produs-influencer', tip: 'tentatie', cand: null, verificat: false, seAmana: 'da', text: 'Un produs recomandat de un influencer.',
+      variante: [{ id: 'da', cost: null }, { id: 'nu', cost: 0 }] },
+    { id: 'tableta-matei', tip: 'tentatie', cand: null, verificat: false, text: 'Tabletă pentru Matei.',
+      variante: [{ id: 'noua', cost: null }, { id: 'second-hand', cost: null }, { id: 'nu', cost: 0 }] },
+
+    // Familie și obiceiuri
+    { id: 'nunta-var', tip: 'tentatie', verificat: false, text: 'Nunta unui văr: darul.',
+      cand: ['mai', 'iunie', 'iulie', 'august', 'septembrie'],
+      variante: [{ id: 'dar-mare', cost: null }, { id: 'dar-obisnuit', cost: null }, { id: 'doar-cununie', cost: null }] },
+    { id: 'botez', tip: 'tentatie', cand: null, verificat: false, text: 'Sunteți nași la un botez.',
+      variante: [{ id: 'nasi', cost: null }, { id: 'refuzati', cost: 0 }] },
+    { id: 'rude-vizita', tip: 'tentatie', cand: null, verificat: false, text: 'Rudele vin în vizită o săptămână.',
+      variante: [{ id: 'masa-mare', cost: null }, { id: 'gatiti-simplu', cost: null, parte: 'nevoi' }] },
+    { id: 'prieten-imprumut', tip: 'tentatie', cand: null, verificat: false, text: 'Un prieten cere bani împrumut.',
+      variante: [
+        { id: 'ii-dai', cost: null, urmare: { carte: 'prieten-returneaza', sansa: null, laSorti: true } },
+        { id: 'mai-putin', cost: null, urmare: { carte: 'prieten-returneaza', sansa: null, laSorti: true } },
+        { id: 'refuzi', cost: 0 }] },
+    { id: 'colecta-scoala', tip: 'tentatie', cand: ['decembrie', 'iunie'], verificat: false, text: 'Colectă la școală: cadou pentru învățătoare.',
+      variante: [{ id: 'contribui', cost: null }, { id: 'nu', cost: 0 }] },
+    { id: 'donatie', tip: 'tentatie', cand: null, verificat: false, text: 'Strângere de bani pentru un copil bolnav.',
+      variante: [{ id: 'donezi', cost: null }, { id: 'nu', cost: 0 }] },
+
+    // Bani care pleacă singuri (se repetă în fiecare lună rămasă)
+    { id: 'leasing', tip: 'tentatie', cand: null, verificat: false, text: 'Mașină nouă în leasing, „rată mică pe lună”.',
+      variante: [{ id: 'semnezi', cost: null, seRepeta: true }, { id: 'nu', cost: 0 }] },
+    { id: 'credit-rapid', tip: 'tentatie', cand: ['mai', 'iunie', 'iulie'], verificat: false, text: 'Credit rapid pentru vacanță, „banii în 15 minute”.',
+      variante: [{ id: 'iei', cost: null, seRepeta: true }, { id: 'nu', cost: 0 }] },
+    { id: 'sala', tip: 'tentatie', cand: ['ianuarie'], verificat: false, text: 'Abonament la sală.',
+      variante: [
+        { id: 'faci', cost: null, seRepeta: true, urmare: { carte: 'sala-mai-mergeti', sansa: null, laSorti: true } },
+        { id: 'nu', cost: 0 }] },
+    { id: 'streaming-2', tip: 'tentatie', cand: null, verificat: false, text: 'Un al doilea abonament de streaming.',
+      variante: [{ id: 'da', cost: null, seRepeta: true }, { id: 'nu', cost: 0 }] },
+
+    // Țepe
+    { id: 'sms-colet', tip: 'tentatie', cand: null, verificat: false, text: 'SMS: „Coletul tău e blocat, plătește taxa” (mesaj fals).',
+      variante: [{ id: 'platesti', cost: null, tepa: true }, { id: 'ignori', cost: 0 }] },
+    { id: 'dublezi-banii', tip: 'tentatie', cand: null, verificat: false, text: 'Un prieten: „Pune bani aici, îi dublezi în 3 luni”.',
+      variante: [{ id: 'pui-bani', cost: null, tepa: true }, { id: 'refuzi', cost: 0 }] },
+
+    // Venit în plus (al familiei)
+    { id: 'prima-craciun', tip: 'venit', cand: ['decembrie'], verificat: false, text: 'Prima de Crăciun la serviciu.',
+      variante: [{ id: 'in-cont', cost: null }, { id: 'o-cheltuiesti', cost: null }, { id: 'jumatate', cost: null }] },
+    { id: 'vinzi-online', tip: 'venit', cand: null, verificat: false, text: 'Vinzi pe internet lucruri vechi din casă.',
+      variante: [{ id: 'vinzi', cost: null }, { id: 'pastrezi', cost: 0 }] },
+    { id: 'munca-weekend', tip: 'venit', cand: null, verificat: false, text: 'Muncă în plus într-un weekend.',
+      variante: [{ id: 'accepti', cost: null }, { id: 'refuzi', cost: 0 }] },
+    // DE VERIFICAT: de la ce vârstă și cu ce acte, dintr-o sursă oficială.
+    { id: 'job-vara', tip: 'venit', cand: ['iulie', 'august'], verificat: false, text: 'Ioana are un job de vară, cu acordul părinților.',
+      variante: [{ id: 'lucreaza', cost: null }, { id: 'nu', cost: 0 }] },
+    { id: 'bunicii-bani', tip: 'venit', cand: ['februarie'], verificat: false, text: 'Bunicii dau bani de ziua lui Matei.',
+      variante: [{ id: 'in-cont', cost: null }, { id: 'ii-cheltuieste-matei', cost: null }] },
+    { id: 'garantie-sgr', tip: 'venit', cand: null, verificat: false, text: 'Primești înapoi garanția pe sticle și doze.',
+      variante: [{ id: 'o-iei', cost: null }, { id: 'uiti', cost: 0 }] },
+
+    // Cărți care vin doar ca urmare (nu se trag la sorți)
+    { id: 'amenda-itp', tip: 'neprevazut', doarUrmare: true, cand: null, verificat: false, text: 'Amendă: ITP-ul a expirat.',
+      variante: [{ id: 'platesti', cost: null }] },
+    { id: 'prieten-returneaza', tip: 'venit', doarUrmare: true, cand: null, verificat: false, text: 'Prietenul îți dă banii înapoi.',
+      variante: [{ id: 'primesti', cost: null }] },
+    { id: 'sala-mai-mergeti', tip: 'tentatie', doarUrmare: true, cand: null, verificat: false, text: 'Mai mergeți la sală?',
+      variante: [{ id: 'anulezi', cost: 0, anuleaza: 'sala' }, { id: 'continuati', cost: 0 }] }
   ]
 };
 

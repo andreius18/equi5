@@ -261,3 +261,365 @@ test('date.js: 62 de produse, 8 rezerve, fiecare produs „de nevoie” are o re
   const t = Familia.totaluri(Familia.stareNoua(D, {}));
   assert.equal(t.ramasi, 13000);
 });
+
+// ---------- Anul (noiembrie + lunile scurte) ----------
+// Date FICTIVE pentru an: pornesc de la dateTest() și adaugă lunile, sezoanele, dobânda și cărțile.
+function dateAn() {
+  const d = dateTest();
+  d.luni = ['noiembrie', 'decembrie', 'ianuarie', 'februarie', 'martie', 'aprilie', 'mai', 'iunie', 'iulie', 'august', 'septembrie', 'octombrie'];
+  d.sezonRece = ['noiembrie', 'decembrie', 'ianuarie', 'februarie', 'martie'];
+  d.dobandaAn = 0.025;
+  d.doarVerificate = false;
+  // fixe: chiria 3000 tot anul; gazul are două sezoane
+  d.fixe = [
+    { id: 'chirie', suma: 3000 },
+    { id: 'gaz-rece', suma: 500, sezon: 'rece' },
+    { id: 'gaz-cald', suma: 100, sezon: 'cald' }
+  ];
+  d.cartiLuna = {};
+  d.pachet = [];
+  return d;
+}
+
+test('anul începe cu noiembrie: fixele de sezon rece, pușculița, contul gol', () => {
+  const s = Familia.anNou(dateAn(), {}, 1);
+  const t = Familia.totaluriAn(s);
+  assert.equal(t.luna, 'noiembrie');
+  assert.equal(t.fixe, 3500);
+  assert.equal(t.pusculita, 1000);
+  assert.equal(t.cont, 0);
+  assert.equal(t.liberi, 5500);
+});
+
+test('sfârșitul lunii: muți bani în cont și primești dobânda lunii, în bani întregi', () => {
+  const s = Familia.anNou(dateAn(), {}, 1);
+  const r = Familia.inchideLuna(s, 4000);
+  // 4000 × 2,5% ÷ 12 = 8,333… lei → 833 de bani
+  assert.deepEqual(r, { mutat: 4000, dobanda: 8.33, cont: 4008.33 });
+  const t = Familia.totaluriAn(s);
+  assert.equal(t.liberi, 1500);
+  assert.equal(t.dobanda, 8.33);
+});
+
+test('luna următoare: intră iar venitul, banii liberi rămași trec mai departe, pușculița se adună, fixele urmează sezonul', () => {
+  const s = Familia.anNou(dateAn(), {}, 1);
+  Familia.inchideLuna(s, 0);
+  const r = Familia.incepeLuna(s);
+  assert.equal(r.luna, 'decembrie');
+  let t = Familia.totaluriAn(s);
+  // 5500 rămași + 10000 − 3500 (chirie + gaz de iarnă) − 1000 (pușculiță)
+  assert.equal(t.liberi, 11000);
+  assert.equal(t.pusculita, 2000);
+  assert.equal(t.fixe, 7000);
+  // până în aprilie: decembrie, ianuarie, februarie, martie au gaz de iarnă; aprilie are gaz de vară
+  for (let i = 0; i < 4; i++) { Familia.inchideLuna(s, 0); Familia.incepeLuna(s); }
+  t = Familia.totaluriAn(s);
+  assert.equal(t.luna, 'aprilie');
+  assert.equal(t.fixe, 3500 * 5 + 3100);
+});
+
+test('după octombrie nu mai urmează nicio lună', () => {
+  const s = Familia.anNou(dateAn(), {}, 1);
+  for (let i = 0; i < 11; i++) { Familia.inchideLuna(s, 0); assert.equal(Familia.incepeLuna(s).ok, true); }
+  Familia.inchideLuna(s, 0);
+  assert.equal(Familia.incepeLuna(s).ok, false);
+  assert.equal(Familia.totaluriAn(s).luna, 'octombrie');
+});
+
+test('lunile scurte repetă coșul de la începutul lui noiembrie, cu aceeași împărțire nevoi / neplanificate', () => {
+  const s = Familia.anNou(dateAn(), { lapte: 4 }, 1);
+  Familia.adaugaInCos(s, 'lapte', 6); // 4 pe listă (40) + 2 peste (20)
+  Familia.platesteCosul(s);
+  Familia.incepeSaptamana(s); // lactate: 12 zile − 7 = 5, nu e nevoie de colț
+  Familia.adaugaInCos(s, 'chipsuri', 1); // drum în săptămâna 1 (20 lei): nu se repetă
+  Familia.platesteCosul(s);
+  Familia.inchideLuna(s, 0);
+  Familia.incepeLuna(s);
+  const t = Familia.totaluriAn(s);
+  assert.equal(t.nevoi, 40 + 40);
+  assert.equal(t.neplanificate, 20 + 20 + 20);
+});
+
+test('când se golește pușculița, plata se ia din cont; apoi soldul trece pe minus și minusul trece în luna următoare', () => {
+  const s = Familia.anNou(dateAn(), {}, 1);
+  Familia.inchideLuna(s, 5000); // cont 5000 + dobândă 10,42 (5000 × 2,5% ÷ 12 = 10,4166…)
+  Familia.incepeLuna(s); // decembrie: liberi 500 + 10000 − 3500 − 1000 = 6000, pușculiță 2000
+  Familia.adaugaInCos(s, 'chipsuri', 450); // 9000 lei: 6000 liberi + 2000 pușculiță + 1000 din cont
+  Familia.platesteCosul(s);
+  let t = Familia.totaluriAn(s);
+  assert.deepEqual([t.liberi, t.pusculita, t.cont], [0, 0, 4010.42]);
+  assert.deepEqual(t.dinCont, [{ luna: 'decembrie', suma: 1000 }]);
+  Familia.adaugaInCos(s, 'chipsuri', 300); // 6000 lei: 4010,42 din cont, restul pe minus
+  Familia.platesteCosul(s);
+  t = Familia.totaluriAn(s);
+  assert.deepEqual([t.liberi, t.cont], [-1989.58, 0]);
+  assert.equal(Familia.inchideLuna(s, 100).mutat, 0); // pe minus: nu ai ce muta
+  Familia.incepeLuna(s); // ianuarie: −1989,58 + 10000 − 3500 − 1000
+  assert.equal(Familia.totaluriAn(s).liberi, 3510.42);
+});
+
+// Un an întreg: în fiecare lună nu muți nimic în cont și nu alegi nimic; întoarce cărțile trase.
+function cartiPeAn(d, seed) {
+  const s = Familia.anNou(d, {}, seed);
+  const rez = [];
+  for (let i = 0; i < 11; i++) { Familia.inchideLuna(s, 0); rez.push(Familia.incepeLuna(s)); }
+  return rez;
+}
+function carte(id, extra) {
+  return Object.assign({ id: id, tip: 'tentatie', cand: null, verificat: false, variante: [{ id: 'da', cost: 10 }, { id: 'nu', cost: 0 }] }, extra);
+}
+
+test('o lună scurtă are cartea ei și o carte trasă la sorți, care respectă „Când” și iese o singură dată pe an', () => {
+  const d = dateAn();
+  d.cartiLuna = { decembrie: carte('craciun'), iulie: carte('vacanta') };
+  d.pachet = [carte('doar-iulie', { cand: ['iulie'] })];
+  for (let i = 0; i < 12; i++) d.pachet.push(carte('c' + i));
+  const luni = cartiPeAn(d, 7);
+  assert.deepEqual(luni[0].carti[0], 'craciun');
+  assert.deepEqual(luni[7].carti[0], 'vacanta');
+  assert.equal(luni[1].carti[0], null); // ianuarie n-are carte a lunii în datele de test
+  const trase = luni.map((l) => l.carti[1]).filter(Boolean);
+  assert.equal(trase.length, 11);
+  assert.equal(new Set(trase).size, 11); // fără repetări
+  luni.forEach((l, i) => { if (l.carti[1] === 'doar-iulie') assert.equal(l.luna, 'iulie'); });
+});
+
+test('același seed dă aceleași cărți; alt seed, de obicei, altele', () => {
+  const d = dateAn();
+  for (let i = 0; i < 30; i++) d.pachet.push(carte('c' + i));
+  const a = cartiPeAn(d, 42).map((l) => l.carti[1]);
+  assert.deepEqual(cartiPeAn(d, 42).map((l) => l.carti[1]), a);
+  assert.notDeepEqual(cartiPeAn(d, 43).map((l) => l.carti[1]), a);
+});
+
+test('cel mult 4 neprevăzute mari pe an; fără alte cărți, luna rămâne fără carte trasă', () => {
+  const d = dateAn();
+  for (let i = 0; i < 10; i++) d.pachet.push(carte('m' + i, { tip: 'neprevazut', mare: true }));
+  const trase = cartiPeAn(d, 3).map((l) => l.carti[1]);
+  assert.equal(trase.filter(Boolean).length, 4);
+});
+
+test('cu „doar verificate” pornit, se trag doar cărțile verificate; cărțile „doar urmare” nu se trag niciodată', () => {
+  const d = dateAn();
+  d.doarVerificate = true;
+  d.pachet = [carte('neverificata'), carte('verificata', { verificat: true }), carte('urmare', { verificat: true, doarUrmare: true })];
+  const trase = cartiPeAn(d, 5).map((l) => l.carti[1]).filter(Boolean);
+  assert.deepEqual(trase, ['verificata']);
+});
+
+test('o variantă își poate alege partea: abonamentul vechi păstrat intră la nevoi, proba păstrată la neplanificate', () => {
+  const d = dateAn();
+  d.situatii.push({ id: 'abonament-vechi', tip: 'tentatie', variante: [{ id: 'pastrezi', cost: 50, parte: 'nevoi' }, { id: 'anulezi', cost: 0 }] });
+  d.situatii.push({ id: 'abonament-proba', tip: 'tentatie', variante: [{ id: 'pastrezi', cost: 30 }, { id: 'anulezi', cost: 10 }] });
+  const s = Familia.anNou(d, {}, 1);
+  assert.equal(Familia.aplicaSituatie(s, 'abonament-vechi', 'pastrezi').parte, 'nevoi');
+  assert.equal(Familia.aplicaSituatie(s, 'abonament-proba', 'pastrezi').parte, 'neplanificate');
+  const t = Familia.totaluriAn(s);
+  assert.deepEqual([t.nevoi, t.neplanificate], [50, 30]);
+});
+
+test('o carte cu venit în plus adaugă bani la banii liberi și la „venit în plus”', () => {
+  const d = dateAn();
+  d.pachet = [carte('vinzi', { tip: 'venit', variante: [{ id: 'vinzi', cost: 300 }, { id: 'pastrezi', cost: 0 }] })];
+  const s = Familia.anNou(d, {}, 1);
+  const r = Familia.aplicaSituatie(s, 'vinzi', 'vinzi');
+  assert.equal(r.parte, 'venit');
+  const t = Familia.totaluriAn(s);
+  assert.deepEqual([t.liberi, t.venitPlus], [5800, 300]);
+});
+
+test('o plată care se repetă se plătește acum și în fiecare lună rămasă, până o anulezi; intră la „bani care au plecat singuri”', () => {
+  const d = dateAn();
+  d.pachet = [carte('sala', { variante: [{ id: 'da', cost: 100, seRepeta: true }, { id: 'nu', cost: 0 }] })];
+  const s = Familia.anNou(d, {}, 1);
+  Familia.aplicaSituatie(s, 'sala', 'da'); // noiembrie
+  Familia.inchideLuna(s, 0); Familia.incepeLuna(s); // decembrie
+  Familia.inchideLuna(s, 0); Familia.incepeLuna(s); // ianuarie
+  assert.equal(Familia.anuleaza(s, 'sala').ok, true);
+  Familia.inchideLuna(s, 0); Familia.incepeLuna(s); // februarie: nu se mai plătește
+  const t = Familia.totaluriAn(s);
+  assert.equal(t.plecateSingure, 300);
+  assert.equal(t.neplanificate, 300);
+  assert.equal(Familia.anuleaza(s, 'sala').ok, false);
+});
+
+test('țeapa intră la neplanificate și are un rând separat', () => {
+  const d = dateAn();
+  d.pachet = [carte('sms-fals', { variante: [{ id: 'platesti', cost: 250, tepa: true }, { id: 'ignori', cost: 0 }] })];
+  const s = Familia.anNou(d, {}, 1);
+  Familia.aplicaSituatie(s, 'sms-fals', 'platesti');
+  const t = Familia.totaluriAn(s);
+  assert.deepEqual([t.neplanificate, t.tepe], [250, 250]);
+});
+
+test('o plată amânată în noiembrie se face în săptămâna scrisă (excursia plătită în săptămâna 3)', () => {
+  const d = dateAn();
+  d.situatii.push({ id: 'excursie', tip: 'tentatie', variante: [
+    { id: 'acum', cost: 200 },
+    { id: 'saptamana-3', cost: 0, maiTarziu: { cost: 200, saptamana: 3 } },
+    { id: 'nu', cost: 0 }] });
+  const s = Familia.anNou(d, {}, 1);
+  Familia.incepeSaptamana(s);
+  Familia.aplicaSituatie(s, 'excursie', 'saptamana-3');
+  Familia.incepeSaptamana(s);
+  assert.equal(Familia.totaluriAn(s).neplanificate, 0);
+  Familia.incepeSaptamana(s);
+  assert.equal(Familia.totaluriAn(s).neplanificate, 200);
+});
+
+test('o plată amânată peste o lună se face la începutul lunii următoare (regularizarea la gaz în rate)', () => {
+  const d = dateAn();
+  d.situatii.push({ id: 'gaz-regularizare', tip: 'neprevazut', variante: [
+    { id: 'tot-acum', cost: 250 },
+    { id: 'in-rate', cost: 100, maiTarziu: { cost: 150, luni: 1 } }] });
+  const s = Familia.anNou(d, {}, 1);
+  Familia.aplicaSituatie(s, 'gaz-regularizare', 'in-rate');
+  assert.equal(Familia.totaluriAn(s).neprevazute, 100);
+  Familia.inchideLuna(s, 0); Familia.incepeLuna(s);
+  assert.equal(Familia.totaluriAn(s).neprevazute, 250);
+  Familia.inchideLuna(s, 0); Familia.incepeLuna(s);
+  assert.equal(Familia.totaluriAn(s).neprevazute, 250); // nu se plătește de două ori
+});
+
+test('în lunile scurte, „Amână” trimite cartea în luna următoare, o singură dată', () => {
+  const d = dateAn();
+  d.pachet = [carte('telefon', { seAmana: 'da', variante: [{ id: 'da', cost: 1500 }, { id: 'nu', cost: 0 }] })];
+  const s = Familia.anNou(d, {}, 1);
+  Familia.inchideLuna(s, 0); Familia.incepeLuna(s); // decembrie
+  assert.equal(Familia.aplicaSituatie(s, 'telefon', 'amana').ok, true);
+  Familia.inchideLuna(s, 0);
+  const ian = Familia.incepeLuna(s);
+  assert.deepEqual(ian.revin, [{ tip: 'situatie', id: 'telefon', cant: 1 }]);
+  Familia.inchideLuna(s, 0);
+  assert.deepEqual(Familia.incepeLuna(s).revin, []); // n-a răspuns: nu mai revine
+  assert.equal(Familia.totaluriAn(s).neplanificate, 0);
+});
+
+// Joacă tot anul alegând o variantă în decembrie; întoarce urmările apărute, pe luni.
+function urmariPeAn(variantaRevizie) {
+  const d = dateAn();
+  d.cartiLuna = { decembrie: { id: 'revizie', tip: 'nevoie', variante: variantaRevizie } };
+  d.pachet = [carte('centrala-strica', { tip: 'neprevazut', mare: true, doarUrmare: true })];
+  const s = Familia.anNou(d, {}, 9);
+  const rez = {};
+  for (let i = 0; i < 11; i++) {
+    Familia.inchideLuna(s, 0);
+    const l = Familia.incepeLuna(s);
+    if (l.luna === 'decembrie') Familia.aplicaSituatie(s, 'revizie', 'amani');
+    if (l.urmari.length) rez[l.luna] = l.urmari;
+  }
+  return rez;
+}
+
+test('o urmare cu șansa necompletată (null) nu apare niciodată', () => {
+  const rez = urmariPeAn([{ id: 'faci', cost: 300 }, { id: 'amani', cost: 0, urmare: { carte: 'centrala-strica', sansa: null, luna: 'octombrie' } }]);
+  assert.deepEqual(rez, {});
+});
+
+test('o urmare cu șansă sigură apare în luna scrisă', () => {
+  const rez = urmariPeAn([{ id: 'faci', cost: 300 }, { id: 'amani', cost: 0, urmare: { carte: 'centrala-strica', sansa: 1, luna: 'octombrie' } }]);
+  assert.deepEqual(rez, { octombrie: ['centrala-strica'] });
+});
+
+test('o urmare „într-o lună de mai târziu, la sorți” apare o singură dată, după luna alegerii', () => {
+  const rez = urmariPeAn([{ id: 'faci', cost: 300 }, { id: 'amani', cost: 0, urmare: { carte: 'centrala-strica', sansa: 1, laSorti: true } }]);
+  const luni = Object.keys(rez);
+  assert.equal(luni.length, 1);
+  assert.notEqual(luni[0], 'decembrie');
+});
+
+// Socoteala de la cartea anului, în bani întregi:
+// venit + venit în plus + dobândă = fixe + nevoi + neplanificate + neprevăzute + cont + pușculiță + liberi
+function verificaAnul(s) {
+  const b = Familia.totaluriAn(s).bani;
+  assert.equal(b.venit + b.venitPlus + b.dobanda, b.fixe + b.nevoi + b.neplanificate + b.neprevazute + b.cont + b.pusculita + b.liberi);
+}
+
+test('cartea anului: socoteala iese la ban, într-un an cu de toate', () => {
+  const d = dateAn();
+  d.produse.push({ id: 'cafea', pret: 23.37, nevoie: false });
+  d.fixe.push({ id: 'apa', suma: 133.33 });
+  d.situatii.push({ id: 'gaz-regularizare', tip: 'neprevazut', variante: [{ id: 'in-rate', cost: 99.99, maiTarziu: { cost: 150.01, luni: 1 } }] });
+  d.cartiLuna = { iulie: { id: 'vacanta', tip: 'tentatie', variante: [{ id: 'strainatate', cost: 9876.54 }] } };
+  d.pachet = [
+    carte('sala', { variante: [{ id: 'da', cost: 149.5, seRepeta: true }] }),
+    carte('vinzi', { tip: 'venit', variante: [{ id: 'vinzi', cost: 412.25 }] }),
+    carte('sms-fals', { variante: [{ id: 'platesti', cost: 77.7, tepa: true }] }),
+    carte('telefon', { seAmana: 'da', variante: [{ id: 'da', cost: 1999.99 }] })
+  ];
+  const s = Familia.anNou(d, { lapte: 3 }, 11);
+  Familia.adaugaInCos(s, 'lapte', 5);
+  Familia.adaugaInCos(s, 'cafea', 3);
+  Familia.platesteCosul(s);
+  Familia.aplicaSituatie(s, 'gaz-regularizare', 'in-rate');
+  for (let i = 1; i <= 4; i++) Familia.incepeSaptamana(s);
+  verificaAnul(s);
+  Familia.inchideLuna(s, 3333.33);
+  for (let i = 0; i < 11; i++) {
+    const l = Familia.incepeLuna(s);
+    l.carti.filter(Boolean).forEach((id) => {
+      if (id === 'telefon') Familia.aplicaSituatie(s, id, 'amana');
+      else Familia.aplicaSituatie(s, id, ({ sala: 'da', vinzi: 'vinzi', 'sms-fals': 'platesti', vacanta: 'strainatate' })[id]);
+    });
+    l.revin.forEach((r) => Familia.raspundeAmanat(s, r.id, true));
+    verificaAnul(s);
+    Familia.inchideLuna(s, i % 2 ? 1234.56 : 0);
+    verificaAnul(s);
+  }
+  const t = Familia.totaluriAn(s);
+  assert.equal(t.bani.venit, 12 * 1000000);
+  assert.ok(t.dobanda > 0);
+});
+
+test('o variantă poate anula o plată lunară („Mai mergeți la sală?” → anulezi)', () => {
+  const d = dateAn();
+  d.pachet = [
+    carte('sala', { variante: [{ id: 'da', cost: 100, seRepeta: true }] }),
+    carte('sala-mai-mergeti', { doarUrmare: true, variante: [{ id: 'anulezi', cost: 0, anuleaza: 'sala' }, { id: 'continui', cost: 0 }] })
+  ];
+  const s = Familia.anNou(d, {}, 1);
+  Familia.aplicaSituatie(s, 'sala', 'da');
+  Familia.aplicaSituatie(s, 'sala-mai-mergeti', 'anulezi');
+  Familia.inchideLuna(s, 0); Familia.incepeLuna(s);
+  assert.equal(Familia.totaluriAn(s).plecateSingure, 100);
+});
+
+test('o variantă poate împărți banii în două părți (masa de Paște: normalul la nevoi, ce e peste la neplanificate)', () => {
+  const d = dateAn();
+  d.situatii.push({ id: 'paste', tip: 'nevoie', variante: [{ id: 'masa-mare', cost: 400, parte: 'nevoi', siPeste: { cost: 250, parte: 'neplanificate' } }] });
+  const s = Familia.anNou(d, {}, 1);
+  Familia.aplicaSituatie(s, 'paste', 'masa-mare');
+  const t = Familia.totaluriAn(s);
+  assert.deepEqual([t.nevoi, t.neplanificate], [400, 250]);
+});
+
+// Al doilea test pe date.js: tot doar forma (sumele sunt încă „?” în CONTINUT.md).
+test('date.js pentru an: fixele pe grupe și sezoane, lunile, cărțile lunii, pachetul, urmările duc la cărți care există', () => {
+  const D = require('./date.js');
+  assert.deepEqual(D.fixe.map((f) => f.id), ['rata', 'impozit', 'asigurare-casa', 'curent-rece', 'curent-cald', 'gaz-rece', 'gaz-cald',
+    'apa-canal', 'gunoi', 'internet-telefoane', 'masina', 'sport-matei', 'meditatii-ioana', 'buzunar-ioana']);
+  D.fixe.forEach((f) => assert.ok(['Casa', 'Facturi', 'Mașina', 'Copiii'].includes(f.grupa), f.id));
+  assert.equal(D.luni.length, 12);
+  assert.equal(D.luni[0], 'noiembrie');
+  assert.deepEqual(D.sezonRece, ['noiembrie', 'decembrie', 'ianuarie', 'februarie', 'martie']);
+  assert.equal(D.dobandaAn, 0.025);
+  assert.equal(D.doarVerificate, false);
+  assert.deepEqual(Object.keys(D.cartiLuna), D.luni.slice(1));
+  // pachetul: 46 de cărți trase la sorți + cărțile care vin doar ca urmare
+  assert.equal(D.pachet.filter((c) => !c.doarUrmare).length, 46);
+  assert.equal(D.pachet.filter((c) => c.mare).length, 9);
+  const ids = D.situatii.map((c) => c.id).concat(D.pachet.map((c) => c.id), Object.values(D.cartiLuna).map((c) => c.id));
+  assert.equal(new Set(ids).size, ids.length, 'id-uri unice');
+  const toate = D.pachet.concat(Object.values(D.cartiLuna), D.situatii);
+  toate.forEach((c) => {
+    if (c.cand) c.cand.forEach((l) => assert.ok(D.luni.includes(l), c.id + ': ' + l));
+    c.variante.forEach((v) => { if (v.urmare) assert.ok(ids.includes(v.urmare.carte), c.id + ' → ' + v.urmare.carte); });
+  });
+  // noiembrie: situațiile noi; pana a devenit „mașina s-a stricat”
+  ['gaz-regularizare', 'excursie', 'masina-stricata', 'abonament-vechi', 'abonament-proba'].forEach((id) => assert.ok(ids.includes(id), id));
+  assert.ok(!ids.includes('pana-masina'));
+  // pe datele reale, un an întreg merge fără NaN chiar dacă totul e încă null
+  const s = Familia.anNou(D, {}, 1);
+  for (let i = 0; i < 11; i++) { Familia.inchideLuna(s, 0); Familia.incepeLuna(s); }
+  assert.equal(Familia.totaluriAn(s).bani.liberi, 12 * 1300000);
+});

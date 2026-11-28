@@ -1,29 +1,46 @@
 // logica.js: toată matematica Familiei, fără nimic de desen (fără DOM), ca s-o putem testa cu Node.
-// Datele (prețuri, sume, rezerve) vin din date.js, ca parametru. Aici nu e scrisă nicio cifră din joc.
+// Datele (prețuri, sume, rezerve, cărți) vin din date.js, ca parametru. Aici nu e scrisă nicio cifră din joc.
 //
-// Banii: venitul se împarte în trei la începutul lunii:
-//   cheltuielile fixe · „Pus deoparte” (o pușculiță separată) · banii liberi.
-// La final: fixe + nevoi + neplanificate + neprevăzute + rămași = venitul, mereu.
-// „Rămași” = banii liberi + ce a mai rămas în pușculiță (poate fi negativ).
+// Banii se țin în BANI ÎNTREGI (1 leu = 100 de bani), ca socotelile să iasă exact, fără zecimale pierdute.
+// Ce iese în afară (totaluri, rezultate) e în lei.
+//
+// O lună: la început intră venitul; se plătesc fixele; „Pus deoparte” intră în pușculiță; restul sunt banii liberi.
+// Când se termină banii liberi, plata se ia din pușculiță, apoi din contul de economii, apoi soldul trece pe minus.
+// Socoteala care iese mereu:
+//   venit (+ venit în plus + dobândă) = fixe + nevoi + neplanificate + neprevăzute + cont + pușculiță + liberi.
 var Familia = (function () {
-  // null (sumă necunoscută încă) se socotește 0, dar se ține minte ca lipsă
-  function suma(x) { return typeof x === 'number' ? x : 0; }
+  // lei → bani. null (sumă încă „?”) se socotește 0, dar se ține minte ca lipsă.
+  function bani(x) { return typeof x === 'number' ? Math.round(x * 100) : 0; }
+  function lei(b) { return b / 100; }
+
+  function sezonul(date, numeLuna) {
+    if (!date.sezonRece) return 'rece';
+    return date.sezonRece.indexOf(numeLuna) >= 0 ? 'rece' : 'cald';
+  }
+
+  // Fixele unei luni: rândurile fără sezon + cele din sezonul lunii.
+  function fixeLuna(date, numeLuna) {
+    var sez = sezonul(date, numeLuna);
+    var total = 0, faraSuma = [];
+    date.fixe.forEach(function (f) {
+      if (f.sezon && f.sezon !== sez) return;
+      if (typeof f.suma !== 'number') faraSuma.push(f.id);
+      total += bani(f.suma);
+    });
+    return { total: total, faraSuma: faraSuma };
+  }
 
   function stareNoua(date, lista) {
-    var fixe = 0;
-    var fixeFaraSuma = [];
-    date.fixe.forEach(function (f) {
-      if (typeof f.suma !== 'number') fixeFaraSuma.push(f.id);
-      fixe += suma(f.suma);
-    });
-    var pus = suma(date.pusDeoparte);
+    var f = fixeLuna(date, 'noiembrie');
+    var pus = bani(date.pusDeoparte);
     var rezerve = {};
     date.rezerve.forEach(function (r) { rezerve[r.id] = 0; }); // încep de la 0
     return {
       date: date,
-      fixe: fixe,
-      liberi: date.venit - fixe - pus,
+      fixe: f.total,
+      liberi: bani(date.venit) - f.total - pus,
       pusculita: pus,
+      cont: 0,
       // lista scrisă de jucător, { idProdus: cantitate }. Scade pe măsură ce cumperi ce e pe ea.
       listaRamasa: Object.assign({}, lista),
       cos: {},
@@ -31,16 +48,21 @@ var Familia = (function () {
       rezerve: rezerve,      // câte zile mai ajunge fiecare rezervă, pentru 4 persoane
       // ce lipsește din date (prețuri, zile, sume încă „?”), ca să se vadă clar
       lipsuri: {
-        fixeFaraSuma: fixeFaraSuma,
+        fixeFaraSuma: f.faraSuma,
         pusDeoparteLipsa: typeof date.pusDeoparte !== 'number',
         produseFaraPret: [], zileLipsa: [], coltLipsa: [], coltFaraPret: [], situatiiFaraCost: [] },
-      dinPusculita: [],      // { saptamana, suma }: cât s-a luat din „Pus deoparte”
+      dinPusculita: [],      // { saptamana, suma }: cât s-a luat din pușculiță
       extraColt: 0,          // cât ai dat în plus la colț, față de prețul normal
       saptamana: 0,          // 0 = cumpărăturile lunii, apoi 1..4
       amanate: [],           // ce așteaptă să revină: { tip, id, cant, revine }
-      deIntrebat: [],        // ce a revenit săptămâna asta („Mai vrei X?”)
+      deIntrebat: [],        // ce a revenit acum („Mai vrei X?”)
       nrAmanate: 0,
-      nrAmanateCumparate: 0
+      nrAmanateCumparate: 0,
+      venitPlus: 0,          // bani veniți în plus (prima, vânzări…)
+      repetate: [],          // plăți care se repetă lunar: { id, suma, parte }
+      plecateSingure: 0,     // cât au costat plățile care se repetă
+      tepe: 0,               // cât s-a pierdut pe țepe
+      dePlatit: []           // plăți amânate: { suma, parte, saptamana } sau { suma, parte, luna }
     };
   }
 
@@ -78,23 +100,41 @@ var Familia = (function () {
     return rez;
   }
 
-  // Plătește din banii liberi. Când nu mai ajung, ia automat din „Pus deoparte”.
+  // Plătește (în bani) din banii liberi. Când nu mai ajung, ia automat din pușculiță.
   // Când se termină și pușculița, banii liberi trec pe minus (jocul nu se oprește).
-  function plateste(s, bani, parte) {
-    s.cheltuieli[parte] += bani;
-    s.liberi -= bani;
-    if (s.liberi >= 0 || s.pusculita <= 0) return;
-    var luat = Math.min(s.pusculita, -s.liberi);
-    s.pusculita -= luat;
-    s.liberi += luat;
-    var ultim = s.dinPusculita[s.dinPusculita.length - 1];
-    if (ultim && ultim.saptamana === s.saptamana) ultim.suma += luat;
-    else s.dinPusculita.push({ saptamana: s.saptamana, suma: luat });
+  function plateste(s, b, parte) {
+    s.cheltuieli[parte] += b;
+    s.liberi -= b;
+    acoperaMinus(s);
+  }
+
+  // Banii liberi pe minus se acoperă întâi din pușculiță, apoi din contul de economii (în an).
+  function acoperaMinus(s) {
+    if (s.liberi < 0 && s.pusculita > 0) {
+      var luat = Math.min(s.pusculita, -s.liberi);
+      s.pusculita -= luat;
+      s.liberi += luat;
+      noteaza(s.dinPusculita, s.an ? { saptamana: s.saptamana, luna: s.date.luni[s.an.luna] } : { saptamana: s.saptamana }, luat);
+    }
+    if (s.an && s.liberi < 0 && s.cont > 0) {
+      var dinCont = Math.min(s.cont, -s.liberi);
+      s.cont -= dinCont;
+      s.liberi += dinCont;
+      noteaza(s.an.dinCont, { luna: s.date.luni[s.an.luna] }, dinCont);
+    }
+  }
+
+  // Ține socoteala pe săptămână / lună: aceeași săptămână (sau lună) se adună într-un singur rând.
+  function noteaza(lista, cheie, b) {
+    var ultim = lista[lista.length - 1];
+    var acelasi = ultim && Object.keys(cheie).every(function (k) { return ultim[k] === cheie[k]; });
+    if (acelasi) ultim.suma = lei(bani(ultim.suma) + b);
+    else lista.push(Object.assign({}, cheie, { suma: lei(b) }));
   }
 
   // Cumpără un produs: ce mai era pe listă → nevoi, restul → neplanificate.
   function cumparaProdus(s, id, cant) {
-    var pret = suma(produs(s, id).pret);
+    var pret = bani(produs(s, id).pret);
     var peLista = Math.min(cant, s.listaRamasa[id] || 0);
     s.listaRamasa[id] = (s.listaRamasa[id] || 0) - peLista;
     plateste(s, peLista * pret, 'nevoi');
@@ -112,6 +152,16 @@ var Familia = (function () {
 
   function rezerve(s) { return Object.assign({}, s.rezerve); }
 
+  // Plătește plățile amânate care au ajuns la termen (după săptămână sau după lună).
+  function platesteScadente(s, cheie, valoare) {
+    var ramase = [];
+    s.dePlatit.forEach(function (p) {
+      if (p[cheie] === valoare) plateste(s, p.suma, p.parte);
+      else ramase.push(p);
+    });
+    s.dePlatit = ramase;
+  }
+
   // Rezervă goală → cumpărare forțată de la magazinul din colț, cât să ajungă 7 zile.
   // Intră la nevoi (era nevoie), dar la prețul de la colț. Dacă nu știm câte zile ține: 1 bucată.
   function cumparaDeLaColt(s, idRezerva) {
@@ -123,17 +173,23 @@ var Familia = (function () {
     else noteazaLipsa(s, 'zileLipsa', idProdus);
     var pretColt = s.date.colt[idProdus];
     if (pretColt === null || pretColt === undefined) noteazaLipsa(s, 'coltFaraPret', idProdus);
-    var cost = cant * suma(pretColt);
+    var cost = cant * bani(pretColt);
     plateste(s, cost, 'nevoi');
-    if (typeof pretColt === 'number' && typeof p.pret === 'number') s.extraColt += cant * (pretColt - p.pret);
+    if (typeof pretColt === 'number' && typeof p.pret === 'number') s.extraColt += cant * (bani(pretColt) - bani(p.pret));
     umpleRezerva(s, idProdus, cant);
-    return { rezerva: idRezerva, produs: idProdus, cant: cant, cost: cost };
+    return { rezerva: idRezerva, produs: idProdus, cant: cant, cost: lei(cost) };
   }
 
   // Plătește tot ce e în coș, apoi îl golește. (La cronometru expirat, interfața cheamă direct asta.)
   function platesteCosul(s) {
+    var inainte = { nevoi: s.cheltuieli.nevoi, neplanificate: s.cheltuieli.neplanificate };
     Object.keys(s.cos).forEach(function (id) { cumparaProdus(s, id, s.cos[id]); });
     s.cos = {};
+    // coșul de la începutul lui noiembrie se ține minte: lunile scurte îl repetă
+    if (s.an && s.an.luna === 0 && s.saptamana === 0) {
+      s.an.cosLuna.nevoi += s.cheltuieli.nevoi - inainte.nevoi;
+      s.an.cosLuna.neplanificate += s.cheltuieli.neplanificate - inainte.neplanificate;
+    }
   }
 
   // „Amână o săptămână”: produsul iese din coș și revine săptămâna următoare, o singură dată.
@@ -145,20 +201,60 @@ var Familia = (function () {
     return { ok: true };
   }
 
+  // O carte poate fi o situație din noiembrie, cartea unei luni scurte sau o carte din pachet.
   function situatie(s, id) {
-    for (var i = 0; i < s.date.situatii.length; i++) if (s.date.situatii[i].id === id) return s.date.situatii[i];
+    var d = s.date;
+    var toate = d.situatii.concat(d.pachet || []);
+    if (d.cartiLuna) Object.keys(d.cartiLuna).forEach(function (l) { toate.push(d.cartiLuna[l]); });
+    for (var i = 0; i < toate.length; i++) if (toate[i].id === id) return toate[i];
     return null;
   }
+
+  // Partea în care intră banii: varianta o poate alege singură; altfel o dă tipul cărții.
+  var PARTE_TIP = { neprevazut: 'neprevazute', nevoie: 'nevoi', venit: 'venit' };
 
   // Plătește varianta aleasă dintr-o situație. Tentația → neplanificate. Neprevăzutul → neprevăzute reale.
   function platesteVarianta(s, sit, v) {
     var costLipsa = v.cost === null || v.cost === undefined;
     if (costLipsa) noteazaLipsa(s, 'situatiiFaraCost', sit.id + '/' + v.id);
-    var cost = suma(v.cost);
-    var parte = sit.tip === 'neprevazut' ? 'neprevazute' : 'neplanificate';
+    var cost = bani(v.cost);
+    var parte = v.parte || PARTE_TIP[sit.tip] || 'neplanificate';
+    // o parte din plată poate veni mai târziu: la o săptămână din noiembrie sau peste câteva luni
+    if (v.maiTarziu) {
+      if (typeof v.maiTarziu.cost !== 'number') noteazaLipsa(s, 'situatiiFaraCost', sit.id + '/' + v.id + '/mai-tarziu');
+      s.dePlatit.push({
+        suma: bani(v.maiTarziu.cost), parte: parte,
+        saptamana: v.maiTarziu.saptamana,
+        luna: v.maiTarziu.luni ? (s.an ? s.an.luna : 0) + v.maiTarziu.luni : undefined
+      });
+    }
+    // urmarea: o carte care poate apărea mai târziu. Șansa necompletată (null) = nu apare.
+    if (v.urmare && s.an && typeof v.urmare.sansa === 'number' && aleator(s) < v.urmare.sansa) {
+      var cand = null;
+      if (v.urmare.luna) cand = s.date.luni.indexOf(v.urmare.luna);
+      else if (v.urmare.laSorti && s.an.luna < s.date.luni.length - 1) {
+        var ramase = s.date.luni.length - 1 - s.an.luna;
+        cand = s.an.luna + 1 + Math.floor(aleator(s) * ramase);
+      }
+      if (cand !== null && cand > s.an.luna) s.an.urmari.push({ carte: v.urmare.carte, luna: cand });
+    }
+    // varianta poate opri o plată lunară („Mai mergeți la sală?” → anulezi)
+    if (v.anuleaza) anuleaza(s, v.anuleaza);
+    // o parte din bani poate merge în altă parte (masa de Paște: ce e peste normal → neplanificate)
+    if (v.siPeste) {
+      if (typeof v.siPeste.cost !== 'number') noteazaLipsa(s, 'situatiiFaraCost', sit.id + '/' + v.id + '/peste');
+      plateste(s, bani(v.siPeste.cost), v.siPeste.parte);
+    }
     if (cost === 0 && !costLipsa) parte = null; // „nu” nu costă nimic
-    if (parte) plateste(s, cost, parte);
-    return { ok: true, cost: cost, parte: parte, costLipsa: costLipsa };
+    if (parte === 'venit') {
+      s.liberi += cost;
+      s.venitPlus += cost;
+    } else if (parte) {
+      plateste(s, cost, parte);
+      if (v.tepa) s.tepe += cost;
+      if (v.seRepeta) { s.repetate.push({ id: sit.id, suma: cost, parte: parte }); s.plecateSingure += cost; }
+    }
+    return { ok: true, cost: lei(cost), parte: parte, costLipsa: costLipsa };
   }
 
   // Jucătorul alege o variantă. „amana” e „Amână o săptămână” și merge doar la tentații.
@@ -168,7 +264,9 @@ var Familia = (function () {
     if (!sit) return { ok: false, motiv: 'situație necunoscută' };
     if (idVarianta === 'amana') {
       if (sit.tip !== 'tentatie' || !sit.seAmana) return { ok: false, motiv: 'nu se poate amâna' };
-      s.amanate.push({ tip: 'situatie', id: sit.id, cant: 1, revine: s.saptamana + 1 });
+      // în noiembrie revine săptămâna următoare; în lunile scurte, luna următoare
+      if (s.an && s.an.luna > 0) s.amanate.push({ tip: 'situatie', id: sit.id, cant: 1, revineLuna: s.an.luna + 1 });
+      else s.amanate.push({ tip: 'situatie', id: sit.id, cant: 1, revine: s.saptamana + 1 });
       s.nrAmanate++;
       return { ok: true, cost: 0, parte: null, costLipsa: false };
     }
@@ -196,7 +294,7 @@ var Familia = (function () {
     return { ok: false, motiv: 'nu e de întrebat acum' };
   }
 
-  // Începutul unei săptămâni: amânatele de săptămâna trecută revin.
+  // Începutul unei săptămâni: rezervele scad, colțul, amânatele de săptămâna trecută revin.
   // Ce n-a primit răspuns săptămâna trecută dispare (revine o singură dată).
   function incepeSaptamana(s) {
     s.saptamana++;
@@ -208,6 +306,7 @@ var Familia = (function () {
       var c = cumparaDeLaColt(s, r);
       if (c) colt.push(c);
     });
+    platesteScadente(s, 'saptamana', s.saptamana);
     s.deIntrebat = s.amanate.filter(function (a) { return a.revine === s.saptamana; });
     s.amanate = s.amanate.filter(function (a) { return a.revine !== s.saptamana; });
     return {
@@ -219,18 +318,133 @@ var Familia = (function () {
 
   function totaluri(s) {
     return {
-      fixe: s.fixe,
-      nevoi: s.cheltuieli.nevoi,
-      neplanificate: s.cheltuieli.neplanificate,
-      neprevazute: s.cheltuieli.neprevazute,
-      ramasi: s.liberi + s.pusculita,
-      liberi: s.liberi,
-      pusculita: s.pusculita,
+      fixe: lei(s.fixe),
+      nevoi: lei(s.cheltuieli.nevoi),
+      neplanificate: lei(s.cheltuieli.neplanificate),
+      neprevazute: lei(s.cheltuieli.neprevazute),
+      ramasi: lei(s.liberi + s.pusculita),
+      liberi: lei(s.liberi),
+      pusculita: lei(s.pusculita),
       dinPusculita: s.dinPusculita,
-      extraColt: s.extraColt,
+      extraColt: lei(s.extraColt),
       amanate: s.nrAmanate,
       amanateCumparate: s.nrAmanateCumparate,
       lipsuri: s.lipsuri
+    };
+  }
+
+  // ---------- Anul: noiembrie întreg + lunile scurte ----------
+
+  // Anul începe cu noiembrie (starea lunii întregi), plus ce ține de an.
+  function anNou(date, lista, seed) {
+    var s = stareNoua(date, lista);
+    s.an = { luna: 0, seed: seed, dobanda: 0, dinCont: [], urmari: [], folosite: [], nrMari: 0, rng: (seed | 0), cosLuna: { nevoi: 0, neplanificate: 0 } };
+    return s;
+  }
+
+  // Sfârșitul lunii: muți bani în cont (cât alegi, cel mult cât ai liber), apoi se adaugă dobânda lunii.
+  function inchideLuna(s, sumaLei) {
+    var mutat = Math.max(0, Math.min(bani(sumaLei), s.liberi));
+    s.liberi -= mutat;
+    s.cont += mutat;
+    // dobânda pe an ÷ 12, rotunjită la ban întreg, pe soldul de după mutare
+    var dob = Math.round(s.cont * s.date.dobandaAn / 12);
+    s.cont += dob;
+    s.an.dobanda += dob;
+    return { mutat: lei(mutat), dobanda: lei(dob), cont: lei(s.cont) };
+  }
+
+  // Numere „la întâmplare” care se repetă pentru același seed (mulberry32): testele sunt mereu la fel,
+  // iar în joc seed-ul e ales aleatoriu.
+  function aleator(s) {
+    s.an.rng = (s.an.rng + 0x6D2B79F5) | 0;
+    var t = s.an.rng;
+    t = Math.imul(t ^ (t >>> 15), t | 1);
+    t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  }
+
+  // Cartea trasă la sorți: doar din lunile ei („Când”), o singură dată pe an, cel mult 4 neprevăzute mari,
+  // doar cele verificate dacă e pornit „doarVerificate”, niciodată cele care vin doar ca urmare.
+  function trageCarte(s, nume) {
+    var d = s.date;
+    var bune = (d.pachet || []).filter(function (c) {
+      if (c.doarUrmare) return false;
+      if (s.an.folosite.indexOf(c.id) >= 0) return false;
+      if (c.cand && c.cand.indexOf(nume) < 0) return false;
+      if (c.mare && s.an.nrMari >= 4) return false;
+      if (d.doarVerificate && !c.verificat) return false;
+      return true;
+    });
+    if (!bune.length) return null;
+    var c = bune[Math.floor(aleator(s) * bune.length)];
+    s.an.folosite.push(c.id);
+    if (c.mare) s.an.nrMari++;
+    return c.id;
+  }
+
+  // O lună scurtă nouă: intră venitul peste banii liberi rămași (și peste minus, dacă e),
+  // se plătesc fixele lunii (pe sezon), „Pus deoparte” intră în pușculiță.
+  function incepeLuna(s) {
+    if (s.an.luna >= s.date.luni.length - 1) return { ok: false, motiv: 'anul s-a terminat' };
+    s.an.luna++;
+    var nume = s.date.luni[s.an.luna];
+    var f = fixeLuna(s.date, nume);
+    f.faraSuma.forEach(function (id) { if (s.lipsuri.fixeFaraSuma.indexOf(id) < 0) s.lipsuri.fixeFaraSuma.push(id); });
+    var pus = bani(s.date.pusDeoparte);
+    s.fixe += f.total;
+    s.liberi += bani(s.date.venit) - f.total - pus;
+    s.pusculita += pus;
+    // coșul lunii se repetă la costul din noiembrie (fără Cămară în lunile scurte)
+    plateste(s, s.an.cosLuna.nevoi, 'nevoi');
+    plateste(s, s.an.cosLuna.neplanificate, 'neplanificate');
+    // plățile care se repetă (leasing, credit, sală, abonamente…)
+    s.repetate.forEach(function (r) { plateste(s, r.suma, r.parte); s.plecateSingure += r.suma; });
+    platesteScadente(s, 'luna', s.an.luna);
+    // ce ai amânat luna trecută revine acum, o singură dată
+    s.deIntrebat = s.amanate.filter(function (a) { return a.revineLuna === s.an.luna; });
+    s.amanate = s.amanate.filter(function (a) { return a.revineLuna !== s.an.luna && a.revine === undefined; });
+    var revin = s.deIntrebat.map(function (a) { return { tip: a.tip, id: a.id, cant: a.cant }; });
+    var urmari = s.an.urmari.filter(function (u) { return u.luna === s.an.luna; }).map(function (u) { return u.carte; });
+    var aLunii = s.date.cartiLuna && s.date.cartiLuna[nume] ? s.date.cartiLuna[nume].id : null;
+    return { ok: true, luna: nume, carti: [aLunii, trageCarte(s, nume)], revin: revin, urmari: urmari };
+  }
+
+  // Oprește o plată care se repetă (unde se poate anula).
+  function anuleaza(s, id) {
+    var inainte = s.repetate.length;
+    s.repetate = s.repetate.filter(function (r) { return r.id !== id; });
+    return s.repetate.length < inainte ? { ok: true } : { ok: false, motiv: 'nu se plătește nimic lunar pentru asta' };
+  }
+
+  function totaluriAn(s) {
+    return {
+      luna: s.date.luni[s.an.luna],
+      fixe: lei(s.fixe),
+      nevoi: lei(s.cheltuieli.nevoi),
+      neplanificate: lei(s.cheltuieli.neplanificate),
+      neprevazute: lei(s.cheltuieli.neprevazute),
+      liberi: lei(s.liberi),
+      pusculita: lei(s.pusculita),
+      cont: lei(s.cont),
+      dobanda: lei(s.an.dobanda),
+      dinCont: s.an.dinCont,
+      venitPlus: lei(s.venitPlus),
+      plecateSingure: lei(s.plecateSingure),
+      tepe: lei(s.tepe),
+      // aceleași sume în bani întregi, pentru socoteala exactă de la cartea anului
+      bani: {
+        venit: (s.an.luna + 1) * bani(s.date.venit),
+        venitPlus: s.venitPlus,
+        dobanda: s.an.dobanda,
+        fixe: s.fixe,
+        nevoi: s.cheltuieli.nevoi,
+        neplanificate: s.cheltuieli.neplanificate,
+        neprevazute: s.cheltuieli.neprevazute,
+        cont: s.cont,
+        pusculita: s.pusculita,
+        liberi: s.liberi
+      }
     };
   }
 
@@ -245,7 +459,12 @@ var Familia = (function () {
     raspundeAmanat: raspundeAmanat,
     incepeSaptamana: incepeSaptamana,
     rezerve: rezerve,
-    totaluri: totaluri
+    totaluri: totaluri,
+    anNou: anNou,
+    inchideLuna: inchideLuna,
+    incepeLuna: incepeLuna,
+    anuleaza: anuleaza,
+    totaluriAn: totaluriAn
   };
 })();
 
