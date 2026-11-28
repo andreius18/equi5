@@ -444,17 +444,10 @@
   }
 
   function intraInMagazin() {
-    // estimarea e opțională: goală = mergi mai departe; scrisă greșit = te oprește cu un mesaj
-    var est = citesteSuma($('estimare-suma').value);
-    var err = est === null ? '' : isNaN(est) || est < 0 ? 'Scrie o sumă de cel puțin 0, de exemplu 1.500, sau lasă câmpul gol.' : '';
-    $('estimare-eroare').textContent = err;
-    $('estimare-suma').setAttribute('aria-invalid', err ? 'true' : 'false');
-    if (err) { $('estimare-suma').focus(); return; }
     // lista se fixează aici: logica o primește o singură dată
     Object.keys(lista).forEach(function (id) { if (!lista[id]) delete lista[id]; });
     // jocul ține o singură lună: noiembrie
     stare = Familia.stareNoua(D, lista);
-    if (est !== null) Familia.estimeaza(stare, est);
     // Matei pune ceva în coș cât nu te uiți
     Familia.adaugaInCos(stare, mateiId, 1);
     $('matei-text').textContent = 'Matei a pus în coș: ' + nume(mateiId) + '.';

@@ -544,9 +544,18 @@ body.familia .platit:focus-visible, body.familia #titlu-casa:focus-visible, body
 #pusculita-alegere[hidden] { display: none; }
 #bloc-pusculita { margin: 1.25rem 0 1.5rem; }
 @media (max-width: 479px) { #pusculita-alegere .variante-cont { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-/* Estimarea de pe Listă: „Cât crezi că îți rămâne la sfârșitul lunii?” */
-.estimare { margin: 1.5rem 0 0; padding-top: 1rem; border-top: 1px solid var(--linie); }
-.estimare .suma-rand { max-width: 20rem; margin-top: 0.5rem; }
+/* Cele 3 măsurători, pe ecranul final */
+.masuratori { margin: 1.25rem 0 0; }
+.masuratori .titlu-mic { margin: 1.25rem 0 0.35rem; }
+.masuratori .suma-cont { margin-top: 0.25rem; }
+.masura-rezultat { margin: 0.25rem 0 0; font-size: 1rem; font-variant-numeric: tabular-nums; }
+.masura-rezultat[hidden], #masuratori-rest[hidden], #final-detalii[hidden], #estimare-form[hidden] { display: none; }
+.nota-mica { color: var(--estompat); font-size: 0.875rem; }
+.regret-lista { margin: 0.25rem 0 0; padding: 0; list-style: none; }
+.regret-lista li { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.4rem 1rem; padding: 0.5rem 0; border-bottom: 1px solid var(--linie-fina); }
+.regret-butoane { display: flex; gap: 0.4rem; flex-wrap: wrap; }
+.regret-butoane [aria-pressed="true"] { background: var(--cerneala); border-color: var(--cerneala); color: var(--hartie); }
+#regret-rezultat { margin-top: 0.6rem; font-weight: 600; }
 .suma-cont { margin-top: 1.25rem; }
 .suma-cont label { display: block; font-weight: 600; font-size: 0.9375rem; margin-bottom: 0.35rem; }
 .suma-rand { display: flex; flex-wrap: wrap; align-items: stretch; gap: 0.5rem; }

@@ -236,9 +236,66 @@
   // ---------- Finalul lunii ----------
   function finalul() {
     Cos.mergiLa('final');
+    pornesteMasuratori();
     pornestePusculita();
     deseneazaFinal();
     $('titlu-final').focus({ preventScroll: true });
+  }
+
+  // ---------- Cele 3 măsurători ale lunii (indicatorii) ----------
+  // Bonul lunii stă ascuns până răspunzi la „Cât crezi că ai cheltuit?”, ca să nu vezi totalul înainte.
+  var raspunsRegret = {};   // { idProdus: 'da' (aș mai cumpăra) / 'nu' (nu aș mai cumpăra) }
+  function cheltuitLuna() {
+    var t = Familia.totaluri(stare());
+    return t.fixe + t.nevoi + t.neplanificate + t.neprevazute;
+  }
+  function pornesteMasuratori() {
+    raspunsRegret = {};
+    $('estimare-form').hidden = false;
+    $('estimare-rezultat').hidden = true;
+    $('masuratori-rest').hidden = true;
+    $('final-detalii').hidden = true;
+    $('estimare-suma').value = '';
+    $('estimare-eroare').textContent = '';
+  }
+  function arataEstimarea(crezut) {
+    var e = Familia.indicatorEstimare(crezut, cheltuitLuna());
+    $('estimare-rezultat').innerHTML = 'Ai crezut <b>' + Cos.bani(e.crezut) + '</b>. Ai cheltuit <b>' + Cos.bani(e.real) + '</b>. ' +
+      'Diferența e ' + e.procent + '%, deci e ' + e.marime + '. <span class="nota-mica">(Sub ' + Familia.PRAG_ESTIMARE +
+      '% o numim „mică”: cifră inventată pentru joc.)</span>';
+    $('estimare-form').hidden = true;
+    $('estimare-rezultat').hidden = false;
+    $('masuratori-rest').hidden = false;
+    $('final-detalii').hidden = false;
+    // 2. Cumpărat după plan
+    var p = Familia.indicatorPlan(stare());
+    $('plan-rezultat').textContent = p.procent === null
+      ? 'N-ai cumpărat nimic din magazin luna asta.'
+      : 'Din ' + Cos.bani(p.peLista + p.inAfara) + ' dați în magazin, ' + p.procent + '% au fost pe produse de pe listă.';
+    deseneazaRegret();
+    anunt.textContent = 'Ai cheltuit ' + Cos.bani(e.real) + '. Diferența față de ce ai crezut e ' + e.procent + '%.';
+  }
+  // „1 cumpărătură”, „3 cumpărături”, „20 de cumpărături”
+  function cumparaturi(n) { return n === 1 ? '1 cumpărătură' : n + ((n > 0 && n % 100 === 0) || n % 100 >= 20 ? ' de cumpărături' : ' cumpărături'); }
+  // 3. Regret: fiecare cumpărătură din afara listei, cu „Aș mai cumpăra” / „Nu aș mai cumpăra”
+  function deseneazaRegret() {
+    var lista = Familia.inAfaraListei(stare());
+    if (!lista.length) { $('regret').innerHTML = '<p class="masura-rezultat">N-ai cumpărat nimic în afara listei.</p>'; return; }
+    var html = '<ul class="regret-lista">';
+    lista.forEach(function (x) {
+      var r = raspunsRegret[x.id];
+      html += '<li><span>' + Cos.nume(x.id) + (x.cant > 1 ? ' × ' + x.cant : '') + '</span><span class="regret-butoane" role="group" aria-label="' + Cos.nume(x.id) + '">' +
+        '<button type="button" class="buton buton-mic buton-linie" data-regret="' + x.id + '" data-r="da" aria-pressed="' + (r === 'da') + '">Aș mai cumpăra</button>' +
+        '<button type="button" class="buton buton-mic buton-linie" data-regret="' + x.id + '" data-r="nu" aria-pressed="' + (r === 'nu') + '">Nu aș mai cumpăra</button>' +
+        '</span></li>';
+    });
+    html += '</ul>';
+    var raspunse = lista.map(function (x) { return raspunsRegret[x.id]; }).filter(Boolean);
+    var g = Familia.indicatorRegret(raspunse);
+    html += '<p class="masura-rezultat" id="regret-rezultat">' + (raspunse.length < lista.length
+      ? 'Răspunde la fiecare, ca să vezi rezultatul.'
+      : 'Din ' + cumparaturi(g.n) + ' în afara listei, ai fi regretat ' + g.m + '.') + '</p>';
+    $('regret').innerHTML = html;
   }
 
   // „Cât pui deoparte în pușculiță?”: între 0 și banii rămași. Ce trece de bani e dezactivat sau refuzat.
@@ -262,8 +319,7 @@
   function punePusculita(sumaLei) {
     var r = Familia.punePusculita(stare(), sumaLei);
     if (!r.ok) return r;
-    var est = Familia.totaluri(stare()).estimare;
-    var text = 'Ai pus ' + Cos.bani(r.pus) + ' deoparte.' + (est === null ? '' : ' Ai crezut că vei avea ' + Cos.bani(est) + '.');
+    var text = 'Ai pus ' + Cos.bani(r.pus) + ' deoparte.';
     // după alegere, întrebarea dispare; rămâne doar cât ai avut
     var t = Familia.totaluri(stare());
     $('pusculita-ramas').innerHTML = 'Ți-au rămas <b>' + Cos.bani(Math.max(0, t.liberi + t.pusInPusculita)) + '</b> la sfârșitul lunii.';
@@ -410,11 +466,33 @@
 
     if (b.id === 'cont-mai-departe') return gataCont('Săptămâna asta n-ai avut ce pune în cont.');
 
+    // regret: „Aș mai cumpăra” / „Nu aș mai cumpăra”; focusul rămâne pe butonul apăsat
+    if (b.dataset.regret) {
+      raspunsRegret[b.dataset.regret] = b.dataset.r;
+      deseneazaRegret();
+      var inapoi = document.querySelector('[data-regret="' + b.dataset.regret + '"][data-r="' + b.dataset.r + '"]');
+      if (inapoi) inapoi.focus();
+      var rr = $('regret-rezultat');
+      if (rr) anunt.textContent = rr.textContent;
+      return;
+    }
+
     // pușculița, pe ecranul final: 0, 500, 1.000 sau tot
     if (b.dataset.pusculita) {
       var v = b.dataset.pusculita;
       return punePusculita(v === 'tot' ? ramasi() : Number(v));
     }
+  });
+
+  // „Cât crezi că ai cheltuit în noiembrie?”: o sumă de cel puțin 0
+  $('estimare-form').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var n = citesteSuma($('estimare-suma').value);
+    var err = n === null ? 'Scrie o sumă, de exemplu 8.000. Nu trebuie să fie exactă.'
+      : isNaN(n) || n < 0 ? 'Suma trebuie să fie un număr de cel puțin 0, de exemplu 8.000.' : '';
+    $('estimare-eroare').textContent = err;
+    $('estimare-suma').setAttribute('aria-invalid', err ? 'true' : 'false');
+    if (!err) arataEstimarea(n);
   });
 
   $('pusculita-form').addEventListener('submit', function (e) {

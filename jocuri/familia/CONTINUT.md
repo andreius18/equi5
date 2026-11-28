@@ -91,7 +91,7 @@ Numele băncii apare doar aici, la sursă. În joc se vede doar „Rata la casă
 
 **Abonamentele digitale** (streaming, muzică) **nu sunt** cheltuieli fixe: nu sunt utilități și apar în timpul lunii, ca o carte (vezi „Abonamentele” în săptămâna 3).
 
-**„Pus deoparte”** nu e o cheltuială. **Schimbat (noiembrie 2026):** nu se mai mută automat nimic la începutul lunii. Pe ecranul final, jucătorul alege cât pune în pușculiță din banii rămași: între 0 și tot (butoane 0, 500, 1.000, „Tot” și un câmp liber). O sumă peste banii rămași e refuzată. Apoi vede: „Ai pus X lei deoparte. Ai crezut că vei avea Y.” (Y = estimarea de la început, vezi „Cei 3 indicatori”).
+**„Pus deoparte”** nu e o cheltuială. **Schimbat (noiembrie 2026):** nu se mai mută automat nimic la începutul lunii. Pe ecranul final, jucătorul alege cât pune în pușculiță din banii rămași: între 0 și tot (butoane 0, 500, 1.000, „Tot” și un câmp liber). O sumă peste banii rămași e refuzată. Apoi vede: „Ai pus X lei deoparte.”
 
 ### Cum reglăm banii liberi
 - **Banii liberi** = 11.700 + banii liberi rămași de luna trecută − cheltuielile fixe. Pușculița se alege abia la final, din ce a rămas.
@@ -507,9 +507,11 @@ Socoteala care trebuie să iasă mereu, la leu (e și testul pentru logica.js):
 Dobânda se adaugă separat, peste.
 
 ## Cei 3 indicatori
-1. **Estimarea.** Pe ecranul Lista, înainte de magazin: „Cât crezi că îți rămâne la sfârșitul lunii?” (opțional, un câmp de lei). Pe ecranul final: „Ai pus X lei deoparte. Ai crezut că vei avea Y.” Răspunsul stă doar în pagină: fără cookie-uri, nu se trimite nicăieri.
-2. De completat.
-3. De completat.
+Pe ecranul final, în blocul „Cele 3 măsurători ale lunii tale”. Totul e descris în `INDICATORI.md` (ce măsoară, cum se calculează, punctul de pornire din formular, cum măsurăm după o lună).
+1. **Estimarea cheltuielilor**: „Cât crezi că ai cheltuit în noiembrie?”, înainte să vezi totalul. Sub 10% diferență = „mică” (cifră inventată pentru joc). Formular: 35 din 72 (49%).
+2. **Cumpărat după plan**: ce procent din banii dați în magazin au fost pe produse de pe listă. Formular: 30 din 72 (42%).
+3. **Regret**: pentru fiecare cumpărătură în afara listei, „Aș mai cumpăra” / „Nu aș mai cumpăra”. Formular: 23 din 72 (32%).
+Răspunsurile stau doar în pagină: fără cookie-uri, nu se trimit nicăieri.
 
 ## De făcut de echipă înainte de cod
 1. Strângeți prețurile din catalog și de la magazinul din colț (sursă + dată pe fiecare).

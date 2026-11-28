@@ -12,7 +12,7 @@ cd jocuri\familia\js
 node --test
 ```
 
-- [ ] La final scrie `pass 62` și `fail 0`.
+- [ ] La final scrie `pass 67` și `fail 0`.
 
 ## 2. Pornirea jocului
 
@@ -54,13 +54,20 @@ Jucați noiembrie de 4 ori. Jocul scrie sumele ca „285 lei”, fără „de”
 - [ ] La drumul scurt din săptămâna 2, indicatorul arată Cămara plus coșul, „din 14 zile”.
 - [ ] Nicăieri pe ecran nu apare „colț” singur, doar „magazinul din colț”.
 
-## 4c. Pușculița aleasă la final și estimarea
+## 4c. Pușculița aleasă la final
 
-- [ ] Pe Listă, „Cât crezi că îți rămâne la sfârșitul lunii?”: scrie 2000. Cu -5, jocul te oprește pe Listă cu un mesaj.
 - [ ] Antetul arată „Pușculiță 0 lei” toată luna (nu se mai mută nimic automat).
 - [ ] Pe ecranul final, „Cât pui deoparte în pușculiță?” arată cât ți-a rămas. Scrie 2000: dacă ți-a rămas mai puțin, apare „Ți-au rămas doar X lei…” și nu se mută nimic.
-- [ ] „Tot” mută exact cât ți-a rămas, iar apoi scrie „Ai pus X lei deoparte. Ai crezut că vei avea 2.000 lei.”
-- [ ] Fără estimare și cu „0 lei”: „Ai pus 0 lei deoparte.”
+- [ ] „Tot” mută exact cât ți-a rămas, iar apoi scrie „Ai pus X lei deoparte.”
+- [ ] Cu „0 lei”: „Ai pus 0 lei deoparte.”
+
+## 4e. Cele 3 măsurători (ecranul final)
+
+- [ ] Înainte de răspuns, bonul lunii nu se vede. „Cât crezi că ai cheltuit în noiembrie? (în lei)”: cu -5 sau gol apare un mesaj.
+- [ ] După răspuns: „Ai crezut X lei. Ai cheltuit Y lei. Diferența e Z%, deci e mică/mare.” și apare bonul.
+- [ ] „Din T lei dați în magazin, P% au fost pe produse de pe listă.”
+- [ ] Fiecare produs din afara listei are „Aș mai cumpăra” / „Nu aș mai cumpăra”; după toate: „Din N cumpărături în afara listei, ai fi regretat M.”
+- [ ] Cu nimic în afara listei (scoate și jucăria pusă de Matei): „N-ai cumpărat nimic în afara listei.”
 
 ## 4d. Timerul magazinului (3 minute)
 

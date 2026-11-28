@@ -837,13 +837,49 @@ test('pușculița: dacă banii liberi sunt pe minus, singura alegere e 0', () =>
   assert.equal(Familia.punePusculita(s, 0).ok, true);
 });
 
-test('estimarea: „cât crezi că îți rămâne” se salvează; o sumă negativă e refuzată; fără estimare = null', () => {
-  const s = Familia.stareNoua(faraPus(), {});
-  assert.equal(Familia.totaluri(s).estimare, null);
-  assert.equal(Familia.estimeaza(s, -5).ok, false);
-  assert.equal(Familia.totaluri(s).estimare, null);
-  assert.deepEqual(Familia.estimeaza(s, 2000), { ok: true, estimare: 2000 });
-  assert.equal(Familia.totaluri(s).estimare, 2000);
+// ---------- Cei 3 indicatori (funcții pure) ----------
+
+test('indicatorul 1: estimare exactă → 0%, „mică”', () => {
+  assert.deepEqual(Familia.indicatorEstimare(9000, 9000), { crezut: 9000, real: 9000, procent: 0, marime: 'mică' });
+});
+
+test('indicatorul 1: estimare foarte departe → procent mare, „mare”', () => {
+  assert.deepEqual(Familia.indicatorEstimare(1000, 10000), { crezut: 1000, real: 10000, procent: 90, marime: 'mare' });
+  // mai mult decât ai cheltuit contează la fel: diferența e în valoare absolută
+  assert.equal(Familia.indicatorEstimare(15000, 10000).procent, 50);
+});
+
+test('indicatorul 1: pragul de 10% (cifră inventată pentru joc): sub 10% e „mică”, de la 10% e „mare”', () => {
+  assert.equal(Familia.PRAG_ESTIMARE, 10);
+  assert.equal(Familia.indicatorEstimare(9001, 10000).marime, 'mică');  // 9,99%
+  assert.equal(Familia.indicatorEstimare(9000, 10000).marime, 'mare');  // exact 10%
+  assert.equal(Familia.indicatorEstimare(9001, 10000).procent, 10);     // pe ecran, rotunjit
+});
+
+test('indicatorul 2: coș fără nimic în afara listei → 100% după plan', () => {
+  const s = Familia.stareNoua(dateTest(), { lapte: 3 });
+  Familia.adaugaInCos(s, 'lapte', 3);
+  Familia.platesteCosul(s);
+  assert.deepEqual(Familia.indicatorPlan(s), { peLista: 30, inAfara: 0, procent: 100 });
+  assert.deepEqual(Familia.inAfaraListei(s), []);
+});
+
+test('indicatorul 2: banii din magazin, separați „de pe listă / în afara listei”, din toate drumurile', () => {
+  const s = Familia.stareNoua(dateTest(), { lapte: 2 });
+  Familia.adaugaInCos(s, 'lapte', 3);    // 2 pe listă (20) + 1 peste (10)
+  Familia.adaugaInCos(s, 'chipsuri', 1); // 20, în afara listei
+  Familia.platesteCosul(s);
+  Familia.adaugaInCos(s, 'chipsuri', 1); // un drum scurt: încă 20
+  Familia.platesteCosul(s);
+  assert.deepEqual(Familia.indicatorPlan(s), { peLista: 20, inAfara: 50, procent: 28 }); // 20 / 70 = 28,6%, rotunjit în jos
+  assert.deepEqual(Familia.inAfaraListei(s), [{ id: 'lapte', cant: 1 }, { id: 'chipsuri', cant: 2 }]);
+  // fără nimic cumpărat din magazin: nu există procent
+  assert.equal(Familia.indicatorPlan(Familia.stareNoua(dateTest(), {})).procent, null);
+});
+
+test('indicatorul 3: regret — 0 din 0, și câte „Nu aș mai cumpăra” din N', () => {
+  assert.deepEqual(Familia.indicatorRegret([]), { n: 0, m: 0 });
+  assert.deepEqual(Familia.indicatorRegret(['da', 'nu', 'nu']), { n: 3, m: 2 });
 });
 
 // ---------- Cronometrul magazinului (cu ceas fals: „acum” e dat de test, în milisecunde) ----------

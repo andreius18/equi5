@@ -65,7 +65,10 @@ var Familia = (function () {
       dePlatit: [],          // plăți amânate: { suma, parte, saptamana } sau { suma, parte, luna }
       pusInCont: 0,          // cât ai mutat în cont în luna asta, în total
       pusInPusculita: 0,     // cât ai ales la final să pui în pușculiță
-      estimare: null,        // „Cât crezi că îți rămâne la sfârșitul lunii?” (în bani); null = n-ai răspuns
+      // pentru indicatorul 2 și 3: banii dați în magazin (de pe listă / în afara listei) și ce ai luat în afara listei
+      magazinPeLista: 0,
+      magazinInAfara: 0,
+      inAfara: [],           // [{ id, cant }], în ordinea în care le-ai cumpărat
       dinCont: []            // { saptamana, suma }: cât s-a luat din cont când s-a golit pușculița
     };
   }
@@ -144,6 +147,13 @@ var Familia = (function () {
     s.listaRamasa[id] = (s.listaRamasa[id] || 0) - peLista;
     plateste(s, peLista * pret, 'nevoi');
     plateste(s, (cant - peLista) * pret, 'neplanificate');
+    // pentru indicatori: cât din magazin a fost de pe listă și ce ai luat în afara ei
+    s.magazinPeLista += peLista * pret;
+    s.magazinInAfara += (cant - peLista) * pret;
+    if (cant - peLista > 0) {
+      var deja = s.inAfara.filter(function (x) { return x.id === id; })[0];
+      if (deja) deja.cant += cant - peLista; else s.inAfara.push({ id: id, cant: cant - peLista });
+    }
     umpleRezerva(s, id, cant);
   }
 
@@ -400,11 +410,28 @@ var Familia = (function () {
     return { ok: true, pus: lei(b), pusculita: lei(s.pusculita) };
   }
 
-  // La început: „Cât crezi că îți rămâne la sfârșitul lunii?”. Se compară la final cu ce ai pus deoparte.
-  function estimeaza(s, sumaLei) {
-    if (!sumaBuna(sumaLei)) return { ok: false, motiv: 'suma trebuie să fie un număr, cel puțin 0' };
-    s.estimare = bani(sumaLei);
-    return { ok: true, estimare: lei(s.estimare) };
+  // ---------- Cei 3 indicatori (pe ecranul final) ----------
+  // Pragul pentru „mică” / „mare” la estimare, în procente. Cifră inventată pentru joc.
+  var PRAG_ESTIMARE = 10;
+
+  // 1. Estimarea cheltuielilor: cât de departe a fost „cât crezi că ai cheltuit” de ce ai cheltuit de fapt.
+  // Diferența se socotește din cheltuiala reală, în valoare absolută; sub prag = „mică”.
+  function indicatorEstimare(crezutLei, realLei) {
+    var exact = realLei === 0 ? (crezutLei === 0 ? 0 : 100) : Math.abs(crezutLei - realLei) / realLei * 100;
+    return { crezut: crezutLei, real: realLei, procent: Math.round(exact), marime: exact < PRAG_ESTIMARE ? 'mică' : 'mare' };
+  }
+
+  // 2. Cumpărat după plan: ce procent din banii dați în magazin au fost pe produse de pe listă, rotunjit în jos
+  // (100% doar dacă chiar totul a fost de pe listă). null = n-ai cumpărat nimic.
+  function indicatorPlan(s) {
+    var total = s.magazinPeLista + s.magazinInAfara;
+    return { peLista: lei(s.magazinPeLista), inAfara: lei(s.magazinInAfara), procent: total ? Math.floor(s.magazinPeLista / total * 100) : null };
+  }
+  function inAfaraListei(s) { return s.inAfara.map(function (x) { return { id: x.id, cant: x.cant }; }); }
+
+  // 3. Regret: din N cumpărături în afara listei, la câte ai răspuns „Nu aș mai cumpăra” („nu”).
+  function indicatorRegret(raspunsuri) {
+    return { n: raspunsuri.length, m: raspunsuri.filter(function (r) { return r === 'nu'; }).length };
   }
 
   // Ce ai deja de plătit luna viitoare: restul plăților în rate + ce se repetă lunar (abonamente păstrate).
@@ -428,7 +455,6 @@ var Familia = (function () {
       cont: lei(s.cont),
       pusInCont: lei(s.pusInCont),
       pusInPusculita: lei(s.pusInPusculita),
-      estimare: s.estimare === null ? null : lei(s.estimare),
       dinCont: s.dinCont,
       liberi: lei(s.liberi),
       pusculita: lei(s.pusculita),
@@ -575,7 +601,11 @@ var Familia = (function () {
     totaluri: totaluri,
     lunaViitoare: lunaViitoare,
     punePusculita: punePusculita,
-    estimeaza: estimeaza,
+    PRAG_ESTIMARE: PRAG_ESTIMARE,
+    indicatorEstimare: indicatorEstimare,
+    indicatorPlan: indicatorPlan,
+    inAfaraListei: inAfaraListei,
+    indicatorRegret: indicatorRegret,
     pretColt: pretColt,
     pretSupermarket: pretSupermarket,
     puneInCont: puneInCont,
