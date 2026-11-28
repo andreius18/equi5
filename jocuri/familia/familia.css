@@ -41,8 +41,8 @@ h1, h2, h3 { margin: 0; }
 .marca img { height: 22px; width: auto; }
 .nume-joc { font-family: var(--font-titlu); font-weight: 700; font-stretch: 110%; font-size: 1.125rem; }
 .pasi { display: flex; gap: 0; margin: 0; padding: 0; list-style: none; font-size: 0.875rem; }
-.pasi li { padding: 0.2rem 0.65rem; border: 1px solid color-mix(in srgb, var(--hartie) 45%, var(--familia)); margin-left: -1px; opacity: 0.8; }
-.pasi li[aria-current] { background: var(--hartie); color: var(--familia); opacity: 1; font-weight: 700; border-color: var(--hartie); }
+.pasi li { padding: 0.2rem 0.65rem; border: 1px solid color-mix(in srgb, var(--hartie) 45%, var(--familia)); margin-left: -1px; }
+.pasi li[aria-current] { background: var(--hartie); color: var(--familia); font-weight: 700; border-color: var(--hartie); }
 .sume-antet { display: flex; margin: 0 0 0 auto; text-align: right; }
 .sume-antet dt { font-size: 0.75rem; opacity: 0.85; }
 .sume-antet dd { margin: 0; font-weight: 700; font-size: 1.125rem; line-height: 1.2; }
