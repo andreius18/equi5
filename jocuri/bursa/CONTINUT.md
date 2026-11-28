@@ -13,6 +13,7 @@ Semne folosite în fișier:
 - **Versiunea 2** (pe ture, doar lei, 5 firme fictive, știri) a rămas propunere, nu s-a decis.
 - **Versiunea 3** (asta) păstrează din v2 turele și leii. Schimbă piața: în loc de 5 firme, jucătorul vede **tipuri de investiții** (depozit, titluri de stat, acțiuni, aur, cripto). Firmele inventate rămân doar în știri.
 - Am adăugat **un scop** (pentru ce strângi) și **surprize** (cheltuieli neașteptate), ca să aibă rost rezerva.
+- Cardul **Acțiuni** se deschide: înăuntru sunt **15 firme inventate în 5 domenii** (Tehnologie, Energie, Bănci, Sănătate, Consum), ca la o bursă adevărată. Alegi singur în ce firme pui banii.
 
 ## Reguli
 - Firmele, moneda Zbang Coin, oamenii și știrile sunt inventate. Nu folosim nume de firme, bănci, platforme, branduri, influenceri sau programe de stat reale.
@@ -57,7 +58,7 @@ Toate cifrele de risc de mai jos sunt **parametri de joc** (PROPUNERE), nu date 
 | **Pușculiță** | luna 1 | Banii tăi la îndemână. | Nu crește, nu scade. | Oricând. | 0% (inventat pentru joc, nu o prognoză) |
 | **Depozit** | luna 1 | Lași banii la bancă și primești puțin în plus în fiecare lună. | Crește puțin, sigur, în fiecare lună. | Oricând, dar pierzi dobânda lunii în care scoți. | 0% (inventat pentru joc, nu o prognoză) |
 | **Titluri de stat** | luna 3 | Împrumuți bani statului și primești dobândă. | Crește puțin, ceva mai mult decât depozitul. Valoarea se mișcă foarte puțin. | Oricând, la valoarea din luna aceea. | ? (PROPUNERE −1%, inventat pentru joc, nu o prognoză) |
-| **Acțiuni** | luna 5 | Bucăți mici din firme. Câștigi când firmele merg bine. | Urcă și coboară cu știrile despre firme și piață. În scenariu, pe tot anul, urcă. | Oricând, la valoarea din luna aceea. | ? (PROPUNERE −20%, inventat pentru joc, nu o prognoză) |
+| **Acțiuni** | lunile 5–6 | Bucăți mici din firme. Câștigi când firmele merg bine. | 15 firme în 5 domenii (vezi mai jos). Atingi cardul și alegi firma. Pe cardul de pe ecranul principal vezi toți banii din acțiuni la un loc. Urcă și coboară cu știrile despre firme, domenii și piață. În scenariu, pe tot anul, urcă. | Oricând, din fiecare firmă, la valoarea din luna aceea. | ? (PROPUNERE −20%, inventat pentru joc, nu o prognoză) |
 | **Aur** | luna 7 | Aur, fără să-l ții în casă. | Se mișcă mai puțin decât acțiunile. În criza din joc scade puțin sau stă. | Oricând, la valoarea din luna aceea. | ? (PROPUNERE −8%, inventat pentru joc, nu o prognoză) |
 | **Cripto: Zbang Coin** | luna 9 | O monedă digitală inventată pentru joc. | Sare foarte mult în sus și în jos. În scenariu urcă mult, apoi cade sub prețul de start. | Oricând, la valoarea din luna aceea. | ? (PROPUNERE −50%, inventat pentru joc, nu o prognoză) |
 
@@ -65,9 +66,45 @@ Notă pentru Claude Code: în modul aleator de după eveniment (nu acum), Cripto
 
 ### Cărțile de deblocare (PROPUNERE, o propoziție plus riscul; câte un marcaj scurt pe carte)
 - **Titluri de stat** (luna 3): „Acum poți împrumuta bani statului și primești dobândă. Aproape nu scade. În joc, cea mai proastă lună: −1%. (cifră inventată pentru joc)”
-- **Acțiuni** (luna 5): „Acum poți cumpăra bucăți din firme. Crește mai mult, dar poate și să scadă. În joc, cea mai proastă lună: −20%. (cifră inventată pentru joc)”
+- **Acțiuni** (luna 5): „Acum poți cumpăra bucăți din firme. Primele 6: Consum și Tehnologie. Crește mai mult, dar poate și să scadă. În joc, cea mai proastă lună: −20%. (cifră inventată pentru joc)”
+- **Acțiuni, valul 2** (luna 6): „Au apărut încă 9 firme: Energie, Sănătate și Bănci. Domeniile nu se mișcă la fel.”
 - **Aur** (luna 7): „Acum poți pune bani în aur. Se mișcă și el, dar mai puțin decât acțiunile. În joc, cea mai proastă lună: −8%. (cifră inventată pentru joc)”
 - **Cripto** (luna 9): vezi Zona de risc.
+
+## Acțiunile: 15 firme în 5 domenii
+
+Atingi cardul Acțiuni și se deschide lista, grupată pe domenii, cu scroll. Pe fiecare rând: iconița (SVG, nu emoji), numele, ce face, „Banii tăi aici” și schimbarea din luna trecută (+/−%, cu semn). Atingi o firmă și pui sau scoți bani, ca la celelalte tipuri. Pe listă stă un singur marcaj scurt: „(cifră inventată pentru joc)”.
+
+Numele noi sunt toate **PROPUNERE**. Nu le pot verifica pe internet, deci niciunul nu e declarat „liber”. Am evitat nume care sună ca firme cunoscute de la BVB sau din SUA.
+
+În fiecare domeniu e o firmă **calmă**, una **medie** și una care **sare mult**.
+
+| Domeniu | Apare în | Firma | Ce face | Cum se poartă în joc |
+|---|---|---|---|---|
+| **Consum** | luna 5 | Covrigul de Aur | covrigării în tot orașul | calmă |
+| | | Melcul Expres | livrează colete | medie |
+| | | Nasture Online (PROPUNERE) | magazin de haine online | sare mult |
+| **Tehnologie** | luna 5 | Bufnița Cloud (PROPUNERE) | servere pentru alte firme | calmă |
+| | | Licurici Apps (PROPUNERE) | aplicații pentru telefon | medie |
+| | | Zmeu Games | jocuri video | sare mult |
+| **Energie** | luna 6 | Priza Bună (PROPUNERE) | aduce curentul în case | calmă |
+| | | Floarea-Soarelui | panouri solare | medie |
+| | | Morișca (PROPUNERE) | turbine eoliene | sare mult |
+| **Bănci** | luna 6 | Seiful Verde (PROPUNERE) | bancă pentru familii | calmă |
+| | | Stup Credit (PROPUNERE) | împrumuturi pentru firme mici | medie |
+| | | Racheta Plăți (PROPUNERE) | plăți cu telefonul | sare mult |
+| **Sănătate** | luna 6 | Mușețel Farm (PROPUNERE) | medicamente obișnuite | calmă |
+| | | Zâmbet Dental (PROPUNERE) | clinici dentare | medie |
+| | | Ghiocel Bio (PROPUNERE) | cercetează medicamente noi | sare mult |
+
+De verificat de voi la nume: nume de plante și animale (Mușețel, Ghiocel, Licurici, Bufnița, Stup) sunt folosite des de magazine, farmacii și grădinițe mici. Nu știu de o firmă mare cu numele astea, dar nu pot exclude una mică. „Zâmbet Dental” e un nume des întâlnit la cabinete. Dacă vreți să fiți siguri, îl schimbați.
+
+### Cum se poartă domeniile în criză (regulă a jocului, nu o afirmație despre lumea reală)
+- **Tehnologie și Bănci:** scad mult. Revin și ele cel mai repede când trece criza.
+- **Energie:** scade mediu.
+- **Consum și Sănătate:** scad puțin.
+- Cât scade fiecare: ? DE VERIFICAT după calcul (inventat pentru joc, nu o prognoză).
+- În modul aleator de după eveniment, ordinea domeniilor lovite se schimbă de la un joc la altul, ca să nu devină o „regulă” de învățat pe de rost.
 
 ## Zona de risc (Cripto)
 - Cardul Cripto stă **sub o linie**, separat de celelalte, cu bordură întreruptă și eticheta „Zona de risc”.
@@ -95,7 +132,7 @@ Surpriza din luna 8 vine imediat după criză, intenționat: cine n-are bani în
 ## Cum decurge o lună
 1. **Știrea lunii.** Apare o carte cu știrea (sau „Lună liniștită. Nicio știre.”). BREAKING ocupă tot ecranul și se închide cu „Am înțeles”.
 2. **Deblocare sau surpriză**, dacă e cazul în luna asta.
-3. **Tu decizi.** Atingi un tip și alegi cât pui sau cât scoți. Poți să nu faci nimic.
+3. **Tu decizi.** Atingi un tip și alegi cât pui sau cât scoți. La Acțiuni, întâi alegi firma din listă. Poți să nu faci nimic.
 4. **Mai departe.** Apeși „Luna următoare”. Pe fiecare tip vezi cât valorează acum banii tăi și cât s-a schimbat (+3% sau −8%, cu semn, nu doar culoare). Pe ecranul principal stă un singur marcaj scurt: „(cifră inventată pentru joc)”.
 
 **12 luni**, cam 30 de secunde pe lună: o partidă durează 6–8 minute.
@@ -109,21 +146,52 @@ Trei niveluri:
 
 Semne: ↑ crește, ↓ scade, = nu mișcă.
 
-Știrile despre firmele inventate mișcă **cardul Acțiuni**. Firmele nu au card propriu.
+O știre despre o **firmă** mișcă doar firma aceea. O știre despre un **domeniu** mișcă toate cele 3 firme din el. Firmele fără știre proprie în scenariu se mișcă doar cu știrile de domeniu și de piață.
 
-### Acțiuni (firmele inventate)
+### Consum
 - Știre ↑ Covrigul de Aur deschide covrigării în încă trei orașe.
 - Știre ↓ S-a scumpit făina. Covrigii costă cu 50 de bani mai mult.
-- FLASH ↑ Trailerul noului joc de la Zmeu Games are un milion de vizualizări într-o zi.
-- FLASH ↓ Lansare cu probleme: jucătorii se plâng de buguri la jocul Zmeu.
 - FLASH ↑ Reduceri mari de sărbători: Melcul Expres livrează de două ori mai multe colete.
 - BREAKING ↓ Atac informatic: site-ul Melcul Expres e căzut de două zile.
+- FLASH ↑ Geaca de la Nasture Online e peste tot în pauza mare.
+- FLASH ↓ Nasture Online: hainele vin altfel decât în poze. Clienții cer banii înapoi.
+- Domeniu ↑ Oamenii cumpără mai mult de sărbători. Consumul e pe plus.
+
+### Tehnologie
+- Știre ↑ Bufnița Cloud semnează un contract cu o rețea de spitale.
+- Știre ↓ Serverele Bufnița Cloud au căzut o oră. Clienții se plâng.
+- Știre ↑ Aplicația nouă de la Licurici Apps e prima în magazinul de aplicații.
+- FLASH ↓ Licurici Apps a pierdut datele unor utilizatori.
+- FLASH ↑ Trailerul noului joc de la Zmeu Games are un milion de vizualizări într-o zi.
+- FLASH ↓ Lansare cu probleme: jucătorii se plâng de buguri la jocul Zmeu.
+- Domeniu ↓ Atac informatic la mai multe firme de tehnologie. Tot domeniul scade.
+
+### Energie
+- Știre = Priza Bună schimbă stâlpii vechi din trei cartiere.
 - Știre ↑ Floarea-Soarelui pune panouri solare pe acoperișurile a 30 de școli.
+- FLASH ↑ Statul dă bani pentru panouri solare pe case. Floarea-Soarelui are comenzi pentru un an.
+- FLASH ↑ O lună cu vânt mult: turbinele Morișca produc record.
+- FLASH ↓ O furtună a stricat două turbine Morișca.
+- Domeniu ↓ O toamnă înnorată și fără vânt. Toată energia verde produce mai puțin.
+
+### Bănci
+- Știre ↑ Seiful Verde deschide agenții în orașe mici.
+- Știre ↑ Stup Credit dă împrumuturi la 200 de ateliere noi.
+- Știre ↓ Unele firme mici nu-și mai pot plăti împrumuturile la Stup Credit.
+- FLASH ↑ Racheta Plăți: un milion de oameni plătesc cu aplicația.
+- FLASH ↓ Racheta Plăți a fost amendată: plățile au întârziat o săptămână.
+- Domeniu ↑ Băncile câștigă mai mult din împrumuturi. Tot domeniul urcă.
+
+### Sănătate
+- Știre = Mușețel Farm își schimbă ambalajele.
+- Știre ↑ Zâmbet Dental deschide clinici noi în două orașe.
+- FLASH ↑ Ghiocel Bio: medicamentul nou a fost aprobat.
+- FLASH ↓ Ghiocel Bio: testele pentru alt medicament au ieșit prost.
+- Domeniu ↑ Iarnă cu multe răceli: se vând mai multe medicamente.
 
 ### Toată piața
-- BREAKING ↓ Criză: piețele din toată lumea scad. Acțiunile pierd mult, Cripto și el.
-- FLASH ↑ Semne bune: criza trece, acțiunile își revin.
-- Știre ↑ Oamenii cumpără mai mult de sărbători. Acțiunile sunt pe plus.
+- BREAKING ↓ Criză: piețele din toată lumea scad. Tehnologia și Băncile pierd mult, Energia mediu, Consumul și Sănătatea puțin. Cripto scade și el.
+- FLASH ↑ Semne bune: criza trece. Băncile și Tehnologia revin cel mai repede.
 
 ### Depozit și titluri
 - Știre = Dobânzile la depozite rămân la fel luna asta.
@@ -153,14 +221,16 @@ Semne: ↑ crește, ↓ scade, = nu mișcă.
 | 2 | Știre = Dobânzile la depozite rămân la fel. |
 | 3 | **Apar Titlurile de stat.** |
 | 4 | **Surpriza 1:** ecranul spart. |
-| 5 | **Apar Acțiunile.** Știre ↑ Covrigul de Aur deschide în trei orașe. |
-| 6 | FLASH ↑ Trailerul Zmeu Games, un milion de vizualizări. |
-| 7 | **Apare Aurul.** Știre ↓ S-a scumpit făina. |
-| 8 | **BREAKING ↓ Criză: acțiunile pierd mult.** Apoi **Surpriza 2:** cadoul pentru mama. |
-| 9 | **Apare Cripto (Zona de risc).** FLASH ↑ @tavi.trending postează despre Zbang Coin. |
-| 10 | **BREAKING ↑ Zbang Coin e viral.** FLASH ↑ Criza trece, acțiunile își revin. |
-| 11 | FLASH ↓ @tavi.trending a fost plătit și n-a spus. **Surpriza 3:** geaca. |
-| 12 | **BREAKING ↓ Zbang Coin se prăbușește.** Știre ↑ Oamenii cumpără mai mult de sărbători. Final. |
+| 5 | **Apar Acțiunile: Consum și Tehnologie.** Știre ↑ Covrigul de Aur deschide în trei orașe. |
+| 6 | **Apar Energie, Sănătate și Bănci.** FLASH ↑ Trailerul Zmeu Games, un milion de vizualizări. |
+| 7 | **Apare Aurul.** Domeniu ↓ Energie: o toamnă înnorată și fără vânt. |
+| 8 | **BREAKING ↓ Criză: Tehnologia și Băncile pierd mult, Energia mediu, Consumul și Sănătatea puțin.** Apoi **Surpriza 2:** cadoul pentru mama. |
+| 9 | **Apare Cripto (Zona de risc).** FLASH ↑ @tavi.trending postează despre Zbang Coin. FLASH ↑ Ghiocel Bio: medicamentul nou a fost aprobat. |
+| 10 | **BREAKING ↑ Zbang Coin e viral.** FLASH ↑ Criza trece: Băncile și Tehnologia revin cel mai repede. |
+| 11 | FLASH ↓ @tavi.trending a fost plătit și n-a spus. FLASH ↓ Lansare cu probleme la jocul Zmeu. **Surpriza 3:** geaca. |
+| 12 | **BREAKING ↓ Zbang Coin se prăbușește.** Domeniu ↑ Consum: oamenii cumpără mai mult de sărbători. Final. |
+
+Știrile despre celelalte firme rămân pregătite pentru modul aleator de după eveniment.
 
 Ce trebuie să iasă din cifre (Claude Code verifică cu teste; toate rezultatele sunt inventate pentru joc, nu o prognoză):
 - Cine pune banii în locurile sigure și ține ceva în Pușculiță atinge scopul.
@@ -168,6 +238,7 @@ Ce trebuie să iasă din cifre (Claude Code verifică cu teste; toate rezultatel
 - Zbang Coin urcă mult în luna 10 și termină **sub prețul din luna 9**.
 - Acțiunile termină anul **pe plus**, deși scad mult în luna 8.
 - Cine scoate tot din Acțiuni în luna 8 și nu mai pune înapoi termină cu mai puțin decât cine le-a lăsat.
+- Cine are bani în 3 sau mai multe domenii pierde în criză mai puțin, în procente, decât cine are bani doar în Tehnologie sau doar în Bănci.
 - Cine are Pușculița goală în luna 8 vinde ceva pe minus ca să plătească surpriza.
 
 ## Ecranul de final
@@ -182,7 +253,11 @@ Sus, sub titlu, un singur marcaj scurt pentru tot ecranul: „(cifră inventată
    |---|---|---|
    | Depozit | … lei | 0% |
    | Titluri de stat | … lei | … |
-   | Acțiuni | … lei | … |
+   | Acțiuni: Consum | … lei | … |
+   | Acțiuni: Tehnologie | … lei | … |
+   | Acțiuni: Energie | … lei | … |
+   | Acțiuni: Bănci | … lei | … |
+   | Acțiuni: Sănătate | … lei | … |
    | Aur | … lei | … |
    | Cripto: Zbang Coin | … lei | … |
 
@@ -191,12 +266,13 @@ Sus, sub titlu, un singur marcaj scurt pentru tot ecranul: „(cifră inventată
    - Surpriza: „În luna 8 n-aveai destui bani în Pușculiță. Am vândut 120 de lei din Acțiuni, pe minus 18%.” / „Ai plătit toate surprizele din Pușculiță.”
    - Criza: „Ai scos banii din Acțiuni după criză. Dacă îi lăsai, acum aveai X lei în plus.” / „Ai lăsat banii în Acțiuni în criză. Au scăzut cu X%, apoi au revenit.”
    - Zbang Coin: „Ai intrat în Zona de risc cu X lei. Au ajuns la Y lei.” Dacă ai ieșit aproape de vârf: „Ai ieșit în luna 10. Cine a rămas până la final a pierdut X%.”
-   - Totul într-un singur loc: „Peste 60% din bani au stat într-un singur tip.”
+   - Totul într-un singur loc: „Peste 60% din bani au stat într-un singur tip.” / „Toate acțiunile tale au fost într-un singur domeniu. În criză au scăzut cu X%.”
+   - O firmă după știre: „Ai pus 200 de lei în Zmeu Games după trailer. În luna 11 au scăzut cu X%.”
    - Bani care au stat: „Mare parte din bani au stat în Pușculiță tot anul.”
 5. **Întrebarea de măsurare**, a doua oară.
 6. Buton „Joacă din nou”.
 
-Pentru noi: toate sumele și procentele de pe ecranul final (exemplele 140, 2.340, 2.050, 120 de lei, −18%, 0%, X, Y) sunt inventate pentru joc, nu o prognoză.
+Pentru noi: toate sumele și procentele de pe ecranul final (exemplele 140, 2.340, 2.050, 120 și 200 de lei, −18%, 0%, X, Y) sunt inventate pentru joc, nu o prognoză.
 
 Tăiat: graficul, „Stilul tău”, comparația cu „împărțit egal” (spunea indirect „așa trebuia să faci”).
 
