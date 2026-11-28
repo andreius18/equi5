@@ -90,7 +90,7 @@ Un singur moment orchestrat: intro-ul. În rest, mișcarea doar răspunde la ce 
 
 **Banking.** Joc pe ture: 12 luni, o lună = o tură, doar lei. 6 tipuri de investiții care se deblochează pe rând, de la sigur spre riscant: Pușculiță și Depozit la start, apoi Titluri de stat, Acțiuni, Aur și Cripto. Cripto (Zbang Coin, monedă inventată) stă separat, în „Zona de risc”, cu riscul arătat în cifre înainte să intri. La început alegi un scop de economisire. De 3 ori vin surprize (cheltuieli) plătite din Pușculiță, ca rezervă. Știri pe trei niveluri (Știre, FLASH, BREAKING), cu firme inventate. Finalul arată scopul, cifrele tale și riscul fiecărui tip, fără să recomande ceva. Toate cifrele sunt inventate pentru joc. Pentru eveniment: scenariul fix `?prezentare`. Detaliile sunt în `jocuri/bursa/CONTINUT.md`.
 
-**The Breadwinner.** Ești capul unei familii de 4 (mama, tata, doi copii; propunere: 8 și 15 ani). 11.000 de lei pe lună, 4 săptămâni: cumpărături, facturi, activitățile copiilor, cărți-surpriză. La final: cât ai pus deoparte. Prețurile vin de la noi, din facturi și cataloage reale.
+**The Breadwinner.** Ești capul unei familii de 4 (mama, tata, doi copii; propunere: 8 și 15 ani). 11.700 de lei pe lună, 4 săptămâni: cumpărături, facturi, activitățile copiilor, cărți-surpriză. La final: cât ai pus deoparte. Prețurile vin de la noi, din facturi și cataloage reale.
 
 **The Maze.** 6 răscruci cu câte 4 uși (întrebări grilă), fiecare ușă legată de un profil (Exploratorul, Vânătorul de upgrade, Independentul, Constructorul, Investitorul, Generosul). La ieșire primești profilul, îți alegi un scop de economisire și afli în câte săptămâni ajungi la el. Avem deja un prototip (verde cu coral) care trebuie restilizat în violet.
 

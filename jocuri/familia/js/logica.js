@@ -150,7 +150,8 @@ var Familia = (function () {
     var p = produs(s, id);
     if (!p.rezerva) return;
     if (p.tine === null || p.tine === undefined) { noteazaLipsa(s, 'zileLipsa', id); return; }
-    s.rezerve[p.rezerva] += p.tine * cant;
+    // zilele pot avea zecimale (0,43 zile la un litru de lapte): rotunjim la sutimi, ca 0,1 + 0,2 să dea 0,3
+    s.rezerve[p.rezerva] = Math.round((s.rezerve[p.rezerva] + p.tine * cant) * 100) / 100;
   }
 
   function rezerve(s) { return Object.assign({}, s.rezerve); }
@@ -174,6 +175,13 @@ var Familia = (function () {
     }).map(function (p) { return bani(p.pret) / p.tine; });
     if (!peZi.length) return null;
     return peZi.reduce(function (a, x) { return a + x; }, 0) / peZi.length;
+  }
+
+  // Cât ar fi costat aceleași 7 zile la supermarket (pentru comparația de pe ecran), rotunjit la leu.
+  function pretSupermarket(date, idRezerva) {
+    var zi = costZiRezerva(date, idRezerva);
+    if (zi === null) return null;
+    return { zile: 7, cost: Math.round(7 * zi / 100) };
   }
 
   // Coșul de urgență de la colț: 7 zile dintr-o rezervă, cu adaosul colțului (coltAdaos), rotunjit la leu.
@@ -322,7 +330,7 @@ var Familia = (function () {
       var c = cumparaDeLaColt(s, r);
       if (c) colt.push(c);
     });
-    Object.keys(s.rezerve).forEach(function (r) { s.rezerve[r] = Math.max(0, s.rezerve[r] - 7); });
+    Object.keys(s.rezerve).forEach(function (r) { s.rezerve[r] = Math.max(0, Math.round((s.rezerve[r] - 7) * 100) / 100); });
     platesteScadente(s, 'saptamana', s.saptamana);
     s.deIntrebat = s.amanate.filter(function (a) { return a.revine === s.saptamana; });
     s.amanate = s.amanate.filter(function (a) { return a.revine !== s.saptamana; });
@@ -502,6 +510,7 @@ var Familia = (function () {
     totaluri: totaluri,
     lunaViitoare: lunaViitoare,
     pretColt: pretColt,
+    pretSupermarket: pretSupermarket,
     puneInCont: puneInCont,
     anNou: anNou,
     inchideLuna: inchideLuna,

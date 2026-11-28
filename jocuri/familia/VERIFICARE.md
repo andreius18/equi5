@@ -12,7 +12,7 @@ cd jocuri\familia\js
 node --test
 ```
 
-- [ ] La final scrie `pass 46` și `fail 0`.
+- [ ] La final scrie `pass 53` și `fail 0`.
 
 ## 2. Pornirea jocului
 
@@ -38,9 +38,9 @@ Jucați noiembrie de 4 ori. Jocul scrie sumele ca „285 lei”, fără „de”
 
 ## 4. Jocul întreg, cu cifrele noi
 
-- [ ] **Jucătorul atent:** listă completă, „nu” la tentații, medic de familie, service acum. Termină fără să intre pe minus și îi rămân bani în pușculiță (în jur de 2.100 de lei din 2.500). **Nu** ajunge la colț nicio dată.
-- [ ] **Jucătorul care zice „da” la tot:** termină cu 0 lei liberi și pușculița mult mai mică (sub 1.000 de lei).
-- [ ] **Lista prea mică:** pune pe listă doar câte un produs din fiecare rezervă. Măcar o dată în lună e trimis la colț, cu rânduri ca „Lactate și ouă, pentru 7 zile: 56 lei”. La final are în pușculiță **mai puțin** decât jucătorul atent.
+- [ ] **Jucătorul atent:** listă completă, „nu” la tentații, medic de familie, service acum. Termină fără să intre pe minus și îi rămân bani în pușculiță (în jur de 2.000 de lei din 2.500; la ultima verificare: 1.978). **Nu** ajunge la colț nicio dată.
+- [ ] **Jucătorul care zice „da” la tot:** termină cu 0 lei liberi și pușculița mult mai mică (în jur de 450 de lei).
+- [ ] **Lista prea mică:** pune pe listă doar câte un produs din fiecare rezervă. Măcar o dată în lună e trimis la colț, cu rânduri ca „Lactate și ouă, 7 zile: 155 lei (la supermarket: 115 lei)” și totalul „Dat la colț săptămâna asta”. Rezervele goale apar pe Carmin plin, cu „gol”; cele pe terminate pe Carmin deschis, cu „se termină”. La final are în pușculiță **mai puțin** decât jucătorul atent (în jur de 1.100 de lei).
 - [ ] Pe ecranul final nu apare „Unele prețuri și sume sunt încă lipsă”.
 - [ ] Jos, pe ecranul final, scrie: „Prețurile produselor sunt o medie a prețurilor din mai multe supermarketuri și magazine.”
 
