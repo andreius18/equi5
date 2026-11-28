@@ -313,14 +313,16 @@ var Familia = (function () {
   // Ce n-a primit răspuns săptămâna trecută dispare (revine o singură dată).
   function incepeSaptamana(s) {
     s.saptamana++;
-    // familia consumă o săptămână: 7 zile din fiecare rezervă, fără să coboare sub 0
-    Object.keys(s.rezerve).forEach(function (r) { s.rezerve[r] = Math.max(0, s.rezerve[r] - 7); });
+    // Ce nu ajunge pentru săptămâna care începe (sub 7 zile) se cumpără întâi de la colț,
+    // apoi familia consumă săptămâna: 7 zile din fiecare rezervă, fără să coboare sub 0.
+    // Așa, un coș de fix 28 de zile ține toată luna și nu cumperi pentru o „săptămâna a 5-a”.
     var colt = [];
     Object.keys(s.rezerve).forEach(function (r) {
-      if (s.rezerve[r] > 0) return;
+      if (s.rezerve[r] >= 7) return;
       var c = cumparaDeLaColt(s, r);
       if (c) colt.push(c);
     });
+    Object.keys(s.rezerve).forEach(function (r) { s.rezerve[r] = Math.max(0, s.rezerve[r] - 7); });
     platesteScadente(s, 'saptamana', s.saptamana);
     s.deIntrebat = s.amanate.filter(function (a) { return a.revine === s.saptamana; });
     s.amanate = s.amanate.filter(function (a) { return a.revine !== s.saptamana; });

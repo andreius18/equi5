@@ -140,8 +140,8 @@ Notă: cele 8 rezerve ale Cămării sunt elemente ale jocului. Nu sunt cei 3 ind
 
 - 8 rezerve: **lactate și ouă · pâine · carne și pește · legume și fructe · igienă · curățenie · școală · alimente de bază și apă** (de exemplu „rezerva de lactate și ouă”). Rezerva de alimente de bază și apă o umplu apa plată (categoria „Băuturi”) și produsele din „Alimente de bază”.
 - Fiecare produs „de nevoie” din catalog umple o rezervă cu un număr de **zile pentru o familie de 4** (coloana „Ține” din catalog).
-- La începutul fiecărei săptămâni, fiecare rezervă scade cu 7 zile.
-- Dacă o rezervă ajunge la zero, apare o situație („Matei n-are lapte la micul dejun.”) și cumperi forțat de la **magazinul din colț**, mai scump (tabelul cu prețuri de la colț, mai jos).
+- La începutul fiecărei săptămâni, ce rezervă are **mai puțin de 7 zile** (nu ajunge pentru săptămâna care începe) se completează de la colț; apoi fiecare rezervă scade cu 7 zile. Așa, un coș de fix 28 de zile ține toată luna. (Schimbat în noiembrie 2026: înainte colțul pornea când rezerva ajungea la zero după consum, și te făcea să cumperi pentru o „săptămâna a 5-a”.)
+- Când o rezervă nu ajunge, apare o situație („Matei n-are lapte la micul dejun.”) și cumperi forțat de la **magazinul din colț**, mai scump (tabelul cu prețuri de la colț, mai jos).
 - „Se strică” (mâncare aruncată când iei prea mult) **nu** intră în versiunea 1. Îl adăugăm doar dacă la test jucătorii cumpără exagerat de mult.
 
 Câte zile ține fiecare produs pentru 4 persoane stabiliți voi, după ce se consumă la voi acasă. Toate sunt ? DE VERIFICAT.
@@ -286,7 +286,7 @@ Fiecare neprevăzut real are **2 variante, ambele cu cost**. Ce alegi intră tot
 4. Casa: snackurile de lângă casă.
 
 **Fiecare săptămână, în aceeași ordine:**
-1. Cămara scade cu 7 zile. Ce e la zero se cumpără forțat de la colț.
+1. Ce nu ajunge pentru săptămâna asta (sub 7 zile) se cumpără forțat de la colț. Apoi Cămara scade cu 7 zile.
 2. Revin lucrurile amânate săptămâna trecută.
 3. 2–3 situații, câte o carte.
 4. Opțional: un drum scurt la magazin (același catalog, prețuri normale, dar și tentații).

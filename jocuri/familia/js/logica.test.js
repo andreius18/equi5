@@ -115,8 +115,8 @@ test('rezervele încep de la 0, se umplu din coș, scad cu 7 zile pe săptămân
   Familia.adaugaInCos(s, 'paine', 3); // 3 × 1 zi = 3
   Familia.platesteCosul(s);
   assert.deepEqual(Familia.rezerve(s), { lactate: 10, paine: 3 });
-  Familia.incepeSaptamana(s); // pâinea ajunge la 0 → 7 zile de la colț
-  assert.deepEqual(Familia.rezerve(s), { lactate: 3, paine: 7 });
+  Familia.incepeSaptamana(s); // pâinea are 3 zile, nu ajunge: +7 de la colț, apoi −7 consumate
+  assert.deepEqual(Familia.rezerve(s), { lactate: 3, paine: 3 });
   for (let i = 0; i < 3; i++) Familia.incepeSaptamana(s);
   Object.values(Familia.rezerve(s)).forEach((z) => assert.ok(z >= 0));
 });
@@ -126,10 +126,10 @@ test('rezervă la zero: la colț cumperi 7 zile din rezervă, cu adaos față de
   Familia.adaugaInCos(s, 'lapte', 2); // 4 zile
   Familia.platesteCosul(s);
   const sapt = Familia.incepeSaptamana(s);
-  // lactate și pâine ajung la 0. La supermarket o zi costă 5 lei (10 lei / 2 zile, 5 lei / 1 zi).
+  // lactate (4 zile) și pâine (0) nu ajung pentru săptămână. La supermarket o zi costă 5 lei (10 lei / 2 zile, 5 lei / 1 zi).
   // La colț: 7 zile × 5 lei × 1,4 = 49 lei pe rezervă.
   assert.deepEqual(sapt.colt, [{ rezerva: 'lactate', zile: 7, cost: 49 }, { rezerva: 'paine', zile: 7, cost: 49 }]);
-  assert.deepEqual(Familia.rezerve(s), { lactate: 7, paine: 7 });
+  assert.deepEqual(Familia.rezerve(s), { lactate: 4, paine: 0 }); // 4 + 7 − 7 și 0 + 7 − 7
   const t = Familia.totaluri(s);
   assert.equal(t.nevoi, 20 + 98);
   assert.equal(t.neplanificate, 0);
@@ -240,7 +240,7 @@ const LISTA = { lapte: 16, paine: 28 }; // 160 + 140 = 300 lei, destul pentru to
 test('luna fără tentații: 4 părți + rămași = venit', () => {
   const t = luna(LISTA, { 0: (s) => { Familia.adaugaInCos(s, 'lapte', 16); Familia.adaugaInCos(s, 'paine', 28); } });
   // în săptămâna 4 pâinea ajunge la 0, dar n-are produs la colț: nu se cumpără nimic
-  assert.deepEqual([t.nevoi, t.neplanificate, t.neprevazute, t.ramasi], [349, 0, 0, 6151]); // 300 coșul + 49 pâine de la colț
+  assert.deepEqual([t.nevoi, t.neplanificate, t.neprevazute, t.ramasi], [300, 0, 0, 6200]);
   verificaSuma(t, 11000);
 });
 
@@ -251,7 +251,7 @@ test('luna cu multe tentații și un neprevăzut: 4 părți + rămași = venit',
     2: (s) => Familia.aplicaSituatie(s, 'doctor', 'stat'),
     3: (s) => Familia.adaugaInCos(s, 'chipsuri', 5)
   });
-  assert.deepEqual([t.nevoi, t.neplanificate, t.neprevazute, t.ramasi], [349, 400, 200, 5551]); // 300 coșul + 49 pâine de la colț
+  assert.deepEqual([t.nevoi, t.neplanificate, t.neprevazute, t.ramasi], [300, 400, 200, 5600]);
   verificaSuma(t, 11000);
 });
 
@@ -264,13 +264,13 @@ test('luna cu amânări: 4 părți + rămași = venit', () => {
     },
     1: (s) => { Familia.raspundeAmanat(s, 'chipsuri', true); Familia.raspundeAmanat(s, 'mall', false); }
   });
-  assert.deepEqual([t.nevoi, t.neplanificate, t.ramasi, t.amanate, t.amanateCumparate], [349, 200, 5951, 2, 1]); // 300 coșul + 49 pâine de la colț
+  assert.deepEqual([t.nevoi, t.neplanificate, t.ramasi, t.amanate, t.amanateCumparate], [300, 200, 6000, 2, 1]);
   verificaSuma(t, 11000);
 });
 
 test('luna cu rezerve la zero (coș gol): colțul intră la nevoi, 4 părți + rămași = venit', () => {
   const t = luna({}, {});
-  // în fiecare săptămână, lactate și pâine ajung la 0: de 4 ori × 2 rezerve × 49 lei la colț
+  // în fiecare săptămână, lactate și pâine au sub 7 zile: de 4 ori × 2 rezerve × 49 lei la colț
   assert.deepEqual([t.nevoi, t.neplanificate, t.extraColt, t.ramasi], [392, 0, 112, 6108]);
   verificaSuma(t, 11000);
 });
@@ -729,4 +729,25 @@ test('date.js: abonamentele păstrate din noiembrie se repetă, cele anulate nu'
   assert.equal(v('abonament-vechi', 'pastrezi').seRepeta, true);
   assert.equal(v('abonament-proba', 'pastrezi').seRepeta, true);
   assert.ok(!v('abonament-proba', 'anulezi').seRepeta);
+});
+
+test('Cămara: un coș care ține exact 28 de zile ajunge pentru 4 săptămâni, fără colț', () => {
+  const s = Familia.stareNoua(dateTest(), { lapte: 14, paine: 28 });
+  Familia.adaugaInCos(s, 'lapte', 14); // 14 × 2 = 28 de zile
+  Familia.adaugaInCos(s, 'paine', 28); // 28 × 1 = 28 de zile
+  Familia.platesteCosul(s);
+  for (let i = 0; i < 4; i++) assert.deepEqual(Familia.incepeSaptamana(s).colt, [], 'săptămâna ' + (i + 1));
+  assert.deepEqual(Familia.rezerve(s), { lactate: 0, paine: 0 });
+  assert.equal(Familia.totaluri(s).extraColt, 0);
+});
+
+test('Cămara: colțul pornește când rezerva nu ajunge pentru săptămâna care începe (mai puțin de 7 zile)', () => {
+  const s = Familia.stareNoua(dateTest(), { lapte: 3, paine: 7 });
+  Familia.adaugaInCos(s, 'lapte', 3); // 6 zile: nu ajunge
+  Familia.adaugaInCos(s, 'paine', 7); // 7 zile: ajunge fix
+  Familia.platesteCosul(s);
+  const sapt = Familia.incepeSaptamana(s);
+  assert.deepEqual(sapt.colt, [{ rezerva: 'lactate', zile: 7, cost: 49 }]);
+  // lactate: 6 + 7 de la colț − 7 consumate = 6; pâine: 7 − 7 = 0
+  assert.deepEqual(Familia.rezerve(s), { lactate: 6, paine: 0 });
 });

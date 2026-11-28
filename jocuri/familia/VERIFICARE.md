@@ -38,7 +38,7 @@ Jucați noiembrie de 4 ori. Jocul scrie sumele ca „285 lei”, fără „de”
 
 ## 4. Jocul întreg, cu cifrele noi
 
-- [ ] **Jucătorul atent:** listă completă, „nu” la tentații, medic de familie, service acum. Termină fără să intre pe minus și îi rămân bani în pușculiță (în jur de 2.000 de lei din 2.500).
+- [ ] **Jucătorul atent:** listă completă, „nu” la tentații, medic de familie, service acum. Termină fără să intre pe minus și îi rămân bani în pușculiță (în jur de 2.100 de lei din 2.500). **Nu** ajunge la colț nicio dată.
 - [ ] **Jucătorul care zice „da” la tot:** termină cu 0 lei liberi și pușculița mult mai mică (sub 1.000 de lei).
 - [ ] **Lista prea mică:** pune pe listă doar câte un produs din fiecare rezervă. Măcar o dată în lună e trimis la colț, cu rânduri ca „Lactate și ouă, pentru 7 zile: 56 lei”. La final are în pușculiță **mai puțin** decât jucătorul atent.
 - [ ] Pe ecranul final nu apare „Unele prețuri și sume sunt încă lipsă”.
