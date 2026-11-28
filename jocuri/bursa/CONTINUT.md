@@ -1,4 +1,4 @@
-# Bursa: conținutul jocului (versiunea 2)
+# Banking: conținutul jocului (versiunea 2)
 
 Fișierul ăsta e al echipei. Firmele, știrile și scenariul vin de aici. Schimbați aici, apoi îi cereți lui Claude Code să actualizeze `date.js`.
 

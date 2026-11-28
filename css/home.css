@@ -82,6 +82,11 @@ body.acasa {
   transition: font-stretch var(--durata-panou) var(--ease);
 }
 .panou.is-active .titlu { font-stretch: 125%; }
+/* „The Breadwinner” are 15 litere: pe ecran lat, deschis la 125%, ar ieși din panou.
+   Doar acest titlu e mai mic față de lățimea panoului; lățimea literelor și animația rămân aceleași. */
+@media (min-width: 761px) {
+  #titlu-familia { font-size: min(6rem, 7.4cqi, 30cqb); }
+}
 
 /* Propoziția și butonul: nu ocupă loc când panoul e strâns (rândul de grid e 0) */
 .detalii {

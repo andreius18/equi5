@@ -55,7 +55,7 @@
   // ---------- Ghidul de la început ----------
   function arataGhid(pas) {
     seteazaFaza('ghid');
-    $('luna').textContent = 'Bursa';
+    $('luna').textContent = 'Banking';
     var carte = $('ghid-carte');
     if (pas < TEXTE.pasi.length) {
       carte.innerHTML =

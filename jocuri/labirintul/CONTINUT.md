@@ -1,4 +1,4 @@
-# Labirintul: conținutul jocului
+# The Maze: conținutul jocului
 
 Fișierul ăsta e al echipei. Toate textele din joc vin de aici. Dacă vreți să schimbați o întrebare, un profil sau un sfat, schimbați aici, apoi îi cereți lui Claude Code să actualizeze `date.js`.
 

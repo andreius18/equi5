@@ -73,7 +73,7 @@ function calculeazaProfiluri(coduri) {
   var progres = $('progres');
   for (var i = 0; i < N; i++) progres.appendChild(document.createElement('li'));
   function actualizeazaAntet() {
-    $('zona-nume').textContent = faza === 'start' || faza === 'rezultat' ? 'Labirintul' : ZONE[zona - 1].nume;
+    $('zona-nume').textContent = faza === 'start' || faza === 'rezultat' ? 'The Maze' : ZONE[zona - 1].nume;
     Array.prototype.forEach.call(progres.children, function (li, k) {
       li.className = k < raspunsuri.length ? 'facut' : (faza !== 'start' && k === zona - 1 ? 'curent' : '');
       if (k < raspunsuri.length) li.style.setProperty('--culoare-profil', PROFILURI[raspunsuri[k]].culoare);
@@ -335,7 +335,7 @@ function calculeazaProfiluri(coduri) {
     var d = dateCard();
     if (d.lipsa) return;
     var text = 'Scopul meu: ' + d.scop + '. Pun deoparte ' + suma(d.sapt) + ' pe săptămână și ajung în ' +
-      cuDe(d.saptamani, 'săptămână', 'săptămâni') + ', pe la ' + d.data + '. (Labirintul · Equi5)';
+      cuDe(d.saptamani, 'săptămână', 'săptămâni') + ', pe la ' + d.data + '. (The Maze · Equi5)';
     copiaza(text).then(function () { $('stare-card').textContent = 'Am copiat scopul.'; },
       function () { $('stare-card').textContent = 'Nu am putut copia. Selectează textul de pe card.'; });
   });

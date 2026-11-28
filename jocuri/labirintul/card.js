@@ -84,7 +84,7 @@ var Card = (function () {
     ctx.fillStyle = CERNEALA;
     ctx.font = '400 36px "Atkinson Hyperlegible Next"';
     ctx.textAlign = 'right';
-    ctx.fillText('Labirintul · Equi5', L - x, H - 170);
+    ctx.fillText('The Maze · Equi5', L - x, H - 170);
     return c;
   }
 

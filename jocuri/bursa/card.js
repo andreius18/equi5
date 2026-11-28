@@ -64,7 +64,7 @@ var Card = (function () {
     ctx.fillStyle = CERNEALA;
     ctx.font = '400 36px "Atkinson Hyperlegible Next"';
     ctx.textAlign = 'right';
-    ctx.fillText('Bursa · Equi5', L - x, H - 170);
+    ctx.fillText('Banking · Equi5', L - x, H - 170);
     return c;
   }
 
@@ -99,7 +99,7 @@ var Card = (function () {
       }).then(function (blob) {
         var fisier = new File([blob], 'bursa-equi5.png', { type: 'image/png' });
         if (window.matchMedia('(pointer: coarse)').matches && navigator.canShare && navigator.canShare({ files: [fisier] })) {
-          return navigator.share({ files: [fisier], title: 'Bursa · Equi5' })
+          return navigator.share({ files: [fisier], title: 'Banking · Equi5' })
             .then(function () { return 'distribuit'; })
             .catch(function (e) { return e && e.name === 'AbortError' ? 'anulat' : descarcaFisier(blob); });
         }

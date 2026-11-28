@@ -63,9 +63,9 @@ Un singur lucru e „îndrăzneț": **titlul fiecărui panou se lățește când
 |---|---|---|
 | Fundal intro, text pe panouri | Hârtie | `#E6ECE4` |
 | Text principal, logo | Cerneală | `#1B2430` |
-| Bursa | Albastru 100 | `#23466E` |
-| Familia | Carmin 10 | `#A8325E` |
-| Labirintul | Violet 5 | `#5B3F8C` |
+| Banking | Albastru 100 | `#23466E` |
+| The Breadwinner | Carmin 10 | `#A8325E` |
+| The Maze | Violet 5 | `#5B3F8C` |
 
 Contrast verificat pentru textul Hârtie pe fiecare culoare: 8.0 / 5.3 / 6.9 (toate trec AA).
 Pentru nuanțe (linii de emblemă, stări de hover) folosește amestecuri ale acestor culori (`color-mix`), nu culori noi.
@@ -88,16 +88,16 @@ Un singur moment orchestrat: intro-ul. În rest, mișcarea doar răspunde la ce 
 
 ## Cele 3 jocuri (rezumat; fiecare primește prompt separat)
 
-**Bursa.** Piață fictivă în stilul minijocului de bursă din Cookie Clicker. 1.000 de lei virtuali, ~6 companii fictive, printre ele un fond pe indice (crește încet) și o monedă „meme" promovată de un influencer. Butonul „Muncește în weekend" aduce bani mărunți. Știri pe trei niveluri (normal, FLASH, BREAKING) mișcă prețurile. La final, rezultatul tău stă lângă „dacă puneai totul în fond și nu atingeai nimic". Jocul nu recompensează pariul. Are mod „prezentare" (scenariu fix pentru eveniment) și mod aleator.
+**Banking.** Piață fictivă în stilul minijocului de bursă din Cookie Clicker. 1.000 de lei virtuali, ~6 companii fictive, printre ele un fond pe indice (crește încet) și o monedă „meme" promovată de un influencer. Butonul „Muncește în weekend" aduce bani mărunți. Știri pe trei niveluri (normal, FLASH, BREAKING) mișcă prețurile. La final, rezultatul tău stă lângă „dacă puneai totul în fond și nu atingeai nimic". Jocul nu recompensează pariul. Are mod „prezentare" (scenariu fix pentru eveniment) și mod aleator.
 
-**Familia.** Ești capul unei familii de 4 (mama, tata, doi copii; propunere: 8 și 15 ani). 13.000 de lei pe lună, 4 săptămâni: cumpărături, facturi, activitățile copiilor, cărți-surpriză. La final: cât ai pus deoparte, ai avut fond de urgență? Prețurile vin de la noi, din facturi și cataloage reale.
+**The Breadwinner.** Ești capul unei familii de 4 (mama, tata, doi copii; propunere: 8 și 15 ani). 11.000 de lei pe lună, 4 săptămâni: cumpărături, facturi, activitățile copiilor, cărți-surpriză. La final: cât ai pus deoparte. Prețurile vin de la noi, din facturi și cataloage reale.
 
-**Labirintul.** 6 răscruci cu câte 4 uși (întrebări grilă), fiecare ușă legată de un profil (Exploratorul, Vânătorul de upgrade, Independentul, Constructorul, Investitorul, Generosul). La ieșire primești profilul, îți alegi un scop de economisire și afli în câte săptămâni ajungi la el. Avem deja un prototip (verde cu coral) care trebuie restilizat în violet.
+**The Maze.** 6 răscruci cu câte 4 uși (întrebări grilă), fiecare ușă legată de un profil (Exploratorul, Vânătorul de upgrade, Independentul, Constructorul, Investitorul, Generosul). La ieșire primești profilul, îți alegi un scop de economisire și afli în câte săptămâni ajungi la el. Avem deja un prototip (verde cu coral) care trebuie restilizat în violet.
 
-## Date din formularul nostru (69 de răspunsuri valide)
+## Date din formularul nostru (72 de răspunsuri valide)
 Folosește doar astea dacă un text are nevoie de cifre:
-- 29 de elevi (42%) pun bani deoparte regulat pentru ceva anume.
-- 16 (23%) spun că obstacolul principal e „nu am un obiectiv clar".
+- 30 de elevi din 72 (42%) pun bani deoparte regulat pentru ceva anume.
+- 16 (22%) spun că obstacolul principal e „nu am un obiectiv clar".
 - Peste 70% spun că cheltuiesc impulsiv.
-- 32% au cumpărat ceva promovat de un influencer și au regretat.
-- 87% primesc bani de la părinți.
+- 23 (32%) au regretat o cumpărătură din reclame.
+- 63 (88%) primesc bani de la părinți.

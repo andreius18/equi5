@@ -1,4 +1,4 @@
-# Familia: conținutul jocului (versiunea 1)
+# The Breadwinner: conținutul jocului (versiunea 1)
 
 Fișierul ăsta e al echipei. Familia, prețurile, tentațiile și situațiile vin de aici. Schimbați aici, apoi îi cereți lui Claude Code să actualizeze codul.
 
@@ -485,7 +485,7 @@ Sub ele, doar fapte cu cifrele tale (fără lecție):
 - „Matei a pus N lucruri în coș. Au rămas acolo M.” (PROPUNERE)
 - Cea mai mare cheltuială neplanificată: „X, Y lei.” (PROPUNERE)
 
-**Întrebarea de măsurare** (PROPUNERE; la început și la final, numărate separat, anonim, ca la Bursa):
+**Întrebarea de măsurare** (PROPUNERE; la început și la final, numărate separat, anonim, ca la Banking):
 „Știi cât ai cheltuit luna trecută?”
 - Da, aproape exact.
 - Cam pe acolo.
@@ -494,7 +494,7 @@ Sub ele, doar fapte cu cifrele tale (fără lecție):
 Jos pe pagină: „Familia, venitul și situațiile sunt inventate. Prețurile vin din magazine, facturi și anunțuri reale, cu sursă și dată, pe care le adăugăm înainte de predare.”
 
 ## Cartea de final a anului (doar în modul complet) — păstrată pentru mai târziu, nu apare în joc
-E ecranul pe care elevii îl arată altora și pe care juriul îl vede ca o captură de ecran. Se citește dintr-o privire. Fără lecție, fără verdict („Bravo!”), fără profil (ca la Bursa sau la Labirint), fără comparație cu alți jucători.
+E ecranul pe care elevii îl arată altora și pe care juriul îl vede ca o captură de ecran. Se citește dintr-o privire. Fără lecție, fără verdict („Bravo!”), fără profil (ca la Banking sau la The Maze), fără comparație cu alți jucători.
 
 De sus în jos:
 1. **Cifra mare:** „În contul de economii: X lei”, dedesubt „din care Y lei din dobândă”. Pe un rând separat: „În pușculiță: Z lei”.
