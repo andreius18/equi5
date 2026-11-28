@@ -75,7 +75,7 @@ Se plătesc **automat la începutul fiecărei luni**. Jucătorul nu le poate sch
 | Facturi | Internet + 4 abonamente de telefon | ? | DE VERIFICAT, ofertele operatorilor |
 | Mașina | Benzină + asigurare (cota pe o lună) | ? | DE VERIFICAT, bon + poliță |
 | Copiii | Sportul lui Matei | ? | DE VERIFICAT, ce plătesc părinții |
-| Copiii | Meditațiile Ioanei | ? | DE VERIFICAT, ce plătesc părinții |
+| Copiii | Meditațiile Ioanei (engleză) | 480 | |
 | Copiii | Banii de buzunar ai Ioanei | ? | DE VERIFICAT, ce plătesc părinții |
 
 Ce **nu** e rând separat (prea mult pentru joc): apa și canalizarea separat, cele 4 telefoane separat, TV prin cablu (intră la internet dacă e în pachet), asigurarea obligatorie și cea facultativă separat.

@@ -641,6 +641,10 @@ test('date.js pentru an: fixele pe grupe și sezoane, lunile, cărțile lunii, p
   assert.deepEqual(D.fixe.map((f) => f.id), ['rata', 'impozit', 'asigurare-casa', 'curent-rece', 'curent-cald', 'gaz-rece', 'gaz-cald',
     'apa-canal', 'gunoi', 'internet-telefoane', 'masina', 'sport-matei', 'spaniola-matei', 'meditatii-ioana', 'pian-ioana', 'buzunar-ioana']);
   D.fixe.forEach((f) => assert.ok(['Casa', 'Facturi', 'Mașina', 'Copiii'].includes(f.grupa), f.id));
+  // totalul fixelor pe lună, fără mașină: iarna (sezonul rece) și vara (sezonul cald)
+  const faraMasina = (sez) => D.fixe.filter((f) => f.id !== 'masina' && (!f.sezon || f.sezon === sez)).reduce((a, f) => a + f.suma, 0);
+  assert.equal(faraMasina('rece'), 4954);
+  assert.equal(faraMasina('cald'), 4654);
   assert.equal(D.luni.length, 12);
   assert.equal(D.luni[0], 'noiembrie');
   assert.deepEqual(D.sezonRece, ['noiembrie', 'decembrie', 'ianuarie', 'februarie', 'martie']);

@@ -31,7 +31,7 @@ var DATE_FAMILIA = {
     { id: 'masina', grupa: 'Mașina', nume: 'Benzină + asigurare (cota pe o lună)', suma: 800 }, // ~1.000 km × 7 L/100 km × 8,95 lei + RCA 2.093 lei/an ÷ 12
     { id: 'sport-matei', grupa: 'Copiii', nume: 'Sportul lui Matei', suma: 200 }, // înot
     { id: 'spaniola-matei', grupa: 'Copiii', nume: 'Spaniola lui Matei', suma: 700 },
-    { id: 'meditatii-ioana', grupa: 'Copiii', nume: 'Meditațiile Ioanei', suma: 900 }, // engleză
+    { id: 'meditatii-ioana', grupa: 'Copiii', nume: 'Meditațiile Ioanei', suma: 480 }, // engleză
     { id: 'pian-ioana', grupa: 'Copiii', nume: 'Pianul Ioanei', suma: 500 },
     { id: 'buzunar-ioana', grupa: 'Copiii', nume: 'Banii de buzunar ai Ioanei', suma: 160 } // 40 lei pe săptămână
   ],
