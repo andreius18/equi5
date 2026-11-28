@@ -4,6 +4,14 @@ Fișierul ăsta e al echipei. Familia, prețurile, tentațiile și situațiile v
 
 E un document de lucru. Jocul se va schimba mult până la forma finală: adăugați, ștergeți, mutați.
 
+Ce s-a schimbat la completarea cifrelor (noiembrie 2026):
+- **Toate cifrele din noiembrie sunt în `js/date.js`**: prețurile, zilele din Cămară, colțul, fixele, „Pus deoparte” (2.500 de lei) și costurile cărților. Semnele „?” din tabelele de mai jos au rămas din versiunea 1; cifra bună e cea din `date.js`.
+- Prețurile produselor sunt o medie a prețurilor din mai multe supermarketuri și magazine. Costurile cărților, ale colțului și ale mașinii sunt căutate pe internet și rotunjite.
+- Ofertele 2+1 sunt 2+1 adevărate: detergentul 46 de lei, sucul 14 lei.
+- Black Friday: a doua ofertă e o friteuză cu aer cald (400 de lei), a treia o cutie-surpriză (99 de lei). Cartea Ioanei e acum parfumul (180 de lei), nu „bani în plus”.
+- Colțul vinde un coș de urgență pe rezervă (7 zile, +35% față de supermarket). Vezi „Prețuri la magazinul din colț”.
+- Ecranul final are un rând pentru decembrie: restul facturii la gaz, dacă ai plătit în rate, și abonamentele păstrate. Ele se plătesc în fiecare lună, iar cele anulate nu.
+
 Ce s-a schimbat după testele cu interfața:
 - **Jocul se termină după noiembrie.** Ecranul final e „Unde au dispărut banii”. Lunile scurte și cartea anului rămân mai jos, păstrate pentru mai târziu: nu apar în joc.
 - **Venitul e 11.000 de lei pe lună.**
@@ -132,8 +140,8 @@ Notă: cele 8 rezerve ale Cămării sunt elemente ale jocului. Nu sunt cei 3 ind
 
 - 8 rezerve: **lactate și ouă · pâine · carne și pește · legume și fructe · igienă · curățenie · școală · alimente de bază și apă** (de exemplu „rezerva de lactate și ouă”). Rezerva de alimente de bază și apă o umplu apa plată (categoria „Băuturi”) și produsele din „Alimente de bază”.
 - Fiecare produs „de nevoie” din catalog umple o rezervă cu un număr de **zile pentru o familie de 4** (coloana „Ține” din catalog).
-- La începutul fiecărei săptămâni, fiecare rezervă scade cu 7 zile.
-- Dacă o rezervă ajunge la zero, apare o situație („Matei n-are lapte la micul dejun.”) și cumperi forțat de la **magazinul din colț**, mai scump (tabelul cu prețuri de la colț, mai jos).
+- La începutul fiecărei săptămâni, ce rezervă are **mai puțin de 7 zile** (nu ajunge pentru săptămâna care începe) se completează de la colț; apoi fiecare rezervă scade cu 7 zile. Așa, un coș de fix 28 de zile ține toată luna. (Schimbat în noiembrie 2026: înainte colțul pornea când rezerva ajungea la zero după consum, și te făcea să cumperi pentru o „săptămâna a 5-a”.)
+- Când o rezervă nu ajunge, apare o situație („Matei n-are lapte la micul dejun.”) și cumperi forțat de la **magazinul din colț**, mai scump (tabelul cu prețuri de la colț, mai jos).
 - „Se strică” (mâncare aruncată când iei prea mult) **nu** intră în versiunea 1. Îl adăugăm doar dacă la test jucătorii cumpără exagerat de mult.
 
 Câte zile ține fiecare produs pentru 4 persoane stabiliți voi, după ce se consumă la voi acasă. Toate sunt ? DE VERIFICAT.
@@ -218,6 +226,8 @@ Observații:
 - Pizza congelată e „nu” fiindcă nu umple Cămara. Dacă vreți s-o socotiți mâncare, schimbați-o în „da”.
 
 ### Prețuri la magazinul din colț
+**Schimbat (noiembrie 2026):** colțul vinde acum un „coș de urgență”: 7 zile din rezerva goală, nu un singur produs. Prețul = cât costă 7 zile din rezervă la supermarket (media produselor ei, fără 2+1) + 35% (cât e mai scump un coș la un magazin de proximitate, money.ro, oct. 2026). Cu un singur produs ieftin, lista prea mică ieșea mai ieftină decât lista bună. Tabelul de mai jos nu se mai folosește.
+
 Doar pentru produsele cumpărate forțat când se golește Cămara. Prețul e cel real de la un magazin mic, nu unul inventat cu un procent în plus.
 
 | Produs | Preț la colț (lei) | Sursă și dată |
@@ -231,6 +241,7 @@ Doar pentru produsele cumpărate forțat când se golește Cămara. Prețul e ce
 | Hârtie igienică, 10 role | ? | DE VERIFICAT |
 | Detergent vase 500 ml | ? | DE VERIFICAT |
 | Caiete, 5 buc. | ? | DE VERIFICAT |
+| Apă plată 6 × 2 L | ? | DE VERIFICAT |
 
 ## Tentațiile
 
@@ -275,7 +286,7 @@ Fiecare neprevăzut real are **2 variante, ambele cu cost**. Ce alegi intră tot
 4. Casa: snackurile de lângă casă.
 
 **Fiecare săptămână, în aceeași ordine:**
-1. Cămara scade cu 7 zile. Ce e la zero se cumpără forțat de la colț.
+1. Ce nu ajunge pentru săptămâna asta (sub 7 zile) se cumpără forțat de la colț. Apoi Cămara scade cu 7 zile.
 2. Revin lucrurile amânate săptămâna trecută.
 3. 2–3 situații, câte o carte.
 4. Opțional: un drum scurt la magazin (același catalog, prețuri normale, dar și tentații).
@@ -303,8 +314,8 @@ Toate sumele sunt ? DE VERIFICAT.
 - **Snackuri la casă** în drumul scurt la magazin, dacă îl faci.
 
 ### Săptămâna 4 (Black Friday)
-- **Black Friday:** reclame pe telefon toată săptămâna. 3 oferte: **una chiar utilă** (de exemplu ghetele de iarnă pentru Matei, de care oricum era nevoie, ? lei), două nu (? lei, ? lei). Fiecare se poate amâna o săptămână. Nu toate reducerile sunt capcane.
-- **Ioana:** „Toți au primit bani în plus de Black Friday.” Variante: da (? lei) · nu · amână o săptămână.
+- **Black Friday:** reclame pe telefon toată săptămâna. 3 oferte: **una chiar utilă** (ghetele de iarnă pentru Matei, de care oricum era nevoie, 150 de lei), două nu: o friteuză cu aer cald, „−50%, doar azi” (400 de lei), și o cutie-surpriză cu 3–4 produse, „valorează de trei ori mai mult” (99 de lei). Fiecare se poate amâna o săptămână. Nu toate reducerile sunt capcane.
+- **Ioana:** „Parfumul pe care îl au toate fetele din clasă e la reducere de Black Friday. Doar azi.” Variante: i-l iei (180 de lei) · nu · amână o săptămână.
 - E ultima săptămână, cu cei mai puțini bani.
 
 Neprevăzutele din noiembrie: regularizarea la gaz în săptămâna 1 (o lovitură devreme), apoi răceala și mașina aproape una după alta, ca pușculița să fie testată când s-a împuținat. E intenționat.
@@ -459,7 +470,7 @@ Situațiile fixe în ?eveniment:
 | 1 | Ioana la mall · 2+1 la sucuri |
 | 2 | Invitația la ziua de naștere · Matei e răcit |
 | 3 | Cadoul · Mașina s-a stricat (PROPUNERE, în locul penei) |
-| 4 | Black Friday · „Toți au primit bani în plus” |
+| 4 | Black Friday · parfumul Ioanei |
 
 De completat.
 

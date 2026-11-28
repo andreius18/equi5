@@ -21,7 +21,13 @@
     'black-friday-ghete': { da: 'Le iei', nu: 'Nu' },
     'black-friday-oferta-2': { da: 'O iei', nu: 'Nu' },
     'black-friday-oferta-3': { da: 'O iei', nu: 'Nu' },
-    'ioana-black-friday': { da: 'Îi dai', nu: 'Nu' }
+    'ioana-black-friday': { da: 'I-l iei', nu: 'Nu' }
+  };
+  // Cum se numește, pe ecranul final, fiecare plată care trece în luna următoare.
+  var DATORII = {
+    'gaz-regularizare': 'pentru restul facturii la gaz',
+    'abonament-vechi': 'pentru abonamentul vechi, pe care l-ai păstrat',
+    'abonament-proba': 'pentru abonamentul Ioanei, pe care l-ai păstrat'
   };
   // Două situații care pe ecran sunt o singură carte
   var GRUPURI = { 'abonament-vechi': 'Abonamentele', 'abonament-proba': 'Abonamentele' };
@@ -67,16 +73,16 @@
     var colt = '';
     if (rez.colt.length) {
       colt += '<p class="colt-titlu">S-a terminat ceva, așa că ai cumpărat de la magazinul din colț, mai scump:</p><ul class="colt">';
+      // un „coș de urgență” pe rezervă: 7 zile, mai scump decât la supermarket
       rez.colt.forEach(function (c) {
-        var pret = D.colt[c.produs];
-        colt += '<li><span>' + Cos.nume(c.produs) + ' × ' + c.cant + '</span><span class="' + (costLipsa(pret) ? 'lipsa' : '') + '">' +
-          (costLipsa(pret) ? 'preț lipsă' : Cos.bani(c.cost)) + '</span></li>';
+        var numeRez = D.rezerve.filter(function (x) { return x.id === c.rezerva; })[0].nume;
+        colt += '<li><span>' + numeRez.charAt(0).toUpperCase() + numeRez.slice(1) + ', pentru ' + c.zile + ' zile</span><span>' + Cos.bani(c.cost) + '</span></li>';
       });
       colt += '</ul>';
     }
     var faraColt = Familia.totaluri(stare()).lipsuri.coltLipsa.filter(function (id) { return r[id] === 0; });
     if (faraColt.length) {
-      colt += '<p class="nota">La colț nu e trecut niciun produs pentru: ' + faraColt.map(function (id) {
+      colt += '<p class="nota">La colț nu știm încă prețul pentru: ' + faraColt.map(function (id) {
         return D.rezerve.filter(function (x) { return x.id === id; })[0].nume;
       }).join(', ') + '.</p>';
     }
@@ -271,6 +277,15 @@
     if (lun.amanate) f.push('Ai amânat ' + (lun.amanate === 1 ? '1 lucru' : lun.amanate + ' lucruri') + '. Ai mai cumpărat ' + lun.amanateCumparate + '.');
     var m = Cos.matei();
     f.push('Matei a pus în coș: ' + Cos.nume(m.id) + '. ' + (m.scos ? 'L-ai scos.' : 'A rămas acolo.'));
+    // Ce rămâne de plătit în decembrie: rata a doua la gaz, abonamentele păstrate.
+    var urm = Familia.lunaViitoare(s);
+    if (urm.total > 0) {
+      f.push('În ' + D.luni[1] + ' ai deja de plătit ' + Cos.bani(urm.total) + ': ' + urm.randuri.map(function (r) {
+        return Cos.bani(r.suma) + ' ' + (DATORII[r.id] || 'pentru o plată amânată');
+      }).join('; ') + '.');
+    } else {
+      f.push('În ' + D.luni[1] + ' nu ai nimic de plătit în plus din luna asta.');
+    }
     $('fapte-luna').innerHTML = f.map(function (x) { return '<li>' + x + '</li>'; }).join('');
     $('final-lipsuri').textContent = lipsaFixe || lipsaAlte
       ? 'Unele prețuri și sume sunt încă lipsă (le completăm înainte de predare), așa că cifrele de mai sus nu sunt încă cele reale.'
