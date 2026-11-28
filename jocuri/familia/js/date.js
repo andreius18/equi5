@@ -132,32 +132,10 @@ var DATE_FAMILIA = {
     { id: 'pizza', nume: 'Pizza congelată', categorie: 'Diverse', nevoie: false, rezerva: null, tine: null, pret: 20, eveniment: true }
   ],
 
-  // Prețurile de la magazinul din colț (lei), doar pentru produsele din tabelul de colț din CONTINUT.md.
-  // Cu ~35% peste prețul din catalog (cât de scump e un coș la un magazin de proximitate față de cel mai ieftin supermarket), rotunjit.
-  colt: {
-    'lapte': 9,
-    'oua': 20,
-    'paine-alba': 11,
-    'piept-pui': 41,
-    'cartofi': 9,
-    'mere': 9,
-    'hartie-igienica': 24,
-    'detergent-vase': 9,
-    'caiete': 27,
-    'apa': 22
-  },
-
-  // Ce produs se cumpără la colț când o rezervă e goală (unul pe rezervă).
-  coltPerRezerva: {
-    lactate: 'lapte',
-    paine: 'paine-alba',
-    carne: 'piept-pui',
-    legume: 'cartofi',
-    igiena: 'hartie-igienica',
-    curatenie: 'detergent-vase',
-    scoala: 'caiete',
-    baza: 'apa'
-  },
+  // Magazinul din colț: când o rezervă e goală, cumperi acolo 7 zile din ea (un „coș de urgență”).
+  // Prețul = cât costă 7 zile din rezervă la supermarket (media produselor ei, fără 2+1) + adaosul de mai jos.
+  // 0.35 = cu cât e mai scump un coș la un magazin de proximitate decât la cel mai ieftin supermarket (money.ro, oct. 2026).
+  coltAdaos: 0.35,
 
   // Tentațiile din magazin (id-uri de produse).
   tentatiiMagazin: {

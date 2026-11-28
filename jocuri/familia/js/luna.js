@@ -73,16 +73,16 @@
     var colt = '';
     if (rez.colt.length) {
       colt += '<p class="colt-titlu">S-a terminat ceva, așa că ai cumpărat de la magazinul din colț, mai scump:</p><ul class="colt">';
+      // un „coș de urgență” pe rezervă: 7 zile, mai scump decât la supermarket
       rez.colt.forEach(function (c) {
-        var pret = D.colt[c.produs];
-        colt += '<li><span>' + Cos.nume(c.produs) + ' × ' + c.cant + '</span><span class="' + (costLipsa(pret) ? 'lipsa' : '') + '">' +
-          (costLipsa(pret) ? 'preț lipsă' : Cos.bani(c.cost)) + '</span></li>';
+        var numeRez = D.rezerve.filter(function (x) { return x.id === c.rezerva; })[0].nume;
+        colt += '<li><span>' + numeRez.charAt(0).toUpperCase() + numeRez.slice(1) + ', pentru ' + c.zile + ' zile</span><span>' + Cos.bani(c.cost) + '</span></li>';
       });
       colt += '</ul>';
     }
     var faraColt = Familia.totaluri(stare()).lipsuri.coltLipsa.filter(function (id) { return r[id] === 0; });
     if (faraColt.length) {
-      colt += '<p class="nota">La colț nu e trecut niciun produs pentru: ' + faraColt.map(function (id) {
+      colt += '<p class="nota">La colț nu știm încă prețul pentru: ' + faraColt.map(function (id) {
         return D.rezerve.filter(function (x) { return x.id === id; })[0].nume;
       }).join(', ') + '.</p>';
     }

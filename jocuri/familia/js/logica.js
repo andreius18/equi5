@@ -165,22 +165,34 @@ var Familia = (function () {
     s.dePlatit = ramase;
   }
 
+  // Cât costă o zi dintr-o rezervă la supermarket: media (preț ÷ zile) a produselor ei, fără ofertele 2+1.
+  // Media, nu cel mai ieftin produs: la colț nu trăiești doar cu lapte, iei câte puțin din toate. În bani; null = nu știm.
+  function costZiRezerva(date, idRezerva) {
+    var oferte = (date.tentatiiMagazin && date.tentatiiMagazin.oferte2plus1) || [];
+    var peZi = date.produse.filter(function (p) {
+      return p.rezerva === idRezerva && oferte.indexOf(p.id) < 0 && typeof p.pret === 'number' && typeof p.tine === 'number' && p.tine > 0;
+    }).map(function (p) { return bani(p.pret) / p.tine; });
+    if (!peZi.length) return null;
+    return peZi.reduce(function (a, x) { return a + x; }, 0) / peZi.length;
+  }
+
+  // Coșul de urgență de la colț: 7 zile dintr-o rezervă, cu adaosul colțului (coltAdaos), rotunjit la leu.
+  function pretColt(date, idRezerva) {
+    var zi = costZiRezerva(date, idRezerva);
+    if (zi === null || typeof date.coltAdaos !== 'number') return null;
+    return { zile: 7, cost: Math.round(7 * zi * (1 + date.coltAdaos) / 100) };
+  }
+
   // Rezervă goală → cumpărare forțată de la magazinul din colț, cât să ajungă 7 zile.
-  // Intră la nevoi (era nevoie), dar la prețul de la colț. Dacă nu știm câte zile ține: 1 bucată.
+  // Intră la nevoi (era nevoie), dar mai scump. Ce ai dat în plus față de supermarket merge în extraColt.
   function cumparaDeLaColt(s, idRezerva) {
-    var idProdus = s.date.coltPerRezerva[idRezerva];
-    if (!idProdus) { noteazaLipsa(s, 'coltLipsa', idRezerva); return null; }
-    var p = produs(s, idProdus);
-    var cant = 1;
-    if (p.tine) cant = Math.ceil(7 / p.tine);
-    else noteazaLipsa(s, 'zileLipsa', idProdus);
-    var pretColt = s.date.colt[idProdus];
-    if (pretColt === null || pretColt === undefined) noteazaLipsa(s, 'coltFaraPret', idProdus);
-    var cost = cant * bani(pretColt);
+    var c = pretColt(s.date, idRezerva);
+    if (!c) { noteazaLipsa(s, 'coltLipsa', idRezerva); return null; }
+    var cost = bani(c.cost);
     plateste(s, cost, 'nevoi');
-    if (typeof pretColt === 'number' && typeof p.pret === 'number') s.extraColt += cant * (bani(pretColt) - bani(p.pret));
-    umpleRezerva(s, idProdus, cant);
-    return { rezerva: idRezerva, produs: idProdus, cant: cant, cost: lei(cost) };
+    s.extraColt += cost - Math.round(7 * costZiRezerva(s.date, idRezerva));
+    s.rezerve[idRezerva] += c.zile;
+    return { rezerva: idRezerva, zile: c.zile, cost: c.cost };
   }
 
   // Plătește tot ce e în coș, apoi îl golește. (La cronometru expirat, interfața cheamă direct asta.)
@@ -487,6 +499,7 @@ var Familia = (function () {
     rezerve: rezerve,
     totaluri: totaluri,
     lunaViitoare: lunaViitoare,
+    pretColt: pretColt,
     puneInCont: puneInCont,
     anNou: anNou,
     inchideLuna: inchideLuna,
