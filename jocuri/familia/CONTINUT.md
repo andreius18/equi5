@@ -4,6 +4,12 @@ Fișierul ăsta e al echipei. Familia, prețurile, tentațiile și situațiile v
 
 E un document de lucru. Jocul se va schimba mult până la forma finală: adăugați, ștergeți, mutați.
 
+Ce s-a schimbat în ultima discuție (utilitățile și anul de joc):
+- Familia locuiește într-o **casă cumpărată cu credit (rată)**, nu cu chirie la bloc. Întreținerea de la bloc a dispărut, facturile sunt separate.
+- Jocul ține **un an**: noiembrie se joacă întreg, celelalte 11 luni sunt **luni scurte**, cu cărți trase la sorți, ca fiecare final să fie diferit.
+- „Pus deoparte” e **pușculița** (banii de la ciorap). Pe lângă ea există un **cont de economii** cu dobândă mică, unde muți ce îți rămâne la sfârșitul lunii.
+- ?eveniment rămâne doar noiembrie, 15–20 de minute.
+
 Semne folosite în fișier:
 - **?** = nu știm încă. **DE VERIFICAT**: luați cifra dintr-o sursă reală (factură, catalog, anunț, raft) și treceți sursa și data.
 - **PROPUNERE** = a ales Claude, nu echipa. Confirmați sau schimbați.
@@ -25,39 +31,82 @@ Legătura cu evenimentul The Mind Lab: jucătorul e **părintele**. În modul co
 
 ## Familia
 - 4 persoane: mama, tata, **Matei (8 ani)** și **Ioana (15 ani)** (fictiv, de confirmat).
-- Locuiesc cu chirie, într-un apartament cu 3 camere, în Pitești. Au o mașină (fictiv, de confirmat).
+- Locuiesc într-o **casă cu curte în Pitești, cumpărată cu credit** (plătesc rată lunar). Au o mașină (fictiv, de confirmat).
 - **Venit: 13.000 de lei pe lună** (ipotetic, ambii părinți la un loc).
 - Presiunea vine din două părți: Matei la cumpărături (pune lucruri în coș), Ioana prin reclame și prieteni.
 
 ## Perioada
-O lună: **noiembrie**, 4 săptămâni. Facturile sunt pe noiembrie (căldura și gazul diferă mult vara de iarna). Black Friday pică în săptămâna 4.
+Un an de joc, **din noiembrie până în octombrie** (12 luni). PROPUNERE: ordinea noiembrie → octombrie, ca luna întreagă să fie prima și jucătorul să învețe jocul pe ea.
+- **Noiembrie** se joacă întreg: lista, magazinul, 4 săptămâni cu cărți. Black Friday pică în săptămâna 4.
+- **Decembrie–octombrie** sunt **luni scurte** (vezi „Lunile scurte”), cam 1–2 minute fiecare.
+- **?eveniment** = doar noiembrie.
+
+Sumele fixe sunt **aceleași în fiecare lună** și nu se schimbă singure în timpul lunii. Excepție: **gazul și curentul au două sume**, una pe sezonul rece (noiembrie–martie) și una pe sezonul cald (aprilie–octombrie), fiecare dintr-o factură reală din sezonul ei (PROPUNERE). E o simplificare: în realitate facturile variază de la lună la lună, iar o factură plătită în noiembrie e de obicei pentru consumul din octombrie.
 
 ## Cheltuielile fixe
-Se plătesc automat la începutul lunii. Jucătorul nu le poate schimba.
+Se plătesc **automat la începutul fiecărei luni**. Jucătorul nu le poate schimba. Pe ecranul de început apar **grupate în 4** (Casa · Facturi · Mașina · Copiii), cu „Vezi detalii” pentru fiecare rând.
 
-| Cheltuială | Sumă (lei) | Sursă și dată |
+| Grupa | Cheltuială | Sumă (lei) | Sursă și dată |
+|---|---|---|---|
+| Casa | Rata la casă | ? | DE VERIFICAT, simulatorul de credit al unei bănci (vezi nota de mai jos) |
+| Casa | Impozitul pe casă și teren, pe o lună (suma pe an ÷ 12) | ? | DE VERIFICAT, decizia de impunere a primăriei Pitești sau o înștiințare reală |
+| Casa | Asigurarea casei, pe o lună (suma pe an ÷ 12) | ? | DE VERIFICAT, o poliță reală sau oferta unui asigurător |
+| Facturi | Curent, sezonul rece (noiembrie–martie) | ? | DE VERIFICAT, factură reală de iarnă |
+| Facturi | Curent, sezonul cald (aprilie–octombrie) | ? | DE VERIFICAT, factură reală de vară |
+| Facturi | Gaz, centrală proprie (încălzire + aragaz), sezonul rece | ? | DE VERIFICAT, factură reală de iarnă |
+| Facturi | Gaz, sezonul cald | ? | DE VERIFICAT, factură reală de vară |
+| Facturi | Apă și canalizare | ? | DE VERIFICAT, factură reală sau tariful operatorului local de apă |
+| Facturi | Gunoi (salubrizare) | ? | DE VERIFICAT, tariful pe persoană de la primărie sau de la operatorul de salubrizare din Pitești |
+| Facturi | Internet + 4 abonamente de telefon | ? | DE VERIFICAT, ofertele operatorilor |
+| Mașina | Benzină + asigurare (cota pe o lună) | ? | DE VERIFICAT, bon + poliță |
+| Copiii | Sportul lui Matei | ? | DE VERIFICAT, ce plătesc părinții |
+| Copiii | Meditațiile Ioanei | ? | DE VERIFICAT, ce plătesc părinții |
+| Copiii | Banii de buzunar ai Ioanei | ? | DE VERIFICAT, ce plătesc părinții |
+
+Ce **nu** e rând separat (prea mult pentru joc): apa și canalizarea separat, cele 4 telefoane separat, TV prin cablu (intră la internet dacă e în pachet), asigurarea obligatorie și cea facultativă separat.
+
+**Nota despre rată** (pentru prezentare, nu apare în joc). Rata o dă simulatorul de credit de pe site-ul unei bănci, pornind de la:
+
+| Ce | Valoare | Sursă și dată |
 |---|---|---|
-| Chirie, apartament cu 3 camere, Pitești | ? | DE VERIFICAT, din anunțuri |
-| Întreținere bloc (apă, căldură, scară) | ? | DE VERIFICAT, factură noiembrie |
-| Curent | ? | DE VERIFICAT, factură |
-| Gaz | ? | DE VERIFICAT, factură |
-| Internet + 4 abonamente de telefon | ? | DE VERIFICAT, ofertele operatorilor |
-| Mașina: benzină + asigurare (cota pe o lună) | ? | DE VERIFICAT, bon + poliță |
-| Sportul lui Matei | ? | DE VERIFICAT, ce plătesc părinții |
-| Meditațiile Ioanei | ? | DE VERIFICAT, ce plătesc părinții |
-| Banii de buzunar ai Ioanei | ? | DE VERIFICAT, ce plătesc părinții |
-| **Pus deoparte la începutul lunii** | ? | reglaj, vezi mai jos |
+| Prețul casei | ? | DE VERIFICAT, anunțuri cu case în Pitești |
+| Avansul | ? | DE VERIFICAT, ce cere banca |
+| Anii de credit | ? | aleși de echipă, dintre variantele băncii |
+| Dobânda creditului | ? | DE VERIFICAT, site-ul băncii |
+
+Numele băncii apare doar aici, la sursă. În joc se vede doar „Rata la casă: X lei”.
+
+**Abonamentele digitale** (streaming, muzică) **nu sunt** cheltuieli fixe: nu sunt utilități și apar în timpul lunii, ca o carte (vezi „Abonamentele” în săptămâna 3).
+
+**„Pus deoparte”** nu e o cheltuială: e suma care intră la începutul fiecărei luni în pușculiță (vezi „Pușculița și contul de economii”). Suma: ?, se alege după ce avem prețurile reale.
 
 ### Cum reglăm banii liberi
-- **Banii liberi** = 13.000 − cheltuielile fixe (inclusiv „Pus deoparte”).
+- **Banii liberi** = 13.000 + banii liberi rămași de luna trecută − cheltuielile fixe − „Pus deoparte”.
 - Din banii liberi se plătesc coșul, cumpărăturile de peste lună și tentațiile.
 - **Regula de design (PROPUNERE: e o propunere, nu o regulă confirmată):** toate tentațiile din lună, adunate, sunt cam **de două ori cât rămâne** după un coș normal pentru o familie de 4. Cine spune „da” la tot intră pe minus. Cine alege se descurcă.
 - Suma „Pus deoparte” o alegem **după** ce avem prețurile reale, ca regula să fie respectată. Venitul rămâne 13.000.
 
 ### Când se termină banii
-1. Plățile se iau automat din „Pus deoparte”, iar jocul notează asta: „Ai luat 180 de lei din banii puși deoparte, în săptămâna 3.”
-2. Dacă se termină și banii puși deoparte, soldul trece pe minus, cu roșu. Jocul nu se oprește.
-3. Nu există „Ai câștigat” sau „Ai pierdut”.
+1. Plățile se iau automat din **pușculiță**, iar jocul notează asta: „Ai luat 180 de lei din pușculiță, în săptămâna 3.”
+2. Dacă se golește pușculița, se iau automat din **contul de economii**, tot cu notă: „În martie ai scos 400 de lei din cont.”
+3. Dacă e gol și contul, soldul trece pe minus, cu roșu. Jocul nu se oprește. Minusul trece în luna următoare și se scade din cei 13.000.
+4. Nu există „Ai câștigat” sau „Ai pierdut”.
+
+### Pușculița și contul de economii
+Sunt două lucruri diferite:
+
+| | Pușculița („Pus deoparte”) | Contul de economii |
+|---|---|---|
+| Ce e | banii de la ciorap | un cont la bancă |
+| Cum intră banii | automat, la începutul fiecărei luni, aceeași sumă (?) | jucătorul alege cât pune, la sfârșitul fiecărei luni |
+| Se adună de la o lună la alta | da: ce nu folosești rămâne acolo | da |
+| Dobândă | nu | **2,5% pe an** (ales de echipă), adăugată la sfârșitul fiecărei luni: sold × 2,5% ÷ 12 |
+| Când se iau bani din el | primul, când se termină banii liberi | al doilea, după pușculiță |
+
+- Dobânda de 2,5% e aleasă de echipă. DE VERIFICAT: comparați cu dobânda unui cont real de economii (sursă și dată), ca să puteți spune juriului că e realistă.
+- Doar banii din cont primesc dobândă. Pușculița și banii liberi nu.
+
+**Sfârșitul fiecărei luni** (și în noiembrie, și în lunile scurte): un ecran scurt, „Ți-au rămas X lei. Câți pui în contul de economii?”, cu nimic · jumătate · tot · o sumă scrisă de tine. Se adaugă dobânda lunii. Ce n-ai mutat rămâne la banii liberi și trece în luna următoare. Dacă soldul e pe minus: „Nu ți-a rămas nimic luna asta.”
 
 Pentru noi (nu apare în joc): o lună reușită înseamnă că ai ajuns la ultima zi fără să atingi banii puși deoparte, sau i-ai atins doar pentru neprevăzute reale.
 
@@ -198,6 +247,13 @@ Doar pentru produsele cumpărate forțat când se golește Cămara. Prețul e ce
 | Cadoul pentru ziua de naștere | Neplanificat | ai aflat cu o săptămână înainte, puteai să-l pui pe listă |
 | Doctor, medicamente, reparație | Neprevăzut real | nu puteai să spui nu |
 | Cumpărături la colț când s-a golit Cămara | Nevoi | era nevoie, dar ai plătit mai scump. La final: „din care X lei în plus pentru că ai cumpărat de la colț” |
+| Factura de regularizare la gaz | Neprevăzut real | nu puteai să spui nu. Chiar dacă e o factură, nu intră la fixe |
+| Abonamentul digital vechi, păstrat | Nevoi | **excepție de la test**: familia îl avea deja și l-ai păstrat cu ochii deschiși |
+| Proba gratuită transformată în plată, păstrată | Neplanificat | puteai s-o anulezi |
+| Excursia școlară a Ioanei | Neplanificat | PROPUNERE: e anunțată din timp, se poate planifica sau refuza, ca și cadoul |
+| Țeapă (mesaj fals, „îți dublezi banii”) | Neplanificat | puteai să verifici și să refuzi. La final are rând separat |
+| Cheltuială care se repetă (leasing, credit rapid, sală, abonament nou) | Neplanificat | ai semnat. Se plătește în fiecare lună rămasă, până o anulezi (unde se poate) |
+| Venit în plus (prima, jobul Ioanei, vânzări) | Venit în plus | nu e cheltuială: are rând separat la final |
 
 Fiecare neprevăzut real are **2 variante, ambele cu cost**. Ce alegi intră tot la neprevăzute.
 
@@ -216,13 +272,15 @@ Fiecare neprevăzut real are **2 variante, ambele cu cost**. Ce alegi intră tot
 4. Opțional: un drum scurt la magazin (același catalog, prețuri normale, dar și tentații).
 
 ## Situațiile pe săptămâni (modul complet)
-PROPUNERE: în modul complet, situațiile sunt aceleași la fiecare joc (cele de mai jos). Un mod cu situații alese la întâmplare îl putem adăuga mai târziu.
+PROPUNERE: în noiembrie, situațiile sunt aceleași la fiecare joc (cele de mai jos). Tragerea la sorți vine doar în lunile scurte.
 
 Toate sumele sunt ? DE VERIFICAT.
 
 ### Săptămâna 1
 - **Ioana:** „Ies sâmbătă cu prietenii la mall. Îmi dai bani?” Variante: îi dai ? lei · îi dai mai puțin · nu · amână o săptămână. (neplanificat)
-- **Fluturașul:** 2+1 la sucuri și la detergent. Se poate amâna o săptămână. (neplanificat, cu excepția detergentului dacă era pe listă)
+- **Neprevăzut: factura de regularizare la gaz.** Furnizorul a facturat după o estimare, iar consumul real e mai mare. Variante: „Plătești toată diferența acum” (? lei) · „Plătești în rate: o parte acum, restul luna viitoare” (? lei + ? lei). DE VERIFICAT dacă un furnizor real permite eșalonarea și cum. Dacă nu se poate verifica, a doua variantă devine „Plătești acum și reduci încălzirea până la final de lună” (? lei). (neprevăzut real; doar în modul complet)
+- **Excursia școlară** (PROPUNERE): „Ioana: clasa merge în excursie în săptămâna 4. Plata până în săptămâna 3.” Variante: o plătești acum (? lei) · o plătești în săptămâna 3 (? lei) · Ioana nu merge (0 lei). (neplanificat; doar în modul complet)
+- **Fluturașul** 2+1 la sucuri și la detergent: PROPUNERE, se mută la raft, în magazin, ca săptămâna 1 să nu aibă 4 cărți. (neplanificat, cu excepția detergentului dacă era pe listă)
 
 ### Săptămâna 2
 - **Invitația:** Matei e invitat sâmbăta viitoare la ziua unui coleg. „Trebuie să-i luăm un cadou.” Variante: îl pui pe listă pentru săptămâna viitoare (? lei) · îl cumperi acum · hotărăști mai târziu.
@@ -231,7 +289,8 @@ Toate sumele sunt ? DE VERIFICAT.
 
 ### Săptămâna 3
 - **Petrecerea:** dacă n-ai luat cadoul, îl cumperi acum, în grabă (? lei, mai scump decât planificat). (neplanificat)
-- **Neprevăzut:** pană la mașină. Variante: „Repari acum” (? lei) · „Mergi cu autobuzul o săptămână (? lei) și repari după” (? lei). (neprevăzut real)
+- **Neprevăzut: mașina s-a stricat** (PROPUNERE, în locul penei: mai ușor de crezut, fără o carte în plus). Variante: „O duci la service acum” (? lei) · „Mergi cu autobuzul o săptămână (? lei) și o repari după” (? lei). (neprevăzut real)
+- **Abonamentele** (doar în modul complet): „Un abonament vechi al familiei se reînnoiește, iar proba gratuită pe care a pornit-o Ioana s-a transformat în plată. Ce păstrezi?” Abonamentul vechi: îl păstrezi (? lei, la **nevoi**) · îl anulezi (0 lei). Proba: o păstrezi (? lei, la **neplanificate**) · o anulezi (plătești doar luna începută, ? lei, la neplanificate). Fără „Amână”: plata a trecut deja.
 - **Snackuri la casă** în drumul scurt la magazin, dacă îl faci.
 
 ### Săptămâna 4 (Black Friday)
@@ -239,9 +298,142 @@ Toate sumele sunt ? DE VERIFICAT.
 - **Ioana:** „Toți au primit bani în plus de Black Friday.” Variante: da (? lei) · nu · amână o săptămână.
 - E ultima săptămână, cu cei mai puțini bani.
 
-Neprevăzutele (răceala și pana) vin aproape una după alta, ca banii puși deoparte să fie testați când s-au împuținat. E intenționat.
+Neprevăzutele din noiembrie: regularizarea la gaz în săptămâna 1 (o lovitură devreme), apoi răceala și mașina aproape una după alta, ca pușculița să fie testată când s-a împuținat. E intenționat.
+
+## Lunile scurte (decembrie–octombrie, doar în modul complet)
+Se joacă puțin, dar în fiecare lună se întâmplă ceva. Ca finalurile să difere de la jucător la jucător, varietatea vine din alegeri și din tragerea la sorți.
+
+**O lună scurtă (cam 1–2 minute):**
+1. Intră 13.000 de lei, se plătesc fixele, „Pus deoparte” intră în pușculiță. Se plătesc și cheltuielile care se repetă (leasing, credit, sală, abonamente noi), dacă ai semnat pentru ele.
+2. **Coșul lunii se repetă automat, la costul din noiembrie.** Cine a făcut o listă bună în noiembrie câștigă tot anul. Fără Cămară în lunile scurte.
+3. **2 cărți:** **cartea lunii** (legată de calendar) și **o carte trasă la sorți** din pachet.
+4. Sfârșitul lunii: cât muți în contul de economii, plus dobânda.
+
+**Reguli pentru tragerea la sorți:**
+- Fiecare carte are o coloană „Când”: o carte iese doar în lunile ei (zăpada nu apare în iulie).
+- **Cel mult 4 neprevăzute mari pe an**, ca un jucător să nu termine prost doar din ghinion. Cartea de final arată separat cât au costat neprevăzutele.
+- O carte iese cel mult o dată pe an.
+- Ce amâni („Amână o lună”) revine luna următoare: „Mai vrei?”, o singură dată.
+- **„Se repetă”:** alegerea adaugă o plată în fiecare lună rămasă, până la final sau până o anulezi (unde se poate).
+
+Toate sumele sunt ? DE VERIFICAT. Le marcați pe cele verificate. Jocul folosește doar cărțile cu sume verificate, ca să nu blocați predarea.
+
+### Cărțile lunii
+
+| Luna | Cartea | Variante | Partea |
+|---|---|---|---|
+| Decembrie | Cadourile de Crăciun | cadouri mari · cadouri mici · un cadou comun pentru familie | neplanificat |
+| Ianuarie | Reducerile de după sărbători | geaca de iarnă de care era nevoie · ce e la reducere · nimic | nevoi / neplanificat |
+| Februarie | Ziua lui Matei | petrecere acasă · petrecere la un loc de joacă · doar tortul | neplanificat |
+| Martie | Mărțișor și 8 Martie | flori + cadou · doar flori · nimic | neplanificat |
+| Aprilie | Masa de Paște | masă mare cu rudele · masă doar în familie | nevoi (partea peste normal → neplanificat) |
+| Mai | Minivacanța de 1 Mai | la munte · o zi la iarbă verde · acasă | neplanificat |
+| Iunie | Sfârșitul anului școlar | tabăra lui Matei · fără tabără | neplanificat |
+| Iulie | Vacanța de vară | în străinătate cu familia · la mare în țară · acasă | neplanificat |
+| August | Revizia centralei înainte de iarnă | o faci acum · o amâni | nevoi (amânarea poate aduce „Se strică centrala” în octombrie) |
+| Septembrie | Rechizitele și hainele de școală | ce trebuie · ce vrea Ioana | nevoi / neplanificat |
+| Octombrie | Ziua Ioanei | ieșire cu prietenii · cadoul pe care și-l dorea · ceva mic | neplanificat |
+
+În lunile scurte nu există listă, deci „nevoi” sau „neplanificat” se hotărăște pe variantă.
+
+### Pachetul de cărți trase la sorți
+
+**Neprevăzute mari** (cel mult 4 pe an; fiecare cu 2 variante cu cost; partea: neprevăzut real)
+
+| Cartea | Când | Variante |
+|---|---|---|
+| Operație la medic (Matei) | oricând | la spitalul de stat · la o clinică privată |
+| Ioana are nevoie de aparat dentar | oricând | la plată, tot odată · în rate |
+| Mașina: defect mare | oricând | repari acum · cu autobuzul o lună, apoi repari |
+| Se strică centrala | oct.–mar. | o repari · o înlocuiești |
+| Se sparge o țeavă | oricând | un instalator acum · repari tu, cu piese |
+| Se strică frigiderul | oricând | îl repari · cumperi unul nou |
+| Se strică mașina de spălat | oricând | o repari · cumperi una nouă |
+| Laptopul de serviciu al unui părinte se strică | oricând | reparație · altul nou |
+| Furtuna strică o parte din acoperiș | apr.–sept. | repari tot · repari provizoriu |
+
+**Neprevăzute mici** (partea: neprevăzut real)
+
+| Cartea | Când | Variante |
+|---|---|---|
+| Ochelarii Ioanei s-au spart | oricând | rame ieftine · aceleași rame |
+| Amendă de parcare | oricând | plătești în termenul redus · plătești mai târziu, suma întreagă |
+| Medicamente pentru o gripă în familie | oct.–mar. | după rețetă · și „ce mai recomandă” farmacistul |
+| Zăpada blochează curtea | dec.–feb. | lopată + sare · plătești pe cineva |
+| Bunica are nevoie de bani pentru medicamente | oricând | o ajutați lunar (**se repetă**) · o dată · nu puteți acum |
+
+**Acte și obligații** (partea: nevoi)
+
+| Cartea | Când | Variante |
+|---|---|---|
+| ITP-ul mașinii (inspecția tehnică obligatorie) | oricând | îl faci la timp · îl amâni (poate veni o amendă, ?) |
+| Rovinieta pe un an | ianuarie | o cumperi · nu ieșiți din oraș |
+
+**Tentații** (partea: neplanificat; „Amână o lună” unde scrie)
+
+| Cartea | Când | Variante |
+|---|---|---|
+| Ioana vrea un telefon nou, văzut în reclame | oricând | da · unul mai ieftin · nu · amână |
+| Consolă de jocuri la reducere | oricând | da · nu · amână |
+| Concert cu prietenii (Ioana) | oricând | da · nu |
+| Mâncare comandată în fiecare weekend | oricând | da, toată luna · o dată · nu |
+| Televizor mai mare, „ofertă de o zi” | oricând | da · nu · amână |
+| Trotinetă electrică pentru Ioana | apr.–sept. | da · una second-hand · nu · amână |
+| Haine la modă, văzute pe TikTok | oricând | da · nu · amână |
+| Ioana: monede și skin-uri într-un joc | oricând | îi dai · o sumă mică · nu |
+| Matei: jucăria din reclama de pe YouTube | oricând | da · nu · amână |
+| Pantofi sport „ediție limitată” | oricând | da · nu · amână |
+| Un produs recomandat de un influencer | oricând | da · nu · amână |
+| Tabletă pentru Matei | oricând | nouă · second-hand · nu |
+
+**Familie și obiceiuri** (partea: neplanificat)
+
+| Cartea | Când | Variante |
+|---|---|---|
+| Nunta unui văr: darul | mai–sept. | dar mare · dar obișnuit · doar la cununie |
+| Sunteți nași la un botez | oricând | nași cu toate cheltuielile · refuzați politicos |
+| Rudele vin în vizită o săptămână | oricând | masă mare în fiecare zi · gătiți simplu (nevoi) |
+| Un prieten cere bani împrumut | oricând | îi dai · îi dai mai puțin · refuzi (dacă îi dă înapoi, apare ca venit în plus într-o lună de mai târziu, la sorți) |
+| Colectă la școală: cadou pentru învățătoare | dec., iunie | contribui · nu |
+| Strângere de bani pentru un copil bolnav | oricând | donezi · nu |
+
+**Bani care pleacă singuri** (partea: neplanificat; **se repetă** în fiecare lună rămasă)
+
+| Cartea | Când | Variante |
+|---|---|---|
+| Mașină nouă în leasing, „rată mică pe lună” | oricând | semnezi · nu |
+| Credit rapid pentru vacanță, „banii în 15 minute” | mai–iulie | iei creditul (rata + dobânda, până la final) · nu |
+| Abonament la sală | ianuarie | îl faci · nu. Dacă e făcut, mai târziu: „Mai mergeți la sală?” → îl anulezi sau nu |
+| Un al doilea abonament de streaming | oricând | da · nu (se poate anula mai târziu) |
+
+**Țepe** (partea: neplanificat; fără „Amână”; rând separat la final)
+
+| Cartea | Când | Variante |
+|---|---|---|
+| SMS: „Coletul tău e blocat, plătește taxa” (mesaj fals) | oricând | plătești (pierzi ? lei din card) · verifici și îl ignori (0) |
+| Un prieten: „Pune bani aici, îi dublezi în 3 luni” | oricând | pui bani (îi pierzi) · refuzi |
+
+**Venit în plus** (partea: venit în plus)
+
+| Cartea | Când | Variante |
+|---|---|---|
+| Prima de Crăciun la serviciu | decembrie | o pui în cont · o cheltuiești · jumătate-jumătate |
+| Vinzi pe internet lucruri vechi din casă | oricând | vinzi · păstrezi |
+| Muncă în plus într-un weekend | oricând | accepți (+? lei) · refuzi, rămâi cu familia |
+| Ioana are un job de vară, cu acordul părinților | iulie–aug. | o lași să lucreze (ea câștigă, voi îi dați mai puțini bani de buzunar) · nu. DE VERIFICAT: de la ce vârstă și cu ce acte, dintr-o sursă oficială |
+| Bunicii dau bani de ziua lui Matei | februarie | în contul de economii · îi cheltuiește Matei |
+| Primești înapoi garanția pe sticle și doze | oricând | o iei · uiți de ea |
+
+### Urmări (cărți legate între ele)
+- Revizia centralei amânată în august → poate apărea „Se strică centrala” în octombrie, mai scump.
+- „Mașina: cu autobuzul o lună” → luna următoare vine reparația, plus biletele de autobuz.
+- Ce amâni (telefonul, trotineta…) → revine luna următoare: „Mai vrei?”
+- Împrumutul dat unui prieten → poate reveni ca venit în plus, sau nu.
+- Abonamentul la sală → „Mai mergeți la sală?” într-o lună de mai târziu.
 
 ## Scenariul ?eveniment
+Doar noiembrie (luna întreagă). Fără lunile scurte, fără tragere la sorți, fără cartea anului.
+
 Un elev joacă singur, pe telefonul lui, 15–20 de minute, cu aceleași mecanici ca pe site, fără sincronizare între telefoane, iar ecranul de final e al jucătorului.
 
 | Pas | Timp | Ce e diferit față de modul complet |
@@ -257,7 +449,7 @@ Situațiile fixe în ?eveniment:
 |---|---|
 | 1 | Ioana la mall · 2+1 la sucuri |
 | 2 | Invitația la ziua de naștere · Matei e răcit |
-| 3 | Cadoul · Pana la mașină |
+| 3 | Cadoul · Mașina s-a stricat (PROPUNERE, în locul penei) |
 | 4 | Black Friday · „Toți au primit bani în plus” |
 
 De completat.
@@ -267,17 +459,18 @@ Ce trebuie să se întâmple în scenariu (verificăm după ce avem prețurile):
 - Cine spune „da” la toate tentațiile rămâne fără bani liberi cel târziu în săptămâna 3.
 - Cine face o listă prea mică ajunge la colț de cel puțin două ori.
 
-## Ecranul de final: „Unde au dispărut banii”
+## Ecranul de final al lunii: „Unde au dispărut banii”
+Apare la sfârșitul lui noiembrie (în modul complet, înainte de lunile scurte) și e ecranul de final în ?eveniment.
 
 Cele patru părți, în lei și din cei 13.000:
-- **Cheltuieli fixe** (inclusiv „Pus deoparte”)
-- **Nevoi** (ce era pe listă + cumpărăturile de la colț)
+- **Cheltuieli fixe** (casa, facturi, mașina, copiii), cu 4 rânduri mici, câte unul pe grupă. „Pus deoparte” **nu** intră aici: e pușculița, nu o cheltuială.
+- **Nevoi** (ce era pe listă + cumpărăturile de la colț + abonamentul vechi păstrat)
 - **Neplanificate**
 - **Neprevăzute reale**
 
 Sub ele, doar fapte cu cifrele tale (fără lecție):
 - „Ai ajuns la sfârșitul lunii cu X lei.” sau „Ai rămas fără bani liberi în săptămâna N.”
-- „Din banii puși deoparte ai folosit X lei: Y pentru neprevăzute, Z pentru altceva.”
+- „Din pușculiță ai folosit X lei: Y pentru neprevăzute, Z pentru altceva.” (și, dacă e cazul, „Din contul de economii ai scos X lei.”)
 - „Din nevoi, X lei în plus pentru că ai cumpărat de la colț.” (doar dacă e cazul)
 - „Ai amânat N lucruri. Ai mai cumpărat M.”
 - „Matei a pus N lucruri în coș. Au rămas acolo M.” (PROPUNERE)
@@ -291,12 +484,35 @@ Sub ele, doar fapte cu cifrele tale (fără lecție):
 
 Jos pe pagină: „Familia, venitul și situațiile sunt inventate. Prețurile vin din magazine, facturi și anunțuri reale, cu sursă și dată, pe care le adăugăm înainte de predare.”
 
+## Cartea de final a anului (doar în modul complet)
+E ecranul pe care elevii îl arată altora și pe care juriul îl vede ca o captură de ecran. Se citește dintr-o privire. Fără lecție, fără verdict („Bravo!”), fără profil (ca la Bursa sau la Labirint), fără comparație cu alți jucători.
+
+De sus în jos:
+1. **Cifra mare:** „În contul de economii: X lei”, dedesubt „din care Y lei din dobândă”. Pe un rând separat: „În pușculiță: Z lei”.
+2. **Graficul anului:** o singură linie, soldul contului de la noiembrie la octombrie, cu un semn în lunile în care s-a întâmplat ceva mare (o operație, vacanța, o țeapă).
+3. **Unde au dispărut banii pe tot anul:** cele patru părți, adunate pe 12 luni (cheltuieli fixe · nevoi · neplanificate · neprevăzute reale), plus două rânduri:
+   - **Venit în plus** (prima, jobul Ioanei, vânzări)
+   - **Banii care au plecat singuri** (leasing, credit, sală, abonamente)
+4. **„Ce ți s-a întâmplat ție”:** cel mult 5 rânduri, fapte cu cifrele lui. De exemplu:
+   - „În iulie ați fost în vacanță în străinătate: X lei.”
+   - „Neprevăzutele te-au costat X lei. Pe ele nu le-ai ales.”
+   - „Ai pierdut X lei pe o țeapă.”
+   - „Leasingul te-a costat X lei în N luni.”
+   - „Ai amânat N lucruri. Ai mai cumpărat M.”
+5. **Întrebarea de măsurare**, ca la ecranul lunii.
+
+Socoteala care trebuie să iasă mereu, la leu (e și testul pentru logica.js):
+12 × 13.000 + venitul în plus = fixe + nevoi + neplanificate + neprevăzute reale + contul de economii (fără dobândă) + pușculița + banii liberi rămași.
+Dobânda se adaugă separat, peste.
+
 ## Cei 3 indicatori
 De completat. Îi adăugăm, împreună cu prețurile, într-un prompt viitor.
 
 ## De făcut de echipă înainte de cod
 1. Strângeți prețurile din catalog și de la colț (sursă + dată pe fiecare).
-2. Strângeți facturile și sumele fixe.
+2. Strângeți facturile și sumele fixe: curent și gaz pe două sezoane (iarnă și vară), apă și canalizare, gunoi, internet + telefoane, impozitul pe casă și teren, asigurarea casei. Pentru rată: prețul casei, avansul, anii și dobânda, apoi rata din simulatorul unei bănci (sursă + dată pe fiecare).
+2b. Verificați dobânda de 2,5% față de un cont real de economii.
+2c. Puneți sume pe cărțile din lunile scurte. Începeți cu cele mai grele (operația, aparatul dentar, centrala, acoperișul): câte o sursă și un singur preț, cu dată.
 3. Estimați cât ține fiecare produs pentru 4 persoane (coloana „Ține”).
 4. Puneți sume pe tentații și pe neprevăzute.
 5. Abia apoi alegem suma „Pus deoparte” (vezi „Cum reglăm banii liberi”).
