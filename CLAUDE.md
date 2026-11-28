@@ -98,6 +98,6 @@ Un singur moment orchestrat: intro-ul. În rest, mișcarea doar răspunde la ce 
 Folosește doar astea dacă un text are nevoie de cifre:
 - 30 de elevi din 72 (42%) pun bani deoparte regulat pentru ceva anume.
 - 16 (22%) spun că obstacolul principal e „nu am un obiectiv clar".
-- Peste 70% spun că cheltuiesc impulsiv.
+- Impulsivitatea e obstacolul principal în economisire pentru 19 din 72 (26%); împreună cu lipsa unui obiectiv clar, 35 din 72 (49%).
 - 23 (32%) au regretat o cumpărătură din reclame.
 - 63 (88%) primesc bani de la părinți.
