@@ -1,164 +1,229 @@
-# Banking: conținutul jocului (versiunea 2)
+# Banking: conținutul jocului (versiunea 3)
 
-Fișierul ăsta e al echipei. Firmele, știrile și scenariul vin de aici. Schimbați aici, apoi îi cereți lui Claude Code să actualizeze `date.js`.
+Fișierul ăsta e al echipei. Tipurile de investiții, știrile, surprizele și scenariul vin de aici. Schimbați aici, apoi îi cereți lui Claude Code să actualizeze `date.js`.
 
-Ce s-a schimbat față de versiunea 1 și de ce:
-- Am testat-o cu 7 oameni și n-a fost intuitivă. Varianta nouă e **pe ture**: o lună = o tură. Nu mai alergi după prețuri, nu mai e niciun cronometru.
-- Nu mai vorbim de „acțiuni” și de „preț pe acțiune”. Jucătorul vede doar **lei**: „ai pus 200 de lei, acum valorează 230”.
-- Am scos clickerul („Muncește în weekend”) și Fondul E5. Ele făceau jocul să semene cu Cookie Clicker și încărcau ecranul.
-- Firmele au nume noi.
+Semne folosite în fișier:
+- **PROPUNERE**: am ales eu (Claude), voi decideți dacă rămâne.
+- **? DE VERIFICAT**: o sumă sau o cifră pe care o puneți voi.
+- **(inventat pentru joc, nu o prognoză)**: marcajul lung, **pentru noi**. Stă lângă fiecare cifră de risc, randament sau sumă din joc, în părțile de lucru ale fișierului.
+- **(cifră inventată pentru joc)**: marcajul scurt, **pentru jucători**. Apare o singură dată pe fiecare ecran sau tabel din joc care are astfel de cifre, ca să nu încarce textul. Pe lângă el, subsolul din joc spune „Nu e sfat financiar...”.
 
-Reguli:
-- Firmele, oamenii și știrile sunt inventate. Nu folosim nume de firme, branduri sau influenceri reali.
+## Ce s-a schimbat și de ce
+- **Versiunea 1** a fost testată cu 7 oameni: n-a fost intuitivă, semăna cu Cookie Clicker și suna a AI.
+- **Versiunea 2** (pe ture, doar lei, 5 firme fictive, știri) a rămas propunere, nu s-a decis.
+- **Versiunea 3** (asta) păstrează din v2 turele și leii. Schimbă piața: în loc de 5 firme, jucătorul vede **tipuri de investiții** (depozit, titluri de stat, acțiuni, aur, cripto). Firmele inventate rămân doar în știri.
+- Am adăugat **un scop** (pentru ce strângi) și **surprize** (cheltuieli neașteptate), ca să aibă rost rezerva.
+
+## Reguli
+- Firmele, moneda Zbang Coin, oamenii și știrile sunt inventate. Nu folosim nume de firme, bănci, platforme, branduri, influenceri sau programe de stat reale.
+- **Tipurile** de investiții sunt reale. **Cifrele** din joc (dobânzi, creșteri, scăderi) sunt inventate pentru joc și nu arată ce se întâmplă în realitate. Scriem asta în joc.
+- Jocul nu e sfat financiar. Arată riscul în cifre și nu spune nicăieri „fă așa”.
 - Nu explicăm nimic sub formă de lecție. Elevul învață din ce i se întâmplă și din cifrele lui de la final.
-- Cifrele despre elevi vin doar din formularul nostru (69 de răspunsuri valide).
+- Cifrele despre elevi vin doar din formular: 19 din 72 și 23 din 72.
+- Totul merge fără internet.
 
 ## De ce jocul ăsta
-- 18 din 69 de colegi vor să învețe despre investiții și riscurile lor. 20 din 69 au scris singuri că vor să știe „cum să investesc” sau „cum funcționează bursa”.
-- 22 din 69 au cumpărat ceva văzut pe TikTok sau Instagram și au regretat. ȘOC există în joc pentru ei.
-
-## Firmele (5)
-
-Fiecare are o iconiță simplă desenată în cod (nu emoji) și o propoziție.
-
-| Nume | Iconiță | Propoziția | Cum se poartă |
-|---|---|---|---|
-| **Zmeu Games** | un zmeu (de hârtie) | Face jocuri video. Unele ies hit, altele nu. | Sare mult în sus și în jos. Pe termen lung crește. |
-| **Floarea-Soarelui** | o floarea-soarelui | Panouri solare. Curent din soare, când e soare. | Crește încet. Reacționează la reguli noi și la vreme. |
-| **Melcul Expres** | un melc cu un colet | Livrează colete. Mai repede decât sugerează numele. | Stabilă. Crește odată cu cumpărăturile online. |
-| **Covrigul de Aur** | un covrig | Covrigării în tot orașul. | „Plictisitoare”. Crește puțin, dar aproape mereu. |
-| **ȘOC** | o doză cu un fulger | Energizantul de care vorbește toată lumea. Deocamdată. | Explodează o dată, apoi se prăbușește. Pe termen lung pierde. |
-
-Influencerul inventat din joc: **@tavi.trending**.
-
-Dacă nu vă plac numele, aici sunt alternative:
-- Zmeu Games → Vârtej Studio, Ciocârlia Games
-- Floarea-Soarelui → Raza Verde, SoareBun
-- Melcul Expres → Barza Curier, Poșta Rapidă
-- Covrigul de Aur → Gogoașa Fericită, Plăcinta lui Tanti Fănica
-- ȘOC → ZBANG, Fulger
+- Evenimentul din 15 decembrie, la Filarmonica, e despre investiții. Mesajul din videoclip: „investițiile înseamnă răbdare și responsabilitate” și „nu aștepta să ai mulți bani ca să investești, începe prin a învăța”.
+- 19 din 72 de colegi (26%) vor să învețe despre investiții și riscuri.
+- 23 din 72 (32%) au cumpărat ceva din reclame și au regretat. Pentru ei e povestea cu @tavi.trending și moneda Zbang Coin.
 
 ## Banii jucătorului
-- Pornește cu **1.000 de lei**.
-- **Bani de buzunar:** +100 de lei la începutul fiecărei luni (87% dintre colegi primesc bani de la părinți).
-- **Fiecare mutare costă 2 lei** (pui bani într-o firmă sau îi scoți). Asta e tot ce trebuie să știe despre comisioane: dacă muți banii întruna, pierzi.
-- Banii pe care nu-i pui nicăieri stau în **„Bani liberi”** și nu cresc.
+- Pornește cu **1.000 de lei** (inventat pentru joc, nu o prognoză), toți în Pușculiță.
+- **Bani de buzunar:** +100 de lei (inventat pentru joc, nu o prognoză) la începutul fiecărei luni, intră singuri în Pușculiță.
+- Mutările nu costă nimic. (Comisionul de 2 lei (inventat pentru joc, nu o prognoză) din v2 e tăiat până după eveniment.)
+
+## Scopul (îl alegi la început)
+
+Un tap pe unul din trei:
+
+| Scop | Suma |
+|---|---|
+| Căști noi | ? DE VERIFICAT |
+| Excursia cu clasa | ? DE VERIFICAT |
+| Un telefon | ? DE VERIFICAT |
+
+Sub total apare bara „Spre scop: 62%”.
+
+Regula pentru sume (PROPUNERE): scopul se poate atinge în 12 luni **fără risc mare**. Cine ține totul în Pușculiță ajunge aproape, dar nu chiar. Cine pune banii în locuri care cresc încet și plătește surprizele din rezervă ajunge. Așa scopul nu împinge pe nimeni spre Cripto. Sumele exacte se aleg după ce Claude Code face calculul pe scenariu.
+
+## Cele 6 tipuri
+
+Fiecare are o iconiță simplă desenată în cod (nu emoji), o propoziție și o carte care apare când se deblochează. Ordinea e de la sigur spre riscant.
+
+Toate cifrele de risc de mai jos sunt **parametri de joc** (PROPUNERE), nu date reale. Pe cartea fiecărui tip scrie: „În joc, cea mai proastă lună: −X%. (cifră inventată pentru joc)”
+
+| Tip | Apare în | Propoziția | Cum se poartă în joc | Scoți banii | Cea mai proastă lună în joc |
+|---|---|---|---|---|---|
+| **Pușculiță** | luna 1 | Banii tăi la îndemână. | Nu crește, nu scade. | Oricând. | 0% (inventat pentru joc, nu o prognoză) |
+| **Depozit** | luna 1 | Lași banii la bancă și primești puțin în plus în fiecare lună. | Crește puțin, sigur, în fiecare lună. | Oricând, dar pierzi dobânda lunii în care scoți. | 0% (inventat pentru joc, nu o prognoză) |
+| **Titluri de stat** | luna 3 | Împrumuți bani statului și primești dobândă. | Crește puțin, ceva mai mult decât depozitul. Valoarea se mișcă foarte puțin. | Oricând, la valoarea din luna aceea. | ? (PROPUNERE −1%, inventat pentru joc, nu o prognoză) |
+| **Acțiuni** | luna 5 | Bucăți mici din firme. Câștigi când firmele merg bine. | Urcă și coboară cu știrile despre firme și piață. În scenariu, pe tot anul, urcă. | Oricând, la valoarea din luna aceea. | ? (PROPUNERE −20%, inventat pentru joc, nu o prognoză) |
+| **Aur** | luna 7 | Aur, fără să-l ții în casă. | Se mișcă mai puțin decât acțiunile. În criza din joc scade puțin sau stă. | Oricând, la valoarea din luna aceea. | ? (PROPUNERE −8%, inventat pentru joc, nu o prognoză) |
+| **Cripto: Zbang Coin** | luna 9 | O monedă digitală inventată pentru joc. | Sare foarte mult în sus și în jos. În scenariu urcă mult, apoi cade sub prețul de start. | Oricând, la valoarea din luna aceea. | ? (PROPUNERE −50%, inventat pentru joc, nu o prognoză) |
+
+Notă pentru Claude Code: în modul aleator de după eveniment (nu acum), Cripto trebuie să câștige uneori, dar în jocul ăsta, în medie, să nu bată Acțiunile. E o regulă a jocului, nu o afirmație despre lumea reală. Nu vrem nici un joc în care cripto câștigă mereu, nici unul în care pierde mereu.
+
+### Cărțile de deblocare (PROPUNERE, o propoziție plus riscul; câte un marcaj scurt pe carte)
+- **Titluri de stat** (luna 3): „Acum poți împrumuta bani statului și primești dobândă. Aproape nu scade. În joc, cea mai proastă lună: −1%. (cifră inventată pentru joc)”
+- **Acțiuni** (luna 5): „Acum poți cumpăra bucăți din firme. Crește mai mult, dar poate și să scadă. În joc, cea mai proastă lună: −20%. (cifră inventată pentru joc)”
+- **Aur** (luna 7): „Acum poți pune bani în aur. Se mișcă și el, dar mai puțin decât acțiunile. În joc, cea mai proastă lună: −8%. (cifră inventată pentru joc)”
+- **Cripto** (luna 9): vezi Zona de risc.
+
+## Zona de risc (Cripto)
+- Cardul Cripto stă **sub o linie**, separat de celelalte, cu bordură întreruptă și eticheta „Zona de risc”.
+- Prima dată când vrei să pui bani acolo apare un ecran:
+  „Zbang Coin e o monedă inventată pentru joc. În joc, într-o singură lună poate urca până la +X% sau scădea până la −Y%. Banii puși aici pot să scadă mult. (cifră inventată pentru joc)”
+  Butoane: „Intru în Zona de risc” și „Mă mai gândesc”. (X și Y: ? DE VERIFICAT, după calcul; inventat pentru joc, nu o prognoză)
+- Nu există limită de sumă. Jucătorul decide.
+- Nimic din joc nu laudă intrarea în Zona de risc și nimic nu o pedepsește cu mesaje. Doar cifrele.
+
+## Surprizele (rezerva)
+
+De 3 ori în scenariu vine o cheltuială pe care trebuie s-o plătești:
+1. Se ia din **Pușculiță**.
+2. Dacă în Pușculiță nu sunt destui bani, jocul scoate restul singur: întâi din Depozit (pierzi dobânda lunii), apoi din celelalte, la valoarea din luna aceea, chiar dacă e pe minus.
+3. Pe cartea surprizei scrie de unde s-au luat banii: „Am luat 150 lei din Pușculiță și 100 lei din Acțiuni (pe minus 18%). (cifră inventată pentru joc)”
+
+| Luna | Surpriza (PROPUNERE) | Suma |
+|---|---|---|
+| 4 | Ți-ai spart ecranul la telefon. | ? DE VERIFICAT |
+| 8 | Ziua mamei: vrei să-i iei un cadou. | ? DE VERIFICAT |
+| 11 | Ți s-a rupt geaca și e iarnă. | ? DE VERIFICAT |
+
+Surpriza din luna 8 vine imediat după criză, intenționat: cine n-are bani în Pușculiță vinde ceva aflat pe minus.
 
 ## Cum decurge o lună
 1. **Știrea lunii.** Apare o carte cu știrea (sau „Lună liniștită. Nicio știre.”). BREAKING ocupă tot ecranul și se închide cu „Am înțeles”.
-2. **Tu decizi.** Atingi o firmă și alegi cât pui sau cât scoți. Poți să nu faci nimic.
-3. **Mai departe.** Apeși „Luna următoare”. Prețurile se mișcă, iar pe fiecare firmă vezi cât valorează acum banii tăi și cât s-a schimbat.
+2. **Deblocare sau surpriză**, dacă e cazul în luna asta.
+3. **Tu decizi.** Atingi un tip și alegi cât pui sau cât scoți. Poți să nu faci nimic.
+4. **Mai departe.** Apeși „Luna următoare”. Pe fiecare tip vezi cât valorează acum banii tăi și cât s-a schimbat (+3% sau −8%, cu semn, nu doar culoare). Pe ecranul principal stă un singur marcaj scurt: „(cifră inventată pentru joc)”.
 
-Jocul are **12 luni**. Într-o partidă normală durează 3-4 minute.
+**12 luni**, cam 30 de secunde pe lună: o partidă durează 6–8 minute.
 
 ## Știrile
 
 Trei niveluri:
-- **Știre:** mișcă puțin firma.
-- **FLASH:** mișcă mai tare și schimbă direcția firmei pentru câteva luni.
-- **BREAKING:** pe tot ecranul. Mișcă foarte tare și schimbă direcția pentru câteva luni. Poate lovi toată piața.
-
-**Zvonurile** mișcă prețul ca o știre adevărată. Luna următoare vine **dezmințirea** și prețul revine. Știrile **neutre** nu mișcă nimic.
+- **Știre:** mișcă puțin.
+- **FLASH:** mișcă mai tare și schimbă direcția pentru câteva luni.
+- **BREAKING:** pe tot ecranul. Mișcă foarte tare. Poate lovi mai multe tipuri deodată.
 
 Semne: ↑ crește, ↓ scade, = nu mișcă.
 
-### Zmeu Games
-- Știre ↑ Zmeu Games angajează 20 de programatori pentru jocul nou.
-- Știre ↓ Jocul nou de la Zmeu Games e amânat cu trei luni.
-- FLASH ↑ Trailerul noului joc Zmeu are un milion de vizualizări într-o zi.
-- FLASH ↓ Lansare cu probleme: jucătorii se plâng de buguri.
-- BREAKING ↑ Zmeu Games semnează cu o platformă mare. Jocul ajunge în 40 de țări.
-- Zvon FLASH ↑ Zvon: o firmă uriașă ar vrea să cumpere Zmeu Games.
-  - Dezmințire ↓ Zmeu Games: „Nu suntem de vânzare.” Zvonul era fals.
+Știrile despre firmele inventate mișcă **cardul Acțiuni**. Firmele nu au card propriu.
 
-### Floarea-Soarelui
-- Știre ↑ Floarea-Soarelui pune panouri pe acoperișurile a 30 de școli.
-- Știre ↓ O toamnă înnorată. Panourile produc mai puțin.
-- FLASH ↑ Statul dă bani pentru panouri solare pe case. Comenzi pentru un an întreg.
-- FLASH ↓ O furtună a stricat un parc solar al firmei.
-- BREAKING ↑ Floarea-Soarelui câștigă cel mai mare contract din istoria ei.
-
-### Melcul Expres
-- Știre ↑ Melcul Expres deschide 50 de lockere noi.
-- Știre ↓ Coletele întârzie din cauza zăpezii.
-- FLASH ↑ Black Friday: Melcul Expres livrează de două ori mai multe colete.
-- FLASH ↓ Un concurent nou promite livrare în aceeași zi, la jumătate de preț.
-- BREAKING ↓ Atac informatic: site-ul Melcul Expres e căzut de două zile.
-
-### Covrigul de Aur
-- Știre ↑ Covrigul de Aur deschide în încă trei orașe.
+### Acțiuni (firmele inventate)
+- Știre ↑ Covrigul de Aur deschide covrigării în încă trei orașe.
 - Știre ↓ S-a scumpit făina. Covrigii costă cu 50 de bani mai mult.
-- Știre ↑ Covrigii cu brânză sunt cei mai căutați în pauza mare.
-- FLASH ↓ Inspectorii au închis o covrigărie pentru o zi. Restul merg normal.
-
-### ȘOC
-- FLASH ↑ @tavi.trending a postat cu ȘOC: „Băutura anului.”
-- BREAKING ↑ ȘOC e viral. Toată lumea vrea doza neon.
-- Știre ↑ ȘOC scoate o aromă nouă, ediție limitată.
-- Zvon Știre ↑ Zvon: ȘOC ar intra în toate benzinăriile din țară.
-  - Dezmințire ↓ Nicio înțelegere cu benzinăriile. Zvonul era fals.
-- Știre ↓ Pe net se scrie tot mai des că ȘOC „nu mai e la modă”.
-- FLASH ↓ @tavi.trending recunoaște că a fost plătit pentru reclamă și n-a spus.
-- BREAKING ↓ ȘOC, retras din magazine după un control.
+- FLASH ↑ Trailerul noului joc de la Zmeu Games are un milion de vizualizări într-o zi.
+- FLASH ↓ Lansare cu probleme: jucătorii se plâng de buguri la jocul Zmeu.
+- FLASH ↑ Reduceri mari de sărbători: Melcul Expres livrează de două ori mai multe colete.
+- BREAKING ↓ Atac informatic: site-ul Melcul Expres e căzut de două zile.
+- Știre ↑ Floarea-Soarelui pune panouri solare pe acoperișurile a 30 de școli.
 
 ### Toată piața
-- Știre ↑ Oamenii cumpără mai mult de sărbători. Toată piața e pe plus.
-- FLASH ↓ Băncile scumpesc creditele. Toată piața scade puțin.
-- BREAKING ↓ Criză: piețele din toată lumea scad. Toate firmele pierd.
-- FLASH ↑ Semne bune: criza trece, piața își revine.
+- BREAKING ↓ Criză: piețele din toată lumea scad. Acțiunile pierd mult, Cripto și el.
+- FLASH ↑ Semne bune: criza trece, acțiunile își revin.
+- Știre ↑ Oamenii cumpără mai mult de sărbători. Acțiunile sunt pe plus.
+
+### Depozit și titluri
+- Știre = Dobânzile la depozite rămân la fel luna asta.
+- Știre ↑ Statul plătește dobândă puțin mai mare pentru titlurile noi.
+
+(Depozitul și titlurile nu primesc niciodată știri BREAKING.)
+
+### Aur
+- Știre ↑ Mai mulți oameni cumpără aur, iar prețul urcă puțin.
+- Știre ↓ Prețul aurului scade puțin luna asta.
+
+### Cripto: Zbang Coin (povestea cu influencerul)
+- FLASH ↑ @tavi.trending a postat despre Zbang Coin: „Moneda anului. Cine nu intră acum, regretă.”
+- BREAKING ↑ Zbang Coin e viral. Toată lumea vorbește despre moneda asta.
+- FLASH ↓ @tavi.trending recunoaște că a fost plătit să facă reclamă și n-a spus.
+- BREAKING ↓ Zbang Coin se prăbușește. Mulți au cumpărat la vârf.
 
 ### Neutre
-- Știre = Un analist zice că Zmeu Games va crește. Altul zice că va scădea.
+- Știre = Un analist zice că acțiunile vor crește. Altul zice că vor scădea.
 - Știre = Covrigul de Aur și-a schimbat logo-ul.
-- Știre = Șeful Melcul Expres a fost invitat la un podcast.
 
-## Scenariul de prezentare (`?prezentare`, același la fiecare joc)
+## Scenariul de prezentare (`?prezentare`, același pentru toți)
 
-| Luna | Știrea |
+| Luna | Ce se întâmplă |
 |---|---|
-| 1 | Știre ↑ Covrigul de Aur deschide în încă trei orașe |
-| 2 | FLASH ↑ @tavi.trending postează cu ȘOC |
-| 3 | **BREAKING ↑ ȘOC e viral** |
-| 4 | Zvon FLASH ↑ o firmă uriașă ar vrea să cumpere Zmeu Games |
-| 5 | Dezmințire Zmeu ↓ · Știre ↓ ȘOC „nu mai e la modă” |
-| 6 | **BREAKING ↓ Criză: toate firmele pierd** |
-| 7 | FLASH ↓ @tavi.trending a fost plătit și n-a spus |
-| 8 | FLASH ↑ Semne bune: criza trece · Știre ↑ Black Friday la Melcul Expres |
-| 9 | **BREAKING ↓ ȘOC retras din magazine** |
-| 10 | FLASH ↑ Statul dă bani pentru panouri solare |
-| 11 | **BREAKING ↑ Zmeu Games ajunge în 40 de țări** |
-| 12 | Știre = Covrigul de Aur și-a schimbat logo-ul · Final |
+| 1 | Alegi scopul. Ai Pușculița și Depozitul. Lună liniștită. |
+| 2 | Știre = Dobânzile la depozite rămân la fel. |
+| 3 | **Apar Titlurile de stat.** |
+| 4 | **Surpriza 1:** ecranul spart. |
+| 5 | **Apar Acțiunile.** Știre ↑ Covrigul de Aur deschide în trei orașe. |
+| 6 | FLASH ↑ Trailerul Zmeu Games, un milion de vizualizări. |
+| 7 | **Apare Aurul.** Știre ↓ S-a scumpit făina. |
+| 8 | **BREAKING ↓ Criză: acțiunile pierd mult.** Apoi **Surpriza 2:** cadoul pentru mama. |
+| 9 | **Apare Cripto (Zona de risc).** FLASH ↑ @tavi.trending postează despre Zbang Coin. |
+| 10 | **BREAKING ↑ Zbang Coin e viral.** FLASH ↑ Criza trece, acțiunile își revin. |
+| 11 | FLASH ↓ @tavi.trending a fost plătit și n-a spus. **Surpriza 3:** geaca. |
+| 12 | **BREAKING ↓ Zbang Coin se prăbușește.** Știre ↑ Oamenii cumpără mai mult de sărbători. Final. |
 
-Ce trebuie să se întâmple în scenariu:
-- Cine împarte banii egal în toate 5 firmele în luna 1, pune banii de buzunar la fel în fiecare lună și nu mai mută nimic termină **clar pe plus**.
-- ȘOC urcă mult până în luna 3-4 și termină **mult sub prețul de start**.
-- Cine scoate tot în luna 6 (criza) și nu mai pune înapoi termină **mai prost** decât cine a stat liniștit.
-- Cine pune bani în Zmeu Games după zvonul din luna 4 pierde în luna 5.
+Ce trebuie să iasă din cifre (Claude Code verifică cu teste; toate rezultatele sunt inventate pentru joc, nu o prognoză):
+- Cine pune banii în locurile sigure și ține ceva în Pușculiță atinge scopul.
+- Cine ține totul în Pușculiță nu atinge scopul, dar e aproape.
+- Zbang Coin urcă mult în luna 10 și termină **sub prețul din luna 9**.
+- Acțiunile termină anul **pe plus**, deși scad mult în luna 8.
+- Cine scoate tot din Acțiuni în luna 8 și nu mai pune înapoi termină cu mai puțin decât cine le-a lăsat.
+- Cine are Pușculița goală în luna 8 vinde ceva pe minus ca să plătească surpriza.
 
 ## Ecranul de final
 
-Comparația mare, în lei:
-- **Tu**
-- **Dacă împărțeai egal în toate 5 și nu mai atingeai nimic**
-- **Dacă țineai banii în pușculiță**
+Sus, sub titlu, un singur marcaj scurt pentru tot ecranul: „(cifră inventată pentru joc)”. De sus în jos:
 
-Un grafic simplu: linia ta și linia „împărțit egal”, pe 12 luni, cu lunile BREAKING marcate și cu mutările tale.
+1. **Scopul:** „Ai strâns pentru căști!” sau „Îți mai lipsesc 140 de lei pentru căști.”
+2. **Tu față de Pușculiță:** „Tu: 2.340 lei · Dacă țineai totul în Pușculiță: 2.050 lei.”
+3. **Cum s-a purtat fiecare tip** (același pentru toți, din scenariu). Sub tabel: „(cifră inventată pentru joc)”.
 
-**Ce s-a întâmplat la tine** (maximum 3, cu cifrele tale, fără lecție):
-- Ai scos banii după criză: dacă îi lăsai, acum aveai X lei în plus.
-- ȘOC: cât ai câștigat sau pierdut pe el. Dacă ai ieșit aproape de vârf: „Ai ieșit la timp. Cine a rămas până la final a pierdut X%.”
-- Zvonul: ai pus bani după zvon și ai pierdut când a venit dezmințirea.
-- Mutări: ai făcut N mutări și ai dat X lei pe ele.
-- Totul într-un singur loc: peste 60% din bani au stat într-o singură firmă.
-- Bani care au stat: mare parte din bani au rămas „liberi” tot jocul.
+   | Tip | 100 de lei puși aici când a apărut au ajuns la | Cea mai proastă lună |
+   |---|---|---|
+   | Depozit | … lei | 0% |
+   | Titluri de stat | … lei | … |
+   | Acțiuni | … lei | … |
+   | Aur | … lei | … |
+   | Cripto: Zbang Coin | … lei | … |
 
-**Stilul tău** (unul singur): Calmul · Vânătorul de trend · Grăbitul · Prudentul · Echilibratul.
+   Fără „cel mai bun”, fără culoare de câștigător. Doar cifrele.
+4. **Ce s-a întâmplat la tine** (maximum 3, cu cifrele tale, fără lecție):
+   - Surpriza: „În luna 8 n-aveai destui bani în Pușculiță. Am vândut 120 de lei din Acțiuni, pe minus 18%.” / „Ai plătit toate surprizele din Pușculiță.”
+   - Criza: „Ai scos banii din Acțiuni după criză. Dacă îi lăsai, acum aveai X lei în plus.” / „Ai lăsat banii în Acțiuni în criză. Au scăzut cu X%, apoi au revenit.”
+   - Zbang Coin: „Ai intrat în Zona de risc cu X lei. Au ajuns la Y lei.” Dacă ai ieșit aproape de vârf: „Ai ieșit în luna 10. Cine a rămas până la final a pierdut X%.”
+   - Totul într-un singur loc: „Peste 60% din bani au stat într-un singur tip.”
+   - Bani care au stat: „Mare parte din bani au stat în Pușculiță tot anul.”
+5. **Întrebarea de măsurare**, a doua oară.
+6. Buton „Joacă din nou”.
 
-**Întrebarea de măsurare** (la început și la final, numărate separat, anonim):
+Pentru noi: toate sumele și procentele de pe ecranul final (exemplele 140, 2.340, 2.050, 120 de lei, −18%, 0%, X, Y) sunt inventate pentru joc, nu o prognoză.
+
+Tăiat: graficul, „Stilul tău”, comparația cu „împărțit egal” (spunea indirect „așa trebuia să faci”).
+
+## Întrebarea de măsurare (la început și la final, anonim)
 „Dacă ai avea 1.000 de lei reali, ce ai face cu ei?”
 - I-aș cheltui.
 - I-aș pune deoparte.
 - I-aș pune în ceva care e în trend.
 - I-aș împărți în mai multe locuri și i-aș lăsa să stea.
 
-Jos pe pagină: „Firmele și știrile sunt inventate. Jocul nu e sfat financiar. Ca să investești cu bani reali înainte de 18 ani ai nevoie de părinți.”
+Numerele stau doar pe telefonul fiecăruia (`localStorage`, anonim). `?echipa` arată numerele de pe telefonul pe care e deschis, nu pe ale sălii.
+
+## Textul de jos (subsolul, pe fiecare ecran al jocului)
+„Tipurile de investiții sunt reale. Firmele, moneda Zbang Coin, știrile și toate cifrele din joc sunt inventate pentru joc, nu o prognoză. Nu e sfat financiar. Ca să investești cu bani reali înainte de 18 ani ai nevoie de părinți.”
+
+## La eveniment (15–20 de minute)
+| Minute | Ce facem |
+|---|---|
+| 0–2 | Pe proiector: codul QR și o propoziție despre joc. Toți deschid jocul. |
+| 2–10 | Toți joacă `?prezentare`. Cine termină repede joacă din nou și alege altfel. |
+| 10–15 | Discuție. Pe proiector, ecranul de final al unui joc de-al nostru. Întrebăm cu mâna ridicată: cine a avut bani în Pușculiță în luna 8? Cine a intrat în Zona de risc? Ce ai răspuns la final la întrebarea cu 1.000 de lei? |
+| 15–20 | Rezervă pentru întârzieri, întrebări, cine n-a terminat. |
+
+Numărați mâinile și notați-le: sunt cifrele voastre de la eveniment.
+
+## După 15 decembrie (tăiat ca să iasă la timp)
+- Modul liber aleator (alt scenariu la fiecare joc, cu echilibrare pe 1.000 de seed-uri).
+- Comisionul de 2 lei pe mutare (inventat pentru joc, nu o prognoză).
+- `?stand` și „Descarcă cardul”.
+- Zvonurile cu dezmințire (le avem în v2).

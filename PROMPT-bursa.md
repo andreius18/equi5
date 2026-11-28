@@ -1,3 +1,5 @@
+DEPĂȘIT. Vezi jocuri/bursa/CONTINUT.md
+
 # Bursa v2: promptul pentru Claude Code
 
 Bursa v1 n-a mers: am testat-o cu 7 oameni și n-a fost intuitivă, semăna cu Cookie Clicker, iar interfața părea făcută de AI. O refacem de la idee:

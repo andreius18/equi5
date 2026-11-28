@@ -88,7 +88,7 @@ Un singur moment orchestrat: intro-ul. În rest, mișcarea doar răspunde la ce 
 
 ## Cele 3 jocuri (rezumat; fiecare primește prompt separat)
 
-**Banking.** Piață fictivă în stilul minijocului de bursă din Cookie Clicker. 1.000 de lei virtuali, ~6 companii fictive, printre ele un fond pe indice (crește încet) și o monedă „meme" promovată de un influencer. Butonul „Muncește în weekend" aduce bani mărunți. Știri pe trei niveluri (normal, FLASH, BREAKING) mișcă prețurile. La final, rezultatul tău stă lângă „dacă puneai totul în fond și nu atingeai nimic". Jocul nu recompensează pariul. Are mod „prezentare" (scenariu fix pentru eveniment) și mod aleator.
+**Banking.** Joc pe ture: 12 luni, o lună = o tură, doar lei. 6 tipuri de investiții care se deblochează pe rând, de la sigur spre riscant: Pușculiță și Depozit la start, apoi Titluri de stat, Acțiuni, Aur și Cripto. Cripto (Zbang Coin, monedă inventată) stă separat, în „Zona de risc”, cu riscul arătat în cifre înainte să intri. La început alegi un scop de economisire. De 3 ori vin surprize (cheltuieli) plătite din Pușculiță, ca rezervă. Știri pe trei niveluri (Știre, FLASH, BREAKING), cu firme inventate. Finalul arată scopul, cifrele tale și riscul fiecărui tip, fără să recomande ceva. Toate cifrele sunt inventate pentru joc. Pentru eveniment: scenariul fix `?prezentare`. Detaliile sunt în `jocuri/bursa/CONTINUT.md`.
 
 **The Breadwinner.** Ești capul unei familii de 4 (mama, tata, doi copii; propunere: 8 și 15 ani). 11.000 de lei pe lună, 4 săptămâni: cumpărături, facturi, activitățile copiilor, cărți-surpriză. La final: cât ai pus deoparte. Prețurile vin de la noi, din facturi și cataloage reale.
 
