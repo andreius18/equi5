@@ -1,0 +1,417 @@
+// cos.js: ecranul coșului (lista → magazinul → casa). Doar interfață.
+// Banii se socotesc în logica.js (Familia.*). Aici adunăm prețurile doar ca să le arătăm pe ecran
+// înainte de plată, pentru că logica nu are încă o funcție pentru totalul coșului.
+(function () {
+  var D = DATE_FAMILIA;
+  var lei = new Intl.NumberFormat('ro-RO', { maximumFractionDigits: 2 });
+
+  var lista = {};        // lista scrisă de jucător, { idProdus: cantitate }
+  var stare = null;      // starea din logica.js, creată când intri în magazin
+  var faza = 'lista';    // lista | magazin | casa | platit
+  var amanate = [];      // ce ai amânat, ca să-l arătăm: { id, cant }
+  var mateiId = D.tentatiiMagazin.matei[0];
+
+  var PRODUSE = {};
+  D.produse.forEach(function (p) { PRODUSE[p.id] = p; });
+  // pe ecran, „(la casă)” din nume e de prisos: locul se vede din context
+  function nume(id) { return PRODUSE[id].nume.replace(/ \(la casă\)$/, ''); }
+  var OFERTE = D.tentatiiMagazin.oferte2plus1;
+
+  var $ = function (id) { return document.getElementById(id); };
+  var anunt = $('anunt');
+
+  // ---------- Formatare ----------
+  function bani(n) { return lei.format(n) + ' lei'; }
+  function areP(id) { return typeof PRODUSE[id].pret === 'number'; }
+
+  // Valoarea unui set de produse { id: cantitate }. Prețurile lipsă nu se adună, se numără.
+  function valoare(cantitati) {
+    var v = { suma: 0, buc: 0, produse: 0, faraPret: 0 };
+    Object.keys(cantitati).forEach(function (id) {
+      var c = cantitati[id];
+      if (!c) return;
+      v.buc += c;
+      v.produse++;
+      if (areP(id)) v.suma += c * PRODUSE[id].pret;
+      else v.faraPret++;
+    });
+    return v;
+  }
+
+  // Niciodată „0 lei” când lipsesc prețuri: spunem clar ce lipsește.
+  function textValoare(v) {
+    if (v.produse === 0) return '0 lei';
+    if (v.faraPret === v.produse) return 'necunoscut, lipsesc prețurile';
+    if (v.faraPret === 0) return bani(v.suma);
+    return bani(v.suma) + ' + ' + v.faraPret + (v.faraPret === 1 ? ' produs fără preț' : ' produse fără preț');
+  }
+  function textPret(id) { return areP(id) ? bani(PRODUSE[id].pret) : 'preț lipsă'; }
+  function bucati(n) { return n === 1 ? '1 produs' : n + ' produse'; }
+
+  // „paine” găsește „Pâine”: comparăm fără diacritice și fără majuscule
+  function simplu(t) { return t.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase(); }
+
+  // ---------- Iconițe desenate (nu caractere) ----------
+  var SVG_MINUS = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10"/></svg>';
+  var SVG_PLUS = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M8 3v10"/></svg>';
+
+  // ---------- Un rând de produs, cu − / + ----------
+  function rand(p, unde) {
+    var el = document.createElement('div');
+    el.className = 'produs';
+    el.dataset.id = p.id;
+    el.innerHTML =
+      '<div class="produs-text">' +
+        '<p class="produs-nume"></p>' +
+        '<p class="produs-meta"><span class="produs-pret"></span></p>' +
+      '</div>' +
+      '<div class="pas-cant" role="group">' +
+        '<button type="button" class="cant-buton" data-act="minus" data-id="' + p.id + '">' + SVG_MINUS + '</button>' +
+        '<output class="cant">0</output>' +
+        '<button type="button" class="cant-buton" data-act="plus" data-id="' + p.id + '">' + SVG_PLUS + '</button>' +
+      '</div>';
+    el.querySelector('.produs-nume').textContent = nume(p.id);
+    var pret = el.querySelector('.produs-pret');
+    pret.textContent = textPret(p.id);
+    if (!areP(p.id)) pret.classList.add('lipsa');
+    var meta = el.querySelector('.produs-meta');
+    if (OFERTE.indexOf(p.id) >= 0) meta.insertAdjacentHTML('afterbegin', '<span class="eticheta eticheta-plina">ofertă 2+1</span>');
+    if (unde !== 'lista') meta.insertAdjacentHTML('beforeend', '<span class="eticheta pe-lista" hidden></span>');
+    el.querySelector('.pas-cant').setAttribute('aria-label', p.nume);
+    el.querySelector('[data-act="minus"]').setAttribute('aria-label', 'Scoate: ' + p.nume);
+    el.querySelector('[data-act="plus"]').setAttribute('aria-label', 'Adaugă: ' + p.nume);
+    el.dataset.unde = unde;
+    el.dataset.cauta = simplu(p.nume + ' ' + p.categorie);
+    return el;
+  }
+
+  // Produsele grupate pe categorii, în ordinea din date.js
+  // (o categorie apare o singură dată, chiar dacă produsele ei nu stau unul după altul în date.js)
+  function raftPeCategorii(container, produse, unde) {
+    var randuri = {};
+    var sectiuni = {};
+    produse.forEach(function (p) {
+      var sectiune = sectiuni[p.categorie];
+      if (!sectiune) {
+        sectiune = sectiuni[p.categorie] = document.createElement('section');
+        sectiune.className = 'categorie';
+        sectiune.innerHTML = '<h2 class="categorie-titlu"></h2>';
+        sectiune.querySelector('h2').textContent = p.categorie;
+        container.appendChild(sectiune);
+      }
+      var r = rand(p, unde);
+      sectiune.appendChild(r);
+      randuri[p.id] = r;
+    });
+    return randuri;
+  }
+
+  function seteazaCant(r, n, min) {
+    r.querySelector('.cant').textContent = n;
+    r.querySelector('[data-act="minus"]').disabled = n <= (min || 0);
+    r.classList.toggle('ales', n > 0);
+  }
+
+  // ---------- Pasul 1: lista ----------
+  var nevoi = D.produse.filter(function (p) { return p.nevoie; });
+  var alte = D.produse.filter(function (p) { return !p.nevoie; });
+  var randuriLista = raftPeCategorii($('raft-lista'), nevoi, 'lista');
+  Object.assign(randuriLista, raftPeCategorii($('raft-lista-alte'), alte, 'lista'));
+
+  function deseneazaRezerve() {
+    var html = '';
+    D.rezerve.forEach(function (r) {
+      var n = 0;
+      D.produse.forEach(function (p) { if (p.rezerva === r.id && lista[p.id]) n++; });
+      html += '<div class="rezerva' + (n ? ' are' : '') + '"><dt>' + r.nume + '</dt><dd>' +
+        (n ? bucati(n) + ' pe listă' : 'nimic pe listă') + '</dd></div>';
+    });
+    $('rezerve').innerHTML = html;
+  }
+
+  function actualizeazaLista() {
+    Object.keys(randuriLista).forEach(function (id) { seteazaCant(randuriLista[id], lista[id] || 0); });
+    deseneazaRezerve();
+    var v = valoare(lista);
+    $('sumar-lista').innerHTML = v.produse
+      ? '<span>Pe listă: ' + bucati(v.produse) + '</span><span>Total listă: <b>' + textValoare(v) + '</b></span>'
+      : '<span>Lista e goală.</span><span>Apasă + la ce cumperi.</span>';
+  }
+
+  // ---------- Pașii 2 și 3: magazinul, casa ----------
+  var randuriMagazin = raftPeCategorii($('raft-magazin'), D.produse, 'magazin');
+  var randuriCasa = raftPeCategorii($('raft-casa'),
+    D.tentatiiMagazin.casa.map(function (id) { return PRODUSE[id]; }), 'casa');
+  // la casă, rândurile n-au nevoie de titlu de categorie
+  $('raft-casa').querySelectorAll('.categorie-titlu').forEach(function (h) { h.remove(); });
+
+  function cos() { return stare ? stare.cos : {}; }
+
+  function actualizeazaRaft(randuri) {
+    var c = cos();
+    Object.keys(randuri).forEach(function (id) {
+      var r = randuri[id];
+      seteazaCant(r, c[id] || 0);
+      var e = r.querySelector('.pe-lista');
+      if (!e) return;
+      e.hidden = !lista[id];
+      if (lista[id]) e.textContent = 'pe listă: ' + lista[id];
+    });
+  }
+
+  // Coșul: ce e de pe listă, ce e în afara ei, totalul.
+  function deseneazaCos() {
+    var c = cos();
+    var peste = {};
+    Familia.neplanificate(stare).forEach(function (n) { peste[n.id] = n.cant; });
+
+    var dePeLista = [], inAfara = [];
+    var valPlan = {}, valAfara = {};
+    Object.keys(c).forEach(function (id) {
+      if (lista[id]) {
+        dePeLista.push(id);
+        valPlan[id] = Math.min(c[id], lista[id]);
+        if (peste[id]) valAfara[id] = peste[id];
+      } else {
+        inAfara.push(id);
+        valAfara[id] = c[id];
+      }
+    });
+
+    var html = '';
+    if (!dePeLista.length && !inAfara.length) {
+      html = '<p class="gol">Coșul e gol. Ia de pe raft ce ai pe listă.</p>';
+    }
+    if (dePeLista.length) {
+      html += '<h3 class="cos-grup">De pe listă</h3><ul class="cos-lista">';
+      dePeLista.forEach(function (id) {
+        html += randCos(id, c[id], peste[id]
+          ? '<p class="cos-nota">' + peste[id] + ' în plus față de listă. Scoate-le cu minus, dacă nu-ți trebuie.</p>' : '');
+      });
+      html += '</ul>';
+    }
+    if (inAfara.length) {
+      html += '<h3 class="cos-grup cos-grup-afara">În afara listei</h3><ul class="cos-lista">';
+      inAfara.forEach(function (id) {
+        html += randCos(id, c[id],
+          '<button type="button" class="buton buton-mic buton-linie" data-act="amana" data-id="' + id + '">Amână o săptămână</button>', true);
+      });
+      html += '</ul>';
+    }
+    if (amanate.length) {
+      html += '<h3 class="cos-grup">Amânate pe săptămâna viitoare</h3><ul class="cos-amanate">';
+      amanate.forEach(function (a) { html += '<li>' + nume(a.id) + ' <span>× ' + a.cant + '</span></li>'; });
+      html += '</ul>';
+    }
+
+    pastreazaFocus($('cos-continut'), html);
+
+    var vPlan = valoare(valPlan), vAfara = valoare(valAfara), vTot = valoare(c);
+    $('cos-total').innerHTML =
+      '<div><dt>De pe listă</dt><dd>' + textValoare(vPlan) + '</dd></div>' +
+      '<div class="' + (vAfara.produse ? 'afara' : '') + '"><dt>În afara listei</dt><dd>' + textValoare(vAfara) + '</dd></div>' +
+      '<div class="total"><dt>Total</dt><dd>' + textValoare(vTot) + '</dd></div>';
+    $('cos-bara-sumar').textContent = bucati(vTot.buc) + ' · ' + textValoare(vTot);
+
+    // „Lista ta”: se vede, dar nu se mai poate schimba după ce ai intrat în magazin
+    var lt = '';
+    Object.keys(lista).forEach(function (id) {
+      var luat = Math.min(c[id] || 0, lista[id]);
+      lt += '<li class="' + (luat >= lista[id] ? 'bifat' : '') + '"><span>' + nume(id) + '</span><span>' + luat + ' din ' + lista[id] + '</span></li>';
+    });
+    $('lista-ta').innerHTML = lt ? '<ul class="lista-ta-randuri">' + lt + '</ul><p class="nota">Lista nu se mai schimbă în magazin.</p>'
+      : '<p class="nota">N-ai scris nimic pe listă.</p>';
+  }
+
+  function randCos(id, cant, extra, afara) {
+    var p = PRODUSE[id];
+    var linie = areP(id) ? bani(cant * p.pret) : 'preț lipsă';
+    return '<li class="cos-rand' + (afara ? ' afara' : '') + '">' +
+      '<div class="cos-rand-sus"><span class="cos-nume">' + nume(id) + '</span>' +
+      '<span class="cos-suma' + (areP(id) ? '' : ' lipsa') + '">' + linie + '</span></div>' +
+      '<div class="cos-rand-jos">' +
+        '<div class="pas-cant pas-cant-mic" role="group" aria-label="' + p.nume + '">' +
+          '<button type="button" class="cant-buton" data-act="minus" data-id="' + id + '" aria-label="Scoate: ' + p.nume + '">' + SVG_MINUS + '</button>' +
+          '<output class="cant">' + cant + '</output>' +
+          '<button type="button" class="cant-buton" data-act="plus" data-id="' + id + '" aria-label="Adaugă: ' + p.nume + '">' + SVG_PLUS + '</button>' +
+        '</div>' + extra +
+      '</div>' + '</li>';
+  }
+
+  // Coșul se redesenează: ținem focusul pe același buton, dacă mai există
+  function pastreazaFocus(container, html) {
+    var a = document.activeElement;
+    var cheie = a && container.contains(a) ? [a.dataset.act, a.dataset.id] : null;
+    container.innerHTML = html;
+    if (!cheie) return;
+    var acelasi = container.querySelector('[data-act="' + cheie[0] + '"][data-id="' + cheie[1] + '"]');
+    (acelasi || $('titlu-cos')).focus();
+  }
+
+  function actualizeazaMagazin() {
+    actualizeazaRaft(randuriMagazin);
+    actualizeazaRaft(randuriCasa);
+    deseneazaCos();
+  }
+
+  // ---------- Bani liberi (antet) ----------
+  function antet() {
+    var t = Familia.totaluri(stare || Familia.stareNoua(D, {}));
+    var lipsesc = t.lipsuri.fixeFaraSuma.length > 0 || t.lipsuri.pusDeoparteLipsa;
+    $('bani-liberi').textContent = lipsesc ? 'lipsesc sumele fixe' : bani(t.liberi);
+    $('bani-liberi').classList.toggle('lipsa', lipsesc);
+  }
+
+  // ---------- Fazele ----------
+  var ACTIUNI = { magazin: 'Mergi la casă', casa: 'Plătește' };
+
+  function mergiLa(f) {
+    faza = f;
+    document.body.className = 'familia faza-' + f;
+    $('pas-lista').hidden = f !== 'lista';
+    $('pas-magazin').hidden = f === 'lista';
+    $('raft-magazin').hidden = f !== 'magazin';
+    $('caut').parentNode.hidden = f !== 'magazin';
+    $('la-casa').hidden = f !== 'casa';
+    $('platit').hidden = f !== 'platit';
+    if (f !== 'magazin') { $('matei').hidden = true; $('cautare-goala').hidden = true; }
+    document.querySelectorAll('[data-rol="actiune-faza"]').forEach(function (b) {
+      b.textContent = ACTIUNI[f] || '';
+      b.hidden = !ACTIUNI[f];
+    });
+    document.querySelectorAll('.pasi li').forEach(function (li) {
+      var curent = li.dataset.faza === f || (f === 'platit' && li.dataset.faza === 'casa');
+      if (curent) li.setAttribute('aria-current', 'step'); else li.removeAttribute('aria-current');
+    });
+    inchideCos(false);
+    window.scrollTo(0, 0);
+    antet();
+  }
+
+  function intraInMagazin() {
+    // lista se fixează aici: logica o primește o singură dată
+    Object.keys(lista).forEach(function (id) { if (!lista[id]) delete lista[id]; });
+    stare = Familia.stareNoua(D, lista);
+    // Matei pune ceva în coș cât nu te uiți
+    Familia.adaugaInCos(stare, mateiId, 1);
+    $('matei-text').textContent = 'Matei a pus în coș: ' + nume(mateiId) + '.';
+    mergiLa('magazin');
+    $('matei').hidden = false;
+    actualizeazaMagazin();
+  }
+
+  function plateste() {
+    var c = cos();
+    var vTot = valoare(c);
+    var valAfara = {};
+    Familia.neplanificate(stare).forEach(function (n) { valAfara[n.id] = n.cant; });
+    var valPlan = {};
+    Object.keys(c).forEach(function (id) { if (lista[id]) valPlan[id] = Math.min(c[id], lista[id]); });
+    Familia.platesteCosul(stare);
+    mergiLa('platit');
+    $('bon-final').innerHTML =
+      '<div><dt>De pe listă</dt><dd>' + textValoare(valoare(valPlan)) + '</dd></div>' +
+      '<div class="' + (Object.keys(valAfara).length ? 'afara' : '') + '"><dt>În afara listei</dt><dd>' + textValoare(valoare(valAfara)) + '</dd></div>' +
+      '<div class="total"><dt>Total plătit</dt><dd>' + textValoare(vTot) + '</dd></div>';
+    $('platit-amanate').textContent = amanate.length
+      ? 'Ai amânat ' + bucati(amanate.length) + '. Săptămâna viitoare te întreabă dacă ' +
+        (amanate.length === 1 ? 'îl mai vrei.' : 'le mai vrei.')
+      : '';
+    actualizeazaMagazin();
+    $('platit').focus();
+  }
+
+  // ---------- Foaia coșului pe telefon ----------
+  function deschideCos() {
+    document.body.classList.add('cos-deschis');
+    $('cos-comutator').setAttribute('aria-expanded', 'true');
+    $('titlu-cos').focus({ preventScroll: true });
+  }
+  function inchideCos(focus) {
+    if (!document.body.classList.contains('cos-deschis')) return;
+    document.body.classList.remove('cos-deschis');
+    $('cos-comutator').setAttribute('aria-expanded', 'false');
+    if (focus) $('cos-comutator').focus();
+  }
+
+  // ---------- Căutarea ----------
+  $('caut').addEventListener('input', function () {
+    var q = simplu(this.value.trim());
+    var gasite = 0;
+    $('raft-magazin').querySelectorAll('.categorie').forEach(function (s) {
+      var vizibile = 0;
+      s.querySelectorAll('.produs').forEach(function (r) {
+        var da = !q || r.dataset.cauta.indexOf(q) >= 0;
+        r.hidden = !da;
+        if (da) vizibile++;
+      });
+      s.hidden = vizibile === 0;
+      gasite += vizibile;
+    });
+    $('cautare-goala').hidden = gasite > 0;
+    $('cautare-goala').textContent = 'Nimic pentru „' + this.value.trim() + '”. Încearcă alt cuvânt.';
+    anunt.textContent = q ? (gasite === 1 ? '1 produs găsit' : gasite + ' produse găsite') : '';
+  });
+
+  // ---------- Clicuri (un singur ascultător pentru tot) ----------
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest('button');
+    if (!b) return;
+    var id = b.dataset.id, act = b.dataset.act;
+
+    if (act === 'plus' || act === 'minus') {
+      var p = PRODUSE[id];
+      if (faza === 'lista') {
+        lista[id] = Math.max(0, (lista[id] || 0) + (act === 'plus' ? 1 : -1));
+        actualizeazaLista();
+        anunt.textContent = p.nume + ': ' + lista[id] + ' pe listă';
+      } else if (faza === 'magazin' || faza === 'casa') {
+        if (act === 'plus') Familia.adaugaInCos(stare, id, 1);
+        else Familia.scoateDinCos(stare, id, 1);
+        actualizeazaMagazin();
+        anunt.textContent = p.nume + ': ' + (cos()[id] || 0) + ' în coș';
+      }
+      return;
+    }
+    if (act === 'amana') {
+      var cant = cos()[id];
+      if (Familia.amana(stare, id).ok) {
+        amanate.push({ id: id, cant: cant });
+        actualizeazaMagazin();
+        anunt.textContent = PRODUSE[id].nume + ' amânat o săptămână';
+      }
+      return;
+    }
+    if (b.id === 'intra-magazin') return intraInMagazin();
+    if (b.dataset.rol === 'actiune-faza') {
+      if (faza === 'magazin') { mergiLa('casa'); actualizeazaMagazin(); $('titlu-casa').setAttribute('tabindex', '-1'); $('titlu-casa').focus(); }
+      else if (faza === 'casa') plateste();
+      return;
+    }
+    if (b.id === 'inapoi-raft') { mergiLa('magazin'); actualizeazaMagazin(); return; }
+    if (b.id === 'cos-comutator') {
+      if (document.body.classList.contains('cos-deschis')) inchideCos(true); else deschideCos();
+      return;
+    }
+    if (b.id === 'cos-inchide') return inchideCos(true);
+    if (b.id === 'matei-scoate') {
+      Familia.scoateDinCos(stare, mateiId, 1);
+      $('matei').hidden = true;
+      actualizeazaMagazin();
+      anunt.textContent = 'Ai scos ' + PRODUSE[mateiId].nume + ' din coș';
+      $('raft-magazin').querySelector('.cant-buton:not(:disabled)').focus({ preventScroll: true });
+      return;
+    }
+    if (b.id === 'matei-lasa') { $('matei').hidden = true; $('raft-magazin').querySelector('.cant-buton:not(:disabled)').focus({ preventScroll: true }); }
+  });
+
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape') inchideCos(true);
+  });
+
+  // Marcaj pentru pagina de probă cu prețuri fictive
+  if (window.PRETURI_FICTIVE) document.body.dataset.fictiv = 'da';
+
+  actualizeazaLista();
+  mergiLa('lista');
+})();

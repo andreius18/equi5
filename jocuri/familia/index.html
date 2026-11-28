@@ -2,18 +2,123 @@
 <html lang="ro">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Familia · Equi5</title>
   <meta name="theme-color" content="#A8325E">
   <link rel="icon" href="data:,">
   <link rel="stylesheet" href="../../css/base.css">
+  <link rel="stylesheet" href="familia.css">
 </head>
-<body class="pagina-joc joc-familia">
-  <main>
-    <h1>Familia</h1>
-    <p>O lună, 13.000 de lei, patru oameni. Ajung banii până la salariul următor?</p>
-    <p class="stare">Jocul e în lucru.</p>
-    <a href="../../index.html">Înapoi la jocuri</a>
+<body class="familia faza-lista">
+
+  <!-- Antetul: mereu sus -->
+  <header class="antet">
+    <a class="marca" href="../../index.html">
+      <img src="../../assets/logo/equi5-logo-hartie.png" alt="Equi5, înapoi la pagina principală" width="1044" height="453">
+    </a>
+    <p class="nume-joc">Familia</p>
+    <ol class="pasi" aria-label="Pașii">
+      <li data-faza="lista">Lista</li>
+      <li data-faza="magazin">Magazinul</li>
+      <li data-faza="casa">Casa</li>
+    </ol>
+    <dl class="sume-antet">
+      <div><dt>Bani liberi</dt><dd id="bani-liberi">…</dd></div>
+    </dl>
+  </header>
+
+  <!-- Pasul 1: lista -->
+  <main class="pas-lista" id="pas-lista">
+    <section class="carte-start" aria-labelledby="titlu-lista">
+      <h1 id="titlu-lista">Lista pentru noiembrie</h1>
+      <p>Patru oameni: mama, tata, Matei (8 ani) și Ioana (15 ani). 13.000 de lei pe lună. Scrie ce cumperi pentru toată luna, înainte să intri în magazin.</p>
+      <h2 class="titlu-mic">Ce trebuie să aibă familia în casă</h2>
+      <dl class="rezerve" id="rezerve"></dl>
+    </section>
+
+    <div class="raft-lista" id="raft-lista"></div>
+
+    <details class="alte-produse">
+      <summary>Alte produse din magazin</summary>
+      <p class="nota">Nu umplu cămara. Dacă știi de pe acum că le iei, pune-le pe listă.</p>
+      <div id="raft-lista-alte"></div>
+    </details>
+
+    <div class="bara-actiune">
+      <p class="bara-sumar" id="sumar-lista"></p>
+      <button type="button" class="buton buton-plin" id="intra-magazin">Intră în magazin</button>
+    </div>
   </main>
+
+  <!-- Pașii 2 și 3: magazinul și casa, cu coșul alături -->
+  <div class="pas-magazin" id="pas-magazin" hidden>
+    <main class="raft" id="raft">
+      <div class="cautare">
+        <label for="caut" class="ascuns-vizual">Caută în magazin</label>
+        <svg class="icon-caut" viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5"/><path d="M12.6 12.6 17 17"/></svg>
+        <input type="search" id="caut" placeholder="Caută: lapte, pâine, detergent…" autocomplete="off" spellcheck="false">
+      </div>
+
+      <div class="matei" id="matei" hidden>
+        <p id="matei-text"></p>
+        <div class="matei-actiuni">
+          <button type="button" class="buton buton-mic" id="matei-scoate">Scoate-l din coș</button>
+          <button type="button" class="buton buton-mic buton-linie" id="matei-lasa">Lasă-l</button>
+        </div>
+      </div>
+
+      <div id="raft-magazin"></div>
+      <p class="gol" id="cautare-goala" hidden></p>
+
+      <section class="la-casa" id="la-casa" aria-labelledby="titlu-casa" hidden>
+        <h1 id="titlu-casa">La casă</h1>
+        <p>Lângă casă stau batoane, gumă și ouă cu jucărie. Cât aștepți la rând, Matei le vede primul.</p>
+        <div id="raft-casa"></div>
+        <button type="button" class="buton buton-linie" id="inapoi-raft">Înapoi la rafturi</button>
+      </section>
+
+      <section class="platit" id="platit" aria-labelledby="titlu-platit" hidden tabindex="-1">
+        <h1 id="titlu-platit">Ai plătit coșul lunii</h1>
+        <dl class="bon" id="bon-final"></dl>
+        <p class="nota" id="platit-amanate"></p>
+        <div class="actiuni">
+          <a class="buton buton-plin" href="index.html">Joacă din nou</a>
+          <a class="buton" href="../../index.html">Înapoi la jocuri</a>
+        </div>
+      </section>
+    </main>
+
+    <!-- Coșul: pe telefon e o foaie care urcă de jos, pe ecran lat stă în dreapta -->
+    <aside class="cos" id="cos" aria-labelledby="titlu-cos">
+      <div class="cos-bara">
+        <button type="button" class="cos-comutator" id="cos-comutator" aria-expanded="false" aria-controls="cos-foaie">
+          <span class="cos-comutator-nume">Coșul</span>
+          <span class="cos-comutator-sumar" id="cos-bara-sumar"></span>
+        </button>
+        <button type="button" class="buton buton-plin actiune-faza" data-rol="actiune-faza"></button>
+      </div>
+      <div class="cos-foaie" id="cos-foaie">
+        <div class="cos-cap">
+          <h2 id="titlu-cos" tabindex="-1">Coșul</h2>
+          <button type="button" class="buton buton-mic buton-linie cos-inchide" id="cos-inchide">Înapoi la raft</button>
+        </div>
+        <div class="cos-continut" id="cos-continut"></div>
+        <details class="lista-ta">
+          <summary>Lista ta</summary>
+          <div id="lista-ta"></div>
+        </details>
+        <div class="cos-jos">
+          <dl class="bon" id="cos-total"></dl>
+          <button type="button" class="buton buton-plin actiune-faza" data-rol="actiune-faza"></button>
+        </div>
+      </div>
+    </aside>
+  </div>
+
+  <div class="ascuns-vizual" id="anunt" aria-live="polite"></div>
+
+  <script src="js/date.js"></script>
+  <script src="js/logica.js"></script>
+  <script src="js/cos.js"></script>
 </body>
 </html>
