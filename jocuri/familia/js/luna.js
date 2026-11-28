@@ -67,12 +67,14 @@
     var faraColt = Familia.totaluri(stare()).lipsuri.coltLipsa.filter(function (id) { return r[id] === 0; });
     var numeRezerva = function (id) { return D.rezerve.filter(function (x) { return x.id === id; })[0].nume; };
     var mare = function (t) { return t.charAt(0).toUpperCase() + t.slice(1); };
+    // pe ecran, zile întregi (rotunjite în jos); sub o zi, dar nu zero: „sub 1 zi”
+    var textZile = function (z) { var n = Math.floor(z); return z > 0 && n === 0 ? 'sub 1 zi' : n === 1 ? '1 zi' : n + ' zile'; };
     var html = '';
     D.rezerve.forEach(function (x) {
       var z = r[x.id];
       // culoarea are mereu și un cuvânt lângă ea, ca starea să se vadă și fără culori
       var st = z >= 7 ? ['ajunge', 'ajunge'] : z > 0 ? ['putin', 'se termină'] : ['gol', faraColt.indexOf(x.id) >= 0 ? 'gol. La colț nu s-a găsit.' : 'gol'];
-      html += '<div class="rezerva stare-' + st[0] + '"><dt>' + mare(x.nume) + '</dt><dd>' + (z === 1 ? '1 zi' : z + ' zile') +
+      html += '<div class="rezerva stare-' + st[0] + '"><dt>' + mare(x.nume) + '</dt><dd>' + textZile(z) +
         ' <span class="stare">' + st[1] + '</span></dd></div>';
     });
     $('rezerve-luna').innerHTML = html;

@@ -6,7 +6,7 @@
 // Costurile din noiembrie (cărțile, colțul, mașina) sunt căutate pe internet în noiembrie 2026 și rotunjite.
 
 var DATE_FAMILIA = {
-  venit: 11000, // ipotetic: aproximativ două salarii medii nete (INS, iunie 2026: 5.734 lei); de verificat la predare
+  venit: 11700, // cifră inventată pentru joc: aleasă ca jucătorul atent să termine noiembrie cu ~2.000 de lei în pușculiță
 
   // Lunile anului de joc. Noiembrie se joacă întreg, celelalte sunt luni scurte.
   luni: ['noiembrie', 'decembrie', 'ianuarie', 'februarie', 'martie', 'aprilie', 'mai', 'iunie', 'iulie', 'august', 'septembrie', 'octombrie'],
@@ -40,8 +40,8 @@ var DATE_FAMILIA = {
   notaRata: { pretCasa: null, avans: null, ani: null, dobandaCredit: null },
 
   // „Pus deoparte”: suma care intră în pușculiță la începutul fiecărei luni.
-  // Aleasă după regula din CONTINUT.md: după fixe (6.174), un coș normal (~1.430) și pușculiță rămân ~900 de lei liberi,
-  // iar tentațiile din noiembrie, adunate, sunt cam de două ori pe atât.
+  // Cu venitul de 11.700, fixele din noiembrie (5.754), un coș normal pe o lună (~2.685) și neprevăzutele (~960),
+  // jucătorul atent folosește ~500 de lei din pușculiță; cine zice „da” la tot o golește aproape de tot.
   pusDeoparte: 2500,
 
   // Dobânda contului de economii, pe an (2,5%, aleasă de echipă; de comparat cu un cont real).
@@ -63,54 +63,56 @@ var DATE_FAMILIA = {
   ],
 
   // Catalogul. nevoie: true = umple o rezervă (coloana „Nevoie?”). tine = zile pentru 4 persoane, pe bucată.
-  // Zilele sunt estimate pentru joc: un coș normal pe o lună umple fiecare rezervă cu ~28–40 de zile.
+  // Zilele se împart „după bani”: o bucată ține atâtea zile din rezervă câte cumpără prețul ei.
+  // tine = 7 × preț ÷ cât dă familia pe săptămână pe rezerva aceea (din consumul din DE-COMPLETAT-CANTITATI.md), rotunjit în sus.
+  // Așa, consumul real pe o săptămână umple exact 7 zile, chiar dacă rezerva are multe produse.
   // eveniment: true = apare și în catalogul redus din ?eveniment (coloana „?ev”).
   produse: [
-    { id: 'lapte', nume: 'Lapte 1 L', categorie: 'Lactate și ouă', nevoie: true, rezerva: 'lactate', tine: 1, pret: 7, eveniment: true },
-    { id: 'iaurt', nume: 'Iaurt 4 × 140 g', categorie: 'Lactate și ouă', nevoie: true, rezerva: 'lactate', tine: 1, pret: 8, eveniment: false },
-    { id: 'telemea', nume: 'Brânză telemea 1 kg', categorie: 'Lactate și ouă', nevoie: true, rezerva: 'lactate', tine: 5, pret: 23, eveniment: false },
-    { id: 'cascaval', nume: 'Cașcaval 400 g', categorie: 'Lactate și ouă', nevoie: true, rezerva: 'lactate', tine: 3, pret: 18, eveniment: false },
-    { id: 'unt', nume: 'Unt 200 g', categorie: 'Lactate și ouă', nevoie: true, rezerva: 'lactate', tine: 4, pret: 10, eveniment: false },
-    { id: 'oua', nume: 'Ouă 10 buc.', categorie: 'Lactate și ouă', nevoie: true, rezerva: 'lactate', tine: 2, pret: 15, eveniment: true },
-    { id: 'paine-alba', nume: 'Pâine albă 500 g', categorie: 'Pâine', nevoie: true, rezerva: 'paine', tine: 1, pret: 8, eveniment: true },
-    { id: 'paine-integrala', nume: 'Pâine integrală 500 g', categorie: 'Pâine', nevoie: true, rezerva: 'paine', tine: 1, pret: 11, eveniment: false },
-    { id: 'cornuri', nume: 'Cornuri 6 buc.', categorie: 'Pâine', nevoie: true, rezerva: 'paine', tine: 1, pret: 15, eveniment: false },
-    { id: 'piept-pui', nume: 'Piept de pui 1 kg', categorie: 'Carne și pește', nevoie: true, rezerva: 'carne', tine: 2, pret: 30, eveniment: true },
-    { id: 'pulpe-pui', nume: 'Pulpe de pui 1 kg', categorie: 'Carne și pește', nevoie: true, rezerva: 'carne', tine: 2, pret: 26, eveniment: false },
-    { id: 'carne-tocata', nume: 'Carne tocată 500 g', categorie: 'Carne și pește', nevoie: true, rezerva: 'carne', tine: 1, pret: 37, eveniment: false },
-    { id: 'carnati', nume: 'Cârnați 500 g', categorie: 'Carne și pește', nevoie: true, rezerva: 'carne', tine: 1, pret: 24, eveniment: false },
-    { id: 'peste', nume: 'Pește congelat 800 g', categorie: 'Carne și pește', nevoie: true, rezerva: 'carne', tine: 1, pret: 24, eveniment: false },
-    { id: 'cartofi', nume: 'Cartofi 2 kg', categorie: 'Legume și fructe', nevoie: true, rezerva: 'legume', tine: 3, pret: 7, eveniment: true },
-    { id: 'ceapa', nume: 'Ceapă 1 kg', categorie: 'Legume și fructe', nevoie: true, rezerva: 'legume', tine: 5, pret: 4, eveniment: false },
-    { id: 'morcovi', nume: 'Morcovi 1 kg', categorie: 'Legume și fructe', nevoie: true, rezerva: 'legume', tine: 5, pret: 9, eveniment: false },
-    { id: 'rosii', nume: 'Roșii 1 kg', categorie: 'Legume și fructe', nevoie: true, rezerva: 'legume', tine: 2, pret: 13, eveniment: false },
-    { id: 'castraveti', nume: 'Castraveți 1 kg', categorie: 'Legume și fructe', nevoie: true, rezerva: 'legume', tine: 2, pret: 10, eveniment: false },
-    { id: 'mere', nume: 'Mere 1 kg', categorie: 'Legume și fructe', nevoie: true, rezerva: 'legume', tine: 2, pret: 7, eveniment: true },
-    { id: 'banane', nume: 'Banane 1 kg', categorie: 'Legume și fructe', nevoie: true, rezerva: 'legume', tine: 2, pret: 8, eveniment: false },
-    { id: 'portocale', nume: 'Portocale 1 kg', categorie: 'Legume și fructe', nevoie: true, rezerva: 'legume', tine: 2, pret: 8, eveniment: false },
-    { id: 'ulei', nume: 'Ulei 1 L', categorie: 'Alimente de bază', nevoie: true, rezerva: 'baza', tine: 7, pret: 9, eveniment: false },
-    { id: 'faina', nume: 'Făină 1 kg', categorie: 'Alimente de bază', nevoie: true, rezerva: 'baza', tine: 5, pret: 5, eveniment: false },
-    { id: 'zahar', nume: 'Zahăr 1 kg', categorie: 'Alimente de bază', nevoie: true, rezerva: 'baza', tine: 7, pret: 7, eveniment: false },
-    { id: 'orez', nume: 'Orez 1 kg', categorie: 'Alimente de bază', nevoie: true, rezerva: 'baza', tine: 3, pret: 9, eveniment: false },
-    { id: 'paste', nume: 'Paste 500 g', categorie: 'Alimente de bază', nevoie: true, rezerva: 'baza', tine: 1, pret: 6, eveniment: true },
-    { id: 'malai', nume: 'Mălai 1 kg', categorie: 'Alimente de bază', nevoie: true, rezerva: 'baza', tine: 3, pret: 4, eveniment: false },
-    { id: 'fasole', nume: 'Fasole la conservă 400 g', categorie: 'Alimente de bază', nevoie: true, rezerva: 'baza', tine: 1, pret: 5, eveniment: false },
-    { id: 'cafea', nume: 'Cafea 500 g', categorie: 'Alimente de bază', nevoie: true, rezerva: 'baza', tine: 7, pret: 35, eveniment: false },
-    { id: 'apa', nume: 'Apă plată 6 × 2 L', categorie: 'Băuturi', nevoie: true, rezerva: 'baza', tine: 2, pret: 16, eveniment: true },
-    { id: 'detergent-rufe', nume: 'Detergent rufe 2 L', categorie: 'Curățenie', nevoie: true, rezerva: 'curatenie', tine: 28, pret: 23, eveniment: true },
-    { id: 'detergent-vase', nume: 'Detergent vase 500 ml', categorie: 'Curățenie', nevoie: true, rezerva: 'curatenie', tine: 14, pret: 7, eveniment: false },
-    { id: 'solutie-pardoseala', nume: 'Soluție pentru pardoseală 1 L', categorie: 'Curățenie', nevoie: true, rezerva: 'curatenie', tine: 14, pret: 6, eveniment: false },
-    { id: 'saci-menajeri', nume: 'Saci menajeri, rolă', categorie: 'Curățenie', nevoie: true, rezerva: 'curatenie', tine: 7, pret: 8, eveniment: false },
-    { id: 'hartie-bucatarie', nume: 'Hârtie de bucătărie, 2 role', categorie: 'Curățenie', nevoie: true, rezerva: 'curatenie', tine: 5, pret: 7, eveniment: false },
-    { id: 'hartie-igienica', nume: 'Hârtie igienică, 10 role', categorie: 'Igienă', nevoie: true, rezerva: 'igiena', tine: 7, pret: 18, eveniment: true },
-    { id: 'pasta-dinti', nume: 'Pastă de dinți', categorie: 'Igienă', nevoie: true, rezerva: 'igiena', tine: 14, pret: 10, eveniment: false },
-    { id: 'sapun', nume: 'Săpun lichid', categorie: 'Igienă', nevoie: true, rezerva: 'igiena', tine: 14, pret: 8, eveniment: false },
-    { id: 'sampon', nume: 'Șampon', categorie: 'Igienă', nevoie: true, rezerva: 'igiena', tine: 14, pret: 15, eveniment: false },
-    { id: 'gel-dus', nume: 'Gel de duș', categorie: 'Igienă', nevoie: true, rezerva: 'igiena', tine: 10, pret: 12, eveniment: false },
-    { id: 'caiete', nume: 'Caiete, 5 buc.', categorie: 'Școală', nevoie: true, rezerva: 'scoala', tine: 14, pret: 20, eveniment: true },
-    { id: 'pixuri', nume: 'Pixuri și creioane, set', categorie: 'Școală', nevoie: true, rezerva: 'scoala', tine: 28, pret: 15, eveniment: false },
+    { id: 'lapte', nume: 'Lapte 1 L', categorie: 'Lactate și ouă', nevoie: true, rezerva: 'lactate', tine: 0.43, pret: 7, eveniment: true },
+    { id: 'iaurt', nume: 'Iaurt 4 × 140 g', categorie: 'Lactate și ouă', nevoie: true, rezerva: 'lactate', tine: 0.49, pret: 8, eveniment: false },
+    { id: 'telemea', nume: 'Brânză telemea 1 kg', categorie: 'Lactate și ouă', nevoie: true, rezerva: 'lactate', tine: 1.39, pret: 23, eveniment: false },
+    { id: 'cascaval', nume: 'Cașcaval 400 g', categorie: 'Lactate și ouă', nevoie: true, rezerva: 'lactate', tine: 1.09, pret: 18, eveniment: false },
+    { id: 'unt', nume: 'Unt 200 g', categorie: 'Lactate și ouă', nevoie: true, rezerva: 'lactate', tine: 0.61, pret: 10, eveniment: false },
+    { id: 'oua', nume: 'Ouă 10 buc.', categorie: 'Lactate și ouă', nevoie: true, rezerva: 'lactate', tine: 0.91, pret: 15, eveniment: true },
+    { id: 'paine-alba', nume: 'Pâine albă 500 g', categorie: 'Pâine', nevoie: true, rezerva: 'paine', tine: 0.42, pret: 8, eveniment: true },
+    { id: 'paine-integrala', nume: 'Pâine integrală 500 g', categorie: 'Pâine', nevoie: true, rezerva: 'paine', tine: 0.58, pret: 11, eveniment: false },
+    { id: 'cornuri', nume: 'Cornuri 6 buc.', categorie: 'Pâine', nevoie: true, rezerva: 'paine', tine: 0.78, pret: 15, eveniment: false },
+    { id: 'piept-pui', nume: 'Piept de pui 1 kg', categorie: 'Carne și pește', nevoie: true, rezerva: 'carne', tine: 1.24, pret: 30, eveniment: true },
+    { id: 'pulpe-pui', nume: 'Pulpe de pui 1 kg', categorie: 'Carne și pește', nevoie: true, rezerva: 'carne', tine: 1.08, pret: 26, eveniment: false },
+    { id: 'carne-tocata', nume: 'Carne tocată 500 g', categorie: 'Carne și pește', nevoie: true, rezerva: 'carne', tine: 1.53, pret: 37, eveniment: false },
+    { id: 'carnati', nume: 'Cârnați 500 g', categorie: 'Carne și pește', nevoie: true, rezerva: 'carne', tine: 0.99, pret: 24, eveniment: false },
+    { id: 'peste', nume: 'Pește congelat 800 g', categorie: 'Carne și pește', nevoie: true, rezerva: 'carne', tine: 0.99, pret: 24, eveniment: false },
+    { id: 'cartofi', nume: 'Cartofi 2 kg', categorie: 'Legume și fructe', nevoie: true, rezerva: 'legume', tine: 0.47, pret: 7, eveniment: true },
+    { id: 'ceapa', nume: 'Ceapă 1 kg', categorie: 'Legume și fructe', nevoie: true, rezerva: 'legume', tine: 0.27, pret: 4, eveniment: false },
+    { id: 'morcovi', nume: 'Morcovi 1 kg', categorie: 'Legume și fructe', nevoie: true, rezerva: 'legume', tine: 0.6, pret: 9, eveniment: false },
+    { id: 'rosii', nume: 'Roșii 1 kg', categorie: 'Legume și fructe', nevoie: true, rezerva: 'legume', tine: 0.87, pret: 13, eveniment: false },
+    { id: 'castraveti', nume: 'Castraveți 1 kg', categorie: 'Legume și fructe', nevoie: true, rezerva: 'legume', tine: 0.67, pret: 10, eveniment: false },
+    { id: 'mere', nume: 'Mere 1 kg', categorie: 'Legume și fructe', nevoie: true, rezerva: 'legume', tine: 0.47, pret: 7, eveniment: true },
+    { id: 'banane', nume: 'Banane 1 kg', categorie: 'Legume și fructe', nevoie: true, rezerva: 'legume', tine: 0.54, pret: 8, eveniment: false },
+    { id: 'portocale', nume: 'Portocale 1 kg', categorie: 'Legume și fructe', nevoie: true, rezerva: 'legume', tine: 0.54, pret: 8, eveniment: false },
+    { id: 'ulei', nume: 'Ulei 1 L', categorie: 'Alimente de bază', nevoie: true, rezerva: 'baza', tine: 0.87, pret: 9, eveniment: false },
+    { id: 'faina', nume: 'Făină 1 kg', categorie: 'Alimente de bază', nevoie: true, rezerva: 'baza', tine: 0.49, pret: 5, eveniment: false },
+    { id: 'zahar', nume: 'Zahăr 1 kg', categorie: 'Alimente de bază', nevoie: true, rezerva: 'baza', tine: 0.68, pret: 7, eveniment: false },
+    { id: 'orez', nume: 'Orez 1 kg', categorie: 'Alimente de bază', nevoie: true, rezerva: 'baza', tine: 0.87, pret: 9, eveniment: false },
+    { id: 'paste', nume: 'Paste 500 g', categorie: 'Alimente de bază', nevoie: true, rezerva: 'baza', tine: 0.58, pret: 6, eveniment: true },
+    { id: 'malai', nume: 'Mălai 1 kg', categorie: 'Alimente de bază', nevoie: true, rezerva: 'baza', tine: 0.39, pret: 4, eveniment: false },
+    { id: 'fasole', nume: 'Fasole la conservă 400 g', categorie: 'Alimente de bază', nevoie: true, rezerva: 'baza', tine: 0.49, pret: 5, eveniment: false },
+    { id: 'cafea', nume: 'Cafea 500 g', categorie: 'Alimente de bază', nevoie: true, rezerva: 'baza', tine: 3.37, pret: 35, eveniment: false },
+    { id: 'apa', nume: 'Apă plată 6 × 2 L', categorie: 'Băuturi', nevoie: true, rezerva: 'baza', tine: 1.54, pret: 16, eveniment: true },
+    { id: 'detergent-rufe', nume: 'Detergent rufe 2 L', categorie: 'Curățenie', nevoie: true, rezerva: 'curatenie', tine: 11.08, pret: 23, eveniment: true },
+    { id: 'detergent-vase', nume: 'Detergent vase 500 ml', categorie: 'Curățenie', nevoie: true, rezerva: 'curatenie', tine: 3.38, pret: 7, eveniment: false },
+    { id: 'solutie-pardoseala', nume: 'Soluție pentru pardoseală 1 L', categorie: 'Curățenie', nevoie: true, rezerva: 'curatenie', tine: 2.89, pret: 6, eveniment: false },
+    { id: 'saci-menajeri', nume: 'Saci menajeri, rolă', categorie: 'Curățenie', nevoie: true, rezerva: 'curatenie', tine: 3.86, pret: 8, eveniment: false },
+    { id: 'hartie-bucatarie', nume: 'Hârtie de bucătărie, 2 role', categorie: 'Curățenie', nevoie: true, rezerva: 'curatenie', tine: 3.38, pret: 7, eveniment: false },
+    { id: 'hartie-igienica', nume: 'Hârtie igienică, 10 role', categorie: 'Igienă', nevoie: true, rezerva: 'igiena', tine: 4.94, pret: 18, eveniment: true },
+    { id: 'pasta-dinti', nume: 'Pastă de dinți', categorie: 'Igienă', nevoie: true, rezerva: 'igiena', tine: 2.74, pret: 10, eveniment: false },
+    { id: 'sapun', nume: 'Săpun lichid', categorie: 'Igienă', nevoie: true, rezerva: 'igiena', tine: 2.2, pret: 8, eveniment: false },
+    { id: 'sampon', nume: 'Șampon', categorie: 'Igienă', nevoie: true, rezerva: 'igiena', tine: 4.11, pret: 15, eveniment: false },
+    { id: 'gel-dus', nume: 'Gel de duș', categorie: 'Igienă', nevoie: true, rezerva: 'igiena', tine: 3.29, pret: 12, eveniment: false },
+    { id: 'caiete', nume: 'Caiete, 5 buc.', categorie: 'Școală', nevoie: true, rezerva: 'scoala', tine: 25.46, pret: 20, eveniment: true },
+    { id: 'pixuri', nume: 'Pixuri și creioane, set', categorie: 'Școală', nevoie: true, rezerva: 'scoala', tine: 19.1, pret: 15, eveniment: false },
     // 2+1 adevărat: plătești 2 × 23 lei, primești 3.
-    { id: 'detergent-rufe-2plus1', nume: 'Detergent rufe, ofertă 2+1 (3 × 2 L)', categorie: 'Curățenie', nevoie: true, rezerva: 'curatenie', tine: 84, pret: 46, eveniment: false },
+    { id: 'detergent-rufe-2plus1', nume: 'Detergent rufe, ofertă 2+1 (3 × 2 L)', categorie: 'Curățenie', nevoie: true, rezerva: 'curatenie', tine: 33.24, pret: 46, eveniment: false },
     { id: 'suc', nume: 'Suc carbogazos 2 L', categorie: 'Băuturi', nevoie: false, rezerva: null, tine: null, pret: 7, eveniment: true },
     // 2+1 adevărat: plătești 2 × 7 lei, primești 3.
     { id: 'suc-2plus1', nume: 'Suc carbogazos, ofertă 2+1 (3 × 2 L)', categorie: 'Băuturi', nevoie: false, rezerva: null, tine: null, pret: 14, eveniment: true },

@@ -286,7 +286,7 @@ function fixeDate(D, luna) {
 
 test('date.js: 62 de produse, 8 rezerve, fiecare produs „de nevoie” are o rezervă, sumele sunt număr sau null', () => {
   const D = require('./date.js');
-  assert.equal(D.venit, 11000);
+  assert.equal(D.venit, 11700); // cifră inventată pentru joc
   assert.equal(D.produse.length, 62);
   assert.equal(D.rezerve.length, 8);
   const rezerve = D.rezerve.map((r) => r.id);
@@ -301,7 +301,7 @@ test('date.js: 62 de produse, 8 rezerve, fiecare produs „de nevoie” are o re
   numarSauNull(D.pusDeoparte, "pusDeoparte");
   // pe datele reale, logica merge fără NaN chiar dacă unele sume sunt încă null
   const t = Familia.totaluri(Familia.stareNoua(D, {}));
-  assert.equal(t.ramasi, 11000 - fixeDate(D, 'noiembrie'));
+  assert.equal(t.ramasi, D.venit - fixeDate(D, 'noiembrie'));
 });
 
 // ---------- Anul (noiembrie + lunile scurte) ----------
@@ -667,7 +667,7 @@ test('date.js pentru an: fixele pe grupe și sezoane, lunile, cărțile lunii, p
   // pe datele reale, un an întreg merge fără NaN chiar dacă unele sume sunt încă null
   const s = Familia.anNou(D, {}, 1);
   for (let i = 0; i < 11; i++) { Familia.inchideLuna(s, 0); Familia.incepeLuna(s); }
-  const asteptat = D.luni.reduce((a, l) => a + (11000 - fixeDate(D, l) - (D.pusDeoparte || 0)) * 100, 0); // în bani
+  const asteptat = D.luni.reduce((a, l) => a + (D.venit - fixeDate(D, l) - (D.pusDeoparte || 0)) * 100, 0); // în bani
   assert.equal(Familia.totaluriAn(s).bani.liberi, asteptat);
 });
 
@@ -763,4 +763,13 @@ test('colțul: prețul celor 7 zile la supermarket, pentru comparația de pe ecr
   const d = dateTest();
   d.produse.find((p) => p.id === 'paine').pret = null;
   assert.equal(Familia.pretSupermarket(d, 'paine'), null);
+});
+
+test('Cămara: zilele cu zecimale se adună fără erori de rotunjire', () => {
+  const d = dateTest();
+  d.produse.find((p) => p.id === 'lapte').tine = 0.1;
+  const s = Familia.stareNoua(d, {});
+  Familia.adaugaInCos(s, 'lapte', 3); // 3 × 0,1 = 0,3 zile, nu 0,30000000000000004
+  Familia.platesteCosul(s);
+  assert.equal(Familia.rezerve(s).lactate, 0.3);
 });
