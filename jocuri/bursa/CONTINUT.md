@@ -122,12 +122,12 @@ Fără tickere (prescurtări de 3–4 litere): doar numele întregi.
 |---|---|---|---|
 | **Zbang Coin** | luna 9 | Promovată de @tavi.trending. Urcă foarte mult, apoi se prăbușește și termină sub prețul de start. | ? DE VERIFICAT (inventat pentru joc, nu o prognoză) |
 | **Krawel** | luna 9 | Scade treptat. Echipa care a făcut-o nu mai postează nimic. Termină sub prețul de start. | ? DE VERIFICAT (inventat pentru joc, nu o prognoză) |
-| **Bism Coin** | luna 10 | Urcă și termină pe plus, dar cu scăderi mari pe drum. | ? DE VERIFICAT (inventat pentru joc, nu o prognoză) |
+| **Bism Coin** | luna 10 | Urcă și termină pe plus, dar cu scăderi mari pe drum. Doar știri neutre: mișcarea vine din piață, nu din știri. | ? DE VERIFICAT (inventat pentru joc, nu o prognoză) |
 | **Nexus** | luna 10 | Sare mult în sus și în jos și termină aproape de unde a pornit. Doar știri neutre și de piață. | ? DE VERIFICAT (inventat pentru joc, nu o prognoză) |
 
 Regula jocului (nu o afirmație despre lumea reală): toate 4 la un loc, în jocul ăsta, termină sub Acțiuni.
 
-**Notă despre Nexus:** „Nexus” e și numele unor proiecte cripto reale (de exemplu o monedă Nexus și „Nexus Mutual”). L-am păstrat pentru că așa a decis echipa. Ca să nu pară că facem trimitere la ele, Nexus primește în joc doar o poveste neutră. Dacă vreți să fiți siguri, schimbați numele.
+**Notă despre Nexus și Bism Coin:** „Nexus” e și numele unor proiecte cripto reale (de exemplu o monedă Nexus și „Nexus Mutual”), iar echipa spune că și „Bism Coin” e apropiat de un proiect real. Le-am păstrat pentru că așa a decis echipa. Ca să nu pară că facem trimitere la ele, amândouă primesc în joc doar știri neutre. Dacă vreți să fiți siguri, schimbați numele.
 
 **Cartea din luna 10:** „În Zona de risc au apărut încă 2 monede: Bism Coin și Nexus.”
 - Nimic din joc nu laudă intrarea în Zona de risc și nimic nu o pedepsește cu mesaje. Doar cifrele.
@@ -233,10 +233,9 @@ O știre despre o **firmă** mișcă doar firma aceea. O știre despre un **dome
 - FLASH ↓ Site-ul Krawel nu mai merge. Nimeni nu răspunde la mesaje.
 - Știre ↑ Krawel urcă o zi, fără niciun motiv anunțat.
 
-**Bism Coin**
-- Știre ↑ Tot mai multe magazine din joc acceptă plata cu Bism Coin.
-- FLASH ↓ Bism Coin scade mult într-o singură zi. Apoi își revine încet.
-- Știre ↑ Echipa Bism Coin publică lunar ce a lucrat.
+**Bism Coin** (doar știri neutre, ca la Nexus; PROPUNERE)
+- Știre = Bism Coin urcă și coboară mult săptămâna asta, fără o știre anume.
+- Știre = Un analist zice că Bism Coin va crește. Altul zice că va scădea.
 
 **Nexus** (doar știri neutre, ca să nu semene cu proiectele reale cu același nume)
 - Știre = Nexus urcă și coboară mult săptămâna asta, fără o știre anume.
@@ -261,7 +260,7 @@ O știre despre o **firmă** mișcă doar firma aceea. O știre despre un **dome
 | 9 | **Apare Zona de risc: Zbang Coin și Krawel.** FLASH ↑ @tavi.trending postează despre Zbang Coin. FLASH ↑ Ghiocel Bio: medicamentul nou a fost aprobat. |
 | 10 | **Apar Bism Coin și Nexus.** **BREAKING ↑ Zbang Coin e viral.** FLASH ↑ Criza trece: Băncile și Tehnologia revin cel mai repede. |
 | 11 | FLASH ↓ @tavi.trending a fost plătit și n-a spus. FLASH ↓ Lansare cu probleme la jocul Zmeu. Știre ↓ Echipa Krawel nu mai postează nimic. **Surpriza 3:** geaca. |
-| 12 | **BREAKING ↓ Zbang Coin se prăbușește.** Știre ↑ Tot mai multe magazine acceptă Bism Coin. Domeniu ↑ Consum: oamenii cumpără mai mult de sărbători. Final. |
+| 12 | **BREAKING ↓ Zbang Coin se prăbușește.** Știre = Bism Coin urcă și coboară mult săptămâna asta, fără o știre anume. Domeniu ↑ Consum: oamenii cumpără mai mult de sărbători. Final. |
 
 Știrile despre celelalte firme rămân pregătite pentru modul aleator de după eveniment.
 
