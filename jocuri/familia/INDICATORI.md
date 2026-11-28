@@ -24,7 +24,7 @@ Nimic din ce răspunde jucătorul în joc nu se salvează și nu se trimite nic�
 - **Ce măsoară:** cât din banii dați la magazin au mers pe ce era pe listă.
 - **Cum se calculează în joc:**
   - Se folosește aceeași separare ca în coș: „De pe listă” / „În afara listei”.
-  - Intră la socoteală toate drumurile la magazin din noiembrie: coșul lunii, drumurile scurte și ce ai luat după „Amână o săptămână”. Cumpărăturile forțate de la magazinul din colț nu intră.
+  - Intră la socoteală toate drumurile la magazin din noiembrie: coșul lunii, drumurile scurte și ce ai luat după „Amână o săptămână”. Cumpărăturile forțate de la magazinul de lângă casă nu intră.
   - Procent = lei de pe listă ÷ (lei de pe listă + lei în afara listei) × 100, rotunjit în jos (100% doar dacă totul a fost de pe listă).
   - Pe ecran: „Din T lei dați în magazin, P% au fost pe produse de pe listă.”
   - În cod: `Familia.indicatorPlan(stare)`.

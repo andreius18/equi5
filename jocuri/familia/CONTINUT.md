@@ -5,11 +5,11 @@ Fișierul ăsta e al echipei. Familia, prețurile, tentațiile și situațiile v
 E un document de lucru. Jocul se va schimba mult până la forma finală: adăugați, ștergeți, mutați.
 
 Ce s-a schimbat la completarea cifrelor (noiembrie 2026):
-- **Toate cifrele din noiembrie sunt în `js/date.js`**: prețurile, zilele din Cămară, magazinul din colț, fixele și costurile cărților. „Pus deoparte” automat e 0: jucătorul alege la final cât pune în pușculiță. Semnele „?” din tabelele de mai jos au rămas din versiunea 1; cifra bună e cea din `date.js`.
-- Prețurile produselor sunt o medie a prețurilor din mai multe supermarketuri și magazine. Costurile cărților, ale magazinului din colț și ale mașinii sunt căutate pe internet și rotunjite.
-- Ofertele 2+1 sunt 2+1 adevărate: detergentul 46 de lei, sucul 14 lei.
+- **Toate cifrele din noiembrie sunt în `js/date.js`**: prețurile, zilele din Cămară, magazinul de lângă casă, fixele și costurile cărților. „Pus deoparte” automat e 0: jucătorul alege la final cât pune în pușculiță. Semnele „?” din tabelele de mai jos au rămas din versiunea 1; cifra bună e cea din `date.js`.
+- Prețurile produselor sunt orientative, luate din magazine online din România, în noiembrie 2026 (surse în `SURSE-PRETURI.md`). Costurile cărților, ale magazinului de lângă casă și ale mașinii sunt căutate pe internet și rotunjite.
+- Ofertele 2+1 sunt 2+1 adevărate: detergentul 102 lei, sucul 26 de lei.
 - Black Friday: a doua ofertă e o friteuză cu aer cald (400 de lei), a treia o cutie-surpriză (99 de lei). Cartea Ioanei e acum parfumul (180 de lei), nu „bani în plus”.
-- Magazinul din colț vinde un coș de urgență pe rezervă (7 zile, +35% față de supermarket). Vezi „Prețuri la magazinul din colț”.
+- Magazinul de lângă casă vinde un coș de urgență pe rezervă (7 zile, +20% față de supermarket, adaos pentru joc, nu o măsurare). Vezi „Prețuri la magazinul de lângă casă”.
 - Ecranul final are un rând pentru decembrie: restul facturii la gaz, dacă ai plătit în rate, și abonamentele păstrate. Ele se plătesc în fiecare lună, iar cele anulate nu.
 
 Ce s-a schimbat după testele cu interfața:
@@ -137,8 +137,8 @@ Notă: cele 8 rezerve ale Cămării sunt elemente ale jocului. Nu sunt cei 3 ind
 
 - 8 rezerve: **lactate și ouă · pâine · carne și pește · legume și fructe · igienă · curățenie · școală · alimente de bază și apă** (de exemplu „rezerva de lactate și ouă”). Rezerva de alimente de bază și apă o umplu apa plată (categoria „Băuturi”) și produsele din „Alimente de bază”.
 - Fiecare produs „de nevoie” din catalog umple o rezervă cu un număr de **zile pentru o familie de 4** (coloana „Ține” din catalog).
-- La începutul fiecărei săptămâni, ce rezervă are **mai puțin de 7 zile** (nu ajunge pentru săptămâna care începe) se completează de la magazinul din colț; apoi fiecare rezervă scade cu 7 zile. Așa, un coș de fix 28 de zile ține toată luna. (Schimbat în noiembrie 2026: înainte magazinul din colț intra în joc când rezerva ajungea la zero după consum, și te făcea să cumperi pentru o „săptămâna a 5-a”.)
-- Când o rezervă nu ajunge, apare o situație („Matei n-are lapte la micul dejun.”) și cumperi forțat de la **magazinul din colț**, mai scump (vezi „Prețuri la magazinul din colț”, mai jos).
+- La începutul fiecărei săptămâni, ce rezervă are **mai puțin de 7 zile** (nu ajunge pentru săptămâna care începe) se completează de la magazinul de lângă casă; apoi fiecare rezervă scade cu 7 zile. Așa, un coș de fix 28 de zile ține toată luna. (Schimbat în noiembrie 2026: înainte magazinul de lângă casă intra în joc când rezerva ajungea la zero după consum, și te făcea să cumperi pentru o „săptămâna a 5-a”.)
+- Când o rezervă nu ajunge, apare o situație („Matei n-are lapte la micul dejun.”) și cumperi forțat de la **magazinul de lângă casă**, mai scump (vezi „Prețuri la magazinul de lângă casă”, mai jos).
 - „Se strică” (mâncare aruncată când iei prea mult) **nu** intră în versiunea 1. Îl adăugăm doar dacă la test jucătorii cumpără exagerat de mult.
 
 Câte zile ține fiecare produs pentru 4 persoane stabiliți voi, după ce se consumă la voi acasă. Toate sunt ? DE VERIFICAT.
@@ -221,12 +221,12 @@ Observații:
 - Detergentul 2+1 e o ofertă **bună** dacă ai nevoie de el: dacă pui 3 pe listă, nu e neplanificat. Sucul și biscuiții 2+1 sunt tentații.
 - Pizza congelată e „nu” fiindcă nu umple Cămara. Dacă vreți s-o socotiți mâncare, schimbați-o în „da”.
 
-### Prețuri la magazinul din colț
-**Schimbat (noiembrie 2026):** magazinul din colț vinde acum un „coș de urgență”: 7 zile din rezerva goală, nu un singur produs. Prețul = cât costă 7 zile din rezervă la supermarket (media produselor ei, fără 2+1) + 35% (cât e mai scump un coș la un magazin de proximitate, money.ro, oct. 2026). Cu un singur produs ieftin, lista prea mică ieșea mai ieftină decât lista bună. Tabelul de mai jos nu se mai folosește.
+### Prețuri la magazinul de lângă casă
+**Schimbat (noiembrie 2026):** magazinul de lângă casă vinde acum un „coș de urgență”: 7 zile din rezerva goală, nu un singur produs. Prețul = cât costă 7 zile din rezervă la supermarket (media produselor ei, fără 2+1) + 20% (adaos pentru joc, nu o măsurare). Cu un singur produs ieftin, lista prea mică ieșea mai ieftină decât lista bună. Tabelul de mai jos nu se mai folosește.
 
 Doar pentru produsele cumpărate forțat când se golește Cămara. Prețul e cel real de la un magazin mic, nu unul inventat cu un procent în plus.
 
-| Produs | Preț la magazinul din colț (lei) | Sursă și dată |
+| Produs | Preț la magazinul de lângă casă (lei) | Sursă și dată |
 |---|---|---|
 | Lapte 1 L | ? | DE VERIFICAT |
 | Ouă 10 buc. | ? | DE VERIFICAT |
@@ -262,7 +262,7 @@ Doar pentru produsele cumpărate forțat când se golește Cămara. Prețul e ce
 | Tentație amânată și cumpărată după | Neplanificat | tot nu era pe listă |
 | Cadoul pentru ziua de naștere | Neplanificat | ai aflat cu o săptămână înainte, puteai să-l pui pe listă |
 | Doctor, medicamente, reparație | Neprevăzut real | nu puteai să spui nu |
-| Cumpărături la magazinul din colț când s-a golit Cămara | Nevoi | era nevoie, dar ai plătit mai scump. La final: „din care X lei în plus pentru că ai cumpărat de la magazinul din colț” |
+| Cumpărături la magazinul de lângă casă când s-a golit Cămara | Nevoi | era nevoie, dar ai plătit mai scump. La final: „din care X lei în plus pentru că ai cumpărat de la magazinul de lângă casă” |
 | Factura de regularizare la gaz | Neprevăzut real | nu puteai să spui nu. Chiar dacă e o factură, nu intră la fixe |
 | Abonamentul digital vechi, păstrat | Nevoi | **excepție de la test**: familia îl avea deja și l-ai păstrat cu ochii deschiși |
 | Proba gratuită transformată în plată, păstrată | Neplanificat | puteai s-o anulezi |
@@ -282,7 +282,7 @@ Fiecare neprevăzut real are **2 variante, ambele cu cost**. Ce alegi intră tot
 4. Casa: snackurile de lângă casă.
 
 **Fiecare săptămână, în aceeași ordine:**
-1. Ce nu ajunge pentru săptămâna asta (sub 7 zile) se cumpără forțat de la magazinul din colț. Apoi Cămara scade cu 7 zile.
+1. Ce nu ajunge pentru săptămâna asta (sub 7 zile) se cumpără forțat de la magazinul de lângă casă. Apoi Cămara scade cu 7 zile.
 2. Revin lucrurile amânate săptămâna trecută.
 3. 2–3 situații, câte o carte.
 4. Opțional: un drum scurt la magazin (același catalog, prețuri normale, dar și tentații).
@@ -458,21 +458,21 @@ Cronometrul stă doar la magazin. Când expiră, mergi la casă cu ce ai deja î
 Verificăm cu simulările din `VERIFICARE.md`:
 - Cine face o listă potrivită pentru familie, ia doar ce e pe ea și spune „nu” sau „amână o săptămână” la tentații ajunge la final fără să atingă banii puși deoparte, sau îi atinge doar pentru neprevăzute.
 - Cine spune „da” la toate tentațiile rămâne fără bani liberi cel târziu în săptămâna 3.
-- Cine face o listă prea mică ajunge la magazinul din colț de cel puțin două ori.
+- Cine face o listă prea mică ajunge la magazinul de lângă casă de cel puțin două ori.
 
 ## Ecranul de final al lunii: „Unde au dispărut banii”
 E ecranul de final al jocului, la sfârșitul lui noiembrie.
 
 Cele patru părți, în lei și din cei 11.700:
 - **Cheltuieli fixe** (casa, facturi, mașina, copiii), cu 4 rânduri mici, câte unul pe grupă. „Pus deoparte” **nu** intră aici: e pușculița, nu o cheltuială.
-- **Nevoi** (ce era pe listă + cumpărăturile de la magazinul din colț + abonamentul vechi păstrat)
+- **Nevoi** (ce era pe listă + cumpărăturile de la magazinul de lângă casă + abonamentul vechi păstrat)
 - **Neplanificate**
 - **Neprevăzute reale**
 
 Sub ele, doar fapte cu cifrele tale (fără lecție):
 - „Ai ajuns la sfârșitul lunii cu X lei.” sau „Ai rămas fără bani liberi în săptămâna N.”
 - „Din pușculiță ai folosit X lei: Y pentru neprevăzute, Z pentru altceva.” (și, dacă e cazul, „Din contul de economii ai scos X lei.”)
-- „Din nevoi, X lei în plus pentru că ai cumpărat de la magazinul din colț.” (doar dacă e cazul)
+- „Din nevoi, X lei în plus pentru că ai cumpărat de la magazinul de lângă casă.” (doar dacă e cazul)
 - „Ai amânat N lucruri. Ai mai cumpărat M.”
 - „Matei a pus N lucruri în coș. Au rămas acolo M.” (PROPUNERE)
 - Cea mai mare cheltuială neplanificată: „X, Y lei.” (PROPUNERE)
@@ -514,7 +514,7 @@ Pe ecranul final, în blocul „Cele 3 măsurători ale lunii tale”. Totul e d
 Răspunsurile stau doar în pagină: fără cookie-uri, nu se trimit nicăieri.
 
 ## De făcut de echipă înainte de cod
-1. Strângeți prețurile din catalog și de la magazinul din colț (sursă + dată pe fiecare).
+1. Strângeți prețurile din catalog și de la magazinul de lângă casă (sursă + dată pe fiecare).
 2. Strângeți facturile și sumele fixe: curent și gaz pe două sezoane (iarnă și vară), apă și canalizare, gunoi, internet + telefoane, impozitul pe casă și teren, asigurarea casei. Pentru rată: prețul casei, avansul, anii și dobânda, apoi rata din simulatorul unei bănci (sursă + dată pe fiecare).
 2b. Verificați dobânda de 2,5% față de un cont real de economii.
 2c. Puneți sume pe cărțile din lunile scurte. Începeți cu cele mai grele (operația, aparatul dentar, centrala, acoperișul): câte o sursă și un singur preț, cu dată.
