@@ -436,6 +436,20 @@ body.familia .platit:focus-visible, body.familia #titlu-casa:focus-visible, body
 .rezerve-luna { margin-top: 0.25rem; grid-template-columns: repeat(2, minmax(0, 1fr)) !important; column-gap: 1rem; }
 .rezerve-luna .rezerva { font-size: 0.8125rem; padding: 0.3rem 0; }
 .rezerva.gol dd { color: var(--familia); font-weight: 700; }
+/* Starea fiecărei rezerve: doar culori din paletă (Carmin amestecat cu Hârtie), mereu cu un cuvânt lângă */
+.rezerve-luna .rezerva { padding: 0.3rem 0.5rem; align-items: baseline; }
+.rezerve-luna .rezerva dd { white-space: nowrap; }
+@media (max-width: 479px) { .rezerve-luna { grid-template-columns: 1fr !important; } }
+.rezerva .stare { font-weight: 700; margin-left: 0.25rem; }
+.rezerva.stare-ajunge .stare { font-weight: 400; color: var(--estompat); }
+.rezerva.stare-putin { background: color-mix(in srgb, var(--familia) 16%, var(--hartie)); }
+.rezerva.stare-putin dd { color: var(--cerneala); }
+.rezerva.stare-gol { background: var(--familia); color: var(--hartie); border-bottom-color: var(--familia); }
+.rezerva.stare-gol dd { color: var(--hartie); }
+.colt-total { margin: 0.5rem 0 0; font-weight: 700; font-variant-numeric: tabular-nums; }
+.colt li small { color: var(--estompat); font-size: 0.8125rem; }
+.colt li > span:last-child { text-align: right; font-variant-numeric: tabular-nums; }
+.colt-lipsa { margin: 0.5rem 0 0; padding: 0.4rem 0.5rem; border-left: 3px solid var(--familia); }
 .colt-titlu { margin-top: 0.75rem; font-size: 0.9375rem; }
 .colt { margin: 0.25rem 0 0; padding: 0; list-style: none; }
 .colt li { display: flex; justify-content: space-between; gap: 1rem; padding: 0.3rem 0.5rem; font-size: 0.9375rem; background: var(--nuanta); border-bottom: 1px solid var(--linie-fina); }

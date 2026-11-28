@@ -755,3 +755,12 @@ test('Cămara: colțul pornește când rezerva nu ajunge pentru săptămâna car
   // lactate: 6 + 7 de la colț − 7 consumate = 6; pâine: 7 − 7 = 0
   assert.deepEqual(Familia.rezerve(s), { lactate: 6, paine: 0 });
 });
+
+test('colțul: prețul celor 7 zile la supermarket, pentru comparația de pe ecran', () => {
+  // o zi costă 5 lei la supermarket → 7 zile = 35 lei; la colț, cu 40% în plus, 49 lei
+  assert.deepEqual(Familia.pretSupermarket(dateTest(), 'lactate'), { zile: 7, cost: 35 });
+  assert.deepEqual(Familia.pretColt(dateTest(), 'lactate'), { zile: 7, cost: 49 });
+  const d = dateTest();
+  d.produse.find((p) => p.id === 'paine').pret = null;
+  assert.equal(Familia.pretSupermarket(d, 'paine'), null);
+});

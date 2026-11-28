@@ -62,30 +62,39 @@
     for (var i = 1; i <= 4; i++) semne += '<li class="' + (i < saptamana ? 'facut' : i === saptamana ? 'acum' : '') + '"><span class="ascuns-vizual">Săptămâna ' + i + (i === saptamana ? ', acum' : '') + '</span></li>';
     $('semne-saptamani').innerHTML = semne;
 
-    // Cămara: zilele rămase și ce s-a cumpărat forțat de la colț
+    // Cămara: zilele rămase, cu o stare (ajunge / se termină / gol), și ce s-a cumpărat forțat de la colț
     var r = Familia.rezerve(stare());
+    var faraColt = Familia.totaluri(stare()).lipsuri.coltLipsa.filter(function (id) { return r[id] === 0; });
+    var numeRezerva = function (id) { return D.rezerve.filter(function (x) { return x.id === id; })[0].nume; };
+    var mare = function (t) { return t.charAt(0).toUpperCase() + t.slice(1); };
     var html = '';
     D.rezerve.forEach(function (x) {
       var z = r[x.id];
-      html += '<div class="rezerva' + (z === 0 ? ' gol' : '') + '"><dt>' + x.nume + '</dt><dd>' + (z === 1 ? '1 zi' : z + ' zile') + '</dd></div>';
+      // culoarea are mereu și un cuvânt lângă ea, ca starea să se vadă și fără culori
+      var st = z >= 7 ? ['ajunge', 'ajunge'] : z > 0 ? ['putin', 'se termină'] : ['gol', faraColt.indexOf(x.id) >= 0 ? 'gol. La colț nu s-a găsit.' : 'gol'];
+      html += '<div class="rezerva stare-' + st[0] + '"><dt>' + mare(x.nume) + '</dt><dd>' + (z === 1 ? '1 zi' : z + ' zile') +
+        ' <span class="stare">' + st[1] + '</span></dd></div>';
     });
     $('rezerve-luna').innerHTML = html;
     var colt = '';
     if (rez.colt.length) {
-      colt += '<p class="colt-titlu">S-a terminat ceva, așa că ai cumpărat de la magazinul din colț, mai scump:</p><ul class="colt">';
+      var totalColt = 0, totalSuper = 0;
+      colt += '<p class="colt-titlu">Ce ai cumpărat de la colț, pentru că nu ajungea</p><ul class="colt">';
       // un „coș de urgență” pe rezervă: 7 zile, mai scump decât la supermarket
       rez.colt.forEach(function (c) {
-        var numeRez = D.rezerve.filter(function (x) { return x.id === c.rezerva; })[0].nume;
-        colt += '<li><span>' + numeRez.charAt(0).toUpperCase() + numeRez.slice(1) + ', pentru ' + c.zile + ' zile</span><span>' + Cos.bani(c.cost) + '</span></li>';
+        var sup = Familia.pretSupermarket(D, c.rezerva);
+        totalColt += c.cost;
+        totalSuper += sup ? sup.cost : 0;
+        colt += '<li><span>' + mare(numeRezerva(c.rezerva)) + ', ' + c.zile + ' zile</span><span>' + Cos.bani(c.cost) +
+          (sup ? ' <small>(la supermarket: ' + Cos.bani(sup.cost) + ')</small>' : '') + '</span></li>';
       });
-      colt += '</ul>';
+      colt += '</ul><p class="colt-total">Dat la colț săptămâna asta: ' + Cos.bani(totalColt) +
+        (totalSuper ? ', cu ' + Cos.bani(totalColt - totalSuper) + ' mai mult decât la supermarket' : '') + '.</p>';
     }
-    var faraColt = Familia.totaluri(stare()).lipsuri.coltLipsa.filter(function (id) { return r[id] === 0; });
-    if (faraColt.length) {
-      colt += '<p class="nota">La colț nu știm încă prețul pentru: ' + faraColt.map(function (id) {
-        return D.rezerve.filter(function (x) { return x.id === id; })[0].nume;
-      }).join(', ') + '.</p>';
-    }
+    // ce s-a golit și nu se găsește la colț
+    faraColt.forEach(function (id) {
+      colt += '<p class="colt-lipsa">Săptămâna asta familia s-a descurcat fără ' + numeRezerva(id) + '. Pune pe listă data viitoare.</p>';
+    });
     $('colt-luna').innerHTML = colt;
 
     // Ce revine după „Amână o săptămână”

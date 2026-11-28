@@ -176,6 +176,13 @@ var Familia = (function () {
     return peZi.reduce(function (a, x) { return a + x; }, 0) / peZi.length;
   }
 
+  // Cât ar fi costat aceleași 7 zile la supermarket (pentru comparația de pe ecran), rotunjit la leu.
+  function pretSupermarket(date, idRezerva) {
+    var zi = costZiRezerva(date, idRezerva);
+    if (zi === null) return null;
+    return { zile: 7, cost: Math.round(7 * zi / 100) };
+  }
+
   // Coșul de urgență de la colț: 7 zile dintr-o rezervă, cu adaosul colțului (coltAdaos), rotunjit la leu.
   function pretColt(date, idRezerva) {
     var zi = costZiRezerva(date, idRezerva);
@@ -502,6 +509,7 @@ var Familia = (function () {
     totaluri: totaluri,
     lunaViitoare: lunaViitoare,
     pretColt: pretColt,
+    pretSupermarket: pretSupermarket,
     puneInCont: puneInCont,
     anNou: anNou,
     inchideLuna: inchideLuna,
