@@ -403,8 +403,8 @@ body.familia .platit:focus-visible, body.familia #titlu-casa:focus-visible, body
 .fixe .lipsa, .bon dd.lipsa, .carte .lipsa, .colt .lipsa { color: var(--estompat); font-weight: 400; text-decoration: underline dotted; text-underline-offset: 0.2em; }
 
 /* ---------- Săptămânile ---------- */
-.pas-luna, .pas-cont, .pas-final { width: min(100%, 48rem); margin: 0 auto; padding: var(--pad) var(--pad) 0; }
-.pas-luna[hidden], .pas-cont[hidden], .pas-final[hidden] { display: none; }
+.pas-luna, .pas-final { width: min(100%, 48rem); margin: 0 auto; padding: var(--pad) var(--pad) 0; }
+.pas-luna[hidden], .pas-final[hidden], #dupa-cont[hidden] { display: none; }
 .pas-final { padding-bottom: 3rem; }
 .luna-cap { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 0.75rem 1.5rem; }
 .luna-cap h1, .pas-final h1 {
@@ -415,7 +415,7 @@ body.familia .platit:focus-visible, body.familia #titlu-casa:focus-visible, body
   line-height: 1.02;
   text-wrap: balance;
 }
-.luna-cap h1:focus, .pas-final h1:focus, #titlu-cont:focus, #titlu-drum:focus { outline: none; }
+.luna-cap h1:focus, .pas-final h1:focus, #titlu-cont:focus, #titlu-drum:focus, #titlu-carti:focus { outline: none; }
 .semne-saptamani { display: flex; gap: 6px; margin: 0; padding: 0; list-style: none; }
 .semne-saptamani li { width: 2rem; height: 0.375rem; border: 1px solid var(--familia); }
 .semne-saptamani li.facut { background: var(--familia); }
@@ -483,10 +483,15 @@ body.familia .platit:focus-visible, body.familia #titlu-casa:focus-visible, body
 #bloc-drum .buton { margin-top: 0.5rem; }
 
 /* ---------- Câți pui în cont ---------- */
-.pas-cont .carte-start { margin-bottom: 2rem; }
-.cont-ramas { margin-top: 0.75rem; font-size: 1.25rem; }
-.cont-ramas b { font-family: var(--font-titlu); font-stretch: 105%; font-size: 1.5rem; }
-.pas-cont .nota { margin-top: 0.5rem; max-width: 52ch; }
+/* blocul de la începutul săptămânii: chenar Carmin, fond nuanțat */
+.bloc-cont { padding: 1rem 1.1rem 1.1rem; border: 1px solid var(--familia); background: var(--nuanta); }
+.bloc-cont .titlu-bloc { border-bottom-color: var(--linie); }
+.cont-ales { margin-top: 0.5rem; font-weight: 600; color: var(--familia); }
+#cont-mai-departe { margin-top: 1rem; }
+#cont-mai-departe[hidden], .cont-ales[hidden] { display: none; }
+.cont-ramas { margin-top: 0.25rem; font-size: 1.125rem; }
+.cont-ramas b { font-family: var(--font-titlu); font-stretch: 105%; font-size: 1.375rem; }
+.bloc-cont .nota { margin-top: 0.5rem; max-width: 52ch; }
 .variante-cont { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.5rem; margin-top: 1.25rem; }
 .suma-cont { margin-top: 1.25rem; }
 .suma-cont label { display: block; font-weight: 600; font-size: 0.9375rem; margin-bottom: 0.35rem; }
@@ -508,8 +513,7 @@ body.familia .platit:focus-visible, body.familia #titlu-casa:focus-visible, body
 .suma-rand input[aria-invalid="true"] { border-width: 2.5px; }
 .suma-lei { align-self: center; font-weight: 600; }
 .eroare { min-height: 1.5em; margin-top: 0.35rem; font-size: 0.875rem; font-weight: 600; color: var(--familia); }
-#cont-alegere[hidden], #cont-rezultat[hidden] { display: none; }
-#cont-rezultat { margin-top: 1.25rem; }
+#cont-alegere[hidden] { display: none; }
 
 /* ---------- Finalul lunii ---------- */
 .pas-final > .nota { margin-top: 0.4rem; }

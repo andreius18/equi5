@@ -4,7 +4,7 @@
 // Cum se folosesc datele (calcule, rezerve, colț) e în logica.js.
 
 var DATE_FAMILIA = {
-  venit: 13000, // ipotetic, ambii părinți la un loc
+  venit: 11000, // ipotetic: aproximativ două salarii medii nete (INS, iunie 2026: 5.734 lei); de verificat la predare
 
   // Lunile anului de joc. Noiembrie se joacă întreg, celelalte sunt luni scurte.
   luni: ['noiembrie', 'decembrie', 'ianuarie', 'februarie', 'martie', 'aprilie', 'mai', 'iunie', 'iulie', 'august', 'septembrie', 'octombrie'],

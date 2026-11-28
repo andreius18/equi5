@@ -4,7 +4,12 @@ Fișierul ăsta e al echipei. Familia, prețurile, tentațiile și situațiile v
 
 E un document de lucru. Jocul se va schimba mult până la forma finală: adăugați, ștergeți, mutați.
 
-Ce s-a schimbat în ultima discuție (utilitățile și anul de joc):
+Ce s-a schimbat după testele cu interfața:
+- **Jocul se termină după noiembrie.** Ecranul final e „Unde au dispărut banii”. Lunile scurte și cartea anului rămân mai jos, păstrate pentru mai târziu: nu apar în joc.
+- **Venitul e 11.000 de lei pe lună.**
+- **„Câți pui în cont?” se alege la începutul fiecărei săptămâni** (de 4 ori), înainte de cărțile săptămânii. Dobânda nu apare în interfață.
+
+Ce s-a schimbat în discuția de dinainte (utilitățile și anul de joc):
 - Familia locuiește într-o **casă cumpărată cu credit (rată)**, nu cu chirie la bloc. Întreținerea de la bloc a dispărut, facturile sunt separate.
 - Jocul ține **un an**: noiembrie se joacă întreg, celelalte 11 luni sunt **luni scurte**, cu cărți trase la sorți, ca fiecare final să fie diferit.
 - „Pus deoparte” e **pușculița** (banii de la ciorap). Pe lângă ea există un **cont de economii** cu dobândă mică, unde muți ce îți rămâne la sfârșitul lunii.
@@ -32,10 +37,12 @@ Legătura cu evenimentul The Mind Lab: jucătorul e **părintele**. În modul co
 ## Familia
 - 4 persoane: mama, tata, **Matei (8 ani)** și **Ioana (15 ani)** (fictiv, de confirmat).
 - Locuiesc într-o **casă cu curte în Pitești, cumpărată cu credit** (plătesc rată lunar). Au o mașină (fictiv, de confirmat).
-- **Venit: 13.000 de lei pe lună** (ipotetic, ambii părinți la un loc).
+- **Venit: 11.000 de lei pe lună**: venit ipotetic, aproximativ două salarii medii nete (INS, iunie 2026: 5.734 lei); de verificat cu ultima lună publicată la predare.
 - Presiunea vine din două părți: Matei la cumpărături (pune lucruri în coș), Ioana prin reclame și prieteni.
 
 ## Perioada
+PROPUNERE (după testele cu interfața): **jocul se termină după noiembrie.** Ce scrie mai jos despre an și lunile scurte e păstrat pentru mai târziu, nu apare în joc.
+
 Un an de joc, **din noiembrie până în octombrie** (12 luni). PROPUNERE: ordinea noiembrie → octombrie, ca luna întreagă să fie prima și jucătorul să învețe jocul pe ea.
 - **Noiembrie** se joacă întreg: lista, magazinul, 4 săptămâni cu cărți. Black Friday pică în săptămâna 4.
 - **Decembrie–octombrie** sunt **luni scurte** (vezi „Lunile scurte”), cam 1–2 minute fiecare.
@@ -81,15 +88,15 @@ Numele băncii apare doar aici, la sursă. În joc se vede doar „Rata la casă
 **„Pus deoparte”** nu e o cheltuială: e suma care intră la începutul fiecărei luni în pușculiță (vezi „Pușculița și contul de economii”). Suma: ?, se alege după ce avem prețurile reale.
 
 ### Cum reglăm banii liberi
-- **Banii liberi** = 13.000 + banii liberi rămași de luna trecută − cheltuielile fixe − „Pus deoparte”.
+- **Banii liberi** = 11.000 + banii liberi rămași de luna trecută − cheltuielile fixe − „Pus deoparte”.
 - Din banii liberi se plătesc coșul, cumpărăturile de peste lună și tentațiile.
 - **Regula de design (PROPUNERE: e o propunere, nu o regulă confirmată):** toate tentațiile din lună, adunate, sunt cam **de două ori cât rămâne** după un coș normal pentru o familie de 4. Cine spune „da” la tot intră pe minus. Cine alege se descurcă.
-- Suma „Pus deoparte” o alegem **după** ce avem prețurile reale, ca regula să fie respectată. Venitul rămâne 13.000.
+- Suma „Pus deoparte” o alegem **după** ce avem prețurile reale, ca regula să fie respectată. Venitul rămâne 11.000.
 
 ### Când se termină banii
 1. Plățile se iau automat din **pușculiță**, iar jocul notează asta: „Ai luat 180 de lei din pușculiță, în săptămâna 3.”
 2. Dacă se golește pușculița, se iau automat din **contul de economii**, tot cu notă: „În martie ai scos 400 de lei din cont.”
-3. Dacă e gol și contul, soldul trece pe minus, cu roșu. Jocul nu se oprește. Minusul trece în luna următoare și se scade din cei 13.000.
+3. Dacă e gol și contul, soldul trece pe minus, cu roșu. Jocul nu se oprește. Minusul trece în luna următoare și se scade din cei 11.000.
 4. Nu există „Ai câștigat” sau „Ai pierdut”.
 
 ### Pușculița și contul de economii
@@ -106,7 +113,9 @@ Sunt două lucruri diferite:
 - Dobânda de 2,5% e aleasă de echipă. DE VERIFICAT: comparați cu dobânda unui cont real de economii (sursă și dată), ca să puteți spune juriului că e realistă.
 - Doar banii din cont primesc dobândă. Pușculița și banii liberi nu.
 
-**Sfârșitul fiecărei luni** (și în noiembrie, și în lunile scurte): un ecran scurt, „Ți-au rămas X lei. Câți pui în contul de economii?”, cu nimic · jumătate · tot · o sumă scrisă de tine. Se adaugă dobânda lunii. Ce n-ai mutat rămâne la banii liberi și trece în luna următoare. Dacă soldul e pe minus: „Nu ți-a rămas nimic luna asta.”
+PROPUNERE (după testele cu interfața): în joc, **„Câți pui în cont?” se alege la începutul fiecărei săptămâni din noiembrie**, înainte de cărțile săptămânii, deci de 4 ori, cu nimic · jumătate · tot · o sumă scrisă de tine. Fără dobândă în interfață. Finalul arată cât ai pus în cont, în total. Varianta de mai jos (la sfârșitul lunii, cu dobândă) e păstrată pentru mai târziu.
+
+**Sfârșitul fiecărei luni** (păstrat pentru mai târziu, nu apare în joc; și în noiembrie, și în lunile scurte): un ecran scurt, „Ți-au rămas X lei. Câți pui în contul de economii?”, cu nimic · jumătate · tot · o sumă scrisă de tine. Se adaugă dobânda lunii. Ce n-ai mutat rămâne la banii liberi și trece în luna următoare. Dacă soldul e pe minus: „Nu ți-a rămas nimic luna asta.”
 
 Pentru noi (nu apare în joc): o lună reușită înseamnă că ai ajuns la ultima zi fără să atingi banii puși deoparte, sau i-ai atins doar pentru neprevăzute reale.
 
@@ -300,11 +309,11 @@ Toate sumele sunt ? DE VERIFICAT.
 
 Neprevăzutele din noiembrie: regularizarea la gaz în săptămâna 1 (o lovitură devreme), apoi răceala și mașina aproape una după alta, ca pușculița să fie testată când s-a împuținat. E intenționat.
 
-## Lunile scurte (decembrie–octombrie, doar în modul complet)
+## Lunile scurte (decembrie–octombrie, doar în modul complet) — păstrate pentru mai târziu, nu apar în joc
 Se joacă puțin, dar în fiecare lună se întâmplă ceva. Ca finalurile să difere de la jucător la jucător, varietatea vine din alegeri și din tragerea la sorți.
 
 **O lună scurtă (cam 1–2 minute):**
-1. Intră 13.000 de lei, se plătesc fixele, „Pus deoparte” intră în pușculiță. Se plătesc și cheltuielile care se repetă (leasing, credit, sală, abonamente noi), dacă ai semnat pentru ele.
+1. Intră 11.000 de lei, se plătesc fixele, „Pus deoparte” intră în pușculiță. Se plătesc și cheltuielile care se repetă (leasing, credit, sală, abonamente noi), dacă ai semnat pentru ele.
 2. **Coșul lunii se repetă automat, la costul din noiembrie.** Cine a făcut o listă bună în noiembrie câștigă tot anul. Fără Cămară în lunile scurte.
 3. **2 cărți:** **cartea lunii** (legată de calendar) și **o carte trasă la sorți** din pachet.
 4. Sfârșitul lunii: cât muți în contul de economii, plus dobânda.
@@ -460,9 +469,9 @@ Ce trebuie să se întâmple în scenariu (verificăm după ce avem prețurile):
 - Cine face o listă prea mică ajunge la colț de cel puțin două ori.
 
 ## Ecranul de final al lunii: „Unde au dispărut banii”
-Apare la sfârșitul lui noiembrie (în modul complet, înainte de lunile scurte) și e ecranul de final în ?eveniment.
+E ecranul de final al jocului, la sfârșitul lui noiembrie (și în modul complet, și în ?eveniment).
 
-Cele patru părți, în lei și din cei 13.000:
+Cele patru părți, în lei și din cei 11.000:
 - **Cheltuieli fixe** (casa, facturi, mașina, copiii), cu 4 rânduri mici, câte unul pe grupă. „Pus deoparte” **nu** intră aici: e pușculița, nu o cheltuială.
 - **Nevoi** (ce era pe listă + cumpărăturile de la colț + abonamentul vechi păstrat)
 - **Neplanificate**
@@ -484,7 +493,7 @@ Sub ele, doar fapte cu cifrele tale (fără lecție):
 
 Jos pe pagină: „Familia, venitul și situațiile sunt inventate. Prețurile vin din magazine, facturi și anunțuri reale, cu sursă și dată, pe care le adăugăm înainte de predare.”
 
-## Cartea de final a anului (doar în modul complet)
+## Cartea de final a anului (doar în modul complet) — păstrată pentru mai târziu, nu apare în joc
 E ecranul pe care elevii îl arată altora și pe care juriul îl vede ca o captură de ecran. Se citește dintr-o privire. Fără lecție, fără verdict („Bravo!”), fără profil (ca la Bursa sau la Labirint), fără comparație cu alți jucători.
 
 De sus în jos:
@@ -502,7 +511,7 @@ De sus în jos:
 5. **Întrebarea de măsurare**, ca la ecranul lunii.
 
 Socoteala care trebuie să iasă mereu, la leu (e și testul pentru logica.js):
-12 × 13.000 + venitul în plus = fixe + nevoi + neplanificate + neprevăzute reale + contul de economii (fără dobândă) + pușculița + banii liberi rămași.
+12 × 11.000 + venitul în plus = fixe + nevoi + neplanificate + neprevăzute reale + contul de economii (fără dobândă) + pușculița + banii liberi rămași.
 Dobânda se adaugă separat, peste.
 
 ## Cei 3 indicatori

@@ -286,9 +286,9 @@
 
   // ---------- Banii din antet: liberi, pușculiță, cont ----------
   function antet() {
-    var s = stare || Familia.anNou(D, {}, 1);
-    var t = Familia.totaluriAn(s);
-    var lipsuri = Familia.totaluri(s).lipsuri;
+    var s = stare || Familia.stareNoua(D, {});
+    var t = Familia.totaluri(s);
+    var lipsuri = t.lipsuri;
     var faraFixe = lipsuri.fixeFaraSuma.length > 0;
     $('bani-liberi').textContent = faraFixe ? 'lipsesc sumele fixe' : bani(t.liberi);
     $('bani-liberi').classList.toggle('lipsa', faraFixe);
@@ -301,7 +301,7 @@
   // ---------- Fazele ----------
   var ACTIUNI = { magazin: 'Mergi la casă', casa: 'Plătește' };
   // ce pas din antet e aprins pentru fiecare fază
-  var PAS = { lista: 'lista', magazin: 'magazin', casa: 'magazin', platit: 'magazin', luna: 'luna', cont: 'cont', final: 'cont' };
+  var PAS = { lista: 'lista', magazin: 'magazin', casa: 'magazin', platit: 'magazin', luna: 'luna', final: 'final' };
 
   function mergiLa(f) {
     faza = f;
@@ -309,7 +309,6 @@
     $('pas-lista').hidden = f !== 'lista';
     $('pas-magazin').hidden = ['magazin', 'casa', 'platit'].indexOf(f) < 0;
     $('pas-luna').hidden = f !== 'luna';
-    $('pas-cont').hidden = f !== 'cont';
     $('pas-final').hidden = f !== 'final';
     $('raft-magazin').hidden = f !== 'magazin';
     $('caut').parentNode.hidden = f !== 'magazin';
@@ -332,8 +331,8 @@
   function intraInMagazin() {
     // lista se fixează aici: logica o primește o singură dată
     Object.keys(lista).forEach(function (id) { if (!lista[id]) delete lista[id]; });
-    // anul începe cu noiembrie; seed-ul e aleatoriu, ca lunile scurte să fie diferite la fiecare joc
-    stare = Familia.anNou(D, lista, Math.floor(Math.random() * 2147483647));
+    // jocul ține o singură lună: noiembrie
+    stare = Familia.stareNoua(D, lista);
     // Matei pune ceva în coș cât nu te uiți
     Familia.adaugaInCos(stare, mateiId, 1);
     $('matei-text').textContent = 'Matei a pus în coș: ' + nume(mateiId) + '.';

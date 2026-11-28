@@ -62,7 +62,9 @@ var Familia = (function () {
       repetate: [],          // plăți care se repetă lunar: { id, suma, parte }
       plecateSingure: 0,     // cât au costat plățile care se repetă
       tepe: 0,               // cât s-a pierdut pe țepe
-      dePlatit: []           // plăți amânate: { suma, parte, saptamana } sau { suma, parte, luna }
+      dePlatit: [],          // plăți amânate: { suma, parte, saptamana } sau { suma, parte, luna }
+      pusInCont: 0,          // cât ai mutat în cont în luna asta, în total
+      dinCont: []            // { saptamana, suma }: cât s-a luat din cont când s-a golit pușculița
     };
   }
 
@@ -116,11 +118,12 @@ var Familia = (function () {
       s.liberi += luat;
       noteaza(s.dinPusculita, s.an ? { saptamana: s.saptamana, luna: s.date.luni[s.an.luna] } : { saptamana: s.saptamana }, luat);
     }
-    if (s.an && s.liberi < 0 && s.cont > 0) {
+    if (s.liberi < 0 && s.cont > 0) {
       var dinCont = Math.min(s.cont, -s.liberi);
       s.cont -= dinCont;
       s.liberi += dinCont;
-      noteaza(s.an.dinCont, { luna: s.date.luni[s.an.luna] }, dinCont);
+      if (s.an) noteaza(s.an.dinCont, { luna: s.date.luni[s.an.luna] }, dinCont);
+      else noteaza(s.dinCont, { saptamana: s.saptamana }, dinCont);
     }
   }
 
@@ -316,13 +319,25 @@ var Familia = (function () {
     };
   }
 
+  // „Câți pui în cont?” în noiembrie (la începutul fiecărei săptămâni): fără dobândă, cel mult cât ai liber.
+  function puneInCont(s, sumaLei) {
+    var mutat = Math.max(0, Math.min(bani(sumaLei), s.liberi));
+    s.liberi -= mutat;
+    s.cont += mutat;
+    s.pusInCont += mutat;
+    return { mutat: lei(mutat), cont: lei(s.cont) };
+  }
+
   function totaluri(s) {
     return {
       fixe: lei(s.fixe),
       nevoi: lei(s.cheltuieli.nevoi),
       neplanificate: lei(s.cheltuieli.neplanificate),
       neprevazute: lei(s.cheltuieli.neprevazute),
-      ramasi: lei(s.liberi + s.pusculita),
+      ramasi: lei(s.liberi + s.pusculita + s.cont),
+      cont: lei(s.cont),
+      pusInCont: lei(s.pusInCont),
+      dinCont: s.dinCont,
       liberi: lei(s.liberi),
       pusculita: lei(s.pusculita),
       dinPusculita: s.dinPusculita,
@@ -460,6 +475,7 @@ var Familia = (function () {
     incepeSaptamana: incepeSaptamana,
     rezerve: rezerve,
     totaluri: totaluri,
+    puneInCont: puneInCont,
     anNou: anNou,
     inchideLuna: inchideLuna,
     incepeLuna: incepeLuna,

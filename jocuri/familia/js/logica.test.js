@@ -6,9 +6,9 @@ const Familia = require('./logica.js');
 
 function dateTest() {
   return {
-    venit: 10000,
+    venit: 11000,
     fixe: [
-      { id: 'chirie', suma: 3000 },
+      { id: 'chirie', suma: 4000 },
       { id: 'curent', suma: 500 }
     ],
     pusDeoparte: 1000,
@@ -36,9 +36,9 @@ function verificaSuma(t, venit) {
 test('o lună fără cumpărături: fixe + rămași = venit', () => {
   const s = Familia.stareNoua(dateTest(), {});
   const t = Familia.totaluri(s);
-  assert.equal(t.fixe, 3500);
+  assert.equal(t.fixe, 4500);
   assert.equal(t.ramasi, 6500);
-  verificaSuma(t, 10000);
+  verificaSuma(t, 11000);
 });
 
 test('un produs de pe listă intră la nevoi, nu la neplanificate', () => {
@@ -49,7 +49,7 @@ test('un produs de pe listă intră la nevoi, nu la neplanificate', () => {
   const t = Familia.totaluri(s);
   assert.equal(t.nevoi, 40);
   assert.equal(t.neplanificate, 0);
-  verificaSuma(t, 10000);
+  verificaSuma(t, 11000);
 });
 
 test('ce nu e pe listă sau e peste cantitatea de pe listă intră la neplanificate', () => {
@@ -62,7 +62,7 @@ test('ce nu e pe listă sau e peste cantitatea de pe listă intră la neplanific
   const t = Familia.totaluri(s);
   assert.equal(t.nevoi, 40);
   assert.equal(t.neplanificate, 40); // 2 lapte × 10 + 1 chipsuri × 20
-  verificaSuma(t, 10000);
+  verificaSuma(t, 11000);
 });
 
 test('un produs cu preț null nu strică totalul și e raportat ca preț lipsă', () => {
@@ -76,7 +76,7 @@ test('un produs cu preț null nu strică totalul și e raportat ca preț lipsă'
   assert.equal(t.neplanificate, 20);
   assert.ok(!Number.isNaN(t.ramasi));
   assert.deepEqual(t.lipsuri.produseFaraPret, ['misterios']);
-  verificaSuma(t, 10000);
+  verificaSuma(t, 11000);
 });
 
 test('un produs amânat iese din coș și revine o singură dată, săptămâna următoare', () => {
@@ -106,7 +106,7 @@ test('dacă spui „da” la un produs amânat, îl cumperi și intră la neplan
   assert.equal(t.neplanificate, 40);
   assert.equal(t.amanate, 1);
   assert.equal(t.amanateCumparate, 1);
-  verificaSuma(t, 10000);
+  verificaSuma(t, 11000);
 });
 
 test('rezervele încep de la 0, se umplu din coș, scad cu 7 zile pe săptămână și nu coboară sub zero', () => {
@@ -136,7 +136,7 @@ test('rezervă la zero: se cumpără de la colț cât ajunge o săptămână, ma
   assert.equal(t.extraColt, 20); // 4 × (15 − 10)
   // pâinea n-are produs la colț în date: se raportează, nu se cumpără nimic
   assert.deepEqual(t.lipsuri.coltLipsa, ['paine']);
-  verificaSuma(t, 10000);
+  verificaSuma(t, 11000);
 });
 
 test('situații: tentația acceptată → neplanificate, refuzată → nimic, neprevăzutul → neprevăzute reale', () => {
@@ -148,7 +148,7 @@ test('situații: tentația acceptată → neplanificate, refuzată → nimic, ne
   const t = Familia.totaluri(s);
   assert.equal(t.neplanificate, 100);
   assert.equal(t.neprevazute, 400);
-  verificaSuma(t, 10000);
+  verificaSuma(t, 11000);
 });
 
 test('o tentație din situație se poate amâna: revine o dată, iar „da” o plătește la neplanificate', () => {
@@ -176,7 +176,7 @@ test('când se termină banii liberi, plata se ia din „Pus deoparte”, apoi s
   t = Familia.totaluri(s);
   assert.equal(t.pusculita, 0);
   assert.equal(t.ramasi, -60);
-  verificaSuma(t, 10000);
+  verificaSuma(t, 11000);
 });
 
 test('cheltuielile fixe și „Pus deoparte” fără sumă (null) nu dau NaN și sunt raportate', () => {
@@ -185,10 +185,10 @@ test('cheltuielile fixe și „Pus deoparte” fără sumă (null) nu dau NaN ș
   d.pusDeoparte = null;
   const t = Familia.totaluri(Familia.stareNoua(d, {}));
   assert.equal(t.fixe, 500);
-  assert.equal(t.ramasi, 9500);
+  assert.equal(t.ramasi, 10500);
   assert.deepEqual(t.lipsuri.fixeFaraSuma, ['chirie']);
   assert.equal(t.lipsuri.pusDeoparteLipsa, true);
-  verificaSuma(t, 10000);
+  verificaSuma(t, 11000);
 });
 
 // O lună întreagă: cumpărăturile lunii, apoi 4 săptămâni. `pasi[n]` rulează în săptămâna n (0 = începutul lunii).
@@ -207,7 +207,7 @@ test('luna fără tentații: 4 părți + rămași = venit', () => {
   const t = luna(LISTA, { 0: (s) => { Familia.adaugaInCos(s, 'lapte', 16); Familia.adaugaInCos(s, 'paine', 28); } });
   // în săptămâna 4 pâinea ajunge la 0, dar n-are produs la colț: nu se cumpără nimic
   assert.deepEqual([t.nevoi, t.neplanificate, t.neprevazute, t.ramasi], [300, 0, 0, 6200]);
-  verificaSuma(t, 10000);
+  verificaSuma(t, 11000);
 });
 
 test('luna cu multe tentații și un neprevăzut: 4 părți + rămași = venit', () => {
@@ -218,7 +218,7 @@ test('luna cu multe tentații și un neprevăzut: 4 părți + rămași = venit',
     3: (s) => Familia.adaugaInCos(s, 'chipsuri', 5)
   });
   assert.deepEqual([t.nevoi, t.neplanificate, t.neprevazute, t.ramasi], [300, 400, 200, 5600]);
-  verificaSuma(t, 10000);
+  verificaSuma(t, 11000);
 });
 
 test('luna cu amânări: 4 părți + rămași = venit', () => {
@@ -231,20 +231,20 @@ test('luna cu amânări: 4 părți + rămași = venit', () => {
     1: (s) => { Familia.raspundeAmanat(s, 'chipsuri', true); Familia.raspundeAmanat(s, 'mall', false); }
   });
   assert.deepEqual([t.nevoi, t.neplanificate, t.ramasi, t.amanate, t.amanateCumparate], [300, 200, 6000, 2, 1]);
-  verificaSuma(t, 10000);
+  verificaSuma(t, 11000);
 });
 
 test('luna cu rezerve la zero (coș gol): colțul intră la nevoi, 4 părți + rămași = venit', () => {
   const t = luna({}, {});
   // lactate: săpt. 1 → 0, colț 4 lapte (8 zile, 60 lei); săpt. 2 → 1; săpt. 3 → 0, încă 60; săpt. 4 → 1
   assert.deepEqual([t.nevoi, t.neplanificate, t.extraColt, t.ramasi], [120, 0, 40, 6380]);
-  verificaSuma(t, 10000);
+  verificaSuma(t, 11000);
 });
 
 // Singurul test pe date.js: verifică doar forma datelor, nu cifrele (care sunt încă „?” în CONTINUT.md).
 test('date.js: 62 de produse, 8 rezerve, fiecare produs „de nevoie” are o rezervă, sumele necunoscute sunt null', () => {
   const D = require('./date.js');
-  assert.equal(D.venit, 13000);
+  assert.equal(D.venit, 11000);
   assert.equal(D.produse.length, 62);
   assert.equal(D.rezerve.length, 8);
   const rezerve = D.rezerve.map((r) => r.id);
@@ -259,7 +259,7 @@ test('date.js: 62 de produse, 8 rezerve, fiecare produs „de nevoie” are o re
   assert.equal(D.pusDeoparte, null);
   // pe datele reale, logica merge fără NaN chiar dacă totul e încă null
   const t = Familia.totaluri(Familia.stareNoua(D, {}));
-  assert.equal(t.ramasi, 13000);
+  assert.equal(t.ramasi, 11000);
 });
 
 // ---------- Anul (noiembrie + lunile scurte) ----------
@@ -270,9 +270,9 @@ function dateAn() {
   d.sezonRece = ['noiembrie', 'decembrie', 'ianuarie', 'februarie', 'martie'];
   d.dobandaAn = 0.025;
   d.doarVerificate = false;
-  // fixe: chiria 3000 tot anul; gazul are două sezoane
+  // fixe: chiria 4000 tot anul; gazul are două sezoane
   d.fixe = [
-    { id: 'chirie', suma: 3000 },
+    { id: 'chirie', suma: 4000 },
     { id: 'gaz-rece', suma: 500, sezon: 'rece' },
     { id: 'gaz-cald', suma: 100, sezon: 'cald' }
   ];
@@ -285,7 +285,7 @@ test('anul începe cu noiembrie: fixele de sezon rece, pușculița, contul gol',
   const s = Familia.anNou(dateAn(), {}, 1);
   const t = Familia.totaluriAn(s);
   assert.equal(t.luna, 'noiembrie');
-  assert.equal(t.fixe, 3500);
+  assert.equal(t.fixe, 4500);
   assert.equal(t.pusculita, 1000);
   assert.equal(t.cont, 0);
   assert.equal(t.liberi, 5500);
@@ -307,15 +307,15 @@ test('luna următoare: intră iar venitul, banii liberi rămași trec mai depart
   const r = Familia.incepeLuna(s);
   assert.equal(r.luna, 'decembrie');
   let t = Familia.totaluriAn(s);
-  // 5500 rămași + 10000 − 3500 (chirie + gaz de iarnă) − 1000 (pușculiță)
+  // 5500 rămași + 11000 − 4500 (chirie + gaz de iarnă) − 1000 (pușculiță)
   assert.equal(t.liberi, 11000);
   assert.equal(t.pusculita, 2000);
-  assert.equal(t.fixe, 7000);
+  assert.equal(t.fixe, 9000);
   // până în aprilie: decembrie, ianuarie, februarie, martie au gaz de iarnă; aprilie are gaz de vară
   for (let i = 0; i < 4; i++) { Familia.inchideLuna(s, 0); Familia.incepeLuna(s); }
   t = Familia.totaluriAn(s);
   assert.equal(t.luna, 'aprilie');
-  assert.equal(t.fixe, 3500 * 5 + 3100);
+  assert.equal(t.fixe, 4500 * 5 + 4100);
 });
 
 test('după octombrie nu mai urmează nicio lună', () => {
@@ -343,7 +343,7 @@ test('lunile scurte repetă coșul de la începutul lui noiembrie, cu aceeași �
 test('când se golește pușculița, plata se ia din cont; apoi soldul trece pe minus și minusul trece în luna următoare', () => {
   const s = Familia.anNou(dateAn(), {}, 1);
   Familia.inchideLuna(s, 5000); // cont 5000 + dobândă 10,42 (5000 × 2,5% ÷ 12 = 10,4166…)
-  Familia.incepeLuna(s); // decembrie: liberi 500 + 10000 − 3500 − 1000 = 6000, pușculiță 2000
+  Familia.incepeLuna(s); // decembrie: liberi 500 + 11000 − 4500 − 1000 = 6000, pușculiță 2000
   Familia.adaugaInCos(s, 'chipsuri', 450); // 9000 lei: 6000 liberi + 2000 pușculiță + 1000 din cont
   Familia.platesteCosul(s);
   let t = Familia.totaluriAn(s);
@@ -354,7 +354,7 @@ test('când se golește pușculița, plata se ia din cont; apoi soldul trece pe 
   t = Familia.totaluriAn(s);
   assert.deepEqual([t.liberi, t.cont], [-1989.58, 0]);
   assert.equal(Familia.inchideLuna(s, 100).mutat, 0); // pe minus: nu ai ce muta
-  Familia.incepeLuna(s); // ianuarie: −1989,58 + 10000 − 3500 − 1000
+  Familia.incepeLuna(s); // ianuarie: −1989,58 + 11000 − 4500 − 1000
   assert.equal(Familia.totaluriAn(s).liberi, 3510.42);
 });
 
@@ -567,7 +567,7 @@ test('cartea anului: socoteala iese la ban, într-un an cu de toate', () => {
     verificaAnul(s);
   }
   const t = Familia.totaluriAn(s);
-  assert.equal(t.bani.venit, 12 * 1000000);
+  assert.equal(t.bani.venit, 12 * 1100000);
   assert.ok(t.dobanda > 0);
 });
 
@@ -621,5 +621,31 @@ test('date.js pentru an: fixele pe grupe și sezoane, lunile, cărțile lunii, p
   // pe datele reale, un an întreg merge fără NaN chiar dacă totul e încă null
   const s = Familia.anNou(D, {}, 1);
   for (let i = 0; i < 11; i++) { Familia.inchideLuna(s, 0); Familia.incepeLuna(s); }
-  assert.equal(Familia.totaluriAn(s).bani.liberi, 12 * 1300000);
+  assert.equal(Familia.totaluriAn(s).bani.liberi, 12 * 1100000);
+});
+
+// ---------- Contul săptămânal, doar în noiembrie (fără an, fără dobândă) ----------
+test('puneInCont mută bani din liberi în cont, fără dobândă, cel mult cât ai liber, și ține totalul pus', () => {
+  const s = Familia.stareNoua(dateTest(), {}); // liberi 5500, pușculiță 1000
+  assert.deepEqual(Familia.puneInCont(s, 2000), { mutat: 2000, cont: 2000 });
+  assert.deepEqual(Familia.puneInCont(s, 99999), { mutat: 3500, cont: 5500 }); // doar cât ai liber
+  assert.deepEqual(Familia.puneInCont(s, 100), { mutat: 0, cont: 5500 });
+  const t = Familia.totaluri(s);
+  assert.deepEqual([t.liberi, t.cont, t.pusInCont], [0, 5500, 5500]);
+  verificaSuma(t, 11000);
+});
+
+test('fără an: când se golește pușculița, plata se ia din cont, apoi soldul trece pe minus', () => {
+  const s = Familia.stareNoua(dateTest(), {});
+  Familia.puneInCont(s, 5000); // liberi 500
+  Familia.adaugaInCos(s, 'chipsuri', 100); // 2000 lei: 500 liberi + 1000 pușculiță + 500 din cont
+  Familia.platesteCosul(s);
+  let t = Familia.totaluri(s);
+  assert.deepEqual([t.liberi, t.pusculita, t.cont], [0, 0, 4500]);
+  assert.deepEqual(t.dinCont, [{ saptamana: 0, suma: 500 }]);
+  Familia.adaugaInCos(s, 'chipsuri', 250); // 5000 lei: 4500 din cont, 500 pe minus
+  Familia.platesteCosul(s);
+  t = Familia.totaluri(s);
+  assert.deepEqual([t.liberi, t.cont], [-500, 0]);
+  verificaSuma(t, 11000);
 });

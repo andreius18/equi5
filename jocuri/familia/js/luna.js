@@ -1,4 +1,4 @@
-// luna.js: noiembrie după coșul lunii: cele 4 săptămâni, „Câți pui în cont?” și „Unde au dispărut banii”.
+// luna.js: noiembrie după coșul lunii: cele 4 săptămâni (fiecare începe cu „Câți pui în cont?”) și „Unde au dispărut banii”.
 // Doar interfață. Banii se socotesc în logica.js (Familia.*), datele vin din date.js.
 // Starea jocului o ține cos.js (window.Cos).
 (function () {
@@ -31,7 +31,7 @@
   var alese = {};        // { idSituatie: idVarianta } în săptămâna curentă
   var alegeriLuna = {};  // toate alegerile din lună (pentru cărțile care depind una de alta)
   var deRaspuns = [];    // amânatele care au revenit și așteaptă „Mai vrei?”
-  var liberiSfarsit = null;
+  var contAles = false;  // s-a hotărât săptămâna asta cât merge în cont?
 
   function stare() { return Cos.stare(); }
   function textCost(c) {
@@ -111,6 +111,7 @@
     // Drumul scurt se poate face o dată pe săptămână
     $('drum-scurt').hidden = false;
     $('drum-facut').hidden = true;
+    pornesteCont();
     actualizeazaBara();
   }
 
@@ -152,10 +153,12 @@
     var n = cateRaman();
     var b = $('saptamana-urmatoare');
     b.textContent = saptamana < 4 ? 'Săptămâna ' + (saptamana + 1) : 'Încheie luna';
-    b.disabled = n > 0;
-    $('sumar-saptamana').innerHTML = n
-      ? '<span>Mai ai de ales la ' + (n === 1 ? '1 carte' : n + ' cărți') + '.</span>'
-      : '<span>Ai ales tot ce era de ales săptămâna asta.</span>';
+    b.disabled = !contAles || n > 0;
+    $('sumar-saptamana').innerHTML = !contAles
+      ? '<span>Întâi hotărăște cât pui în cont.</span>'
+      : n
+        ? '<span>Mai ai de ales la ' + (n === 1 ? '1 carte' : n + ' cărți') + '.</span>'
+        : '<span>Ai ales tot ce era de ales săptămâna asta.</span>';
     Cos.antet();
   }
 
@@ -168,41 +171,46 @@
     $('titlu-saptamana').focus({ preventScroll: true });
   }
 
-  // ---------- Contul ----------
-  function catePeCont() {
-    Cos.mergiLa('cont');
-    var t = Familia.totaluriAn(stare());
-    var lipsuri = Familia.totaluri(stare()).lipsuri;
-    liberiSfarsit = t.liberi;
-    $('cont-rezultat').hidden = true;
-    $('cont-alegere').hidden = t.liberi <= 0;
-    $('cont-ramas').innerHTML = t.liberi > 0
-      ? 'Ți-au rămas <b>' + Cos.bani(t.liberi) + '</b>.'
-      : 'Nu ți-a rămas nimic luna asta.';
-    var note = [];
-    if (lipsuri.fixeFaraSuma.length || lipsuri.produseFaraPret.length || lipsuri.situatiiFaraCost.length) {
-      note.push('Atenție: unele sume sunt încă lipsă, așa că suma de mai sus nu e cea reală.');
-    }
-    note.push('În contul de economii primești o dobândă mică, 2,5% pe an. Pușculița și banii liberi nu primesc dobândă.');
-    $('cont-nota').textContent = note.join(' ');
-    if (t.liberi <= 0) arataRezultatCont(Familia.inchideLuna(stare(), 0));
-    $('titlu-cont').focus({ preventScroll: true });
+  // ---------- „Câți pui în cont?”, la începutul fiecărei săptămâni, înainte de cărți ----------
+  function pornesteCont() {
+    contAles = false;
+    $('dupa-cont').hidden = true;
+    var t = Familia.totaluri(stare());
+    var lipsuri = t.lipsuri;
+    var areBani = t.liberi > 0;
+    $('cont-alegere').hidden = !areBani;
+    $('cont-mai-departe').hidden = areBani;
+    $('cont-ales').hidden = true;
+    $('suma-scrisa').value = '';
+    $('suma-eroare').textContent = '';
+    $('suma-scrisa').setAttribute('aria-invalid', 'false');
+    $('cont-ramas').innerHTML = areBani
+      ? 'Acum ai <b>' + Cos.bani(t.liberi) + '</b> liberi.'
+      : 'Nu ai bani liberi de pus în cont săptămâna asta.';
+    $('cont-nota').textContent = lipsuri.fixeFaraSuma.length || lipsuri.produseFaraPret.length || lipsuri.situatiiFaraCost.length
+      ? 'Atenție: unele sume sunt încă lipsă, așa că suma de mai sus nu e cea reală.'
+      : 'Ce pui în cont rămâne acolo. Dacă se golește pușculița, plățile se iau și din cont.';
+  }
+
+  // După alegere apar cărțile săptămânii (și restul blocurilor)
+  function gataCont(text) {
+    contAles = true;
+    $('cont-alegere').hidden = true;
+    $('cont-mai-departe').hidden = true;
+    $('cont-ales').hidden = false;
+    $('cont-ales').textContent = text;
+    $('dupa-cont').hidden = false;
+    anunt.textContent = text;
+    actualizeazaBara();
+    $('titlu-carti').setAttribute('tabindex', '-1');
+    $('titlu-carti').focus({ preventScroll: true });
   }
 
   function mutaInCont(sumaLei) {
-    var r = Familia.inchideLuna(stare(), sumaLei);
-    $('cont-alegere').hidden = true;
-    arataRezultatCont(r);
-  }
-
-  function arataRezultatCont(r) {
-    $('bon-cont').innerHTML =
-      '<div><dt>Ai mutat în cont</dt><dd>' + Cos.bani(r.mutat) + '</dd></div>' +
-      '<div><dt>Dobânda lunii</dt><dd>' + Cos.bani(r.dobanda) + '</dd></div>' +
-      '<div class="total"><dt>În contul de economii</dt><dd>' + Cos.bani(r.cont) + '</dd></div>';
-    $('cont-rezultat').hidden = false;
-    Cos.antet();
-    anunt.textContent = 'În cont: ' + Cos.bani(r.cont);
+    var r = Familia.puneInCont(stare(), sumaLei);
+    gataCont(r.mutat
+      ? 'Ai pus ' + Cos.bani(r.mutat) + ' în cont. În cont ai acum ' + Cos.bani(r.cont) + '.'
+      : 'Săptămâna asta n-ai pus nimic în cont.');
   }
 
   // Ce scrie jucătorul: „1.234,50” sau „1234.5”
@@ -218,9 +226,10 @@
   function finalul() {
     Cos.mergiLa('final');
     var s = stare();
-    var t = Familia.totaluriAn(s);
-    var lun = Familia.totaluri(s);
+    var t = Familia.totaluri(s);
+    var lun = t;
     var L = lun.lipsuri;
+    var liberiSfarsit = t.liberi;
     var lipsaFixe = L.fixeFaraSuma.length > 0;
     var lipsaAlte = L.produseFaraPret.length + L.situatiiFaraCost.length + L.coltFaraPret.length > 0;
     // „sumă lipsă” când nu știm nimic; „X lei + sume lipsă” când știm doar o parte
@@ -255,6 +264,7 @@
     else f.push('Ai ajuns la sfârșitul lunii cu ' + Cos.bani(liberiSfarsit) + '.');
     var dinPusc = lun.dinPusculita.reduce(function (a, x) { return a + x.suma; }, 0);
     if (dinPusc) f.push('Din pușculiță ai folosit ' + Cos.bani(dinPusc) + '.');
+    f.push(t.pusInCont ? 'Ai pus în cont, în total: ' + Cos.bani(t.pusInCont) + '.' : 'N-ai pus nimic în cont luna asta.');
     var dinCont = t.dinCont.reduce(function (a, x) { return a + x.suma; }, 0);
     if (dinCont) f.push('Din contul de economii ai scos ' + Cos.bani(dinCont) + '.');
     if (lun.extraColt > 0) f.push('Din nevoi, ' + Cos.bani(lun.extraColt) + ' în plus pentru că ai cumpărat de la colț.');
@@ -329,23 +339,24 @@
 
     if (b.id === 'saptamana-urmatoare') {
       if (cateRaman()) return;
-      if (saptamana < 4) urmatoarea(); else catePeCont();
+      if (!contAles || cateRaman()) return;
+      if (saptamana < 4) urmatoarea(); else finalul();
       return;
     }
 
     if (b.dataset.pune) {
-      var t = Familia.totaluriAn(stare());
+      var t = Familia.totaluri(stare());
       var s = { nimic: 0, jumatate: Math.floor(t.liberi * 100 / 2) / 100, tot: t.liberi }[b.dataset.pune];
       return mutaInCont(s);
     }
 
-    if (b.id === 'vezi-final') return finalul();
+    if (b.id === 'cont-mai-departe') return gataCont('Săptămâna asta n-ai avut ce pune în cont.');
   });
 
   $('suma-cont').addEventListener('submit', function (e) {
     e.preventDefault();
     var n = citesteSuma($('suma-scrisa').value);
-    var max = Familia.totaluriAn(stare()).liberi;
+    var max = Familia.totaluri(stare()).liberi;
     var err = '';
     if (n === null) err = 'Scrie o sumă, de exemplu 500.';
     else if (isNaN(n) || n < 0) err = 'Suma trebuie să fie un număr, de exemplu 500 sau 250,50.';
