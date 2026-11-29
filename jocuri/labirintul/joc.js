@@ -224,6 +224,10 @@ function calculeazaProfiluri(coduri) {
     profil = ordine[0];
     alDoilea = ordine[1] || null;
     var p = PROFILURI[profil.cod];
+    // a doua oară în același joc (după „Înapoi”): păstrăm ce ai scris pe card
+    var revenire = !!numarat.terminat;
+    var bifat = document.querySelector('input[name="scop"]:checked');
+    bifat = revenire && bifat ? bifat.value : null;
     // profilul se numără doar prima dată (dacă după „Înapoi” alegi altă ușă, rămâne cel de atunci)
     oData('terminat', function (n) { n.terminat++; n.profiluri[profil.cod] = (n.profiluri[profil.cod] || 0) + 1; });
 
@@ -264,9 +268,13 @@ function calculeazaProfiluri(coduri) {
       $('al-doilea-nume').textContent = PROFILURI[alDoilea.cod].nume;
       $('scopuri-2').innerHTML = optiuniScop(PROFILURI[alDoilea.cod].scopuri, 'b');
     } else $('al-doilea').hidden = true;
-    $('scop-liber').value = '';
-    $('cost').value = '';
-    $('pe-saptamana').value = '30';
+    if (!revenire) {
+      $('scop-liber').value = '';
+      $('cost').value = '';
+      $('pe-saptamana').value = '30';
+    }
+    // scopul bifat rămâne bifat, dacă există și în lista nouă (profilul se poate schimba)
+    Array.prototype.forEach.call(document.querySelectorAll('input[name="scop"]'), function (x) { if (x.value === bifat) x.checked = true; });
     // ai răspuns deja în jocul ăsta (apoi ai dat „Înapoi”): butoanele rămân blocate
     $('scop-da').disabled = $('scop-nu').disabled = !!numarat.scop;
     $('scop-multumim').hidden = !numarat.scop;

@@ -378,6 +378,9 @@ async function labirintul(page, baza, latime) {
   for (let k = 1; k <= N; k++) { await asteaptaIntrebarea(k); await usa(0); }
   await page.waitForSelector('#rezultat:not([hidden])');
   await verificaButon(page, J, 'rezultat', latime);
+  await page.fill('#scop-liber', 'Bicicletă');
+  await page.fill('#cost', '900');
+  await page.fill('#pe-saptamana', '45');
   await page.click('#scop-da');
   const n1 = await numere();
   await pasInapoi(page, J, latime, 'ultima întrebare (de pe rezultat)');
@@ -386,6 +389,9 @@ async function labirintul(page, baza, latime) {
   await page.waitForSelector('#rezultat:not([hidden])');
   assert.deepEqual(await numere(), n1, 'terminat, profilul și „Da” nu se numără a doua oară');
   assert.equal(await page.isDisabled('#scop-da'), true, 'răspunsul de la „Ți-ai ales un scop?” rămâne');
+  assert.deepEqual([await page.inputValue('#scop-liber'), await page.inputValue('#cost'), await page.inputValue('#pe-saptamana')],
+    ['Bicicletă', '900', '45'], 'ce ai scris pe card rămâne după „Înapoi”');
+  assert.equal(await page.isVisible('#card-plin'), true, 'cardul e completat');
   for (let k = N; k >= 1; k--) {
     await page.click('a.inapoi');
     assert.equal((await pe()).intrebare, k, 'întrebarea ' + k);
