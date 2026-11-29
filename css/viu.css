@@ -110,19 +110,22 @@ html.viu-start::after {
 .viu-coloana > span, .viu-coloana > span > span { display: block; }
 .viu-numar { display: inline-block; text-align: right; }
 
-/* „+120” / „−45” sub antet, în culoarea jocului (contrast AA pe Hârtie) */
+/* „+120” / „−45” sub antet: o pastilă verde la urcare, roșie la scădere (culorile din tokens-jocuri.css, AA) */
 .viu-delta {
   position: fixed;
   z-index: 70;
   pointer-events: none;
-  padding: 0.1rem 0.4rem;
+  padding: 0.15rem 0.6rem;
   font-family: var(--font-text);
   font-weight: 700;
   font-size: 0.8125rem;
   font-variant-numeric: tabular-nums;
   color: var(--hartie);
   background: var(--viu-culoare);
+  border-radius: var(--raza-pilula, 0);
 }
+.viu-delta.urca { color: var(--joc-pe-urca); background: var(--joc-urca); }
+.viu-delta.scade { color: var(--joc-pe-scade); background: var(--joc-scade); }
 
 /* ---------- Butoane ---------- */
 /* Ecoul de la apăsare: un cerc care se lărgește, tăiat la marginile butonului */
@@ -133,11 +136,10 @@ html.viu-start::after {
 html.viu-magnet .buton-plin,
 html.viu-magnet .usa { translate: var(--mx, 0px) var(--my, 0px); }
 
-/* Hover cu umplere care alunecă de la stânga. Culorile rămân cele din joc (Hârtie pe Cerneală sau pe culoarea jocului, AA). */
-html[data-joc] { --viu-umplere: var(--cerneala); --viu-plin: var(--viu-culoare); }
-/* Labirintul are butonul plin în Cerneală, iar hover-ul lui e violet */
-html[data-joc="labirintul"] { --viu-plin: var(--cerneala); }
-html[data-joc="labirintul"] .buton-plin { --viu-umplere: var(--labirintul); }
+/* Hover cu umplere care alunecă de la stânga. Culorile vin din tokens-jocuri.css:
+   butoanele obișnuite se umplu cu textul jocului, butonul principal (accentul) cu --joc-hover. */
+html[data-joc] { --viu-umplere: var(--joc-text); --viu-plin: var(--joc-accent); }
+html[data-joc] .buton-plin { --viu-umplere: var(--joc-hover); }
 @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
   .buton:not(:disabled):not([aria-pressed="true"]) {
     /* o singură culoare plină, nu un gradient: doar lățimea ei se schimbă */
@@ -151,9 +153,8 @@ html[data-joc="labirintul"] .buton-plin { --viu-umplere: var(--labirintul); }
   /* culoarea de fundal rămâne cea de dinainte; doar umplerea alunecă peste ea */
   .buton:not(.buton-plin):hover:not(:disabled):not([aria-pressed="true"]) { background-color: transparent; }
   .buton.buton-plin:hover:not(:disabled) { background-color: var(--viu-plin); }
-  /* În BREAKING butonul e pe dos (Hârtie pe albastru): rămâne cu hover-ul lui */
+  /* În BREAKING fundalul e chiar culoarea de umplere: acolo butonul rămâne cu hover-ul lui (din CSS-ul jocului) */
   .breaking .buton:not(:disabled) { background-image: none; }
-  .breaking .buton-plin:hover:not(:disabled) { background-color: var(--cerneala); }
 }
 
 /* ---------- Scroll ---------- */

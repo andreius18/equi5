@@ -324,6 +324,7 @@
       var el = decor('viu-delta');
       var zec = Math.round(dif) === dif ? 0 : 2;
       el.textContent = (dif > 0 ? '+' : '−') + scrie(dif, zec);
+      el.classList.add(dif > 0 ? 'urca' : 'scade'); // culoarea: verde la urcare, roșu la scădere
       deltaVeche.set(dd, el);
       var r = dd.getBoundingClientRect();
       var antet = dd.closest('.antet');
@@ -461,6 +462,7 @@
         var cadru = decor('viu-ecou');
         cadru.style.left = r.left + 'px'; cadru.style.top = r.top + 'px';
         cadru.style.width = r.width + 'px'; cadru.style.height = r.height + 'px';
+        cadru.style.borderRadius = getComputedStyle(b).borderRadius; // ecoul urmează colțurile rotunjite ale butonului
         var cerc = document.createElement('span');
         var d = Math.hypot(r.width, r.height) * 2;
         cerc.style.width = cerc.style.height = d + 'px';
@@ -617,9 +619,10 @@
 
     // ---------- 10. Momente de reușită ----------
     var CULORI = {
-      bursa: ['#23466E', '#1B2430', '#E6ECE4', '#7D93AE'],
-      familia: ['#A8325E', '#1B2430', '#E6ECE4', '#D29AB0'],
-      labirintul: ['#5B3F8C', '#1B2430', '#E6ECE4', '#A99AC6']
+      // culoarea jocului, accentul, cerneala și hârtia din tokens-jocuri.css (în hex, pentru canvas)
+      bursa: ['#23466E', '#F8C73E', '#132334', '#EAF1FA'],
+      familia: ['#A8325E', '#FAB373', '#311920', '#F8EDEF'],
+      labirintul: ['#5B3F8C', '#E1D9F6', '#211C2E', '#B5A2E0']
     }[joc];
     var tragere = null;
     function confetti() {

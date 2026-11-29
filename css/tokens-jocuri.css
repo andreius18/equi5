@@ -1,0 +1,105 @@
+/* tokens-jocuri.css: culorile și formele comune celor 3 jocuri (faza de design).
+   Se încarcă doar în jocuri, după base.css și înaintea CSS-ului fiecărui joc.
+   Pagina principală nu îl încarcă: ea rămâne cu culorile din base.css.
+
+   Direcțiile alese (vezi paleta.html și REDESIGN-STARE.md):
+   - Banking și The Breadwinner: „Scenă”. Culoarea jocului umple antetul și blocurile mari,
+     iar acțiunea primește un accent luat de pe altă bancnotă (galben 50 lei, caisă 200 lei).
+   - The Maze: „Gravură”. Hârtie, cerneală și violetul în mai multe trepte; accentul e chiar violetul.
+   Toate culorile sunt în OKLCH; contrastul AA e verificat pentru fiecare pereche text / fundal. */
+
+/* ---------- Colțurile: o singură sursă pentru toate rotunjirile ---------- */
+html[data-joc] {
+  --raza-mica: 10px;      /* butoane mici, chip-uri, câmpuri de text */
+  --raza-mijlocie: 16px;  /* carduri, panouri, dialoguri */
+  --raza-mare: 26px;      /* blocuri mari, cifra mare, antetul */
+  --raza-pilula: 999px;   /* butoane principale, etichete */
+}
+/* The Maze păstrează caracterul de hârtie: colțuri puțin mai mici */
+html[data-joc="labirintul"] {
+  --raza-mica: 6px;
+  --raza-mijlocie: 10px;
+  --raza-mare: 16px;
+}
+
+/* ---------- Banking: Scenă, albastru 100 + galbenul de pe 50 de lei ---------- */
+html[data-joc="bursa"] {
+  --joc-fundal: oklch(0.955 0.014 253);      /* hârtia paginii, nuanțată spre albastru */
+  --joc-suprafata: oklch(0.985 0.005 253);   /* cardurile */
+  --joc-nuanta: oklch(0.925 0.025 253);      /* blocuri liniștite, rânduri selectate */
+  --joc-linie: oklch(0.80 0.035 253);        /* linii subțiri, margini de card */
+  --joc-text: oklch(0.25 0.04 253);
+  --joc-text-2: oklch(0.44 0.05 253);
+  --joc-scena: #23466E;                      /* ancora: culoarea de pe pagina principală */
+  --joc-pe-scena: oklch(0.96 0.012 253);
+  --joc-pe-scena-2: oklch(0.83 0.05 253);
+  --joc-accent: oklch(0.85 0.155 88);        /* butonul principal, progresul, cifrele mari */
+  --joc-pe-accent: oklch(0.25 0.04 253);
+  --joc-contur: oklch(0.25 0.04 253);        /* conturul accentului (galbenul singur e prea deschis pe hârtie) */
+  --joc-accent-deschis: oklch(0.94 0.07 92); /* accentul deschis, pentru blocuri liniștite („Ce înveți”) */
+  --joc-hover: #23466E;                      /* umplerea butonului principal la hover */
+  --joc-pe-hover: oklch(0.96 0.012 253);
+  --joc-urca: oklch(0.50 0.105 158);
+  --joc-pe-urca: oklch(0.98 0.01 158);
+  --joc-scade: oklch(0.53 0.18 30);
+  --joc-pe-scade: oklch(0.975 0.01 30);
+}
+
+/* ---------- The Breadwinner: Scenă, carmin 10 + caisa de pe 200 de lei ---------- */
+html[data-joc="familia"] {
+  --joc-fundal: oklch(0.955 0.013 2);
+  --joc-suprafata: oklch(0.985 0.005 2);
+  --joc-nuanta: oklch(0.925 0.025 2);
+  --joc-linie: oklch(0.80 0.04 2);
+  --joc-text: oklch(0.25 0.04 2);
+  --joc-text-2: oklch(0.45 0.07 2);
+  --joc-scena: #A8325E;
+  --joc-pe-scena: oklch(0.975 0.008 2);
+  --joc-pe-scena-2: oklch(0.92 0.035 2);
+  --joc-accent: oklch(0.82 0.115 62);
+  --joc-pe-accent: oklch(0.25 0.04 2);
+  --joc-contur: oklch(0.25 0.04 2);
+  --joc-accent-deschis: oklch(0.94 0.045 62);
+  --joc-hover: #A8325E;
+  --joc-pe-hover: oklch(0.975 0.008 2);
+  --joc-urca: oklch(0.48 0.10 165);
+  --joc-pe-urca: oklch(0.98 0.01 165);
+  --joc-scade: oklch(0.36 0.11 25);
+  --joc-pe-scade: oklch(0.97 0.012 25);
+}
+
+/* ---------- The Maze: Gravură, violet 5 în trepte ---------- */
+html[data-joc="labirintul"] {
+  --joc-fundal: oklch(0.965 0.008 298);
+  --joc-suprafata: oklch(0.988 0.004 298);
+  --joc-nuanta: oklch(0.935 0.02 298);
+  --joc-linie: oklch(0.80 0.035 298);
+  --joc-text: oklch(0.24 0.035 298);
+  --joc-text-2: oklch(0.45 0.06 298);
+  --joc-scena: oklch(0.90 0.04 298);         /* aici scena e o nuanță deschisă, nu culoarea plină */
+  --joc-pe-scena: #5B3F8C;
+  --joc-pe-scena-2: oklch(0.45 0.06 298);
+  --joc-accent: #5B3F8C;                     /* ancora e și acțiunea */
+  --joc-pe-accent: oklch(0.98 0.006 298);
+  --joc-contur: #5B3F8C;
+  --joc-accent-deschis: oklch(0.935 0.03 298);
+  --joc-hover: oklch(0.24 0.035 298);        /* violetul se umple cu cerneală */
+  --joc-pe-hover: oklch(0.98 0.006 298);
+  --joc-urca: oklch(0.90 0.05 165);
+  --joc-pe-urca: oklch(0.38 0.08 165);
+  --joc-scade: oklch(0.91 0.045 35);
+  --joc-pe-scade: oklch(0.42 0.13 35);
+}
+
+/* ---------- Ce e comun și vine din base.css: butonul „Înapoi” și dialogul „Ieși din joc?” ----------
+   base.css rămâne neatins (îl folosește și pagina principală); aici doar rotunjim colțurile în jocuri. */
+html[data-joc] .inapoi { border-radius: var(--raza-pilula); }
+html[data-joc] .inapoi-dialog {
+  border-radius: var(--raza-mijlocie);
+  color: var(--joc-text);
+  background: var(--joc-suprafata);
+}
+html[data-joc] .inapoi-dialog .buton { border-radius: var(--raza-pilula); }
+/* Cuvinte cu cratimă („s-a”) care nu au voie să se rupă pe două rânduri în titlurile mari */
+.fara-rupere { white-space: nowrap; }
+html[data-joc] ::selection { background: var(--joc-text); color: var(--joc-fundal); }
