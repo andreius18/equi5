@@ -1,6 +1,6 @@
 # The Breadwinner: planul de verificare
 
-Rulați-l înainte de eveniment și după orice schimbare de cifre. Durează cam 15 minute.
+Rulați-l înainte să publicați și după orice schimbare de cifre. Durează cam 15 minute.
 Bifați fiecare rând. Dacă ceva nu iese cum scrie aici, notați pasul și ce ați văzut.
 
 ## 1. Testele automate (2 minute)
@@ -16,7 +16,7 @@ node --test
 
 ## 2. Pornirea jocului
 
-- [ ] Dublu-click pe `jocuri\familia\index.html`. Jocul se deschide fără internet.
+- [ ] Deschideți jocul din site (sau dublu-click pe `jocuri\familia\index.html`). Pornește fără erori.
 - [ ] Pe ecranul de început, la „Plătite automat”, nu apare nicăieri „sumă lipsă”.
 - [ ] Mașina apare cu 800 de lei.
 
@@ -97,7 +97,7 @@ Cei 3 jucători de mai jos sunt jucați la fel și de testul „cei 3 jucători 
 ## 6. Ecrane și tastatură
 
 - [ ] Pe laptop (cam 1440 × 900): rândul pentru decembrie încape, nimic nu iese din pagină.
-- [ ] Pe telefon (cam 390 × 844, sau telefonul cuiva prin codul QR): rândul pentru decembrie se citește fără zoom.
+- [ ] Pe telefon (cam 390 × 844, sau pe telefonul cuiva, cu adresa site-ului): rândul pentru decembrie se citește fără zoom.
 - [ ] Doar cu tastatura (Tab, Enter): se poate juca o lună întreagă, iar butonul pe care ești se vede.
 
 ## Dacă ceva nu merge

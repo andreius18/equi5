@@ -210,9 +210,6 @@ async function banking(page, baza, latime) {
   // reintrare: de la zero
   await page.goto(baza + '/jocuri/bursa/index.html');
   assert.deepEqual(await stare(), zero);
-  await page.goto(baza + '/jocuri/bursa/index.html?echipa');
-  assert.ok(await page.isVisible('#echipa'));
-  await verificaButon(page, J, 'echipa', latime);
   await iesiDirect(page, baza);
 }
 
@@ -410,8 +407,6 @@ async function labirintul(page, baza, latime) {
   await page.goto(baza + '/jocuri/labirintul/index.html');
   const z = await pe();
   assert.deepEqual(z, { start: true, rezultat: false, intrebare: 0, facute: 0, zona: 'The Maze' });
-  await page.goto(baza + '/jocuri/labirintul/index.html?echipa');
-  await verificaButon(page, J, 'echipa', latime);
   await iesiDirect(page, baza);
 }
 

@@ -27,7 +27,7 @@ Refă jocul Bursa de la zero în equi5-site/jocuri/bursa/. Versiunea veche a fos
 
 Nu atinge prima pagină (index.html din rădăcină, css/home.css, js/) și nici Labirintul.
 
-Înainte de cod arată-mi: schița ASCII a ecranului de joc pe telefon și pe proiector, ce vede jucătorul în primele 10 secunde și cum află singur, fără să citească instrucțiuni, ce are de făcut. La final explică-ne pe scurt ce face fiecare fișier.
+Înainte de cod arată-mi: schița ASCII a ecranului de joc pe telefon și pe calculator, ce vede jucătorul în primele 10 secunde și cum află singur, fără să citească instrucțiuni, ce are de făcut. La final explică-ne pe scurt ce face fiecare fișier.
 ```
 Jucați o partidă, apoi: „fă un commit”.
 
@@ -37,20 +37,20 @@ Jucați o partidă, apoi: „fă un commit”.
 ```
 Apoi:
 ```
-Scrie teste pentru piata.js în equi5-site/jocuri/bursa/teste/, rulate cu „node --test” (fără npm). Testează: mutarea costă 2 lei; nu poți pune bani pe care nu-i ai și nu poți scoate mai mult decât ai într-o firmă; banii nu devin negativi; +100 de lei la fiecare lună; zvonul urmat de dezmințire readuce prețul aproape de unde era; ?prezentare dă același rezultat la fiecare rulare.
+Scrie teste pentru piata.js în equi5-site/jocuri/bursa/teste/, rulate cu „node --test” (fără npm). Testează: mutarea costă 2 lei; nu poți pune bani pe care nu-i ai și nu poți scoate mai mult decât ai într-o firmă; banii nu devin negativi; +100 de lei la fiecare lună; zvonul urmat de dezmințire readuce prețul aproape de unde era; scenariul fix dă același rezultat la fiecare rulare.
 
 Echilibru, cu 4 roboți pe 1.000 de seed-uri aleatoare:
 - Calmul: împarte egal în toate 5 în luna 1 și la fel banii de buzunar, nu scoate nimic.
 - Panicatul: la fel, dar scoate tot după o scădere de peste 10% și pune înapoi abia după 3 luni.
 - Vânătorul: mută lunar tot în firma care a crescut cel mai mult luna trecută.
 - Pariorul: pune tot în ȘOC.
-Ținte: Calmul termină pe plus în cel puțin 85% din jocuri (nu 100%), bate Panicatul în cel puțin 75%, bate Vânătorul în cel puțin 70%, iar Pariorul termină sub ce a investit în cel puțin 70%. În ?prezentare verifică punctele din „Ce trebuie să se întâmple în scenariu” din CONTINUT.md. Dacă o țintă nu iese, ajustează parametrii pieței (nu textele) și arată-mi un tabel înainte și după.
+Ținte: Calmul termină pe plus în cel puțin 85% din jocuri (nu 100%), bate Panicatul în cel puțin 75%, bate Vânătorul în cel puțin 70%, iar Pariorul termină sub ce a investit în cel puțin 70%. În scenariul fix verifică punctele din „Ce trebuie să se întâmple în scenariu” din CONTINUT.md. Dacă o țintă nu iese, ajustează parametrii pieței (nu textele) și arată-mi un tabel înainte și după.
 ```
 Apoi: „fă un commit”.
 
 ## Cererea 3: textele care sună a AI (skill: humanizer, apoi copy-editing)
 ```
-Folosește skill-ul humanizer, apoi copy-editing, pe TOATE textele din interfața Bursei: butoane, etichete, ghidul din prima lună, mesaje, ecranul de final, ?echipa, inclusiv știrile din CONTINUT.md. Ținta: să sune ca un elev de clasa a X-a care îi explică unui coleg, nu ca o aplicație sau o broșură. Propoziții scurte, cuvinte de zi cu zi, fără „descoperă”, „explorează”, „călătorie”, fără liste de câte trei. Nu schimba cifrele și nu inventa altele. Aplică schimbările în cod, actualizează CONTINUT.md dacă schimbi știri, apoi arată-mi un tabel „înainte / după” cu tot ce ai schimbat.
+Folosește skill-ul humanizer, apoi copy-editing, pe TOATE textele din interfața Bursei: butoane, etichete, ghidul din prima lună, mesaje, ecranul de final, inclusiv știrile din CONTINUT.md. Ținta: să sune ca un elev de clasa a X-a care îi explică unui coleg, nu ca o aplicație sau o broșură. Propoziții scurte, cuvinte de zi cu zi, fără „descoperă”, „explorează”, „călătorie”, fără liste de câte trei. Nu schimba cifrele și nu inventa altele. Aplică schimbările în cod, actualizează CONTINUT.md dacă schimbi știri, apoi arată-mi un tabel „înainte / după” cu tot ce ai schimbat.
 ```
 Apoi: „fă un commit”.
 
@@ -58,8 +58,8 @@ Apoi: „fă un commit”.
 ```
 Testează Bursa din equi5-site cu Playwright, la 1920x1080, 1440x900, 390x844 și 360x640.
 1. Fă-te că ești cineva care deschide jocul prima dată și nu citește nimic: poți pune bani într-o firmă și trece la luna următoare doar uitându-te la ecran? Spune-mi sincer unde te-ai împotmolit.
-2. Joacă o partidă în ?prezentare: împarte egal în luna 1, pune 300 de lei în ȘOC în luna 3, scoate tot în luna 6. Verifică ecranul de final (scoaterea după criză și ȘOC, cu cifre corecte). Capturi la start, la un BREAKING, în luna 6 și la final.
-3. Verifică: tastatura merge peste tot, nu există scroll orizontal, butoanele au minimum 44px pe telefon, ?echipa și ?stand merg, reduce motion merge, nu sunt erori în consolă, node --test trece.
+2. Joacă o partidă în scenariul fix: împarte egal în luna 1, pune 300 de lei în ȘOC în luna 3, scoate tot în luna 6. Verifică ecranul de final (scoaterea după criză și ȘOC, cu cifre corecte). Capturi la start, la un BREAKING, în luna 6 și la final.
+3. Verifică: tastatura merge peste tot, nu există scroll orizontal, butoanele au minimum 44px pe telefon, reduce motion merge, nu sunt erori în consolă, node --test trece.
 Corectează ce nu merge, apoi spune-mi ce ai găsit.
 ```
 Apoi: „fă un commit”.
@@ -84,7 +84,7 @@ Cine a stat liniștit, a împărțit banii și a ignorat hype-ul a ieșit mai bi
 ### Design: apple-design are prioritate la Bursa
 - La Bursa, skill-ul apple-design decide **layout-ul, ierarhia, interacțiunile și mișcarea**. Culorile (Bursa = `--bursa`, Hârtie, Cerneală) și fonturile din `css/base.css` rămân, ca jocul să facă parte din același site.
 - Dacă o regulă din „Ce NU facem” din CLAUDE.md se bate cap în cap cu apple-design (de exemplu colțurile rotunjite), la Bursa câștigă apple-design, dacă alegerea are un motiv. Umbrele gri identice pe toate elementele, emoji-urile, săgețile „→”, gradienții decorativi și etichetele MAJUSCULE rămân interzise. Adaugă în CLAUDE.md o notă scurtă despre asta.
-- Senzația dorită: o aplicație bună de pe iPhone. Puține lucruri pe ecran, unul singur foarte clar de făcut, cifre mari, butoane mari, mișcare care arată ce s-a schimbat (spring, nu fade). Pe proiector se citește din fundul sălii.
+- Senzația dorită: o aplicație bună de pe iPhone. Puține lucruri pe ecran, unul singur foarte clar de făcut, cifre mari, butoane mari, mișcare care arată ce s-a schimbat (spring, nu fade). Pe calculator se citește la fel de ușor ca pe telefon.
 - Iconițele celor 5 firme sunt desenate în SVG, simple, prietenoase, toate în același stil: zmeu, floarea-soarelui, melc cu colet, covrig, doză cu fulger.
 
 ### Cum se joacă (pe ture)
@@ -117,9 +117,7 @@ Cine a stat liniștit, a împărțit banii și a ignorat hype-ul a ieșit mai bi
 
 ### Moduri
 - **Liber** (implicit): seed aleator, știrile vin la întâmplare (cam o știre pe lună, BREAKING rar), dar povestea ȘOC și criza apar în fiecare joc.
-- **`?prezentare`**: seed fix, scenariul exact din CONTINUT.md.
-- **`?stand`**: după final, revine singur la început după 90 de secunde fără atingere.
-- **`?echipa`**: numerele anonime.
+- **Scenariul fix**: seed fix, scenariul exact din CONTINUT.md (același pentru toți).
 
 ### Ecranul de final
 Ca în CONTINUT.md:
@@ -133,7 +131,7 @@ Ca în CONTINUT.md:
 În comparația „împărțit egal”, banii de buzunar intră și ei egal, în aceeași lună.
 
 ### Măsurare (anonim, doar în browser)
-În `localStorage`: jocuri începute și terminate, stilul ieșit, câți au scos banii după criză, răspunsurile la întrebarea cu 1.000 de lei la început și la final (separat). `?echipa` le arată, cu „Șterge numerele”.
+În `localStorage`: jocuri începute și terminate, stilul ieșit, câți au scos banii după criză, răspunsurile la întrebarea cu 1.000 de lei la început și la final (separat). Numerele rămân doar pe dispozitivul jucătorului.
 
 ### Calitate
 - Tastatură peste tot, cu focus vizibil.

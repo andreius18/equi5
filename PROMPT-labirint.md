@@ -50,14 +50,14 @@ Apoi: „fă un commit”.
 Testează jocul Labirintul din equi5-site cu Playwright, la 1440x900, 390x844 și 360x640.
 1. Joacă 3 partide complete: una cu mouse-ul, una doar cu tastatura (tastele A/B/C/D și Enter), una pe telefon (tap). Fă capturi la start, la răscrucea 4, la ieșire și pe ecranul de rezultat.
 2. Echilibru: calculează (în browser, cu browser_evaluate) câștigătorul pentru toate cele 65.536 de combinații de răspunsuri, cu funcția reală din joc. Arată-mi cât la sută iese fiecare profil. Dacă vreun profil iese sub 8% sau peste 18%, spune-mi și propune o corectură în CONTINUT.md, dar nu o aplica fără să zic eu.
-3. Verifică: diacriticele, că nu există scroll orizontal pe telefon, că ?stand și ?echipa merg, că butonul de descărcare a cardului produce o imagine, că nu sunt erori în consolă, că cu reduce motion jocul merge fără animații.
+3. Verifică: diacriticele, că nu există scroll orizontal pe telefon, că butonul de descărcare a cardului produce o imagine, că nu sunt erori în consolă, că cu reduce motion jocul merge fără animații.
 Corectează ce nu merge (în afară de conținut), apoi spune-mi ce ai găsit.
 ```
 Apoi: „fă un commit”.
 
 ## Cererea 5: textele (copy-editing, apoi humanizer)
 ```
-Folosește skill-ul copy-editing, apoi humanizer, pe textele din interfața Labirintului care NU sunt în CONTINUT.md (butoane, etichete, mesaje de eroare, ecranul de start, ecranul ?echipa). Păstrează vocea unor elevi de clasa a X-a. Nu schimba cifrele și nu inventa altele. Arată-mi doar propunerile, nu modifica nimic până nu zic eu.
+Folosește skill-ul copy-editing, apoi humanizer, pe textele din interfața Labirintului care NU sunt în CONTINUT.md (butoane, etichete, mesaje de eroare, ecranul de start). Păstrează vocea unor elevi de clasa a X-a. Nu schimba cifrele și nu inventa altele. Arată-mi doar propunerile, nu modifica nimic până nu zic eu.
 ```
 
 ---
@@ -78,7 +78,7 @@ jocuri/labirintul/
 ├── joc.js            stările jocului, scorul, ecranul de rezultat
 └── card.js           cardul de descărcat (PNG)
 ```
-Folosește `../../css/base.css` pentru culori și fonturi. Fără biblioteci externe. Totul trebuie să meargă și fără internet.
+Folosește `../../css/base.css` pentru culori și fonturi. Site-ul e online, pe GitHub Pages; librăriile se încarcă de pe CDN, cu versiunea fixată.
 
 ### Labirintul
 - Generat din cod cu un seed fix, deci arată la fel la fiecare joc. Numărul de zone vine din `INTREBARI.length` (acum 8). Lățimea hărții e `4 × zone + 1` (acum 33), înălțimea 9. Dacă adăugăm întrebări mai târziu, labirintul se lungește singur.
@@ -95,7 +95,7 @@ Labirintul arată ca o **gravură de bancnotă**, în continuarea paginii princi
 - Ușile de la răscruce au literele A–D, scrise în Anybody.
 - Cartea cu întrebarea are o ramă din linii fine, ca marginea unei bancnote. Nu e un card rotunjit cu umbră. Variantele sunt ușile A–D, mari și ușor de apăsat (minimum 48px).
 - Sus: logo-ul Equi5 mic (link spre pagina principală), numele zonei curente și progresul, adică 8 semne care se umplu.
-- Fiecare profil are culoarea lui: 8 culori distincte, în armonie cu paleta din CLAUDE.md, inspirate din culorile bancnotelor românești, cu contrast verificat pentru text Hârtie. Culorile sunt folosite pentru medalie și pentru brățara de la eveniment, deci trebuie să se deosebească ușor și pe hârtie, nu doar pe ecran.
+- Fiecare profil are culoarea lui: 8 culori distincte, în armonie cu paleta din CLAUDE.md, inspirate din culorile bancnotelor românești, cu contrast verificat pentru text Hârtie. Culorile sunt folosite pentru medalie și pentru cardul descărcat, deci trebuie să se deosebească ușor și pe hârtie, nu doar pe ecran.
 
 ### Cum se joacă
 1. **Start.** Titlul „Pentru ce strângi, de fapt, bani?”, o propoziție despre joc, faptul „29 din 69…” și butonul „Intră în labirint”. Harta se vede în spate, negravată.
@@ -115,13 +115,10 @@ Labirintul arată ca o **gravură de bancnotă**, în continuarea paginii princi
 
 ### Măsurare (anonim, doar în browser)
 - În `localStorage`: câte jocuri au început, câte s-au terminat, de câte ori a ieșit fiecare profil, câte „Da” și „Încă nu”. Nimic personal: nu se salvează scopul scris și nici sumele.
-- `?echipa` în adresă arată un mic tabel cu aceste numere și un buton „Șterge numerele”. Ne ajută la stand și la indicatori. (În faza 5 adăugăm un contor online anonim.)
-
-### Modul stand (pentru eveniment)
-- `?stand` în adresă: pe ecranul de rezultat, culoarea profilului apare mare, cu „Brățara ta: [culoarea]”. După 90 de secunde fără atingere, jocul revine singur la start, gol, pentru următorul elev.
+- Numerele rămân doar pe dispozitivul jucătorului. Ne ajută la indicatori. (În faza 5 adăugăm un contor online anonim.)
 
 ### Accesibilitate și calitate
 - Merge cu tastatura de la început până la sfârșit, cu focus vizibil. Harta are o descriere text, iar întrebarea nouă e anunțată (`aria-live`).
-- Responsive 360–1920px, fără scroll orizontal. Pe proiector (1920×1080), întrebarea și ușile se citesc din fundul sălii.
+- Responsive 360–1920px, fără scroll orizontal. Pe un ecran mare (1920×1080), întrebarea și ușile se citesc ușor.
 - `prefers-reduced-motion`: jetonul sare direct, gravarea apare instant.
 - Comentarii scurte în română. Fără erori în consolă.

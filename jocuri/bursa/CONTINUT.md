@@ -22,7 +22,7 @@ Semne folosite în fișier:
 - Jocul nu e sfat financiar. Arată riscul în cifre și nu spune nicăieri „fă așa”.
 - Nu explicăm nimic sub formă de lecție. Elevul învață din ce i se întâmplă și din cifrele lui de la final.
 - Cifrele despre elevi vin doar din formular: 19 din 72 și 23 din 72.
-- Totul merge fără internet.
+- Site-ul e online (GitHub Pages). Fiecare îl deschide de acasă, pe telefon sau pe calculator, și joacă singur.
 
 ## De ce jocul ăsta
 - Evenimentul din 15 decembrie, la Filarmonica, e despre investiții. Mesajul din videoclip: „investițiile înseamnă răbdare și responsabilitate” și „nu aștepta să ai mulți bani ca să investești, începe prin a învăța”.
@@ -32,7 +32,7 @@ Semne folosite în fișier:
 ## Banii jucătorului
 - Pornește cu **1.000 de lei** (inventat pentru joc, nu o prognoză), toți în Pușculiță.
 - **Bani de buzunar:** +100 de lei (inventat pentru joc, nu o prognoză) la începutul fiecărei luni, intră singuri în Pușculiță.
-- Mutările nu costă nimic. (Comisionul de 2 lei (inventat pentru joc, nu o prognoză) din v2 e tăiat până după eveniment.)
+- Mutările nu costă nimic. (Comisionul de 2 lei (inventat pentru joc, nu o prognoză) din v2 e tăiat deocamdată.)
 
 ## Scopul (îl alegi la început)
 
@@ -79,7 +79,7 @@ Toate cifrele de risc de mai jos sunt **parametri de joc** (PROPUNERE), nu date 
 | **Aur** | luna 7 | Aur, fără să-l ții în casă. | Se mișcă mai puțin decât acțiunile. În criza din joc scade puțin sau stă. | Oricând, la valoarea din luna aceea. | ? (PROPUNERE −8%, inventat pentru joc, nu o prognoză) |
 | **Cripto (Zona de risc)** | lunile 9–10 | Monede digitale inventate pentru joc. | 4 monede (vezi Zona de risc). Toate sar foarte mult în sus și în jos, dar termină diferit. | Oricând, din fiecare monedă, la valoarea din luna aceea. | ? (PROPUNERE −50%, inventat pentru joc, nu o prognoză) |
 
-Notă pentru Claude Code: în modul aleator de după eveniment (nu acum), Cripto trebuie să câștige uneori, dar în jocul ăsta, în medie, să nu bată Acțiunile. E o regulă a jocului, nu o afirmație despre lumea reală. Nu vrem nici un joc în care cripto câștigă mereu, nici unul în care pierde mereu.
+Notă pentru Claude Code: în modul aleator de mai târziu (nu acum), Cripto trebuie să câștige uneori, dar în jocul ăsta, în medie, să nu bată Acțiunile. E o regulă a jocului, nu o afirmație despre lumea reală. Nu vrem nici un joc în care cripto câștigă mereu, nici unul în care pierde mereu.
 
 ### Cărțile de deblocare (PROPUNERE, o propoziție plus riscul)
 - **Titluri de stat** (luna 3): „Acum poți împrumuta bani statului și primești dobândă. Aproape nu scade. În joc, cea mai proastă lună: −1%.”
@@ -120,7 +120,7 @@ Numele sunt ale echipei, **finale și verificate** pe Google și ONRC. Se scriu 
 - **Energie:** scade mediu.
 - **Consum și Sănătate:** scad puțin.
 - Cât scade fiecare (PROPUNERE acceptată): Tehnologie și Bănci −20%, Energie −12%, Consum −6%, Sănătate −5%; pe tot anul, fiecare domeniu termină pe plus (inventat pentru joc, nu o prognoză).
-- În modul aleator de după eveniment, ordinea domeniilor lovite se schimbă de la un joc la altul, ca să nu devină o „regulă” de învățat pe de rost.
+- În modul aleator de mai târziu, ordinea domeniilor lovite se schimbă de la un joc la altul, ca să nu devină o „regulă” de învățat pe de rost.
 
 ## Zona de risc (Cripto)
 - Cardul Cripto stă **sub o linie**, separat de celelalte, cu bordură întreruptă și eticheta „Zona de risc”.
@@ -284,7 +284,7 @@ O știre despre o **firmă** mișcă doar firma aceea. O știre despre un **dome
 - Știre = Un analist zice că acțiunile vor crește. Altul zice că vor scădea.
 - Știre = Pomme și-a schimbat logo-ul.
 
-## Scenariul de prezentare (`?prezentare`, același pentru toți)
+## Scenariul (același pentru toți)
 
 | Luna | Ce se întâmplă |
 |---|---|
@@ -301,7 +301,7 @@ O știre despre o **firmă** mișcă doar firma aceea. O știre despre un **dome
 | 11 | FLASH ↑ Criza trece: Băncile și Tehnologia revin cel mai repede. FLASH ↓ @tavi.trending a fost plătit și n-a spus. FLASH ↓ Lansare cu probleme la noul joc Kite Games. Știre ↓ Echipa Krawel nu mai postează nimic. **Surpriza 3:** geaca. |
 | 12 | **BREAKING ↓ Zbang Coin se prăbușește.** Știre = Bism Coin urcă și coboară mult săptămâna asta, fără o știre anume. Domeniu ↑ Consum: oamenii cumpără mai mult de sărbători. Final. |
 
-Știrile despre celelalte firme rămân pregătite pentru modul aleator de după eveniment.
+Știrile despre celelalte firme rămân pregătite pentru un mod aleator, mai târziu.
 
 Ce trebuie să iasă din cifre (Claude Code verifică cu teste; toate rezultatele sunt inventate pentru joc, nu o prognoză):
 - Cine pune banii în locurile sigure și ține ceva în Pușculiță atinge scopul.
@@ -359,23 +359,12 @@ Tăiat: graficul de pe ecranul de final, „Stilul tău”, comparația cu „î
 - I-aș pune în ceva care e în trend.
 - I-aș împărți în mai multe locuri și i-aș lăsa să stea.
 
-Numerele stau doar pe telefonul fiecăruia (`localStorage`, anonim). `?echipa` arată numerele de pe telefonul pe care e deschis, nu pe ale sălii.
+Numerele stau doar pe dispozitivul fiecăruia (`localStorage`, anonim). Nu le vede nimeni altcineva; contoarele online anonime vin mai târziu.
 
 ## Textul de jos (subsolul, pe fiecare ecran al jocului)
 „Nu e sfat financiar. Ca să investești cu bani reali înainte de 18 ani ai nevoie de părinți.” (Fraza despre cifre inventate a fost scoasă, hotărât de echipă.)
 
-## La eveniment (15–20 de minute)
-| Minute | Ce facem |
-|---|---|
-| 0–2 | Pe proiector: codul QR și o propoziție despre joc. Toți deschid jocul. |
-| 2–10 | Toți joacă `?prezentare`. Cine termină repede joacă din nou și alege altfel. |
-| 10–15 | Discuție. Pe proiector, ecranul de final al unui joc de-al nostru. Întrebăm cu mâna ridicată: cine a avut bani în Pușculiță în luna 8? Cine a intrat în Zona de risc? Ce ai răspuns la final la întrebarea cu 1.000 de lei? |
-| 15–20 | Rezervă pentru întârzieri, întrebări, cine n-a terminat. |
-
-Numărați mâinile și notați-le: sunt cifrele voastre de la eveniment.
-
-## După 15 decembrie (tăiat ca să iasă la timp)
+## Mai târziu (tăiat ca să iasă la timp)
 - Modul liber aleator (alt scenariu la fiecare joc, cu echilibrare pe 1.000 de seed-uri).
 - Comisionul de 2 lei pe mutare (inventat pentru joc, nu o prognoză).
-- `?stand` și „Descarcă cardul”.
 - Zvonurile cu dezmințire (le avem în v2).

@@ -79,8 +79,8 @@ Un înmulțitor se aplică la începutul lunii, odată cu știrile ei. Totul st�
 
 **Etapa 3 (ziua 2): făcută** în `index.html` (fostul `v3.html`), `banking-ui.js`, `banking.css`.
 - [x] Interfața simplă în fișiere noi: ecranele lunii, cardurile, lista de firme, cărțile, BREAKING pe tot ecranul, finalul, marcajul scurt o dată pe ecran, subsolul.
-- [x] `?prezentare`: jocul are un singur scenariu, cel de prezentare, așa că merge cu sau fără `?prezentare`. Modul aleator vine după 15 decembrie.
-- [x] Întrebarea de măsurare în `localStorage` (anonim); `?echipa` arată numărătoarea de pe telefonul respectiv.
+- [x] Jocul are un singur scenariu, același pentru toți. Un mod aleator poate veni mai târziu.
+- [x] Întrebarea de măsurare în `localStorage` (anonim), doar pe dispozitivul jucătorului.
 - [x] Iconițe SVG desenate în cod (nu emoji).
 - [x] Ramura locală `banking-v1-arhiva` (v1 întreg; o urcă echipa). Fișierele v1 au fost scoase din `banking-v2`, iar `index.html` = v3.
 

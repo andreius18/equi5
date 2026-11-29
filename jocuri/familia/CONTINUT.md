@@ -524,4 +524,4 @@ Răspunsurile stau doar în pagină: fără cookie-uri, nu se trimit nicăieri.
 4. Puneți sume pe tentații și pe neprevăzute.
 5. „Pus deoparte” nu se mai alege de echipă: îl alege jucătorul la final.
 6. Confirmați sau schimbați tot ce e marcat PROPUNERE.
-7. Jocul nu cere date de pe internet în timpul jocului: fonturile, imaginile și datele sunt în folderul proiectului. Pentru eveniment, folderul se copiază pe un laptop, iar telefoanele se conectează la un hotspot.
+7. Jocul e online, pe GitHub Pages: fiecare îl deschide de acasă. Fonturile, imaginile și datele stau în folderul proiectului.
