@@ -341,10 +341,28 @@
       }).join('') + '</div>';
   }
 
-  function deseneazaTipuri() {
-    var tipuri = M.tipuriDeblocate(s).filter(function (t) { return t.id !== 'cripto'; }); // Cripto stă în Zona de risc
-    $('tipuri').innerHTML = tipuri.map(cardTip).join('');
-    if (window.BankingZonaUI) window.BankingZonaUI.deseneaza(s, ultima);
+  // ---------- Ce ai scris în câmpurile de sumă ----------
+  // Cardurile (și Zona de risc) se redesenează cu innerHTML, care ar goli câmpurile „suma-…”.
+  // Înainte de redesenare ținem minte ce scrie în ele, după le punem la loc. Ținem minte și câmpurile
+  // care dispar o vreme (firmele sau monedele ascunse), ca să reapară cu ce scriseseși.
+  // goleste: id-ul cardului cu mutarea reușită (câmpul lui rămâne gol) sau '*' (lună nouă: toate goale).
+  var sume = {};
+  function pastreazaSumele(deseneaza, goleste) {
+    if (goleste === '*') sume = {};
+    else {
+      document.querySelectorAll('#tipuri input[id^="suma-"], #zona input[id^="suma-"]').forEach(function (c) { sume[c.id] = c.value; });
+      if (goleste) delete sume['suma-' + goleste];
+    }
+    deseneaza();
+    Object.keys(sume).forEach(function (k) { var c = $(k); if (c && sume[k]) c.value = sume[k]; });
+  }
+
+  function deseneazaTipuri(goleste) {
+    pastreazaSumele(function () {
+      var tipuri = M.tipuriDeblocate(s).filter(function (t) { return t.id !== 'cripto'; }); // Cripto stă în Zona de risc
+      $('tipuri').innerHTML = tipuri.map(cardTip).join('');
+      if (window.BankingZonaUI) window.BankingZonaUI.deseneaza(s, ultima);
+    }, goleste);
     traseazaLinii();
   }
 
@@ -354,7 +372,7 @@
     deseneazaStiri();
     deseneazaCarti();
     deseneazaScop();
-    deseneazaTipuri();
+    deseneazaTipuri('*'); // lună nouă (sau „Înapoi”): câmpurile de sumă pornesc goale, ca până acum
     $('luna-urmatoare').textContent = s.luna === D.luni ? 'Vezi finalul' : 'Luna următoare';
     antet();
     // BREAKING ocupă tot ecranul și se închide cu „Am înțeles”
@@ -393,7 +411,7 @@
   }
   function redeseneazaPastrandFocus(act, id) {
     deseneazaScop();
-    deseneazaTipuri();
+    deseneazaTipuri(id); // doar câmpul cardului cu mutarea reușită rămâne gol
     antet();
     var b = document.querySelector('[data-act="' + act + '"][data-id="' + id + '"]');
     if (b) b.focus();
