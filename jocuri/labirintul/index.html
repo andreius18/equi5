@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ro">
+<html lang="ro" data-joc="labirintul">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -8,8 +8,13 @@
   <link rel="icon" href="../../assets/logo/money_1.png">
   <link rel="stylesheet" href="../../css/base.css">
   <link rel="stylesheet" href="labirint.css">
+  <link rel="stylesheet" href="../../css/viu.css">
+  <!-- Cortina de intrare: o pornim înainte de primul desen, ca să nu se vadă pagina o clipă (js/viu.js o preia) -->
+  <script>(function (h) { if (matchMedia('(prefers-reduced-motion: reduce)').matches || (navigator.webdriver && !/[?&]viu(=|&|$)/.test(location.search))) return; h.classList.add('viu-start'); })(document.documentElement);</script>
 </head>
 <body class="labirint faza-joc">
+  <!-- Fundalul viu: fasciculul de linii din logo (js/emblems.js îl desenează, js/viu.js îl mișcă) -->
+  <svg class="emblema fundal-viu" data-forma="labirintul" aria-hidden="true" focusable="false"></svg>
 
   <header class="antet">
     <!-- „Înapoi”: anulează ultima ușă (joc.js); de pe ecranul de start, pagina principală (js/inapoi.js) -->
@@ -116,5 +121,16 @@
   <script src="labirint.js"></script>
   <script src="card.js"></script>
   <script src="joc.js"></script>
+
+  <!-- Mișcarea: librăriile de pe CDN (versiuni fixate), apoi fasciculul și viu.js -->
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/ScrollTrigger.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/SplitText.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/Flip.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/CustomEase.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.3.29/dist/lenis.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.4/dist/confetti.browser.js"></script>
+  <script src="../../js/emblems.js"></script>
+  <script src="../../js/viu.js"></script>
 </body>
 </html>

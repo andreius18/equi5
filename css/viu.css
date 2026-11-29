@@ -1,0 +1,79 @@
+/* viu.css: stratul de mișcare comun pentru cele 3 jocuri (merge cu js/viu.js).
+   Se încarcă după CSS-ul jocului. Nu schimbă aspectul de bază, doar adaugă ce trebuie pentru animații. */
+
+/* ---------- Culoarea jocului (vine din data-joc de pe <html>) ---------- */
+html[data-joc="bursa"] { --viu-culoare: var(--bursa); --viu-fundal: 0.12; }
+html[data-joc="familia"] { --viu-culoare: var(--familia); --viu-fundal: 0.12; }
+html[data-joc="labirintul"] { --viu-culoare: var(--labirintul); --viu-fundal: 0.045; } /* mai slab, să nu se încurce cu harta */
+
+:root {
+  --viu-iesire: cubic-bezier(0.23, 1, 0.32, 1); /* ease-out puternic, pentru intrări */
+}
+
+/* ---------- Cortina de intrare ----------
+   Până se încarcă viu.js, un pseudo-element de culoarea jocului acoperă pagina (clasa viu-start vine
+   din scriptul mic din <head>). Dacă librăriile nu se încarcă, cortina de rezervă dispare singură după 2,5 s. */
+html.viu-start::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 9998;
+  background: var(--viu-culoare);
+  pointer-events: none;
+  animation: viu-rezerva 0.3s ease 2.5s forwards;
+}
+@keyframes viu-rezerva { to { opacity: 0; visibility: hidden; } }
+
+.cortina-viu {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: grid;
+  place-items: center;
+  padding: 1.5rem;
+  background: var(--viu-culoare);
+  color: var(--hartie);
+  pointer-events: none;
+  /* elipsa e mai mare decât ecranul; când se strânge spre sus, marginea de jos rămâne curbată */
+  clip-path: ellipse(150% 150% at 50% 0%);
+}
+.cortina-viu p {
+  font-family: var(--font-titlu);
+  font-weight: 800;
+  font-stretch: 50%;
+  /* „Breadwinner” lățit la 125% trebuie să încapă pe un telefon de 360 px */
+  font-size: clamp(2.25rem, 9vw, 8.5rem);
+  line-height: 0.95;
+  letter-spacing: -0.01em;
+  text-align: center;
+}
+.cortina-viu .viu-cuvant { white-space: nowrap; } /* cuvântul se mută întreg pe rândul următor, nu se rupe */
+.cortina-viu .viu-litera { will-change: font-stretch, opacity; }
+
+/* ---------- Fundalul viu: fasciculul din logo, desenat de js/emblems.js ---------- */
+.fundal-viu {
+  position: fixed;
+  /* puțin mai mare decât ecranul, ca parallax-ul să nu arate marginea */
+  inset: -24px;
+  width: calc(100% + 48px);
+  height: calc(100% + 48px);
+  max-width: none;
+  z-index: -1;            /* sub conținut, peste fundalul Hârtie al paginii */
+  pointer-events: none;
+  fill: none;
+  stroke: var(--viu-culoare);
+  stroke-width: 0.8;      /* în unitățile desenului (1000×500): ~1,2 px pe ecran */
+  opacity: var(--viu-fundal);
+}
+
+/* ---------- Titlurile împărțite pe linii (SplitText), doar cât durează animația ---------- */
+.viu-linie { white-space: nowrap; }  /* lățirea nu are voie să rupă linia în două */
+.viu-linie-mask { overflow: clip; } /* masca: linia urcă din spatele ei */
+
+/* Cât rulează o animație, browserul pregătește doar elementul ăla */
+.viu-anim { will-change: transform, opacity; }
+
+/* ---------- Fără mișcare ---------- */
+@media (prefers-reduced-motion: reduce) {
+  html.viu-start::after, .cortina-viu { display: none; }
+}
