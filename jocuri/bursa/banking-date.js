@@ -1,6 +1,5 @@
 // banking-date.js: datele Banking v3, copiate din CONTINUT.md (sursa de adevăr).
 // Dacă schimbați ceva în CONTINUT.md, schimbați și aici. Monedele cripto stau separat, în zona-risc-date.js.
-// Toate cifrele de aici sunt inventate pentru joc, nu o prognoză. Pe ecran apare marcajul scurt „(cifră inventată pentru joc)”.
 // null = nehotărât încă (DE VERIFICAT). Jocul merge și cu null.
 
 var BANKING_DATE = {
@@ -22,15 +21,15 @@ var BANKING_DATE = {
     { id: 'actiuni', nume: 'Acțiuni', apareLuna: 5,
       propozitie: 'Bucăți mici din firme. Câștigi când firmele merg bine.', ceaMaiProastaLuna: -20 },
     { id: 'aur', nume: 'Aur', apareLuna: 7, propozitie: 'Aur, fără să-l ții în casă.', ceaMaiProastaLuna: -8 },
-    { id: 'cripto', nume: 'Cripto', apareLuna: 9, propozitie: 'Monede digitale inventate pentru joc.', ceaMaiProastaLuna: -50 }
+    { id: 'cripto', nume: 'Cripto', apareLuna: 9, propozitie: 'Monede digitale. Urcă și coboară mult.', ceaMaiProastaLuna: -50 }
   ],
 
   // Cărțile de deblocare (CONTINUT.md, „Cărțile de deblocare”). Cripto: textele vin din zona-risc-date.js.
   carti: {
-    3: 'Acum poți împrumuta bani statului și primești dobândă. Aproape nu scade. În joc, cea mai proastă lună: −1%. (cifră inventată pentru joc)',
-    5: 'Acum poți cumpăra bucăți din firme. Primele 7: Consum și Tehnologie. Crește mai mult, dar poate și să scadă. În joc, cea mai proastă lună: −20%. (cifră inventată pentru joc)',
+    3: 'Acum poți împrumuta bani statului și primești dobândă. Aproape nu scade. În joc, cea mai proastă lună: −1%.',
+    5: 'Acum poți cumpăra bucăți din firme. Primele 7: Consum și Tehnologie. Crește mai mult, dar poate și să scadă. În joc, cea mai proastă lună: −20%.',
     6: 'Au apărut încă 8 firme: Energie, Sănătate și Bănci. Domeniile nu se mișcă la fel.',
-    7: 'Acum poți pune bani în aur. Se mișcă și el, dar mai puțin decât acțiunile. În joc, cea mai proastă lună: −8%. (cifră inventată pentru joc)'
+    7: 'Acum poți pune bani în aur. Se mișcă și el, dar mai puțin decât acțiunile. În joc, cea mai proastă lună: −8%.'
   },
 
   // Domeniile Acțiunilor și luna în care apar (valurile din CONTINUT.md)
@@ -173,8 +172,15 @@ var BANKING_DATE = {
   },
 
   texte: {
-    marcaj: '(cifră inventată pentru joc)',
-    subsol: 'Tipurile de investiții sunt reale. Firmele, monedele cripto (Krawel, Zbang Coin, Bism Coin, Nexus), știrile și toate cifrele din joc sunt inventate pentru joc, nu o prognoză. Nu e sfat financiar. Ca să investești cu bani reali înainte de 18 ani ai nevoie de părinți.',
+    subsol: 'Nu e sfat financiar. Ca să investești cu bani reali înainte de 18 ani ai nevoie de părinți.',
+    // Instrucțiunile de pe primul ecran (scurte)
+    instructiuni: [
+      'Ai 12 luni. Fiecare lună e o tură: citești știrile, apoi hotărăști unde ții banii.',
+      'Pui sau scoți bani din Depozit, Titluri de stat, Acțiuni, Aur și, din luna 9, din Zona de risc. Ce nu pui nicăieri rămâne în Pușculiță.',
+      'Atinge numele unei investiții ca să-i vezi graficul.',
+      'De 3 ori vine o cheltuială neașteptată. Se plătește din Pușculiță.',
+      'Când ești gata, apasă „Luna următoare”. La final vezi dacă ai strâns pentru scopul tău.'
+    ],
     intrebare: 'Dacă ai avea 1.000 de lei reali, ce ai face cu ei?',
     raspunsuri: [
       { id: 'cheltui', text: 'I-aș cheltui.' },

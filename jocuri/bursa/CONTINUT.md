@@ -6,7 +6,7 @@ Semne folosite în fișier:
 - **PROPUNERE**: am ales eu (Claude), voi decideți dacă rămâne.
 - **? DE VERIFICAT**: o sumă sau o cifră pe care o puneți voi.
 - **(inventat pentru joc, nu o prognoză)**: marcajul lung, **pentru noi**. Stă lângă fiecare cifră de risc, randament sau sumă din joc, în părțile de lucru ale fișierului.
-- **(cifră inventată pentru joc)**: marcajul scurt, **pentru jucători**. Apare o singură dată pe fiecare ecran sau tabel din joc care are astfel de cifre, ca să nu încarce textul. Pe lângă el, subsolul din joc spune „Nu e sfat financiar...”.
+- **Pe ecran nu apare niciun marcaj despre cifre inventate** (hotărât de echipă: toți știu că e un joc). Marcajul lung de mai sus rămâne doar pentru noi, în fișierul ăsta.
 
 ## Ce s-a schimbat și de ce
 - **Versiunea 1** a fost testată cu 7 oameni: n-a fost intuitivă, semăna cu Cookie Clicker și suna a AI.
@@ -52,7 +52,7 @@ Regula pentru sume (PROPUNERE): scopul se poate atinge în 12 luni **fără risc
 
 Fiecare are o iconiță simplă desenată în cod (nu emoji), o propoziție și o carte care apare când se deblochează. Ordinea e de la sigur spre riscant.
 
-Toate cifrele de risc de mai jos sunt **parametri de joc** (PROPUNERE), nu date reale. Pe cartea fiecărui tip scrie: „În joc, cea mai proastă lună: −X%. (cifră inventată pentru joc)”
+Toate cifrele de risc de mai jos sunt **parametri de joc** (PROPUNERE), nu date reale. Pe cartea fiecărui tip scrie: „În joc, cea mai proastă lună: −X%.”
 
 | Tip | Apare în | Propoziția | Cum se poartă în joc | Scoți banii | Cea mai proastă lună în joc |
 |---|---|---|---|---|---|
@@ -65,17 +65,17 @@ Toate cifrele de risc de mai jos sunt **parametri de joc** (PROPUNERE), nu date 
 
 Notă pentru Claude Code: în modul aleator de după eveniment (nu acum), Cripto trebuie să câștige uneori, dar în jocul ăsta, în medie, să nu bată Acțiunile. E o regulă a jocului, nu o afirmație despre lumea reală. Nu vrem nici un joc în care cripto câștigă mereu, nici unul în care pierde mereu.
 
-### Cărțile de deblocare (PROPUNERE, o propoziție plus riscul; câte un marcaj scurt pe carte)
-- **Titluri de stat** (luna 3): „Acum poți împrumuta bani statului și primești dobândă. Aproape nu scade. În joc, cea mai proastă lună: −1%. (cifră inventată pentru joc)”
-- **Acțiuni** (luna 5): „Acum poți cumpăra bucăți din firme. Primele 7: Consum și Tehnologie. Crește mai mult, dar poate și să scadă. În joc, cea mai proastă lună: −20%. (cifră inventată pentru joc)”
+### Cărțile de deblocare (PROPUNERE, o propoziție plus riscul)
+- **Titluri de stat** (luna 3): „Acum poți împrumuta bani statului și primești dobândă. Aproape nu scade. În joc, cea mai proastă lună: −1%.”
+- **Acțiuni** (luna 5): „Acum poți cumpăra bucăți din firme. Primele 7: Consum și Tehnologie. Crește mai mult, dar poate și să scadă. În joc, cea mai proastă lună: −20%.”
 - **Acțiuni, valul 2** (luna 6): „Au apărut încă 8 firme: Energie, Sănătate și Bănci. Domeniile nu se mișcă la fel.”
-- **Aur** (luna 7): „Acum poți pune bani în aur. Se mișcă și el, dar mai puțin decât acțiunile. În joc, cea mai proastă lună: −8%. (cifră inventată pentru joc)”
-- **Cripto** (luna 9): „A apărut Zona de risc: două monede digitale inventate, Zbang Coin și Krawel.” (hotărât de echipă; avertizarea cu riscul vine la prima intrare)
+- **Aur** (luna 7): „Acum poți pune bani în aur. Se mișcă și el, dar mai puțin decât acțiunile. În joc, cea mai proastă lună: −8%.”
+- **Cripto** (luna 9): „A apărut Zona de risc: două monede digitale, Zbang Coin și Krawel.” (hotărât de echipă; avertizarea cu riscul vine la prima intrare)
 - **Cripto** (luna 10): vezi Zona de risc.
 
 ## Acțiunile: 15 firme în 5 domenii
 
-Atingi cardul Acțiuni și se deschide lista, grupată pe domenii, cu scroll. Pe fiecare rând: iconița (SVG, nu emoji), numele, ce face, „Banii tăi aici” și schimbarea din luna trecută (+/−%, cu semn). Atingi o firmă și pui sau scoți bani, ca la celelalte tipuri. Pe listă stă un singur marcaj scurt: „(cifră inventată pentru joc)”.
+Atingi cardul Acțiuni și se deschide lista, grupată pe domenii, cu scroll. Pe fiecare rând: iconița (SVG, nu emoji), numele, ce face, „Banii tăi aici” și schimbarea din luna trecută (+/−%, cu semn). Atingi o firmă și pui sau scoți bani, ca la celelalte tipuri.
 
 Numele sunt ale echipei, **finale și verificate** pe Google și ONRC. Se scriu exact așa (unele cu litere mici). Fiecare firmă are motto-ul ei. „Ce face” e o descriere generică, fără branduri reale.
 
@@ -108,9 +108,9 @@ Numele sunt ale echipei, **finale și verificate** pe Google și ONRC. Se scriu 
 
 ## Zona de risc (Cripto)
 - Cardul Cripto stă **sub o linie**, separat de celelalte, cu bordură întreruptă și eticheta „Zona de risc”.
-- Atingi cardul și se deschide lista monedelor, ca la Acțiuni: iconița (SVG, nu emoji), numele, „Banii tăi aici” și +/−% față de luna trecută. Pe listă stă un singur marcaj scurt: „(cifră inventată pentru joc)”.
+- Atingi cardul și se deschide lista monedelor, ca la Acțiuni: iconița (SVG, nu emoji), numele, „Banii tăi aici” și +/−% față de luna trecută.
 - Prima dată când intri în zonă (o singură dată, nu la fiecare monedă) apare un ecran:
-  „Monedele de aici sunt inventate pentru joc. În joc, într-o singură lună pot urca până la +X% sau scădea până la −Y%. Banii puși aici pot să scadă mult. (cifră inventată pentru joc)”
+  „Într-o singură lună, monedele de aici pot urca până la +X% sau scădea până la −Y%. Banii puși aici pot să scadă mult.”
   Butoane: „Intru în Zona de risc” și „Mă mai gândesc”. (X = 80 și Y = 50, PROPUNERE acceptată; inventat pentru joc, nu o prognoză)
 - Nu există limită de sumă și nici buget separat: banii vin din aceiași bani ca restul (1.000 de lei la start și banii de buzunar). Jucătorul decide.
 
@@ -141,7 +141,7 @@ De 3 ori în scenariu vine o cheltuială pe care trebuie s-o plătești:
 1. Se ia din **Pușculiță**.
 2. Dacă în Pușculiță nu sunt destui bani, jocul scoate restul singur: întâi din Depozit (pierzi dobânda lunii), apoi din celelalte, la valoarea din luna aceea, chiar dacă e pe minus. Ordinea (hotărâtă de echipă): Depozit → Titluri de stat → Aur → Acțiuni → Cripto; la Acțiuni și Cripto, întâi din firma sau moneda în care ai cei mai mulți bani.
    La Depozit, dobânda se adaugă la trecerea lunii doar pe banii care au stat în el toată luna: ce scoți în luna aceea nu primește dobânda ei.
-3. Pe cartea surprizei scrie de unde s-au luat banii: „Am luat 150 lei din Pușculiță și 100 lei din Acțiuni (pe minus 18%). (cifră inventată pentru joc)”
+3. Pe cartea surprizei scrie de unde s-au luat banii: „Am luat 150 lei din Pușculiță și 100 lei din Acțiuni (pe minus 18%).”
 
 | Luna | Surpriza (PROPUNERE) | Suma |
 |---|---|---|
@@ -157,9 +157,16 @@ Surpriza din luna 8 vine imediat după criză, intenționat: cine n-are bani în
 1. **Știrea lunii.** Apare o carte cu știrea (sau „Lună liniștită. Nicio știre.”). BREAKING ocupă tot ecranul și se închide cu „Am înțeles”.
 2. **Deblocare sau surpriză**, dacă e cazul în luna asta.
 3. **Tu decizi.** Atingi un tip și alegi cât pui sau cât scoți. La Acțiuni, întâi alegi firma din listă. Poți să nu faci nimic.
-4. **Mai departe.** Apeși „Luna următoare”. Pe fiecare tip vezi cât valorează acum banii tăi și cât s-a schimbat (+3% sau −8%, cu semn, nu doar culoare). Pe ecranul principal stă un singur marcaj scurt: „(cifră inventată pentru joc)”.
+4. **Mai departe.** Apeși „Luna următoare”. Pe fiecare tip vezi cât valorează acum banii tăi și cât s-a schimbat (+3% sau −8%, cu semn, nu doar culoare).
 
 **12 luni**, cam 30 de secunde pe lună: o partidă durează 6–8 minute.
+
+**Instrucțiunile de pe ecranul cu scopul** („Cum se joacă”, scurte):
+1. Ai 12 luni. Fiecare lună e o tură: citești știrile, apoi hotărăști unde ții banii.
+2. Pui sau scoți bani din Depozit, Titluri de stat, Acțiuni, Aur și, din luna 9, din Zona de risc. Ce nu pui nicăieri rămâne în Pușculiță.
+3. Atinge numele unei investiții ca să-i vezi graficul.
+4. De 3 ori vine o cheltuială neașteptată. Se plătește din Pușculiță.
+5. Când ești gata, apasă „Luna următoare”. La final vezi dacă ai strâns pentru scopul tău.
 
 ### Graficul fiecărui activ (doar pe ecran, nu schimbă cifrele)
 - Atingi rândul unui activ (Depozit, Titluri de stat, Aur, fiecare dintre cele 15 firme, fiecare dintre cele 4 monede din Zona de risc) și se deschide graficul lui. Atingi din nou și se închide.
@@ -169,7 +176,6 @@ Surpriza din luna 8 vine imediat după criză, intenționat: cine n-are bani în
 - La atingere (sau cu săgețile) vezi luna și valoarea.
 - Între două luni, linia are 4 puncte intermediare, ca să pară vie. Sunt generate la fel la fiecare joc (fără noroc) și sunt **doar desen**: nu intră în calcule. Valorile de la începutul fiecărei luni sunt exact cele din joc. Depozitul nu tremură între luni (crește sigur).
 - La „Luna următoare”, linia se trasează treptat; fără animație dacă telefonul are setarea „mișcare redusă”.
-- Marcajul „(cifră inventată pentru joc)” rămâne o singură dată pe ecran.
 
 ## Știrile
 
@@ -272,7 +278,7 @@ O știre despre o **firmă** mișcă doar firma aceea. O știre despre un **dome
 | 6 | **Apar Energie, Sănătate și Bănci.** FLASH ↑ Trailerul Kite Games, un milion de vizualizări. |
 | 7 | **Apare Aurul.** Domeniu ↓ Energie: o toamnă înnorată și fără vânt. |
 | 8 | **BREAKING ↓ Criză: Tehnologia și Băncile pierd mult, Energia mediu, Consumul și Sănătatea puțin.** Apoi **Surpriza 2:** cadoul pentru mama. |
-| 9 | **Apare Zona de risc: Zbang Coin și Krawel** (cartea: „A apărut Zona de risc: două monede digitale inventate, Zbang Coin și Krawel.”). FLASH ↑ @tavi.trending postează despre Zbang Coin. FLASH ↑ NeoPharma: medicamentul nou a fost aprobat. |
+| 9 | **Apare Zona de risc: Zbang Coin și Krawel** (cartea: „A apărut Zona de risc: două monede digitale, Zbang Coin și Krawel.”). FLASH ↑ @tavi.trending postează despre Zbang Coin. FLASH ↑ NeoPharma: medicamentul nou a fost aprobat. |
 | 10 | **Apar Bism Coin și Nexus.** **BREAKING ↑ Zbang Coin e viral.** (FLASH „criza trece” s-a mutat în luna 11: luna 10 era prea aglomerată.) |
 | 11 | FLASH ↑ Criza trece: Băncile și Tehnologia revin cel mai repede. FLASH ↓ @tavi.trending a fost plătit și n-a spus. FLASH ↓ Lansare cu probleme la noul joc Kite Games. Știre ↓ Echipa Krawel nu mai postează nimic. **Surpriza 3:** geaca. |
 | 12 | **BREAKING ↓ Zbang Coin se prăbușește.** Știre = Bism Coin urcă și coboară mult săptămâna asta, fără o știre anume. Domeniu ↑ Consum: oamenii cumpără mai mult de sărbători. Final. |
@@ -292,11 +298,11 @@ Ce trebuie să iasă din cifre (Claude Code verifică cu teste; toate rezultatel
 
 ## Ecranul de final
 
-Sus, sub titlu, un singur marcaj scurt pentru tot ecranul: „(cifră inventată pentru joc)”. De sus în jos:
+De sus în jos (fără marcaj despre cifre inventate):
 
 1. **Scopul:** „Ai strâns pentru căști!” sau „Îți mai lipsesc 140 de lei pentru căști.”
 2. **Tu față de Pușculiță:** „Tu: 2.340 lei · Dacă țineai totul în Pușculiță: 2.050 lei.”
-3. **Cum s-a purtat fiecare tip** (același pentru toți, din scenariu). Sub tabel: „(cifră inventată pentru joc)”.
+3. **Cum s-a purtat fiecare tip** (același pentru toți, din scenariu).
 
    | Tip | 100 de lei puși aici când a apărut au ajuns la | Cea mai proastă lună |
    |---|---|---|
@@ -338,7 +344,7 @@ Tăiat: graficul de pe ecranul de final, „Stilul tău”, comparația cu „î
 Numerele stau doar pe telefonul fiecăruia (`localStorage`, anonim). `?echipa` arată numerele de pe telefonul pe care e deschis, nu pe ale sălii.
 
 ## Textul de jos (subsolul, pe fiecare ecran al jocului)
-„Tipurile de investiții sunt reale. Firmele, monedele cripto (Krawel, Zbang Coin, Bism Coin, Nexus), știrile și toate cifrele din joc sunt inventate pentru joc, nu o prognoză. Nu e sfat financiar. Ca să investești cu bani reali înainte de 18 ani ai nevoie de părinți.”
+„Nu e sfat financiar. Ca să investești cu bani reali înainte de 18 ani ai nevoie de părinți.” (Fraza despre cifre inventate a fost scoasă, hotărât de echipă.)
 
 ## La eveniment (15–20 de minute)
 | Minute | Ce facem |

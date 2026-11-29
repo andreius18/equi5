@@ -94,6 +94,7 @@ function calculeazaProfiluri(coduri) {
       '<div class="start">' +
         '<h1 class="start-titlu">' + TEXTE.titluStart + '</h1>' +
         '<p class="start-text">' + TEXTE.propozitieStart + '</p>' +
+        '<ol class="start-pasi" aria-label="Cum se joacă">' + TEXTE.instructiuni.map(function (t) { return '<li>' + t + '</li>'; }).join('') + '</ol>' +
         '<p class="start-fapt">' + TEXTE.faptStart + '</p>' +
         '<button type="button" class="buton buton-plin" id="buton-start">' + TEXTE.butonStart + '</button>' +
         '<p class="nota">' + TEXTE.notaDate + '</p>' +

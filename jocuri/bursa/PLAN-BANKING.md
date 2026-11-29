@@ -41,6 +41,9 @@ Ziua 1: etapele 1 și 2. Ziua 2: etapele 3 și 4.
 - Surprize fără bani destui în Pușculiță: ordinea e Depozit → Titluri → Aur → Acțiuni → Cripto. La Acțiuni și Cripto, întâi din firma sau moneda cu cei mai mulți bani.
 - Depozit: dobânda se adaugă la trecerea lunii, doar pe banii care au stat în el. Ce scoți în luna aceea nu o primește.
 
+- **Pe ecran nu mai apare nimic despre cifre inventate** (hotărât de echipă): fără „(cifră inventată pentru joc)”, fără „inventate” în subsol, avertizare sau cărți. Subsolul rămâne doar „Nu e sfat financiar. Ca să investești cu bani reali înainte de 18 ani ai nevoie de părinți.”
+- **Instrucțiuni scurte** („Cum se joacă”) pe ecranul cu scopul, în toate 3 jocurile câte un bloc.
+
 ## Parametrii (cifre inventate pentru joc, nu o prognoză)
 Un înmulțitor se aplică la începutul lunii, odată cu știrile ei. Totul stă în `banking-date.js` (`parametri`) și `zona-risc-date.js` (`PARAMETRI_CRIPTO`, `AVERTIZARE_PARAM`).
 
@@ -103,5 +106,5 @@ Un înmulțitor se aplică la începutul lunii, odată cu știrile ei. Totul st�
 - Tabelul final are rânduri pe domenii („Acțiuni: Consum” …), nu pe firme. Le calculez cu 100 de lei împărțiți egal între firmele domeniului.
 - „Cum decurge o lună” nu spune dacă surpriza vine înainte sau după banii de buzunar. Am pus-o înainte, iar echipa a confirmat.
 - „Cine a rămas până la final a pierdut X%” (Zbang Coin): X e socotit de la prețul din luna în care ai ieșit tu până la final.
-- Marcajul scurt: cărțile de deblocare și surprizele au marcajul lor (CONTINUT.md), iar ecranul lunii mai are unul jos. Ca să apară o singură dată pe ecran, cel de jos se ascunde când o carte îl are deja.
+- Marcajul scurt „(cifră inventată pentru joc)” a fost scos de tot din joc (hotărât de echipă), deci nu mai e nevoie de regula „o singură dată pe ecran”.
 - „Peste 60% din bani au stat într-un singur tip” e socotit la final, fără Pușculiță. Pentru Pușculiță e rândul separat „Mare parte din bani au stat în Pușculiță tot anul” (media pe luni).

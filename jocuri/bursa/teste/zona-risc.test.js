@@ -96,11 +96,11 @@ test('avertizarea cu cifrele jocului: +80% și −50%', () => {
   assert.match(Z.textAvertizare(), /până la \+80% sau scădea până la −50%/);
 });
 
-test('tabelul final are exact 4 rânduri, unul pentru fiecare monedă, și un singur marcaj', () => {
+test('tabelul final are exact 4 rânduri, unul pentru fiecare monedă, fără marcaj', () => {
   const f = Z.randuriFinal(joaca(PARAM_FICTIV));
   assert.equal(f.randuri.length, 4);
   assert.deepEqual(f.randuri.map(r => r.tip), ['Cripto: Zbang Coin', 'Cripto: Krawel', 'Cripto: Bism Coin', 'Cripto: Nexus']);
-  assert.equal(f.marcaj, '(cifră inventată pentru joc)');
+  assert.ok(!('marcaj' in f));
   f.randuri.forEach(r => assert.ok(!('marcaj' in r)));
 });
 
@@ -115,11 +115,9 @@ test('scenariul: Krawel în luna 11, Bism Coin în luna 12; Bism Coin și Nexus 
     .forEach(s => assert.equal(s.directie, 0, s.id));
 });
 
-test('regulile și subsolul numesc toate 4 monedele; subsolul are fraza cerută', () => {
-  ['Krawel', 'Zbang Coin', 'Bism Coin', 'Nexus'].forEach(n => {
-    assert.ok(D.TEXTE_ZONA.reguli.includes(n), n);
-    assert.ok(D.TEXTE_ZONA.subsol.includes(n), n);
-  });
+test('regulile numesc toate 4 monedele; subsolul are fraza cerută și nimic despre „inventat”', () => {
+  ['Krawel', 'Zbang Coin', 'Bism Coin', 'Nexus'].forEach(n => assert.ok(D.TEXTE_ZONA.reguli.includes(n), n));
+  assert.ok(!/inventat/i.test(D.TEXTE_ZONA.subsol));
   assert.ok(D.TEXTE_ZONA.subsol.includes('Nu e sfat financiar. Ca să investești cu bani reali înainte de 18 ani ai nevoie de părinți.'));
 });
 

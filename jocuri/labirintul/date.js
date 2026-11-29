@@ -147,6 +147,12 @@ var TEXTE = {
   propozitieStart: 'Opt răscruci, patru uși la fiecare. La ieșire afli pentru ce strângi, de fapt, bani.',
   faptStart: '29 din 69 de colegi din liceul nostru pun bani deoparte regulat, pentru ceva anume.',
   butonStart: 'Intră în labirint',
+  // Instrucțiunile de pe ecranul de start (scurte)
+  instructiuni: [
+    'La fiecare răscruce citești întrebarea și alegi una din cele 4 uși.',
+    'Nu există răspuns greșit: alege ce ai face tu.',
+    'La ieșire afli ce fel de economisitor ești și îți alegi un scop.'
+  ],
   intrebareScop: 'Ți-ai ales un scop?',
   raspunsDa: 'Da',
   raspunsNu: 'Încă nu',

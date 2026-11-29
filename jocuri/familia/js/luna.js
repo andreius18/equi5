@@ -262,7 +262,7 @@
     var e = Familia.indicatorEstimare(crezut, cheltuitLuna());
     $('estimare-rezultat').innerHTML = 'Ai crezut <b>' + Cos.bani(e.crezut) + '</b>. Ai cheltuit <b>' + Cos.bani(e.real) + '</b>. ' +
       'Diferența e ' + e.procent + '%, deci e ' + e.marime + '. <span class="nota-mica">(Sub ' + Familia.PRAG_ESTIMARE +
-      '% o numim „mică”: cifră inventată pentru joc.)</span>';
+      '% o numim „mică”.)</span>';
     $('estimare-form').hidden = true;
     $('estimare-rezultat').hidden = false;
     $('masuratori-rest').hidden = false;

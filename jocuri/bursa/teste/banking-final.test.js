@@ -54,7 +54,7 @@ test('surprizele: lunile 4, 8 și 11, plătite din Pușculiță când ajung bani
   assert.deepEqual(s.surprize.map((x) => [x.luna, x.suma]), [[4, 200], [8, 100], [11, 250]]);
   s.surprize.forEach((x) => {
     assert.equal(x.doarPusculita, true);
-    assert.equal(x.textPlata, 'Am luat ' + x.suma + ' lei din Pușculiță. (cifră inventată pentru joc)');
+    assert.equal(x.textPlata, 'Am luat ' + x.suma + ' lei din Pușculiță.');
   });
 });
 
@@ -85,11 +85,11 @@ test('tu față de Pușculiță: „Tu: … · Dacă țineai totul în Pușculi�
   assert.match(c.text, /^Tu: 1\.7\d\d lei · Dacă țineai totul în Pușculiță: 1\.650 lei\.$/);
 });
 
-test('tabelul de final: 12 rânduri (Depozit, Titluri, 5 domenii, Aur, 4 monede), un singur marcaj, fără „cel mai bun”', () => {
+test('tabelul de final: 12 rânduri (Depozit, Titluri, 5 domenii, Aur, 4 monede), fără marcaj și fără „cel mai bun”', () => {
   const t = F.tabelFinal(joc(null));
   assert.deepEqual(t.randuri.map((x) => x.tip), ['Depozit', 'Titluri de stat', 'Acțiuni: Consum', 'Acțiuni: Tehnologie',
     'Acțiuni: Energie', 'Acțiuni: Bănci', 'Acțiuni: Sănătate', 'Aur', 'Cripto: Zbang Coin', 'Cripto: Krawel', 'Cripto: Bism Coin', 'Cripto: Nexus']);
-  assert.equal(t.marcaj, '(cifră inventată pentru joc)');
+  assert.ok(!('marcaj' in t));
   t.randuri.forEach((x) => { assert.ok(!('marcaj' in x)); assert.ok(!('castigator' in x) && !('celMaiBun' in x)); });
   const r = (tip) => t.randuri.find((x) => x.tip === tip);
   assert.equal(r('Depozit').ceaMaiProastaLunaText, '0%');
@@ -127,8 +127,20 @@ test('întrebarea de măsurare: un răspuns la început și unul la final, doar 
   assert.equal(D.texte.raspunsuri.length, 4);
 });
 
-test('ecranul de final are, de sus în jos: marcajul, scopul, comparația, tabelul, „la tine”, întrebarea, subsolul', () => {
+test('ecranul de final are, de sus în jos: scopul, comparația, tabelul, „la tine”, întrebarea, subsolul (fără marcaj)', () => {
   const e = F.ecranFinal(joc(sigur));
-  assert.deepEqual(Object.keys(e), ['marcaj', 'scop', 'comparatie', 'tabel', 'laTine', 'intrebare', 'subsol']);
+  assert.deepEqual(Object.keys(e), ['scop', 'comparatie', 'tabel', 'laTine', 'intrebare', 'subsol']);
   assert.ok(e.subsol.endsWith('Nu e sfat financiar. Ca să investești cu bani reali înainte de 18 ani ai nevoie de părinți.'));
+});
+
+test('nimic de pe ecran nu mai spune „inventat”, „imaginar” sau „nu o prognoză”; instrucțiunile există', () => {
+  const Z = require('../zona-risc.js');
+  const s = joc(sigur);
+  const e = F.ecranFinal(s);
+  const texte = [].concat(
+    Object.values(D.carti), D.tipuri.map((t) => t.propozitie), D.stiri.map((x) => x.text), [D.texte.subsol, D.linistit],
+    D.texte.instructiuni, s.surprize.map((x) => x.textPlata), [e.scop, e.comparatie], e.laTine,
+    e.tabel.randuri.map((r) => r.tip), Z.textePeEcran(), [Z.textAvertizare()]);
+  texte.forEach((t) => assert.ok(!/inventat|imaginar|fictiv|prognoz/i.test(t), t));
+  assert.ok(D.texte.instructiuni.length >= 3 && D.texte.instructiuni.length <= 6);
 });

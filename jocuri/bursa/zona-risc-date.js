@@ -58,17 +58,16 @@ var SCENARIU_CRIPTO = {
 
 var TEXTE_ZONA = {
   eticheta: 'Zona de risc',
-  marcaj: '(cifră inventată pentru joc)',
   // {X} și {Y}: TODO DE VERIFICAT. Dacă lipsesc, pe ecran apare „?”.
-  avertizare: 'Monedele de aici sunt inventate pentru joc. În joc, într-o singură lună pot urca până la +{X}% sau scădea până la −{Y}%. Banii puși aici pot să scadă mult. (cifră inventată pentru joc)',
+  avertizare: 'Într-o singură lună, monedele de aici pot urca până la +{X}% sau scădea până la −{Y}%. Banii puși aici pot să scadă mult.',
   intru: 'Intru în Zona de risc',
   maiGandesc: 'Mă mai gândesc',
   // Cărțile de deblocare: luna 9 (hotărâtă de echipă, vezi PLAN-BANKING.md) și luna 10 (CONTINUT.md).
-  carteLuna9: 'A apărut Zona de risc: două monede digitale inventate, Zbang Coin și Krawel.',
+  carteLuna9: 'A apărut Zona de risc: două monede digitale, Zbang Coin și Krawel.',
   carteLuna10: 'În Zona de risc au apărut încă 2 monede: Bism Coin și Nexus.',
   randFinal: '100 de lei puși aici când a apărut au ajuns la',
-  reguli: 'Firmele, monedele cripto (Krawel, Zbang Coin, Bism Coin, Nexus), oamenii și știrile sunt inventate.',
-  subsol: 'Tipurile de investiții sunt reale. Firmele, monedele cripto (Krawel, Zbang Coin, Bism Coin, Nexus), știrile și toate cifrele din joc sunt inventate pentru joc, nu o prognoză. Nu e sfat financiar. Ca să investești cu bani reali înainte de 18 ani ai nevoie de părinți.'
+  reguli: 'În Zona de risc sunt 4 monede: Krawel, Zbang Coin, Bism Coin și Nexus.',
+  subsol: 'Nu e sfat financiar. Ca să investești cu bani reali înainte de 18 ani ai nevoie de părinți.'
 };
 
 // Parametrii avertizării (X și Y din text). Cifre inventate pentru joc: cea mai mare urcare și cea mai mare scădere

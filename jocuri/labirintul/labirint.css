@@ -143,6 +143,7 @@ body.faza-joc {
   text-wrap: balance;
 }
 .start-text { margin-top: 1rem; font-size: clamp(1.05rem, 1.5vw, 1.375rem); max-width: 46ch; }
+.start-pasi { margin: 0.9rem 0 0; padding-left: 1.2rem; display: grid; gap: 0.25rem; max-width: 46ch; }
 .start-fapt { margin-top: 0.75rem; font-weight: 600; max-width: 46ch; }
 .start .buton { margin-top: 1.25rem; }
 .nota { margin-top: 1rem; font-size: 0.8125rem; color: color-mix(in srgb, var(--cerneala) 78%, var(--hartie)); max-width: 60ch; }

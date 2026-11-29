@@ -100,6 +100,7 @@
   }
 
   function alegeScopul() {
+    $('instructiuni').innerHTML = D.texte.instructiuni.map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('');
     $('scopuri').innerHTML = D.scopuri.map(function (sc) {
       return '<button type="button" class="scop" data-scop="' + sc.id + '"><span class="scop-nume">' + esc(sc.nume) + '</span>' +
         '<span class="scop-suma">' + (typeof sc.suma === 'number' ? lei(sc.suma) : '?') + '</span></button>';
@@ -137,8 +138,6 @@
         (typeof sp.suma === 'number' ? lei(sp.suma) + '.' : '') + '</p><p>' + esc(sp.textPlata) + '</p></article>';
     }
     $('carti').innerHTML = h;
-    // marcajul scurt o singură dată pe ecran: dacă îl are deja o carte, cel de jos nu mai apare
-    document.querySelector('#ecran-luna > .marcaj').hidden = h.indexOf(D.texte.marcaj) >= 0;
   }
 
   function deseneazaScop() {

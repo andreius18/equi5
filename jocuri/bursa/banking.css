@@ -51,7 +51,9 @@ h2 { font-family: var(--font-titlu); font-weight: 700; font-size: 1.25rem; margi
 .ecran > h1 { margin-bottom: 1rem; }
 .ecran > p { margin-bottom: 0.75rem; max-width: 40rem; }
 .nota { font-size: 0.875rem; color: var(--estompat); }
-.marcaj { font-size: 0.8125rem; color: var(--estompat); margin: 1rem 0; }
+.cum-se-joaca { margin: 1rem 0 1.25rem; padding: 0.9rem 1rem; border: 1px solid var(--linie); background: var(--nuanta); max-width: 40rem; }
+.cum-se-joaca h2 { margin: 0 0 0.5rem; font-size: 1.0625rem; }
+.cum-se-joaca ol { margin: 0; padding-left: 1.2rem; display: grid; gap: 0.3rem; }
 .intrebare { font-weight: 700; font-size: 1.125rem; }
 
 /* ---------- Butoane ---------- */

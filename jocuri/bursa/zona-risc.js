@@ -115,7 +115,7 @@ var ZonaRisc = (function () {
     return Math.round(min * 100);
   }
 
-  // Tabelul de final: un rând pentru fiecare dintre cele 4 monede, plus un singur marcaj scurt pentru tot tabelul.
+  // Tabelul de final: un rând pentru fiecare dintre cele 4 monede.
   function randuriFinal(z) {
     var randuri = D.MONEDE.map(function (m) {
       var ist = z.istoric[m.id];
@@ -130,7 +130,7 @@ var ZonaRisc = (function () {
         ceaMaiProastaLunaText: cmpl === null ? '?' : (cmpl > 0 ? '+' : cmpl < 0 ? '−' : '') + Math.abs(cmpl) + '%'
       };
     });
-    return { randuri: randuri, eticheta: D.TEXTE_ZONA.randFinal, marcaj: D.TEXTE_ZONA.marcaj };
+    return { randuri: randuri, eticheta: D.TEXTE_ZONA.randFinal };
   }
 
   // REGULA JOCULUI (nu o afirmație despre lumea reală): în jocul ăsta, toate 4 monedele la un loc

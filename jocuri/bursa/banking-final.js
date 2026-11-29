@@ -1,7 +1,6 @@
 // banking-final.js: ecranul de final din Banking v3 (etapa 2), fără DOM.
 // De sus în jos (CONTINUT.md, „Ecranul de final”): scopul, tu față de Pușculiță, cum s-a purtat fiecare tip,
 // ce s-a întâmplat la tine (maximum 3). Fără „cel mai bun”, fără lecții: doar cifrele.
-// Un singur marcaj scurt pentru tot ecranul: „(cifră inventată pentru joc)”.
 var BankingFinal = (function () {
   var node = typeof module !== 'undefined';
   var M = node ? require('./banking-motor.js') : BankingMotor;
@@ -66,7 +65,7 @@ var BankingFinal = (function () {
         ceaMaiProastaLunaText: x.ceaMaiProastaLuna === null ? '?' : semn(x.ceaMaiProastaLuna) });
     });
     return { coloane: ['Tip', '100 de lei puși aici când a apărut au ajuns la', 'Cea mai proastă lună'],
-      randuri: randuri, marcaj: D.texte.marcaj };
+      randuri: randuri };
   }
 
   // 4. Ce s-a întâmplat la tine: cel mult 3 rânduri, în ordinea din CONTINUT.md, cu cifrele tale.
@@ -164,7 +163,7 @@ var BankingFinal = (function () {
   }
 
   function ecranFinal(s) {
-    return { marcaj: D.texte.marcaj, scop: textScop(s), comparatie: comparatiePusculita(s).text,
+    return { scop: textScop(s), comparatie: comparatiePusculita(s).text,
       tabel: tabelFinal(s), laTine: ceSaIntamplat(s), intrebare: D.texte.intrebare, subsol: D.texte.subsol };
   }
 

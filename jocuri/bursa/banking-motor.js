@@ -278,14 +278,14 @@ var BankingMotor = (function () {
     return Math.round(n).toLocaleString('de-DE') + ' lei';
   }
   function procentText(p) { return p > 0 ? 'pe plus ' + p + '%' : 'pe minus ' + Math.abs(p) + '%'; }
-  // „Am luat 150 lei din Pușculiță și 100 lei din Acțiuni (pe minus 18%). (cifră inventată pentru joc)”
+  // „Am luat 150 lei din Pușculiță și 100 lei din Acțiuni (pe minus 18%).”
   function textPlata(plata) {
-    if (!plata.din.length) return 'Suma e încă de stabilit. (cifră inventată pentru joc)';
+    if (!plata.din.length) return 'Suma e încă de stabilit.';
     var bucati = plata.din.map(function (p) {
       return leiText(p.lei) + ' din ' + p.nume + (p.procent ? ' (' + procentText(p.procent) + ')' : '');
     });
     var lista = bucati.length > 1 ? bucati.slice(0, -1).join(', ') + ' și ' + bucati[bucati.length - 1] : bucati[0];
-    return 'Am luat ' + lista + '. ' + D.texte.marcaj;
+    return 'Am luat ' + lista + '.';
   }
 
   // ---------- Etapa 2: scopul ----------
