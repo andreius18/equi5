@@ -4,4 +4,5 @@ inspiratie/
 .agents/
 .claude/skills/
 .claude/settings.json
+.playwright-mcp/
 skills-lock.json
