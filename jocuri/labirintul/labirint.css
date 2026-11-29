@@ -1,13 +1,17 @@
-/* labirint.css: jocul Labirintul. Culorile și fonturile vin din ../../css/base.css. */
+/* labirint.css: aspectul jocului The Maze (faza de design, direcția „Gravură”).
+   Culorile și razele vin din ../../css/tokens-jocuri.css (--joc-*, --raza-*); fonturile din base.css.
+   Hârtie, cerneală și violetul 5 în mai multe trepte. Colțurile sunt puțin mai mici decât la celelalte jocuri,
+   ca să rămână caracterul de hârtie gravată. Culorile profilurilor (--culoare-profil) vin din date.js. */
 
 body.labirint {
   --pad: clamp(1rem, 2.5vw, 2.5rem);
-  --linie: color-mix(in srgb, var(--labirintul) 55%, var(--hartie));
-  background: var(--hartie);
-  color: var(--cerneala);
+  --linie: var(--joc-linie);
+  background: var(--joc-fundal);
+  color: var(--joc-text);
+  caret-color: var(--joc-accent);
 }
-/* Pe fundal Hârtie, focusul se vede în Cerneală */
-body.labirint :focus-visible { outline: 2px solid var(--cerneala); outline-offset: 3px; }
+/* Pe hârtie, focusul se vede în cerneală */
+body.labirint :focus-visible { outline: 2px solid var(--joc-text); outline-offset: 3px; }
 
 /* În timpul jocului: exact un ecran, fără scroll */
 body.faza-joc {
@@ -16,15 +20,20 @@ body.faza-joc {
   overflow: hidden;
   display: grid;
   grid-template-rows: auto 1fr;
+  /* coloana rămâne cât ecranul: numele lung al zonei se termină cu „…”, nu lățește pagina */
+  grid-template-columns: minmax(0, 1fr);
 }
 
-/* ---------- Antetul ---------- */
+/* ---------- Antetul: o nuanță deschisă de violet, rotunjită doar jos (sus atinge marginea) ---------- */
 .antet {
   display: flex;
   align-items: center;
   gap: 1rem;
-  padding: 0.75rem var(--pad);
-  min-height: 3.25rem;
+  padding: 0.7rem var(--pad);
+  min-height: 3.75rem;
+  background: var(--joc-scena);
+  color: var(--joc-text);
+  border-radius: 0 0 var(--raza-mare) var(--raza-mare);
 }
 .marca { display: block; flex: none; }
 .marca img { height: 24px; width: auto; }
@@ -32,13 +41,15 @@ body.faza-joc {
   flex: 1;
   min-width: 0;
   font-family: var(--font-titlu);
-  font-weight: 700;
-  font-stretch: 110%;
-  font-size: clamp(0.95rem, 1.4vw, 1.25rem);
+  font-weight: 800;
+  font-stretch: 125%;
+  font-size: clamp(1rem, 1.5vw, 1.375rem);
+  color: var(--joc-pe-scena);
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
 }
+/* Cele 8 răscruci: pastile; făcute = cerneală, cea de acum = violet */
 .progres {
   display: flex;
   gap: 4px;
@@ -47,12 +58,13 @@ body.faza-joc {
   list-style: none;
 }
 .progres li {
-  width: clamp(0.75rem, 1.6vw, 1.25rem);
-  height: 0.5rem;
-  border: 1px solid var(--cerneala);
+  width: clamp(0.9rem, 1.8vw, 1.5rem);
+  height: 0.625rem;
+  border: 1.5px solid var(--joc-text-2);
+  border-radius: var(--raza-pilula);
 }
-.progres li.facut { background: var(--cerneala); }
-.progres li.curent { border-color: var(--labirintul); background: color-mix(in srgb, var(--labirintul) 25%, var(--hartie)); }
+.progres li.facut { background: var(--joc-text); border-color: var(--joc-text); }
+.progres li.curent { border-color: var(--joc-accent); background: var(--joc-accent); }
 
 /* ---------- Ecranul de joc ---------- */
 .ecran-joc {
@@ -86,22 +98,22 @@ body.faza-joc {
 }
 .dara {
   fill: none;
-  stroke: var(--cerneala);
+  stroke: var(--joc-text);
   stroke-width: 1.75;
   stroke-linejoin: round;
   stroke-linecap: round;
   vector-effect: non-scaling-stroke;
 }
-.jeton-moneda { fill: var(--cerneala); }
-.jeton-inel { fill: none; stroke: var(--cerneala); stroke-width: 1; vector-effect: non-scaling-stroke; }
+.jeton-moneda { fill: var(--joc-accent); }
+.jeton-inel { fill: none; stroke: var(--joc-text); stroke-width: 1; vector-effect: non-scaling-stroke; }
 .litera-usa {
   font-family: var(--font-titlu);
   font-weight: 800;
   font-size: 0.7px;
   text-anchor: middle;
   dominant-baseline: central;
-  fill: var(--cerneala);
-  stroke: var(--hartie);
+  fill: var(--joc-text);
+  stroke: var(--joc-fundal);
   stroke-width: 0.16px;
   paint-order: stroke;
 }
@@ -118,55 +130,62 @@ body.faza-joc {
   position: relative;
   width: min(100%, 64rem);
   align-self: flex-start;
-  padding: clamp(1.25rem, 2.5vw, 2.25rem);
-  border: 1px solid var(--labirintul);
+  padding: clamp(1.35rem, 2.6vw, 2.4rem);
+  background: var(--joc-suprafata);
+  border: 1px solid var(--joc-accent);
+  border-radius: var(--raza-mijlocie);
 }
-/* Rama: încă două linii fine înăuntru, ca marginea unei bancnote */
+/* Rama: încă două linii fine înăuntru, ca marginea unei bancnote; urmează colțurile rotunjite */
 .carte::before, .carte::after, .card-scop::before, .card-scop::after {
   content: "";
   position: absolute;
   pointer-events: none;
   border: 1px solid var(--linie);
 }
-.carte::before, .card-scop::before { inset: 4px; }
-.carte::after, .card-scop::after { inset: 8px; border-color: color-mix(in srgb, var(--labirintul) 30%, var(--hartie)); }
+.carte::before, .card-scop::before { inset: 4px; border-radius: calc(var(--raza-mijlocie) - 4px); }
+.carte::after, .card-scop::after { inset: 8px; border-color: color-mix(in srgb, var(--labirintul) 22%, var(--joc-suprafata)); border-radius: calc(var(--raza-mijlocie) - 8px); }
+.card-scop::before { border-radius: calc(var(--raza-mare) - 4px); }
+.card-scop::after { border-radius: calc(var(--raza-mare) - 8px); }
 .carte:empty { display: none; }
 
 /* Start */
 .start-titlu {
   font-family: var(--font-titlu);
-  font-weight: 700;
-  font-stretch: 115%;
-  font-size: clamp(1.75rem, 3.4vw, 3rem);
-  line-height: 1;
-  letter-spacing: -0.01em;
+  font-weight: 800;
+  font-stretch: 125%;
+  font-size: clamp(2.25rem, 4.8vw, 4rem);
+  line-height: 0.95;
+  letter-spacing: -0.025em;
   text-wrap: balance;
 }
 .start-text { margin-top: 1rem; font-size: clamp(1.05rem, 1.5vw, 1.375rem); max-width: 46ch; }
-.scopul-jocului { margin-top: 0.9rem; padding-left: 0.75rem; border-left: 3px solid var(--labirintul); max-width: 46ch; }
-.start-pasi { margin: 0.9rem 0 0; padding-left: 1.2rem; display: grid; gap: 0.25rem; max-width: 46ch; }
-.start-fapt { margin-top: 0.75rem; font-weight: 600; max-width: 46ch; }
-.start .buton { margin-top: 1.25rem; }
-.nota { margin-top: 1rem; font-size: 0.8125rem; color: color-mix(in srgb, var(--cerneala) 78%, var(--hartie)); max-width: 60ch; }
+/* „Ce înveți”: un bloc violet deschis, nu o bară pe margine */
+.scopul-jocului { margin-top: 1rem; padding: 0.8rem 1rem; background: var(--joc-accent-deschis); border-radius: var(--raza-mica); max-width: 46ch; }
+.start-pasi { margin: 1rem 0 0; padding-left: 1.2rem; display: grid; gap: 0.3rem; max-width: 46ch; }
+.start-fapt { margin-top: 0.9rem; font-weight: 700; max-width: 46ch; color: var(--joc-accent); }
+.start .buton { margin-top: 1.35rem; }
+.nota { margin-top: 1rem; font-size: 0.8125rem; color: var(--joc-text-2); max-width: 60ch; }
 
 /* Replica zonei */
 .zona-titlu {
   font-family: var(--font-titlu);
-  font-weight: 700;
-  font-stretch: 120%;
-  font-size: clamp(1.75rem, 4vw, 3.25rem);
-  line-height: 1;
-  color: var(--labirintul);
+  font-weight: 800;
+  font-stretch: 125%;
+  font-size: clamp(2rem, 4.4vw, 3.75rem);
+  line-height: 0.95;
+  letter-spacing: -0.02em;
+  color: var(--joc-accent);
 }
-.replica-text { margin-top: 0.75rem; font-size: clamp(1.1rem, 1.8vw, 1.625rem); }
+.replica-text { margin-top: 0.85rem; font-size: clamp(1.1rem, 1.8vw, 1.625rem); }
 
 /* Întrebarea și ușile */
 .intrebare-text {
   margin-top: 0.5rem;
   font-family: var(--font-titlu);
-  font-weight: 650;
-  font-size: clamp(1.25rem, 2.4vw, 2.5rem);
-  line-height: 1.15;
+  font-weight: 700;
+  font-stretch: 105%;
+  font-size: clamp(1.25rem, 2.5vw, 2.5rem);
+  line-height: 1.12;
   text-wrap: balance;
 }
 .intrebare-text:focus { outline: none; }
@@ -181,34 +200,43 @@ body.faza-joc {
   display: flex;
   align-items: center;
   gap: 1rem;
-  min-height: 3.5rem;
-  padding: 0.75rem 1rem;
+  min-height: 3.75rem;
+  padding: 0.75rem 1.1rem;
   text-align: left;
   font: inherit;
   font-size: clamp(1rem, 1.35vw, 1.375rem);
   line-height: 1.3;
-  color: var(--cerneala);
-  background: transparent;
+  color: var(--joc-text);
+  background: var(--joc-fundal);
   border: 1px solid var(--linie);
+  border-radius: var(--raza-mijlocie);
   cursor: pointer;
-  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease, transform 0.16s var(--viu-iesire, ease);
 }
+/* Litera ușii: într-un cerc violet deschis, ca un sigiliu */
 .usa-litera {
   flex: none;
-  width: 2.25rem;
+  display: grid;
+  place-items: center;
+  width: 2.6rem;
+  height: 2.6rem;
   font-family: var(--font-titlu);
   font-weight: 800;
   font-stretch: 120%;
-  font-size: 1.75rem;
+  font-size: 1.5rem;
   line-height: 1;
-  color: var(--labirintul);
+  color: var(--joc-accent);
+  background: var(--joc-scena);
+  border-radius: 50%;
+  transition: background-color 0.15s ease, color 0.15s ease;
 }
 @media (hover: hover) {
-  .usa:hover:not(:disabled) { border-color: var(--cerneala); background: color-mix(in srgb, var(--labirintul) 8%, var(--hartie)); }
+  .usa:hover:not(:disabled) { border-color: var(--joc-accent); background: var(--joc-nuanta); }
+  .usa:hover:not(:disabled) .usa-litera { background: var(--joc-accent); color: var(--joc-pe-accent); }
 }
-.usa:active:not(:disabled) { background: color-mix(in srgb, var(--labirintul) 14%, var(--hartie)); }
-.usa.aleasa { background: var(--cerneala); border-color: var(--cerneala); color: var(--hartie); }
-.usa.aleasa .usa-litera { color: var(--hartie); }
+.usa:active:not(:disabled) { transform: scale(0.98); background: var(--joc-scena); }
+.usa.aleasa { background: var(--joc-accent); border-color: var(--joc-accent); color: var(--joc-pe-accent); }
+.usa.aleasa .usa-litera { background: var(--joc-pe-accent); color: var(--joc-accent); }
 .usa:disabled { cursor: default; }
 .usa:disabled:not(.aleasa) { opacity: 0.45; }
 
@@ -218,27 +246,32 @@ body.faza-joc {
   align-items: center;
   justify-content: center;
   min-height: 48px;
-  padding: 0.75em 1.4em;
+  padding: 0.75em 1.5em;
   font: inherit;
-  font-weight: 600;
-  color: var(--cerneala);
+  font-weight: 700;
+  color: var(--joc-text);
   background: transparent;
-  border: 1.5px solid var(--cerneala);
+  border: 1.5px solid var(--joc-text);
+  border-radius: var(--raza-pilula);
   text-decoration: none;
   cursor: pointer;
-  transition: background-color 0.15s ease, color 0.15s ease;
+  transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease, transform 0.16s var(--viu-iesire, ease);
 }
-.buton:hover:not(:disabled) { background: var(--cerneala); color: var(--hartie); }
-.buton-plin { background: var(--cerneala); color: var(--hartie); }
-.buton-plin:hover:not(:disabled) { background: var(--labirintul); border-color: var(--labirintul); }
+@media (hover: hover) {
+  .buton:hover:not(:disabled) { background-color: var(--joc-text); color: var(--joc-fundal); }
+  .buton-plin:hover:not(:disabled) { background-color: var(--joc-hover); border-color: var(--joc-hover); color: var(--joc-pe-hover); }
+}
+/* Butonul principal: violetul plin (în Gravură, culoarea jocului e chiar acțiunea) */
+.buton-plin { background: var(--joc-accent); border-color: var(--joc-accent); color: var(--joc-pe-accent); }
+.buton:active:not(:disabled) { transform: scale(0.97); }
 .buton:disabled { opacity: 0.45; cursor: not-allowed; }
 
 /* ---------- Rezultatul ---------- */
 body.faza-rezultat { overflow-y: auto; }
 .rezultat {
-  max-width: 46rem;
+  max-width: 48rem;
   margin: 0 auto;
-  padding: 1rem var(--pad) 3rem;
+  padding: 1.5rem var(--pad) 3rem;
 }
 .rezultat[hidden] { display: none; }
 
@@ -260,7 +293,7 @@ body.faza-rezultat { overflow-y: auto; }
 .medalie-rozeta { stroke-width: 0.6; animation-duration: 1.5s; }
 .medalie-disc { fill: var(--culoare-profil); animation: apare 0.35s ease 1.1s both; }
 .medalie-litera {
-  fill: var(--hartie);
+  fill: var(--joc-suprafata);
   font-family: var(--font-titlu);
   font-weight: 800;
   font-size: 22px;
@@ -277,38 +310,40 @@ body.faza-rezultat { overflow-y: auto; }
 @keyframes apare { from { opacity: 0; } to { opacity: 1; } }
 .rez-cap-text { animation: apare 0.5s ease 0.5s both; }
 
-.rez-eticheta { font-size: 1.0625rem; }
+.rez-eticheta { font-size: 1.125rem; color: var(--joc-text-2); }
 .rez-nume {
   font-family: var(--font-titlu);
   font-weight: 800;
-  font-stretch: 115%;
-  font-size: clamp(2rem, 6vw, 3.75rem);
-  line-height: 1;
+  font-stretch: 125%;
+  font-size: clamp(2.5rem, 7vw, 4.5rem);
+  line-height: 0.95;
+  letter-spacing: -0.025em;
   color: var(--culoare-profil);
-  margin-top: 0.25rem;
+  margin-top: 0.3rem;
 }
 .rez-nume:focus { outline: none; }
-.rez-descriere { margin-top: 0.75rem; font-size: 1.125rem; }
-.rez-colegi { margin-top: 0.75rem; }
+.rez-descriere { margin-top: 0.85rem; font-size: 1.1875rem; }
+.rez-colegi { margin-top: 0.85rem; padding: 0.7rem 0.95rem; background: var(--joc-nuanta); border-radius: var(--raza-mica); }
 
 .rez-sectiune {
-  margin-top: 2.25rem;
-  padding-top: 1.25rem;
+  margin-top: 2.5rem;
+  padding-top: 1.35rem;
   border-top: 1px solid var(--linie);
 }
 .rez-sectiune h2, .card-scop h2 {
   font-family: var(--font-titlu);
-  font-weight: 700;
-  font-stretch: 110%;
-  font-size: 1.375rem;
-  line-height: 1.1;
-  margin-bottom: 0.875rem;
+  font-weight: 800;
+  font-stretch: 118%;
+  font-size: clamp(1.375rem, 2.6vw, 1.75rem);
+  line-height: 1.05;
+  margin-bottom: 1rem;
 }
 
+/* Harta drumului: 8 plăcuțe în culoarea profilului fiecărei uși */
 .bara-drum {
   display: grid;
   grid-template-columns: repeat(8, 1fr);
-  gap: 3px;
+  gap: 4px;
   margin: 0;
   padding: 0;
   list-style: none;
@@ -318,27 +353,32 @@ body.faza-rezultat { overflow-y: auto; }
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  min-height: 3.5rem;
+  min-height: 3.75rem;
   background: var(--culoare-profil);
-  color: var(--hartie);
+  color: var(--joc-suprafata);
+  border-radius: var(--raza-mica);
 }
-.bara-usa { font-family: var(--font-titlu); font-weight: 800; font-size: 1.25rem; line-height: 1; }
+.bara-usa { font-family: var(--font-titlu); font-weight: 800; font-size: 1.375rem; line-height: 1; }
 .bara-profil { font-size: 0.75rem; margin-top: 0.2rem; }
-.drum-cuvinte { margin-top: 0.75rem; font-size: 1.0625rem; }
+.drum-cuvinte { margin-top: 0.85rem; font-size: 1.0625rem; }
 
 .scopuri { display: grid; gap: 0.5rem; }
 .scop {
   display: flex;
   align-items: center;
   gap: 0.75rem;
-  min-height: 48px;
-  padding: 0.625rem 1rem;
-  border: 1px solid color-mix(in srgb, var(--cerneala) 28%, var(--hartie));
+  min-height: 52px;
+  padding: 0.65rem 1.1rem;
+  background: var(--joc-suprafata);
+  border: 1px solid var(--linie);
+  border-radius: var(--raza-mijlocie);
   cursor: pointer;
+  transition: border-color 0.15s ease, background-color 0.15s ease;
 }
+@media (hover: hover) { .scop:hover { border-color: var(--joc-text-2); } }
 .scop input { accent-color: var(--culoare-profil); width: 1.15rem; height: 1.15rem; flex: none; margin: 0; }
-.scop:has(input:checked) { border-color: var(--cerneala); background: color-mix(in srgb, var(--culoare-profil) 12%, var(--hartie)); }
-.scop:has(input:focus-visible) { outline: 2px solid var(--cerneala); outline-offset: 2px; }
+.scop:has(input:checked) { border-color: var(--joc-text); background: color-mix(in srgb, var(--culoare-profil) 12%, var(--joc-suprafata)); }
+.scop:has(input:focus-visible) { outline: 2px solid var(--joc-text); outline-offset: 2px; }
 .scop input:focus-visible { outline: none; }
 .al-doilea { margin-top: 1.25rem; }
 .al-doilea[hidden] { display: none; }
@@ -351,34 +391,36 @@ body.faza-rezultat { overflow-y: auto; }
   font-size: 1.0625rem;
   font-variant-numeric: tabular-nums;
   min-height: 48px;
-  padding: 0.625rem 0.875rem;
-  color: var(--cerneala);
-  background: transparent;
-  border: 1.5px solid var(--cerneala);
-  border-radius: 0;
+  padding: 0.625rem 0.9rem;
+  color: var(--joc-text);
+  background: var(--joc-suprafata);
+  border: 1.5px solid var(--joc-text-2);
+  border-radius: var(--raza-mica);
 }
-.camp input:focus-visible { outline-offset: 2px; }
+.camp input:focus-visible { outline-offset: 2px; border-color: var(--joc-text); }
 .sume { display: grid; grid-template-columns: 1fr 1fr; gap: 0 1rem; }
 
-/* Cardul cu scopul */
+/* Cardul cu scopul: blocul mare, cu rama dublă rotunjită */
 .card-scop {
   position: relative;
-  margin-top: 2.25rem;
-  padding: 1.75rem;
-  border: 1px solid var(--labirintul);
-  background: color-mix(in srgb, var(--culoare-profil) 7%, var(--hartie));
+  margin-top: 2.5rem;
+  padding: clamp(1.5rem, 3.5vw, 2.25rem);
+  border: 1px solid var(--joc-accent);
+  border-radius: var(--raza-mare);
+  background: color-mix(in srgb, var(--culoare-profil, var(--labirintul)) 7%, var(--joc-suprafata));
 }
 .card-scop > * { position: relative; }
-.card-scop-nume { font-family: var(--font-titlu); font-weight: 700; font-size: clamp(1.5rem, 4vw, 2rem); line-height: 1.1; }
-.card-cand { margin-top: 0.75rem; font-size: 1.25rem; font-weight: 600; font-variant-numeric: tabular-nums; }
+.card-scop-nume { font-family: var(--font-titlu); font-weight: 800; font-stretch: 115%; font-size: clamp(1.75rem, 4.5vw, 2.5rem); line-height: 1.05; }
+/* „În X săptămâni”: cifra mare a jocului (viu.js o numără de la 0) */
+.card-cand { margin-top: 0.85rem; font-family: var(--font-titlu); font-weight: 800; font-stretch: 112%; font-size: clamp(1.375rem, 3.2vw, 2rem); line-height: 1.15; color: var(--joc-accent); font-variant-numeric: tabular-nums; }
 .card-pas { margin-top: 0.5rem; font-weight: 600; }
 #card-luna { margin-top: 0.25rem; font-variant-numeric: tabular-nums; }
-.card-progres { margin-top: 1.25rem; height: 14px; border: 1.5px solid var(--cerneala); }
+.card-progres { margin-top: 1.25rem; height: 14px; border: 1.5px solid var(--joc-text); border-radius: var(--raza-pilula); }
 .card-progres-text { margin-top: 0.375rem; font-size: 0.875rem; font-variant-numeric: tabular-nums; }
 .card-lipsa { font-weight: 600; }
 .card-lipsa:empty, .card-lipsa[hidden] { display: none; }
 
-.rez-sfat { font-size: 1.125rem; max-width: 60ch; }
+.rez-sfat { font-size: 1.1875rem; max-width: 60ch; }
 
 .actiuni { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 2rem; align-items: center; }
 .stare-card { flex-basis: 100%; min-height: 1.5em; }
@@ -387,16 +429,20 @@ body.faza-rezultat { overflow-y: auto; }
 
 /* ---------- Telefon ---------- */
 @media (max-width: 760px) {
-  .antet { gap: 0.75rem; padding: 0.5rem var(--pad); min-height: 2.75rem; }
+  .antet { gap: 0.75rem; padding: 0.55rem var(--pad); min-height: 3.25rem; }
   .marca img { height: 20px; }
+  /* pe telefon, numele zonei are rândul lui, sub „Înapoi”, logo și progres, ca să se vadă întreg */
+  .antet { flex-wrap: wrap; row-gap: 0.2rem; }
+  .zona-nume { order: 3; flex-basis: 100%; font-size: 1.0625rem; }
+  .progres-zona { margin-left: auto; }
   .progres { gap: 3px; }
-  .progres li { width: 0.625rem; height: 0.4rem; }
+  .progres li { width: 0.7rem; height: 0.5rem; }
   .harta { height: clamp(130px, 28dvh, 280px); min-height: 0; }
   .carte-loc { padding: 0.25rem 0.75rem 0.75rem; }
-  .carte { padding: 1rem; }
+  .carte { padding: 1.1rem; }
   .usi { grid-template-columns: 1fr; gap: 0.5rem; margin-top: 0.875rem; }
   .usa { min-height: 3.25rem; padding: 0.5rem 0.75rem; gap: 0.75rem; }
-  .usa-litera { width: 1.75rem; font-size: 1.5rem; }
+  .usa-litera { width: 2.1rem; height: 2.1rem; font-size: 1.25rem; }
   .rez-cap { grid-template-columns: 1fr; }
   .medalie { width: 7.5rem; height: 7.5rem; }
   .sume { grid-template-columns: 1fr; }
@@ -414,5 +460,6 @@ body.faza-rezultat { overflow-y: auto; }
 @media (prefers-reduced-motion: reduce) {
   .camera { transition: none; }
   .medalie-inel, .medalie-rozeta, .medalie-disc, .medalie-litera, .rez-cap-text { animation: none; }
-  .usa, .buton { transition: none; }
+  .usa, .buton, .usa-litera, .scop { transition: none; }
+  .usa:active:not(:disabled), .buton:active:not(:disabled) { transform: none; }
 }
