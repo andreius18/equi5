@@ -3,14 +3,14 @@
 Context permanent pentru Claude Code. Citește-l înainte de orice task din acest folder.
 
 ## Cine suntem și ce facem
-Echipa Equi5: 5 elevi de clasa a X-a, din Pitești. Participăm la Banometru (educație financiară pentru adolescenți). Site-ul are 3 jocuri scurte, face parte din proiectul nostru final și va fi deschis pentru oricine. Îl prezentăm la un eveniment, pe proiector, și elevii îl deschid pe telefon dintr-un cod QR.
+Echipa Equi5: 5 elevi de clasa a X-a, din Pitești. Participăm la Banometru (educație financiară pentru adolescenți). Site-ul are 3 jocuri scurte, face parte din proiectul nostru final și va fi deschis pentru oricine. Site-ul e online, pe GitHub Pages. Fiecare jucător îl deschide de acasă, pe telefon sau pe calculator, și se joacă singur. Nu există mod de eveniment, de stand sau de proiector.
 
 Vorbește cu noi în română, simplu. Suntem începători: când termini un task, explică pe scurt ce face fiecare fișier nou, ca să înțelegem și să putem modifica singuri.
 
 ## Reguli tehnice
-- HTML + CSS + JavaScript simplu. Fără framework, fără build, fără npm. Trebuie să meargă deschizând `index.html` și pe GitHub Pages.
+- HTML + CSS + JavaScript, publicat pe GitHub Pages, fără pas de build. Librăriile de frontend (animație, scroll, efecte) se încarcă de pe CDN (jsDelivr sau unpkg), cu versiunea fixată în adresă.
 - Toate textele vizibile sunt în română, cu diacritice corecte: ș, ț (cu virgulă, nu cu sedilă), ă, î, â.
-- Fonturile și imaginile stau local în `assets/`. Nu încărca nimic de pe Google Fonts sau alt CDN: la eveniment Wi-Fi-ul poate cădea.
+- Site-ul e mereu online. Fonturile Anybody și Atkinson rămân în `assets/fonts/`; librăriile noi le încarci de pe CDN.
 - Fără cookie-uri, fără date personale. Contoarele pentru măsurare (mai târziu) sunt anonime.
 - Nu inventa statistici. Cifrele despre elevi vin doar din formularul nostru (vezi mai jos).
 - Responsive de la 360px la 1920px. Focus vizibil la tastatură. `prefers-reduced-motion` respectat peste tot.
@@ -88,7 +88,7 @@ Un singur moment orchestrat: intro-ul. În rest, mișcarea doar răspunde la ce 
 
 ## Cele 3 jocuri (rezumat; fiecare primește prompt separat)
 
-**Banking.** Joc pe ture: 12 luni, o lună = o tură, doar lei. 6 tipuri de investiții care se deblochează pe rând, de la sigur spre riscant: Pușculiță și Depozit la start, apoi Titluri de stat, Acțiuni, Aur și Cripto. Cripto (Zbang Coin, monedă inventată) stă separat, în „Zona de risc”, cu riscul arătat în cifre înainte să intri. La început alegi un scop de economisire. De 3 ori vin surprize (cheltuieli) plătite din Pușculiță, ca rezervă. Știri pe trei niveluri (Știre, FLASH, BREAKING), cu firme inventate. Finalul arată scopul, cifrele tale și riscul fiecărui tip, fără să recomande ceva. Toate cifrele sunt inventate pentru joc. Pentru eveniment: scenariul fix `?prezentare`. Detaliile sunt în `jocuri/bursa/CONTINUT.md`.
+**Banking.** Joc pe ture: 12 luni, o lună = o tură, doar lei. 6 tipuri de investiții care se deblochează pe rând, de la sigur spre riscant: Pușculiță și Depozit la start, apoi Titluri de stat, Acțiuni, Aur și Cripto. Cripto (Zbang Coin, monedă inventată) stă separat, în „Zona de risc”, cu riscul arătat în cifre înainte să intri. La început alegi un scop de economisire. De 3 ori vin surprize (cheltuieli) plătite din Pușculiță, ca rezervă. Știri pe trei niveluri (Știre, FLASH, BREAKING), cu firme inventate. Finalul arată scopul, cifrele tale și riscul fiecărui tip, fără să recomande ceva. Toate cifrele sunt inventate pentru joc. Știrile urmează un scenariu fix, același pentru toți jucătorii. Detaliile sunt în `jocuri/bursa/CONTINUT.md`.
 
 **The Breadwinner.** Ești capul unei familii de 4 (mama, tata, doi copii; propunere: 8 și 15 ani). 11.700 de lei pe lună, 4 săptămâni: cumpărături, facturi, activitățile copiilor, cărți-surpriză. La final: cât ai pus deoparte. Prețurile vin de la noi, din facturi și cataloage reale.
 

@@ -1,5 +1,5 @@
 // joc.js: fazele jocului (start → răscruci → ieșire → rezultat), scorul,
-// ecranul de rezultat, numerele anonime, modul stand (?stand) și tabelul echipei (?echipa).
+// ecranul de rezultat și numerele anonime.
 // Textele vin din date.js; aici sunt doar etichetele interfeței.
 
 // ---------- Scorul (funcția reală, folosită și la testele de echilibru) ----------
@@ -18,9 +18,6 @@ function calculeazaProfiluri(coduri) {
 
 (function () {
   var N = INTREBARI.length;
-  var parametri = new URLSearchParams(location.search);
-  var modStand = parametri.has('stand');
-  var modEchipa = parametri.has('echipa');
   var faraMiscare = window.matchMedia('(prefers-reduced-motion: reduce)');
 
   var $ = function (id) { return document.getElementById(id); };
@@ -46,7 +43,7 @@ function calculeazaProfiluri(coduri) {
     try { localStorage.setItem(CHEIE, JSON.stringify(n)); } catch (e) { /* fără localStorage: nu numărăm */ }
   }
   // Fiecare număr se adună o singură dată pe joc, chiar dacă jucătorul dă „Înapoi” și ajunge iar acolo.
-  // Steagurile stau în memorie și se resetează doar la joc nou (pagină nouă, „Joacă din nou”, modul stand).
+  // Steagurile stau în memorie și se resetează doar la joc nou (pagină nouă, „Joacă din nou”).
   var numarat = {};
   function oData(ce, fn) {
     if (numarat[ce]) return false;
@@ -241,7 +238,6 @@ function calculeazaProfiluri(coduri) {
     window.scrollTo(0, 0);
 
     deseneazaMedalia($('medalie'), profil.cod);
-    $('bratara-nume').textContent = p.culoareNume;
     $('rez-nume').textContent = p.nume;
     $('rez-descriere').textContent = p.peScurt;
     $('rez-colegi').textContent = p.colegii;
@@ -282,7 +278,6 @@ function calculeazaProfiluri(coduri) {
 
     anunta('Ai ieșit din labirint ca ' + p.nume + '.');
     setTimeout(function () { $('rez-nume').focus({ preventScroll: true }); }, 50);
-    pornesteStand();
   }
 
   function optiuniScop(lista, prefix) {
@@ -411,47 +406,6 @@ function calculeazaProfiluri(coduri) {
       '<text class="medalie-litera" y="1">' + cod + '</text>';
   }
 
-  // ---------- Modul stand: după 90 s fără atingere, înapoi la start ----------
-  var cronometru = null;
-  function pornesteStand() {
-    if (!modStand) return;
-    clearTimeout(cronometru);
-    if (faza === 'start') return;
-    cronometru = setTimeout(jocNou, 90000); // alt om la stand = joc nou
-  }
-  if (modStand) {
-    corp.classList.add('mod-stand');
-    ['pointerdown', 'keydown', 'touchstart', 'scroll', 'input'].forEach(function (t) {
-      window.addEventListener(t, pornesteStand, { passive: true });
-    });
-  }
-
-  // ---------- Tabelul echipei (?echipa) ----------
-  function arataEchipa() {
-    $('ecran-joc').hidden = true;
-    $('rezultat').hidden = true;
-    var sec = $('echipa');
-    sec.hidden = false;
-    corp.className = corp.className.replace(/\bfaza-\S+/g, '').trim() + ' faza-echipa';
-    var n = citesteNumere();
-    var rand = function (eticheta, valoare) { return '<tr><th scope="row">' + eticheta + '</th><td>' + valoare + '</td></tr>'; };
-    var html = rand('Jocuri începute', n.inceput) + rand('Jocuri terminate', n.terminat);
-    Object.keys(PROFILURI).forEach(function (k) {
-      html += rand(PROFILURI[k].nume + ' <span class="echipa-culoare" style="--culoare-profil:' + PROFILURI[k].culoare + '"></span> ' + PROFILURI[k].culoareNume, n.profiluri[k] || 0);
-    });
-    html += rand(TEXTE.intrebareScop + ' ' + TEXTE.raspunsDa, n.scopDa) + rand(TEXTE.intrebareScop + ' ' + TEXTE.raspunsNu, n.scopNu);
-    $('echipa-tabel').innerHTML = html;
-  }
-  var stergeArmat = false;
-  $('echipa-sterge').addEventListener('click', function () {
-    // fără fereastră de confirmare: a doua apăsare șterge
-    if (!stergeArmat) { stergeArmat = true; this.textContent = 'Sigur? Apasă încă o dată'; return; }
-    try { localStorage.removeItem(CHEIE); } catch (e) { /* nimic */ }
-    stergeArmat = false;
-    this.textContent = 'Șterge numerele';
-    arataEchipa();
-  });
-
   // ---------- Pornire ----------
   // Textele fixe din pagină vin tot din date.js, ca să le schimbați într-un singur loc
   $('titlu-masurare').textContent = TEXTE.intrebareScop;
@@ -464,7 +418,7 @@ function calculeazaProfiluri(coduri) {
   // Pe rezultat → ultima întrebare. Cu ușa în mers → aceeași întrebare, ca să alegi altă ușă.
   // Mereu: întrebarea la care te întorci = câte uși ai ales până acum.
   function inapoiPas() {
-    if (modEchipa || faza === 'start') return false;
+    if (faza === 'start') return false;
     runda++;                        // pașii care încă așteaptă (replica, gravarea, jetonul) se opresc singuri
     var k = raspunsuri.length;
     if (k === 0) {                  // n-ai ales încă nicio ușă
@@ -490,14 +444,14 @@ function calculeazaProfiluri(coduri) {
     return true;
   }
 
-  // Butonul „Înapoi” (js/inapoi.js): fără confirmare pe ecranul de start și pe tabelul echipei.
-  // La ieșire oprim modul stand și pașii care încă așteaptă (runda nouă îi oprește).
+  // Butonul „Înapoi” (js/inapoi.js): fără confirmare pe ecranul de start.
+  // La ieșire oprim pașii care încă așteaptă (runda nouă îi oprește).
   if (window.Equi5Inapoi) window.Equi5Inapoi.porneste({
-    areProgres: function () { return !modEchipa && faza !== 'start'; },
-    laIesire: function () { clearTimeout(cronometru); runda++; },
+    areProgres: function () { return faza !== 'start'; },
+    laIesire: function () { runda++; },
     inapoiPas: inapoiPas
   });
 
   Labirint.creeaza($('harta'), N);
-  if (modEchipa) arataEchipa(); else jocNou();
+  jocNou();
 })();

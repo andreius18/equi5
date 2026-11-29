@@ -36,7 +36,7 @@
       deschis: function () { return !!(dialog && dialog.open); }
     };
 
-    // Adresa paginii principale, fără ?prezentare, ?echipa sau #
+    // Adresa paginii principale, fără parametri (?…) sau #
     function adresaAcasa() {
       var a = doc.querySelector('[data-inapoi]');
       var h = (a && a.getAttribute('href')) || ACASA;

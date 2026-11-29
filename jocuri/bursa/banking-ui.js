@@ -80,15 +80,6 @@
       laAlegere(b.dataset.raspuns);
     };
   }
-  // ?echipa: arată numărătoarea de pe telefonul ăsta (nu a sălii)
-  function deseneazaEchipa() {
-    var n = citesteNumaratoare();
-    $('echipa').hidden = false;
-    $('echipa-tabel').innerHTML = '<table><thead><tr><th scope="col">Răspuns</th><th scope="col">La început</th><th scope="col">La final</th></tr></thead><tbody>' +
-      D.texte.raspunsuri.map(function (r) {
-        return '<tr><th scope="row">' + esc(r.text) + '</th><td>' + (n.start[r.id] || 0) + '</td><td>' + (n.final[r.id] || 0) + '</td></tr>';
-      }).join('') + '</tbody></table>';
-  }
 
   function start() {
     s = M.creeaza();
@@ -102,7 +93,6 @@
       numarare.numara('start', id); // a doua oară (după „Înapoi”) nu mai numără
       alegeScopul();
     });
-    if (/[?&]echipa\b/.test(location.search)) deseneazaEchipa();
     arata('ecran-intrebare');
   }
 

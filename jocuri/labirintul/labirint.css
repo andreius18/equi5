@@ -234,25 +234,13 @@ body.faza-joc {
 .buton:disabled { opacity: 0.45; cursor: not-allowed; }
 
 /* ---------- Rezultatul ---------- */
-body.faza-rezultat, body.faza-echipa { overflow-y: auto; }
-.rezultat, .echipa {
+body.faza-rezultat { overflow-y: auto; }
+.rezultat {
   max-width: 46rem;
   margin: 0 auto;
   padding: 1rem var(--pad) 3rem;
 }
-.rezultat[hidden], .echipa[hidden] { display: none; }
-
-.stand-bratara { display: none; }
-.mod-stand .stand-bratara {
-  display: block;
-  margin-bottom: 1.5rem;
-  padding: 1.5rem;
-  background: var(--culoare-profil);
-  color: var(--hartie);
-  font-family: var(--font-titlu);
-  font-weight: 700;
-  font-size: clamp(1.75rem, 5vw, 3rem);
-}
+.rezultat[hidden] { display: none; }
 
 .rez-cap {
   display: grid;
@@ -397,14 +385,6 @@ body.faza-rezultat, body.faza-echipa { overflow-y: auto; }
 .masurare-butoane { display: flex; gap: 0.75rem; }
 #scop-multumim { margin-top: 0.75rem; }
 
-/* ---------- ?echipa ---------- */
-.echipa h1 { font-family: var(--font-titlu); font-weight: 700; font-stretch: 110%; font-size: 2rem; margin-top: 1rem; }
-.echipa > p { margin-top: 0.5rem; }
-.echipa-tabel { width: 100%; margin-top: 1.5rem; border-collapse: collapse; font-variant-numeric: tabular-nums; }
-.echipa-tabel th, .echipa-tabel td { padding: 0.625rem 0; border-bottom: 1px solid var(--linie); text-align: left; font-weight: 400; }
-.echipa-tabel td { text-align: right; font-weight: 700; }
-.echipa-culoare { display: inline-block; width: 0.8em; height: 0.8em; background: var(--culoare-profil); vertical-align: -0.05em; margin-left: 0.4em; }
-
 /* ---------- Telefon ---------- */
 @media (max-width: 760px) {
   .antet { gap: 0.75rem; padding: 0.5rem var(--pad); min-height: 2.75rem; }
@@ -428,15 +408,6 @@ body.faza-rezultat, body.faza-echipa { overflow-y: auto; }
   .harta { height: clamp(120px, 24dvh, 200px); }
   .intrebare-text { font-size: 1.125rem; }
   .usa { font-size: 0.9375rem; min-height: 3rem; }
-}
-
-/* Proiector (ecran lat): întrebarea și ușile mai mari, ca să se citească din fundul sălii */
-@media (min-width: 1600px) {
-  .carte { width: min(100%, 84rem); }
-  .intrebare-text { font-size: clamp(2.5rem, 2.8vw, 3.25rem); }
-  .usa { font-size: clamp(1.75rem, 1.5vw, 2rem); min-height: 5rem; }
-  .usa-litera { font-size: 2.25rem; width: 3rem; }
-  .replica-text { font-size: 2rem; }
 }
 
 /* ---------- Fără mișcare ---------- */

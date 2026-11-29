@@ -19,9 +19,6 @@ body.familia :focus-visible { outline: 2px solid var(--cerneala); outline-offset
 body.familia .antet :focus-visible { outline-color: var(--hartie); }
 body.familia ::selection { background: var(--familia); color: var(--hartie); }
 
-/* Proiector: totul un pic mai mare */
-@media (min-width: 1600px) { html { font-size: 118.75%; } }
-
 h1, h2, h3 { margin: 0; }
 
 /* ---------- Antetul ---------- */

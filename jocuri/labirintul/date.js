@@ -1,7 +1,7 @@
 // date.js: toate textele jocului, copiate exact din CONTINUT.md.
 // Dacă schimbați ceva în CONTINUT.md, schimbați și aici (sau cereți-i lui Claude Code să o facă).
 
-// Profilurile. „culoare” e culoarea medaliei și a brățării de la stand; textul Hârtie are contrast AA pe toate.
+// Profilurile. „culoare” e culoarea medaliei; textul Hârtie are contrast AA pe toate.
 var PROFILURI = {
   E: {
     nume: 'Exploratorul',

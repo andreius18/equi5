@@ -63,7 +63,7 @@ var BANKING_DATE = {
     { id: 'neoPharma', nume: 'NeoPharma', domeniu: 'sanatate', ceFace: 'cercetează medicamente noi', motto: 'Grija de a fi bine.', profil: 'sare', neverificat: false }
   ],
 
-  // Cum se mișcă totul în scenariul de prezentare (cifre inventate pentru joc, nu o prognoză; PROPUNERE, hotărâtă în PLAN-BANKING.md).
+  // Cum se mișcă totul în scenariul jocului (cifre inventate pentru joc, nu o prognoză; PROPUNERE, hotărâtă în PLAN-BANKING.md).
   // Un înmulțitor pe lună se aplică la începutul lunii, odată cu știrile ei (1.05 = +5%). Lipsă = nu mișcă.
   parametri: {
     depozitDobandaLuna: 0.004, // +0,4% pe lună, pe banii care au stat toată luna (reglat de la 0,3% ca regula scopului să iasă)
@@ -139,7 +139,7 @@ var BANKING_DATE = {
     { id: 'pomme-logo', nivel: 'stire', tinta: 'firma', id2: 'pomme', directie: 0, text: 'Pomme și-a schimbat logo-ul.' }
   ],
 
-  // Scenariul de prezentare: luna → știrile, în ordine. Cripto se adaugă din zona-risc-date.js (SCENARIU_CRIPTO).
+  // Scenariul jocului: luna → știrile, în ordine. Cripto se adaugă din zona-risc-date.js (SCENARIU_CRIPTO).
   // Schimbat față de CONTINUT.md vechi: „criza trece” e în luna 11, nu în 10 (luna 10 era prea aglomerată).
   scenariu: {
     1: [],

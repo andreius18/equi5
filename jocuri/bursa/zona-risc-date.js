@@ -48,7 +48,7 @@ var STIRI_CRIPTO = [
   { id: 'nexus-analist', moneda: 'nexus', nivel: 'stire', directie: 0, text: 'Un analist zice că Nexus va crește. Altul zice că va scădea.' }
 ];
 
-// Scenariul de prezentare, doar partea cu Zona de risc: luna → știrile, în ordine (CONTINUT.md, „Scenariul de prezentare”).
+// Scenariul jocului, doar partea cu Zona de risc: luna → știrile, în ordine (CONTINUT.md, „Scenariul de prezentare”).
 var SCENARIU_CRIPTO = {
   9: ['zbang-postare'],
   10: ['zbang-viral'],
