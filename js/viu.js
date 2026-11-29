@@ -101,7 +101,7 @@
         tl.fromTo(bucati, { opacity: 0, y: 16 }, {
           opacity: 1, y: 0, duration: 0.55, ease: 'iesire', stagger: 0.05,
           // la final scoatem transformul, ca :active de pe butoane să meargă iar
-          clearProps: 'opacity,transform'
+          clearProps: 'opacity,transform,translate'
         }, 0.2);
       }
       ScrollTrigger_refresh();
@@ -175,6 +175,346 @@
       }
     }
 
+    // Toate ascultătorii de mai jos se scot dintr-o dată când se schimbă setările (de ex. „fără mișcare”)
+    var ac = new AbortController();
+    var cuSemnal = function (extra) { return Object.assign({ signal: ac.signal }, extra || {}); };
+    var observatori = [];
+    function observa(el, optiuni, f) {
+      if (!el) return;
+      var o = new MutationObserver(f);
+      o.observe(el, optiuni);
+      observatori.push(o);
+    }
+    // Un element e într-un ecran care tocmai intră? Atunci cascada ecranului îl animă deja.
+    function inIntrare(el) {
+      var da = false;
+      activ.forEach(function (tl, ecran) { if (ecran.contains(el)) da = true; });
+      return da;
+    }
+    // Elementele decorative stau direct în <body>, fixe, ascunse pentru cititoarele de ecran
+    function decor(clasa) {
+      var el = document.createElement('span');
+      el.className = clasa;
+      el.setAttribute('aria-hidden', 'true');
+      document.body.appendChild(el);
+      return el;
+    }
+
+    // ---------- 3. BREAKING și Zona de risc ----------
+    // Banda de gravură: linii fine, ca pe bancnote, care trec o dată peste ecran
+    var gravura = null;
+    function bandaGravura() {
+      if (gravura) return gravura;
+      gravura = decor('viu-gravura');
+      var NS = 'http://www.w3.org/2000/svg';
+      var svg = document.createElementNS(NS, 'svg');
+      svg.setAttribute('viewBox', '0 0 200 1000');
+      svg.setAttribute('preserveAspectRatio', 'none');
+      for (var i = 0; i < 26; i++) {
+        var d = 'M' + (20 + i * 6) + ' 0';
+        for (var y = 0; y <= 1000; y += 50) d += ' L' + (20 + i * 6 + Math.sin(y / 90 + i * 0.4) * 14).toFixed(1) + ' ' + y;
+        var p = document.createElementNS(NS, 'path');
+        p.setAttribute('d', d);
+        svg.appendChild(p);
+      }
+      gravura.appendChild(svg);
+      return gravura;
+    }
+    function intraBreaking(el) {
+      var eticheta = $('.eticheta', el);
+      var rest = $$('.breaking-interior > :not(.eticheta)', el);
+      if (c.redus) { gsap.fromTo(el, { opacity: 0 }, { opacity: 1, duration: 0.2, clearProps: 'opacity' }); return; }
+      var g = bandaGravura();
+      var tl = gsap.timeline();
+      // Ștergere orizontală: ecranul se descoperă de la stânga la dreapta
+      tl.fromTo(el, { clipPath: 'inset(0 100% 0 0)' }, { clipPath: 'inset(0 0% 0 0)', duration: 0.55, ease: 'equi', clearProps: 'clipPath' }, 0)
+        .fromTo(g, { xPercent: -100, autoAlpha: 1 }, { xPercent: 260, duration: 0.9, ease: 'power2.inOut' }, 0.05)
+        .set(g, { autoAlpha: 0 })
+        // Eticheta se lățește și tremură scurt
+        .fromTo(eticheta, { fontStretch: '70%', opacity: 0 }, { fontStretch: '125%', opacity: 1, duration: 0.5, ease: 'iesire', clearProps: 'fontStretch,opacity' }, 0.3)
+        .to(eticheta, { keyframes: { x: [0, -4, 4, -3, 3, -1, 0] }, duration: 0.32, ease: 'none', clearProps: 'transform' }, 0.38)
+        .fromTo(rest, { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.45, ease: 'iesire', stagger: 0.07, clearProps: 'opacity,transform,translate' }, 0.4);
+    }
+    $$('#breaking, #avertizare').forEach(function (el) {
+      observa(el, { attributes: true, attributeFilter: ['hidden'], attributeOldValue: true }, function (r) {
+        if (!el.hidden && r.some(function (x) { return x.oldValue !== null; })) intraBreaking(el);
+      });
+    });
+
+    // ---------- 4. Cifre vii ----------
+    // „1.234,50 lei” → 1234.5 (primul număr din text; minusul contează)
+    var NUMAR = /\d{1,3}(?:\.\d{3})+(?:,\d+)?|\d+(?:,\d+)?/g;
+    function citeste(t) {
+      var m = String(t).match(/[−-]?\s*(\d{1,3}(?:\.\d{3})+(?:,\d+)?|\d+(?:,\d+)?)/);
+      if (!m) return NaN;
+      var n = parseFloat(m[1].replace(/\./g, '').replace(',', '.'));
+      return /[−-]/.test(m[0]) ? -n : n;
+    }
+    // Scrie numărul ca în joc: puncte la mii, virgulă la zecimale
+    function scrie(n, zecimale) {
+      var p = Math.abs(n).toFixed(zecimale).split('.');
+      return p[0].replace(/\B(?=(\d{3})+(?!\d))/g, '.') + (p[1] ? ',' + p[1] : '');
+    }
+
+    // Copia decorativă stă fix peste element; o mutăm cu el dacă pagina se derulează între timp
+    function lipesteDeasupra(copie, el) {
+      var pune = function () {
+        var r = el.getBoundingClientRect();
+        copie.style.left = r.left + 'px'; copie.style.top = r.top + 'px';
+        copie.style.width = r.width + 'px'; copie.style.height = r.height + 'px';
+      };
+      pune();
+      gsap.ticker.add(pune);
+      return function () { gsap.ticker.remove(pune); };
+    }
+    function copiazaFontul(din, spre) {
+      var cs = getComputedStyle(din);
+      ['fontFamily', 'fontSize', 'fontWeight', 'fontStretch', 'fontVariantNumeric', 'letterSpacing', 'lineHeight', 'color', 'textAlign']
+        .forEach(function (k) { spre.style[k] = cs[k]; });
+      return cs;
+    }
+
+    // Odometrul: cifrele schimbate se rostogolesc, pe o copie; cifra reală e ascunsă doar cât durează
+    var oprireOdometru = new Map();
+    function rostogoleste(dd, vechi, nou) {
+      if (oprireOdometru.has(dd)) oprireOdometru.get(dd)();
+      var copie = decor('viu-odometru');
+      var cs = copiazaFontul(dd, copie);
+      var lh = parseFloat(cs.lineHeight) || parseFloat(cs.fontSize) * 1.2;
+      var creste = citeste(nou) >= citeste(vechi);
+      var coloane = [];
+      var dif = vechi.length - nou.length;
+      for (var i = 0; i < nou.length; i++) {
+        var c1 = nou[i], c0 = vechi[i + dif];
+        var s = document.createElement('span');
+        if (c0 === c1 || !/\d/.test(c1) || !/\d/.test(c0 || '')) { s.textContent = c1; copie.appendChild(s); continue; }
+        // șirul de cifre prin care trece coloana: 3 → 4 → 5 → 6 (sau invers)
+        var sir = [+c0];
+        while (sir[sir.length - 1] !== +c1) sir.push((sir[sir.length - 1] + (creste ? 1 : 9)) % 10);
+        if (!creste) sir.reverse();
+        s.className = 'viu-coloana';
+        s.style.height = lh + 'px';
+        var interior = document.createElement('span');
+        sir.forEach(function (cifra) { var r = document.createElement('span'); r.textContent = cifra; interior.appendChild(r); });
+        s.appendChild(interior);
+        copie.appendChild(s);
+        coloane.push({ el: interior, pasi: sir.length - 1 });
+      }
+      var dezlipeste = lipesteDeasupra(copie, dd);
+      dd.classList.add('viu-sub-copie');
+      var tl = gsap.timeline({ onComplete: gata });
+      coloane.forEach(function (col, k) {
+        var sus = -col.pasi * lh;
+        tl.fromTo(col.el, { y: creste ? 0 : sus }, { y: creste ? sus : 0, duration: 0.45 + col.pasi * 0.02, ease: 'iesire' }, (coloane.length - 1 - k) * 0.03);
+      });
+      function gata() {
+        tl.kill(); dezlipeste(); copie.remove();
+        dd.classList.remove('viu-sub-copie');
+        oprireOdometru.delete(dd);
+      }
+      oprireOdometru.set(dd, gata);
+    }
+
+    // Eticheta „+120” / „−45”: apare sub antet, în dreptul sumei, și dispare
+    var deltaVeche = new Map();
+    function arataDelta(dd, dif) {
+      if (deltaVeche.has(dd)) deltaVeche.get(dd).remove();
+      var el = decor('viu-delta');
+      var zec = Math.round(dif) === dif ? 0 : 2;
+      el.textContent = (dif > 0 ? '+' : '−') + scrie(dif, zec);
+      deltaVeche.set(dd, el);
+      var r = dd.getBoundingClientRect();
+      var antet = dd.closest('.antet');
+      var jos = antet ? antet.getBoundingClientRect().bottom : r.bottom;
+      el.style.top = (jos + 6) + 'px';
+      el.style.left = Math.max(8, r.right - el.offsetWidth) + 'px';
+      gsap.timeline({ onComplete: function () { el.remove(); if (deltaVeche.get(dd) === el) deltaVeche.delete(dd); } })
+        .fromTo(el, { opacity: 0, y: -6 }, { opacity: 1, y: 0, duration: 0.25, ease: 'iesire' })
+        .to(el, { opacity: 0, y: 10, duration: 0.45, ease: 'power1.in' }, 0.9);
+    }
+
+    if (!c.redus) {
+      $$('.sume-antet dd').forEach(function (dd) {
+        var vechi = dd.textContent;
+        observa(dd, { childList: true, characterData: true, subtree: true }, function () {
+          var nou = dd.textContent;
+          if (nou === vechi) return;
+          var v = vechi;
+          vechi = nou;
+          if (!vizibil(dd) || !/\d/.test(v) || !/\d/.test(nou)) return;
+          rostogoleste(dd, v, nou);
+          var dif = Math.round((citeste(nou) - citeste(v)) * 100) / 100;
+          if (/lei/.test(nou) && dif && isFinite(dif)) arataDelta(dd, dif);
+        });
+      });
+    }
+
+    // Pe ecranele finale, cifrele mari numără de la 0, pe o copie a textului
+    function numara(el) {
+      if (c.redus || !el || !vizibil(el) || !NUMAR.test(el.textContent)) return;
+      NUMAR.lastIndex = 0;
+      var copie = el.cloneNode(true);
+      copie.removeAttribute('id');
+      $$('[id]', copie).forEach(function (x) { x.removeAttribute('id'); });
+      copie.setAttribute('aria-hidden', 'true');
+      copie.classList.add('viu-numarator');
+      copiazaFontul(el, copie);
+      document.body.appendChild(copie);
+      var dezlipeste = lipesteDeasupra(copie, el);
+      // Fiecare număr devine un <span> cu lățimea fixă a valorii finale, ca textul să nu se miște
+      var numere = [];
+      var noduri = [];
+      var w = document.createTreeWalker(copie, NodeFilter.SHOW_TEXT);
+      while (w.nextNode()) noduri.push(w.currentNode);
+      noduri.forEach(function (nod) {
+        var t = nod.nodeValue, frag = document.createDocumentFragment(), ultim = 0;
+        t.replace(NUMAR, function (m, poz) {
+          frag.appendChild(document.createTextNode(t.slice(ultim, poz)));
+          var s = document.createElement('span');
+          s.className = 'viu-numar';
+          s.textContent = m;
+          frag.appendChild(s);
+          var zec = (m.split(',')[1] || '').length;
+          numere.push({ el: s, final: parseFloat(m.replace(/\./g, '').replace(',', '.')), zec: zec, cuPuncte: m.indexOf('.') >= 0 });
+          ultim = poz + m.length;
+          return m;
+        });
+        frag.appendChild(document.createTextNode(t.slice(ultim)));
+        nod.parentNode.replaceChild(frag, nod);
+      });
+      numere.forEach(function (n) { n.el.style.width = n.el.getBoundingClientRect().width + 'px'; });
+      el.classList.add('viu-sub-copie');
+      var stare = { p: 0 };
+      gsap.to(stare, {
+        p: 1, duration: 1.2, ease: 'iesire',
+        onUpdate: function () {
+          numere.forEach(function (n) {
+            var v = n.final * stare.p;
+            var t = scrie(v, n.zec);
+            n.el.textContent = n.cuPuncte ? t : t.replace(/\./g, '');
+          });
+        },
+        onComplete: function () { dezlipeste(); copie.remove(); el.classList.remove('viu-sub-copie'); }
+      });
+    }
+
+    // ---------- 5. Conținut nou în același ecran ----------
+    function cascada(elemente, intarziere) {
+      var lista = elemente.filter(function (e) { return vizibil(e) && inViewport(e); }).slice(0, 12);
+      if (!lista.length) return;
+      gsap.fromTo(lista, { opacity: 0, y: 12 }, {
+        opacity: 1, y: 0, duration: 0.45, ease: 'iesire', stagger: 0.05, delay: intarziere || 0,
+        clearProps: 'opacity,transform,translate'
+      });
+    }
+    if (!c.redus) {
+      // Doar containerele redesenate o dată pe tură (lună sau săptămână)
+      $$('#stiri, #carti, #carti-luna, #final-la-tine, #fapte-luna').forEach(function (el) {
+        observa(el, { childList: true }, function () {
+          if (inIntrare(el) || !vizibil(el)) return;
+          cascada(Array.prototype.slice.call(el.children));
+          // FLASH: eticheta se lățește ușor (varianta calmă a BREAKING-ului); Știre: doar cascada
+          $$('.stire.nivel-flash .eticheta', el).forEach(function (e) {
+            gsap.fromTo(e, { fontStretch: '80%' }, { fontStretch: '125%', duration: 0.6, ease: 'iesire', delay: 0.15, clearProps: 'fontStretch' });
+          });
+        });
+      });
+
+      // Labirintul: cartea cu întrebarea se întoarce, apoi ușile intră una câte una
+      var carte = $('#carte');
+      observa(carte, { childList: true }, function () {
+        var f = carte.firstElementChild;
+        if (!f || inIntrare(carte)) return;
+        if (f.classList.contains('intrebare')) {
+          gsap.timeline()
+            .fromTo(f, { rotateX: -75, opacity: 0, transformPerspective: 1100, transformOrigin: '50% 0%' },
+              { rotateX: 0, opacity: 1, duration: 0.6, ease: 'iesire', clearProps: 'transform,opacity' }, 0)
+            .fromTo($$('.usa', f), { opacity: 0, y: 14 },
+              { opacity: 1, y: 0, duration: 0.4, ease: 'iesire', stagger: 0.07, clearProps: 'opacity,transform,translate' }, 0.18);
+        } else {
+          cascada(Array.prototype.slice.call(f.children));
+        }
+      });
+    }
+
+    // Numărătorile de pe finaluri: pornesc când apare ecranul sau blocul lor
+    var NUMARATORI = { 'ecran-final': '#final-scop, #final-comparatie', 'final-detalii': '#bon-luna', 'card-plin': '#card-cand', 'estimare-rezultat': '#estimare-rezultat' };
+    Object.keys(NUMARATORI).forEach(function (id) {
+      var el = document.getElementById(id);
+      observa(el, { attributes: true, attributeFilter: ['hidden'], attributeOldValue: true }, function (r) {
+        if (el.hidden || !r.some(function (x) { return x.oldValue !== null; })) return;
+        // după ce s-a umplut textul și a început intrarea
+        gsap.delayedCall(0.15, function () { $$(NUMARATORI[id]).forEach(numara); });
+      });
+    });
+
+    // ---------- 6. Butoane și interacțiuni ----------
+    if (!c.redus) {
+      // Ecoul la apăsare (doar cu degetul sau mouse-ul; tastatura nu primește animație)
+      document.addEventListener('pointerdown', function (e) {
+        if (e.button !== 0) return;
+        var b = e.target.closest && e.target.closest('.buton, .usa, .cant-buton');
+        if (!b || b.disabled) return;
+        var r = b.getBoundingClientRect();
+        var cadru = decor('viu-ecou');
+        cadru.style.left = r.left + 'px'; cadru.style.top = r.top + 'px';
+        cadru.style.width = r.width + 'px'; cadru.style.height = r.height + 'px';
+        var cerc = document.createElement('span');
+        var d = Math.hypot(r.width, r.height) * 2;
+        cerc.style.width = cerc.style.height = d + 'px';
+        cerc.style.left = (e.clientX - r.left - d / 2) + 'px';
+        cerc.style.top = (e.clientY - r.top - d / 2) + 'px';
+        cerc.style.background = getComputedStyle(b).color;
+        cadru.appendChild(cerc);
+        gsap.fromTo(cerc, { scale: 0.04, opacity: 0.28 }, { scale: 1, opacity: 0, duration: 0.6, ease: 'iesire', onComplete: function () { cadru.remove(); } });
+      }, cuSemnal({ passive: true }));
+
+      // Familia: cifra din dreptul produsului „sare” la + și −
+      var ultimaApasare = { grup: null, t: 0 };
+      document.addEventListener('click', function (e) {
+        var b = e.target.closest && e.target.closest('.cant-buton');
+        if (b) { ultimaApasare.grup = b.closest('.pas-cant'); ultimaApasare.t = performance.now(); }
+      }, cuSemnal({ capture: true }));
+      $$('#pas-lista, #pas-magazin').forEach(function (zona) {
+        observa(zona, { childList: true, subtree: true, characterData: true }, function (r) {
+          if (performance.now() - ultimaApasare.t > 400 || !ultimaApasare.grup) return;
+          var gasit = r.some(function (x) { var t = x.target.nodeType === 3 ? x.target.parentNode : x.target; return t && t.matches && t.matches('output.cant'); });
+          var out = ultimaApasare.grup.querySelector('output.cant');
+          if (!gasit || !out) return;
+          ultimaApasare.grup = null;
+          gsap.fromTo(out, { scale: 1.35 }, { scale: 1, duration: 0.3, ease: 'iesire', clearProps: 'transform' });
+        });
+      });
+
+      // Labirintul: ușa aleasă face un mic „stamp”
+      observa($('#carte'), { attributes: true, attributeFilter: ['class'], subtree: true, attributeOldValue: true }, function (r) {
+        r.forEach(function (x) {
+          var u = x.target;
+          if (!u.classList.contains('usa') || !u.classList.contains('aleasa') || /\baleasa\b/.test(x.oldValue || '')) return;
+          gsap.fromTo(u, { scale: 0.94, rotate: -1.2 }, { scale: 1, rotate: 0, duration: 0.45, ease: 'back.out(2.5)', clearProps: 'transform' });
+        });
+      });
+    }
+
+    // Efectul magnetic pe butoanele pline și pe uși: proprietatea CSS „translate” (prin --mx, --my),
+    // ca să nu se bată cu transform-ul de la :active. Doar cu mouse.
+    if (c.mouse && c.miscare) {
+      html.classList.add('viu-magnet');
+      var magnet = null;
+      var elibereaza = function (el) { gsap.to(el, { '--mx': '0px', '--my': '0px', duration: 0.5, ease: 'iesire', overwrite: 'auto' }); };
+      document.addEventListener('pointermove', function (e) {
+        var el = e.target.closest && e.target.closest('.buton-plin, .usa');
+        if (el && el.closest('.breaking')) el = null;
+        if (el !== magnet) { if (magnet) elibereaza(magnet); magnet = el; }
+        if (!el || el.disabled) return;
+        var r = el.getBoundingClientRect();
+        var dx = Math.max(-1, Math.min(1, (e.clientX - r.left - r.width / 2) / (r.width / 2)));
+        var dy = Math.max(-1, Math.min(1, (e.clientY - r.top - r.height / 2) / (r.height / 2)));
+        gsap.to(el, { '--mx': dx * 8 + 'px', '--my': dy * 5 + 'px', duration: 0.35, ease: 'iesire', overwrite: 'auto' });
+      }, cuSemnal({ passive: true }));
+      document.documentElement.addEventListener('pointerleave', function () { if (magnet) { elibereaza(magnet); magnet = null; } }, cuSemnal());
+    }
+
     // ---------- 1. Cortina de intrare ----------
     function cortina() {
       var nume = { bursa: 'Banking', familia: 'The Breadwinner', labirintul: 'The Maze' }[joc] || '';
@@ -227,6 +567,9 @@
 
     return function () {
       observator.disconnect();
+      observatori.forEach(function (o) { o.disconnect(); });
+      ac.abort();
+      html.classList.remove('viu-magnet');
       curatFundal.forEach(function (f) { f(); });
       activ.forEach(function (tl) { tl.progress(1).kill(); });
     };

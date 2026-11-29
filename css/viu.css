@@ -73,6 +73,89 @@ html.viu-start::after {
 /* Cât rulează o animație, browserul pregătește doar elementul ăla */
 .viu-anim { will-change: transform, opacity; }
 
+/* ---------- BREAKING și Zona de risc ---------- */
+/* Eticheta trece pe Anybody, ca să se poată lăți (Atkinson nu are axa de lățime) */
+.breaking .eticheta,
+.stire.nivel-flash .eticheta,
+.stire.nivel-breaking .eticheta {
+  font-family: var(--font-titlu);
+  font-stretch: 125%;
+  letter-spacing: 0.02em;
+}
+.breaking .eticheta { font-size: 1rem; justify-self: start; }
+
+/* Banda de gravură care trece o dată peste BREAKING (sub antet, peste dialog) */
+.viu-gravura {
+  position: fixed;
+  top: 0; left: 0;
+  width: 40vw; height: 100vh;
+  z-index: 55;
+  pointer-events: none;
+  visibility: hidden;
+}
+.viu-gravura svg { width: 100%; height: 100%; fill: none; stroke: var(--hartie); stroke-width: 0.5; opacity: 0.35; }
+
+/* ---------- Cifre vii ---------- */
+/* Cifra reală rămâne în pagină (o citesc testele și cititoarele de ecran), doar nu se vede cât rulează copia */
+.viu-sub-copie, .viu-sub-copie * { color: transparent !important; }
+.viu-odometru, .viu-numarator {
+  position: fixed;
+  z-index: 70;
+  margin: 0;
+  pointer-events: none;
+  white-space: nowrap;
+}
+.viu-numarator { white-space: normal; }
+.viu-coloana { display: inline-block; overflow: clip; vertical-align: top; }
+.viu-coloana > span, .viu-coloana > span > span { display: block; }
+.viu-numar { display: inline-block; text-align: right; }
+
+/* „+120” / „−45” sub antet, în culoarea jocului (contrast AA pe Hârtie) */
+.viu-delta {
+  position: fixed;
+  z-index: 70;
+  pointer-events: none;
+  padding: 0.1rem 0.4rem;
+  font-family: var(--font-text);
+  font-weight: 700;
+  font-size: 0.8125rem;
+  font-variant-numeric: tabular-nums;
+  color: var(--hartie);
+  background: var(--viu-culoare);
+}
+
+/* ---------- Butoane ---------- */
+/* Ecoul de la apăsare: un cerc care se lărgește, tăiat la marginile butonului */
+.viu-ecou { position: fixed; z-index: 65; overflow: hidden; pointer-events: none; }
+.viu-ecou > span { position: absolute; border-radius: 50%; }
+
+/* Efectul magnetic folosește „translate”, separat de transform-ul de la :active */
+html.viu-magnet .buton-plin,
+html.viu-magnet .usa { translate: var(--mx, 0px) var(--my, 0px); }
+
+/* Hover cu umplere care alunecă de la stânga. Culorile rămân cele din joc (Hârtie pe Cerneală sau pe culoarea jocului, AA). */
+html[data-joc] { --viu-umplere: var(--cerneala); --viu-plin: var(--viu-culoare); }
+/* Labirintul are butonul plin în Cerneală, iar hover-ul lui e violet */
+html[data-joc="labirintul"] { --viu-plin: var(--cerneala); }
+html[data-joc="labirintul"] .buton-plin { --viu-umplere: var(--labirintul); }
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .buton:not(:disabled):not([aria-pressed="true"]) {
+    /* o singură culoare plină, nu un gradient: doar lățimea ei se schimbă */
+    background-image: linear-gradient(var(--viu-umplere), var(--viu-umplere));
+    background-repeat: no-repeat;
+    background-position: left center;
+    background-size: 0% 100%;
+    transition: background-size 0.4s var(--viu-iesire), color 0.15s ease 0.05s, border-color 0.15s ease;
+  }
+  .buton:hover:not(:disabled):not([aria-pressed="true"]) { background-size: 100% 100%; }
+  /* culoarea de fundal rămâne cea de dinainte; doar umplerea alunecă peste ea */
+  .buton:not(.buton-plin):hover:not(:disabled):not([aria-pressed="true"]) { background-color: transparent; }
+  .buton.buton-plin:hover:not(:disabled) { background-color: var(--viu-plin); }
+  /* În BREAKING butonul e pe dos (Hârtie pe albastru): rămâne cu hover-ul lui */
+  .breaking .buton:not(:disabled) { background-image: none; }
+  .breaking .buton-plin:hover:not(:disabled) { background-color: var(--cerneala); }
+}
+
 /* ---------- Fără mișcare ---------- */
 @media (prefers-reduced-motion: reduce) {
   html.viu-start::after, .cortina-viu { display: none; }
