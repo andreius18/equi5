@@ -529,8 +529,8 @@
       var pasLenis = function (t) { lenis.raf(t * 1000); };
       gsap.ticker.add(pasLenis);
       gsap.ticker.lagSmoothing(0);
-      // Ce are scroll propriu nu trece prin Lenis
-      $$('.cos-foaie, #cos-continut, .tabel-loc').forEach(function (el) { el.setAttribute('data-lenis-prevent', ''); });
+      // Ce are scroll propriu nu trece prin Lenis (și roata merge acolo chiar când Lenis e oprit)
+      $$('.cos-foaie, #cos-continut, .tabel-loc, .carte-loc').forEach(function (el) { el.setAttribute('data-lenis-prevent', ''); });
       // Lenis se oprește cât e deschis un strat peste pagină, și în faza de joc din Labirint (fără scroll)
       var potrivesteLenis = function () {
         var b = document.body.classList;

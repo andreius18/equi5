@@ -159,7 +159,8 @@ html[data-joc] .buton-plin { --viu-umplere: var(--joc-hover); }
 
 /* ---------- Scroll ---------- */
 /* Regulile de bază ale Lenis (în loc de lenis.css de pe CDN) */
-html.lenis, html.lenis body { height: auto; }
+/* :where() ține specificitatea mică, ca body.faza-joc din The Maze (un ecran fix, cu scroll în .carte-loc) să câștige */
+html.lenis, :where(html.lenis) body { height: auto; }
 .lenis.lenis-smooth { scroll-behavior: auto !important; }
 .lenis.lenis-smooth [data-lenis-prevent] { overscroll-behavior: contain; }
 .lenis.lenis-stopped { overflow: hidden; }
