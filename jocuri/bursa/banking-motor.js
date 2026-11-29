@@ -293,11 +293,27 @@ var BankingMotor = (function () {
     var sc = D.scopuri.filter(function (x) { return x.id === id; })[0];
     if (!sc) return { ok: false, motiv: 'scop' };
     s.scop = id;
+    s.scopPropriu = null;
     return { ok: true };
+  }
+  // „Altceva”: jucătorul scrie el pentru ce strânge (1–40 de caractere) și cât costă (orice sumă de cel puțin 1 leu, fără plafon).
+  // Numele rămâne doar în starea jocului: nu se salvează nicăieri.
+  function alegeScopPropriu(s, nume, suma) {
+    nume = String(nume || '').trim().replace(/\s+/g, ' ');
+    if (!nume) return { ok: false, motiv: 'nume' };
+    if (nume.length > 40) return { ok: false, motiv: 'nume-lung' };
+    if (typeof suma !== 'number' || !isFinite(suma) || suma < 1) return { ok: false, motiv: 'suma' };
+    s.scop = 'altceva';
+    s.scopPropriu = { id: 'altceva', nume: nume, pentru: nume, suma: Math.round(suma * 100) / 100 };
+    return { ok: true };
+  }
+  function scopAles(s) {
+    if (s.scop === 'altceva') return s.scopPropriu;
+    return D.scopuri.filter(function (x) { return x.id === s.scop; })[0] || null;
   }
   // Bara „Spre scop: 62%”. procent null dacă suma e încă necunoscută (DE VERIFICAT).
   function progresScop(s) {
-    var sc = D.scopuri.filter(function (x) { return x.id === s.scop; })[0];
+    var sc = scopAles(s);
     if (!sc) return null;
     var t = total(s);
     if (typeof sc.suma !== 'number') return { scop: sc, total: t, procent: null, atins: false, lipsesc: null };
@@ -344,6 +360,7 @@ var BankingMotor = (function () {
     cartiLuna: cartiLuna,
     platesteSurpriza: platesteSurpriza,
     alegeScop: alegeScop,
+    alegeScopPropriu: alegeScopPropriu,
     progresScop: progresScop,
     raspundeMasurare: raspundeMasurare,
     leiText: leiText,

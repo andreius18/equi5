@@ -7,9 +7,10 @@ const F = require('../banking-final.js');
 const D = M.DATE;
 
 // Joacă tot anul. `plan(s)` rulează la fiecare lună, după știri și surpriză (deciziile jucătorului).
+// Fără scop dat: scopul de referință de 1.700 de lei („Altceva”), pe care se verifică regula „aproape, dar nu chiar”.
 function joc(plan, scop) {
   const s = M.creeaza();
-  M.alegeScop(s, scop || 'casti');
+  if (scop) M.alegeScop(s, scop); else M.alegeScopPropriu(s, 'scopul de referință', 1700);
   if (plan) plan(s);
   while (!s.terminat) { M.lunaUrmatoare(s); if (!s.terminat && plan) plan(s); }
   return s;
@@ -23,30 +24,57 @@ const sigur = (s) => {
 // Jucătorul cu Pușculița goală: din luna 6 pune tot în Kite Games
 const totInActiuni = (s) => { if (s.luna >= 6 && s.buget.pusculita > 0) M.pune(s, 'kiteGames', s.buget.pusculita); };
 
-test('scopul: se alege dintre cele 3; bara „Spre scop” arată procentul din total', () => {
+test('scopurile: 15 în 5 categorii, prețuri diferite, fără plafon; bara „Spre scop” arată procentul din total', () => {
+  assert.equal(D.scopuri.length, 15);
+  assert.deepEqual(D.categoriiScop.map((c) => c.id), ['tehnologie', 'iesiri', 'sport', 'hobby', 'cadouri']);
+  D.scopuri.forEach((sc) => assert.ok(D.categoriiScop.some((c) => c.id === sc.categorie), sc.id));
+  const pret = (id) => D.scopuri.find((x) => x.id === id).suma;
+  assert.equal(pret('casti'), 750); assert.equal(pret('adidasi'), 650); assert.equal(pret('telefon'), 2900);
+  assert.ok(new Set(D.scopuri.map((x) => x.suma)).size > 10, 'prețuri diferite');
+  assert.ok(D.scopuri.some((x) => x.suma > 1700), 'fără plafon');
   const s = M.creeaza();
   assert.equal(M.progresScop(s), null);
   assert.equal(M.alegeScop(s, 'masina').ok, false);
   assert.equal(M.alegeScop(s, 'excursie').ok, true);
-  const p = M.progresScop(s);
-  assert.equal(p.procent, Math.floor(1100 / 1700 * 100));
-  assert.equal(p.atins, false);
+  assert.equal(M.progresScop(s).procent, 100); // 1.100 lei la start > 900 lei: atins din luna 1, jocul continuă normal
+  assert.equal(M.progresScop(s).atins, true);
+  M.alegeScop(s, 'telefon');
+  assert.equal(M.progresScop(s).procent, Math.floor(1100 / 2900 * 100));
 });
 
-test('regula scopului: doar Pușculiță ajunge aproape (1.650), dar nu chiar; locurile sigure ajung', () => {
-  ['casti', 'excursie', 'telefon'].forEach((scop) => {
-    const doar = joc(null, scop);
-    assert.equal(M.total(doar), 1650);
-    assert.equal(M.progresScop(doar).atins, false);
-    assert.ok(M.progresScop(doar).lipsesc <= 100, 'aproape');
-    const s = joc(sigur, scop);
-    assert.equal(M.progresScop(s).atins, true, scop + ': ' + M.total(s));
-  });
+test('„Altceva”: jucătorul scrie pentru ce strânge (1–40 de caractere) și orice sumă, fără plafon', () => {
+  const s = M.creeaza();
+  assert.equal(M.alegeScopPropriu(s, '   ', 500).motiv, 'nume');
+  assert.equal(M.alegeScopPropriu(s, 'x'.repeat(41), 500).motiv, 'nume-lung');
+  assert.equal(M.alegeScopPropriu(s, 'o tabletă', 0).motiv, 'suma');
+  assert.equal(M.alegeScopPropriu(s, 'o tabletă', NaN).motiv, 'suma');
+  assert.equal(M.alegeScopPropriu(s, '  o   tabletă ', 5000).ok, true);
+  assert.equal(M.progresScop(s).scop.nume, 'o tabletă');
+  assert.equal(M.progresScop(s).lipsesc, 3900);
+  M.alegeScop(s, 'casti'); // alegerea din listă înlocuiește scopul scris
+  assert.equal(s.scopPropriu, null);
+  assert.equal(M.progresScop(s).scop.id, 'casti');
 });
 
-test('textul scopului: „Ai strâns pentru căști!” sau „Îți mai lipsesc 50 de lei pentru căști.”', () => {
-  assert.equal(F.textScop(joc(sigur)), 'Ai strâns pentru căști!');
-  assert.equal(F.textScop(joc(null)), 'Îți mai lipsesc 50 de lei pentru căști.');
+test('regula scopului, pe scopul de referință de 1.700 de lei: doar Pușculiță ajunge aproape (1.650), locurile sigure ajung', () => {
+  const doar = joc(null);
+  assert.equal(M.total(doar), 1650);
+  assert.equal(M.progresScop(doar).atins, false);
+  assert.ok(M.progresScop(doar).lipsesc <= 100, 'aproape');
+  const s = joc(sigur);
+  assert.equal(Math.round(M.total(s)), 1706);
+  assert.equal(M.progresScop(s).atins, true);
+});
+
+test('textul scopului: „Ai strâns pentru …!” sau „Îți mai lipsesc X de lei pentru ….”', () => {
+  assert.equal(F.textScop(joc(sigur)), 'Ai strâns pentru scopul de referință!');
+  assert.equal(F.textScop(joc(null)), 'Îți mai lipsesc 50 de lei pentru scopul de referință.');
+  assert.equal(F.textScop(joc(null, 'casti')), 'Ai strâns pentru căștile fără fir!');
+  assert.equal(F.textScop(joc(sigur, 'telefon')), 'Îți mai lipsesc 1.194 de lei pentru un telefon nou.');
+});
+
+test('propoziția de sub listă, aceeași pentru toți: „Într-un an, fără să riști, poți strânge în jur de 1.700 de lei.”', () => {
+  assert.equal(D.notaScop, 'Într-un an, fără să riști, poți strânge în jur de 1.700 de lei.');
 });
 
 test('surprizele: lunile 4, 8 și 11, plătite din Pușculiță când ajung banii', () => {

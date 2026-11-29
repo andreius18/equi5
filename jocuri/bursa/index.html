@@ -46,6 +46,16 @@
       <ol id="instructiuni"></ol>
     </section>
     <div class="scopuri" id="scopuri"></div>
+    <!-- „Altceva”: jucătorul scrie el pentru ce strânge și cât costă. Nu se salvează nicăieri. -->
+    <form class="scop-altceva" id="scop-altceva" hidden novalidate>
+      <label for="altceva-nume">Pentru ce strângi?</label>
+      <input type="text" id="altceva-nume" maxlength="40" autocomplete="off" placeholder="de exemplu: o tabletă">
+      <label for="altceva-suma">Cât costă (lei)?</label>
+      <input type="text" id="altceva-suma" inputmode="decimal" autocomplete="off" placeholder="de exemplu: 1.200">
+      <p class="eroare" id="altceva-eroare" role="alert"></p>
+      <button type="submit" class="buton buton-plin">Aleg scopul ăsta</button>
+    </form>
+    <p class="nota nota-scop" id="nota-scop"></p>
   </main>
 
   <!-- 3. Luna -->

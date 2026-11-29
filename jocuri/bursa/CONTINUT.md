@@ -36,17 +36,33 @@ Semne folosite în fișier:
 
 ## Scopul (îl alegi la început)
 
-Un tap pe unul din trei:
+Jucătorul alege dintre **15 scopuri în 5 categorii**, cu prețuri diferite și **fără plafon** (hotărât de echipă). Dacă nu găsește ce vrea, alege **„Altceva”**: scrie el pentru ce strânge (1–40 de caractere) și cât costă (orice sumă). Ce scrie nu se salvează nicăieri.
 
-| Scop | Suma |
-|---|---|
-| Căști noi | ? DE VERIFICAT (PROPUNERE 1.700 lei) |
-| Excursia cu clasa | ? DE VERIFICAT (PROPUNERE 1.700 lei) |
-| Un telefon | ? DE VERIFICAT (PROPUNERE 1.700 lei) |
+Prețuri orientative, rotunjite, căutate pe 29.11.2026 (fără mărci pe ecran; mărcile apar doar aici, la surse):
 
-Sub total apare bara „Spre scop: 62%”.
+| Categorie | Scop | Preț în joc | Sursa |
+|---|---|---|---|
+| Tehnologie | Căști fără fir | 750 | estimarea echipei (pe net: 190–525, de ex. https://www.emag.ro/casti-bluetooth-telefoane/abbas/c , https://altex.ro/casti-telefon/cpl/filtru/model-10917/galaxy-buds3-fe/) |
+| | Boxă portabilă | 600 | Altex, 558–670: https://altex.ro/boxa-portabila-jbl-flip-7-bluetooth-ip68-negru/cpd/DOCFLIP7BK |
+| | Ceas inteligent | 900 | eMAG 849 (https://www.mobilissimo.ro/articole-ceasuri-inteligente/pret-si-disponibilitate-huawei-watch-fit-4-in-romania), Altex 1.000–1.100 (https://altex.ro/galaxy-watch/cpl/) |
+| | Telefon | 2.900 | estimarea echipei (pe net, gamă medie: 1.300–1.800, de ex. https://altex.ro/telefoane/cpl/filtru/model-8071/galaxy-a36/) |
+| | Consolă de jocuri | 2.550 | Altex 2.550–3.200: https://altex.ro/console-nintendo-switch-2/cpl/ , https://altex.ro/console-ps5/cpl/ |
+| Ieșiri și vacanțe | Bilet la concert | 450 | presă, 309–544: https://financiarul.ro/timp-liber/biletele-jennifer-lopez-romania/ , https://www.euronews.ro/articole/concerte-romania-2026 |
+| | Excursia cu clasa | 900 | DE VERIFICAT (estimare din oferte de excursii: https://www.pelerinaj.ro/rezervari/pelerinaj-in-ardeal-iunie-octombrie-2026/?print=pdf) |
+| | Tabără de vară | 2.000 | presă, 1.500–2.500: https://www.capital.ro/cat-costa-o-tabara-sau-o-scoala-de-vara-in-2026-parintii-scot-din-buzunar-pana-la-6-000-de-lei-sau-chiar-4-500-de-euro.html |
+| Haine și sport | Adidași | 650 | estimarea echipei (pe net: 240–480, https://www.decathlon.ro/barbati/sneakers-barbati) |
+| | Bicicletă | 1.300 | Altex 899–1.229, Decathlon 1.300–1.800: https://altex.ro/biciclete-mtb/cpl/filtru/tip-bicicleta-7613/de-munte/ |
+| | Trotinetă electrică | 1.800 | Altex 1.500–2.000: https://altex.ro/trotinete-electrice/cpl/ |
+| Hobby și școală | Cărți și rechizite (un semestru) | 250 | DE VERIFICAT (estimare din https://financiarul.ro/economie/inceputul-scolii-poate-trece-de-1-000-de-lei-pentru-un-copil/) |
+| | Chitară pentru începători | 800 | Thomann 798, Musicstore 891: https://www.thomann.ro/yamaha_f310_tbs_westerngitarre.htm |
+| | Curs de programare (un semestru) | 1.050 | 260 lei/lună × 4: https://alba24.ro/logiscool-inscrieri-la-cursurile-semestriale-grupe-de-digital-creator-in-premiera-la-alba-iulia-1067740.html |
+| Cadouri | Cadou pentru familie | 200 | DE VERIFICAT (estimare, fără sursă) |
 
-Regula pentru sume (PROPUNERE): scopul se poate atinge în 12 luni **fără risc mare**. Cine ține totul în Pușculiță ajunge aproape, dar nu chiar. Cine pune banii în locuri care cresc încet și plătește surprizele din rezervă ajunge. Așa scopul nu împinge pe nimeni spre Cripto. Sumele exacte se aleg după ce Claude Code face calculul pe scenariu. Calculul (PROPUNERE): 1.000 + 12 × 100 − 550 de lei de surprize = 1.650 de lei doar în Pușculiță; scopul e 1.700 de lei la toate trei, ca regula să iasă la oricare (inventat pentru joc, nu o prognoză).
+Pe ecran: butoane compacte pe categorii (câte 2 pe rând pe telefon), „Altceva” la final. Sub listă, aceeași propoziție pentru toți: „Într-un an, fără să riști, poți strânge în jur de 1.700 de lei.”
+
+Sub total apare bara „Spre scop: 62%”. Dacă scopul e atins devreme (de exemplu căștile, din primele luni), nu se schimbă nimic: bara arată 100%, jocul continuă normal.
+
+Regula „aproape, dar nu chiar” (doar Pușculiță: 1.000 + 12 × 100 − 550 = 1.650 de lei; locuri sigure: ~1.706) **nu mai e obligatorie pentru fiecare scop**. Rămâne verificată în teste pe un scop de referință de 1.700 de lei.
 
 ## Cele 6 tipuri
 

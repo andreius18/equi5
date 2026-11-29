@@ -32,7 +32,7 @@ Ziua 1: etapele 1 și 2. Ziua 2: etapele 3 și 4.
 - Luna 10: FLASH „criza trece” s-a mutat în **luna 11**. FOMO reiese doar din cifre, fără text de lecție.
 - Regula „toate 4 monedele sub Acțiuni” se compară **pe aceeași perioadă**: 100 de lei în fiecare monedă când apare, față de 100 de lei în Acțiuni (15 firme, egal) în aceeași lună. Tabelul de final rămâne cum e în CONTINUT.md.
 - Surprize: 200 (luna 4), 100 (luna 8), 250 (luna 11), adică 550 de lei. Toate „? DE VERIFICAT”.
-- Scopul: **1.700 de lei** la toate trei (căști, excursie, telefon), „? DE VERIFICAT”. Doar Pușculiță: 1.000 + 12 × 100 − 550 = 1.650 de lei.
+- Scopul: **15 scopuri în 5 categorii**, prețuri diferite, **fără plafon**, plus „Altceva” (jucătorul scrie ce și cât costă; nu se salvează). Prețuri și surse în CONTINUT.md. Căștile 750, adidașii 650, telefonul 2.900: estimarea echipei. Sub listă: „Într-un an, fără să riști, poți strânge în jur de 1.700 de lei.” Scopul atins devreme nu schimbă nimic. Regula „aproape, dar nu chiar” (1.650 / 1.706) e testată pe un scop de referință de 1.700 de lei.
 - v1 la predare: nu rămâne într-un folder public.
   - La etapa 3, doar dacă v3 merge cap-coadă: creez local ramura `banking-v1-arhiva` (o urcă echipa), apoi scot fișierele v1 din `banking-v2`.
   - v1 nu se curăță: rămâne întreg pe ramura de arhivă.
@@ -98,7 +98,7 @@ Un înmulțitor se aplică la începutul lunii, odată cu știrile ei. Totul st�
 
 **De la echipă:**
 - [x] Numele finale ale celor 15 firme (verificate de echipă).
-- [ ] Sumele scopurilor și ale surprizelor (acum PROPUNERE, „? DE VERIFICAT”).
+- [ ] Sumele surprizelor (acum PROPUNERE, „? DE VERIFICAT”); la scopuri, excursia, rechizitele și cadoul sunt încă estimări (DE VERIFICAT).
 
 ## Neclarități în CONTINUT.md (găsite la etapa 1)
 - Cartea Aurului spune „cea mai proastă lună: −8%”, dar în scenariu aurul scade cel mult 3%. Cifra de pe carte e „în joc”, în general (și pentru modul aleator de mai târziu), nu doar în scenariu. Rămâne așa până hotărâți.

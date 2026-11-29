@@ -157,12 +157,35 @@ var BANKING_DATE = {
   },
   linistit: 'Lună liniștită. Nicio știre.',
 
-  // Scopul (îl alegi la început). Sumele: ? DE VERIFICAT (PROPUNERE 1.700 la toate trei, ca regula scopului să iasă).
-  scopuri: [
-    { id: 'casti', nume: 'Căști noi', pentru: 'căști', suma: 1700 },            // ? DE VERIFICAT
-    { id: 'excursie', nume: 'Excursia cu clasa', pentru: 'excursia cu clasa', suma: 1700 }, // ? DE VERIFICAT
-    { id: 'telefon', nume: 'Un telefon', pentru: 'telefon', suma: 1700 }          // ? DE VERIFICAT
+  // Scopul (îl alegi la început). 15 scopuri în 5 categorii, fără plafon de preț (hotărât de echipă).
+  // Prețuri orientative, rotunjite; sursele sunt în CONTINUT.md („Scopul”). pentru = cum apare în „Ai strâns pentru …!”.
+  // Dacă jucătorul nu găsește ce vrea, alege „Altceva”: scrie el pentru ce strânge și cât costă (alegeScopPropriu).
+  categoriiScop: [
+    { id: 'tehnologie', nume: 'Tehnologie' },
+    { id: 'iesiri', nume: 'Ieșiri și vacanțe' },
+    { id: 'sport', nume: 'Haine și sport' },
+    { id: 'hobby', nume: 'Hobby și școală' },
+    { id: 'cadouri', nume: 'Cadouri' }
   ],
+  scopuri: [
+    { id: 'casti', categorie: 'tehnologie', nume: 'Căști fără fir', pentru: 'căștile fără fir', suma: 750 },   // estimarea echipei
+    { id: 'boxa', categorie: 'tehnologie', nume: 'Boxă portabilă', pentru: 'o boxă portabilă', suma: 600 },
+    { id: 'ceas', categorie: 'tehnologie', nume: 'Ceas inteligent', pentru: 'un ceas inteligent', suma: 900 },
+    { id: 'telefon', categorie: 'tehnologie', nume: 'Telefon', pentru: 'un telefon nou', suma: 2900 },        // estimarea echipei
+    { id: 'consola', categorie: 'tehnologie', nume: 'Consolă de jocuri', pentru: 'o consolă de jocuri', suma: 2550 },
+    { id: 'concert', categorie: 'iesiri', nume: 'Bilet la concert', pentru: 'biletul la concert', suma: 450 },
+    { id: 'excursie', categorie: 'iesiri', nume: 'Excursia cu clasa', pentru: 'excursia cu clasa', suma: 900 }, // DE VERIFICAT
+    { id: 'tabara', categorie: 'iesiri', nume: 'Tabără de vară', pentru: 'tabăra de vară', suma: 2000 },
+    { id: 'adidasi', categorie: 'sport', nume: 'Adidași', pentru: 'adidași', suma: 650 },                     // estimarea echipei
+    { id: 'bicicleta', categorie: 'sport', nume: 'Bicicletă', pentru: 'o bicicletă', suma: 1300 },
+    { id: 'trotineta', categorie: 'sport', nume: 'Trotinetă electrică', pentru: 'o trotinetă electrică', suma: 1800 },
+    { id: 'rechizite', categorie: 'hobby', nume: 'Cărți și rechizite', pentru: 'cărți și rechizite', suma: 250 }, // DE VERIFICAT
+    { id: 'chitara', categorie: 'hobby', nume: 'Chitară', pentru: 'o chitară', suma: 800 },
+    { id: 'curs', categorie: 'hobby', nume: 'Curs de programare', pentru: 'cursul de programare', suma: 1050 },
+    { id: 'cadou', categorie: 'cadouri', nume: 'Cadou pentru familie', pentru: 'un cadou pentru familie', suma: 200 } // DE VERIFICAT
+  ],
+  // Sub lista de scopuri, aceeași propoziție pentru toți (fără sfat): cât strângi într-un an fără risc
+  notaScop: 'Într-un an, fără să riști, poți strânge în jur de 1.700 de lei.',
 
   // Surprizele (rezerva). Sumele: ? DE VERIFICAT (PROPUNERE 200 / 100 / 250).
   surprize: {

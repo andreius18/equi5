@@ -101,19 +101,52 @@
 
   function alegeScopul() {
     $('instructiuni').innerHTML = D.texte.instructiuni.map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('');
-    $('scopuri').innerHTML = D.scopuri.map(function (sc) {
+    // Scopurile pe categorii, butoane compacte; „Altceva” la final
+    var buton = function (sc) {
       return '<button type="button" class="scop" data-scop="' + sc.id + '"><span class="scop-nume">' + esc(sc.nume) + '</span>' +
         '<span class="scop-suma">' + (typeof sc.suma === 'number' ? lei(sc.suma) : '?') + '</span></button>';
-    }).join('');
+    };
+    $('scopuri').innerHTML = D.categoriiScop.map(function (c) {
+      return '<section class="categorie-scop" aria-labelledby="cat-' + c.id + '"><h2 id="cat-' + c.id + '">' + esc(c.nume) + '</h2>' +
+        '<div class="grila-scop">' + D.scopuri.filter(function (sc) { return sc.categorie === c.id; }).map(buton).join('') + '</div></section>';
+    }).join('') +
+      '<section class="categorie-scop" aria-labelledby="cat-altceva"><h2 id="cat-altceva">Nu găsești ce vrei?</h2><div class="grila-scop">' +
+      '<button type="button" class="scop scop-altceva-buton" id="buton-altceva" aria-expanded="false" aria-controls="scop-altceva">' +
+      '<span class="scop-nume">Altceva</span><span class="scop-suma">scrii tu ce și cât costă</span></button></div></section>';
+    $('nota-scop').textContent = D.notaScop;
+    $('scop-altceva').hidden = true;
+    $('altceva-eroare').textContent = '';
     $('scopuri').onclick = function (e) {
+      if (e.target.closest('#buton-altceva')) {
+        var f = $('scop-altceva');
+        f.hidden = !f.hidden;
+        $('buton-altceva').setAttribute('aria-expanded', String(!f.hidden));
+        if (!f.hidden) $('altceva-nume').focus();
+        return;
+      }
       var b = e.target.closest('[data-scop]');
       if (!b) return;
       M.alegeScop(s, b.dataset.scop);
-      deseneazaLuna();
-      arata('ecran-luna');
-      $('titlu-luna').focus();
+      incepeLuna();
+    };
+    $('scop-altceva').onsubmit = function (e) {
+      e.preventDefault();
+      var r = M.alegeScopPropriu(s, $('altceva-nume').value, citesteSuma($('altceva-suma').value));
+      if (!r.ok) {
+        $('altceva-eroare').textContent = { nume: 'Scrie pentru ce strângi.', 'nume-lung': 'Scrie mai scurt, cel mult 40 de caractere.',
+          suma: 'Scrie cât costă, în lei, de exemplu 1.200.' }[r.motiv];
+        ($('altceva-eroare').textContent.indexOf('costă') >= 0 ? $('altceva-suma') : $('altceva-nume')).focus();
+        return;
+      }
+      incepeLuna();
     };
     arata('ecran-scop');
+  }
+
+  function incepeLuna() {
+    deseneazaLuna();
+    arata('ecran-luna');
+    $('titlu-luna').focus();
   }
 
   // ---------- Luna ----------
@@ -144,7 +177,7 @@
     var p = M.progresScop(s);
     if (!p) { $('scop-bara').hidden = true; return; }
     $('scop-bara').hidden = false;
-    $('scop-text').textContent = p.procent === null ? 'Spre scop: ?' : 'Spre scop (' + p.scop.nume.toLowerCase() + '): ' + p.procent + '%';
+    $('scop-text').textContent = p.procent === null ? 'Spre scop: ?' : 'Spre scop (' + p.scop.nume + '): ' + p.procent + '%';
     $('scop-umplut').style.width = (p.procent || 0) + '%';
   }
 
