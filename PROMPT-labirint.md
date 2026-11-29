@@ -98,7 +98,7 @@ Labirintul arată ca o **gravură de bancnotă**, în continuarea paginii princi
 - Fiecare profil are culoarea lui: 8 culori distincte, în armonie cu paleta din CLAUDE.md, inspirate din culorile bancnotelor românești, cu contrast verificat pentru text Hârtie. Culorile sunt folosite pentru medalie și pentru cardul descărcat, deci trebuie să se deosebească ușor și pe hârtie, nu doar pe ecran.
 
 ### Cum se joacă
-1. **Start.** Titlul „Pentru ce strângi, de fapt, bani?”, o propoziție despre joc, faptul „29 din 69…” și butonul „Intră în labirint”. Harta se vede în spate, negravată.
+1. **Start.** Titlul „Pentru ce strângi, de fapt, bani?”, o propoziție despre joc, faptul „30 din 73…” și butonul „Intră în labirint”. Harta se vede în spate, negravată.
 2. **Răscrucile.** La fiecare zonă: replica zonei apare scurt (din CONTINUT.md), apoi întrebarea și cele 4 uși. Se alege cu click, tap sau tastele A/B/C/D. După alegere, ușile se blochează și jetonul merge pe drum (aprox. 1-1,5 s). Apoi zona următoare se gravează și vine întrebarea următoare.
 3. **Ieșirea.** Jetonul iese pe dreapta. Medalia profilului se gravează (cu inițiala profilului), apoi apare rezultatul.
 

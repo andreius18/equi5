@@ -4,7 +4,7 @@ Fișierul ăsta e al echipei. Toate textele din joc vin de aici. Dacă vreți s�
 
 Reguli:
 - Fiecare profil apare de **exact 4 ori** în cele 32 de variante (8 răscruci × 4 uși). Dacă schimbați un cod de profil la o variantă, păstrați echilibrul, altfel unele profiluri ies mai des.
-- Cifrele vin doar din formularul nostru (69 de răspunsuri valide). Nu adăugăm altele.
+- Cifrele vin doar din formularul nostru (73 de răspunsuri valide). Nu adăugăm altele.
 
 ## Profilurile (8)
 
@@ -14,49 +14,49 @@ Codurile: E, U, I, C, V, G (cele vechi) + P, S (noi).
 - **Pe scurt:** Pentru tine, banii sunt bilete spre locuri noi și amintiri cu oamenii tăi. Nu strângi „ca să ai”, strângi ca să trăiești ceva.
 - **Scopuri:** Excursie de weekend cu prietenii · Bilet la un festival · Excursia cu clasa · Primul city-break
 - **Sfat:** Când îți vine să cumperi ceva din impuls, întreabă-te: mă apropie de excursie sau mă îndepărtează? Dacă nu știi, așteaptă 24 de ore.
-- **Ce spun colegii:** 41 din 69 au simțit măcar o dată presiunea de a cheltui ca să nu se simtă excluși.
+- **Ce spun colegii:** 41 din 73 au simțit măcar o dată presiunea de a cheltui ca să nu se simtă excluși.
 
 ### U · Vânătorul de upgrade
 - **Pe scurt:** Știi exact ce vrei și nu te mulțumești cu orice. Scopul tău e un lucru bun, ales cu cap, nu zece lucruri mici luate din impuls.
 - **Scopuri:** Telefon sau laptop nou · Căști sau consolă · O haină de calitate · Bicicletă sau trotinetă
 - **Sfat:** Fiecare cumpărătură mică „din trend” îți amână lucrul mare. Pune-ți poza lui ca wallpaper: te ajută să zici „nu” mai ușor.
-- **Ce spun colegii:** 22 din 69 au cumpărat ceva văzut pe TikTok sau Instagram și au regretat.
+- **Ce spun colegii:** 23 din 73 au cumpărat ceva văzut pe TikTok sau Instagram și au regretat.
 
 ### I · Independentul
 - **Pe scurt:** Pentru tine, banii înseamnă libertate: să nu ceri, să nu dai explicații, să fii pregătit când apare ceva neprevăzut.
 - **Scopuri:** Fond pentru neprevăzute · Permisul auto · Primele luni de student în alt oraș · Să-mi plătesc singur abonamentele
 - **Sfat:** Începe cu un fond mic pentru neprevăzute. Când știi că ai o rezervă, ceri mai rar și alegi mai liniștit.
-- **Ce spun colegii:** 35 din 69 vor să afle cât costă viața de student în alt oraș.
+- **Ce spun colegii:** 38 din 73 vor să afle cât costă viața de student în alt oraș.
 
 ### C · Constructorul
 - **Pe scurt:** Tu investești în tine. Banii sunt unelte: un curs, un echipament, primul pas spre ceva ce construiești tu.
 - **Scopuri:** Un curs sau certificat · Echipament pentru hobby · Primul meu mic business · Un laptop pentru proiecte
 - **Sfat:** Scrie pe ce proiect vei folosi lucrul pe care îl cumperi. Dacă nu poți scrie, poate nu e încă momentul.
-- **Ce spun colegii:** 28 din 69 vor să afle cum funcționează primul salariu, taxele și contractul de muncă.
+- **Ce spun colegii:** 30 din 73 vor să afle cum funcționează primul salariu, taxele și contractul de muncă.
 
 ### V · Investitorul
 - **Pe scurt:** Te interesează ca banii să crească în timp. Ai răbdare și gândești pe termen lung, lucru rar la orice vârstă.
 - **Scopuri:** Primii 1.000 de lei puși deoparte · Un cont de economii, cu ajutorul părinților · Fond pentru facultate · Să învăț cum funcționează bursa, cu sume mici
 - **Sfat:** Orice investiție are riscuri. Mai întâi pui deoparte constant, apoi înveți cum funcționează și vorbești cu un adult de încredere.
-- **Ce spun colegii:** 18 din 69 vor să învețe despre investiții și riscurile lor.
+- **Ce spun colegii:** 19 din 73 vor să învețe despre investiții și riscurile lor.
 
 ### G · Generosul
 - **Pe scurt:** Pe tine te bucură cel mai mult când îi vezi pe ceilalți bine. Scopul tău e legat de oamenii dragi.
 - **Scopuri:** Cadouri de sărbători fără stres · O surpriză mare pentru cineva drag · Să contribui la o cheltuială a familiei · Donație pentru o cauză
 - **Sfat:** Planifică darurile din timp: banii puși puțin câte puțin nu se mai simt ca o gaură în buget în decembrie.
-- **Ce spun colegii:** 24 din 69 vor să învețe cum să economisească pentru ceva important.
+- **Ce spun colegii:** 25 din 73 vor să învețe cum să economisească pentru ceva important.
 
 ### P · Planificatorul (nou)
 - **Pe scurt:** Îți place să știi unde se duce fiecare leu. Pentru tine, un plan nu e plictisitor: e motivul pentru care ajungi unde vrei.
 - **Scopuri:** Un buget lunar care chiar ține · Fond pentru vacanța de vară · Banii pentru tot anul școlar · Fond pentru balul de absolvire
 - **Sfat:** Împarte banii din prima zi, nu din ce rămâne. Ce pui deoparte la început nu mai apucă să fie cheltuit din impuls.
-- **Ce spun colegii:** 24 din 69 nu știu deloc cât au cheltuit luna trecută.
+- **Ce spun colegii:** 25 din 73 nu știu deloc cât au cheltuit luna trecută.
 
 ### S · Spontanul (nou)
 - **Pe scurt:** Trăiești pe moment și de-asta e fain să ieși cu tine. Doar că banii tăi pleacă la fel de repede ca ideile.
 - **Scopuri:** Primii 200 de lei pe care nu-i ating o lună · Un lucru mare, în loc de zece mici · O lună fără cumpărături din reclame · Banii de weekend, puși deoparte de luni
 - **Sfat:** Regula celor 24 de ore: orice vrei și costă peste 50 de lei, pui în coș și decizi mâine. Dacă mâine încă îl vrei, ia-l.
-- **Ce spun colegii:** 19 din 69 spun că impulsivitatea e cel mai mare obstacol când vor să pună bani deoparte.
+- **Ce spun colegii:** 19 din 73 spun că impulsivitatea e cel mai mare obstacol când vor să pună bani deoparte.
 
 ## Răscrucile (8)
 
@@ -129,6 +129,6 @@ Se numără ușile pe profil. Câștigă profilul cu cele mai multe. La egalitat
 
 ## Alte texte
 - Panoul de pe prima pagină: „Opt răscruci, patru uși la fiecare. La ieșire afli pentru ce strângi, de fapt, bani.” Buton: „Intră în labirint”.
-- Ecranul de start: titlul „Pentru ce strângi, de fapt, bani?” și faptul „29 din 69 de colegi din liceul nostru pun bani deoparte regulat, pentru ceva anume.”
+- Ecranul de start: titlul „Pentru ce strângi, de fapt, bani?” și faptul „30 din 73 de colegi din liceul nostru pun bani deoparte regulat, pentru ceva anume.”
 - Întrebarea de la final (pentru măsurare): „Ți-ai ales un scop?” · Da · Încă nu.
-- Jos pe pagină: „Datele vin din formularul Equi5, cu 69 de răspunsuri valide (noiembrie 2026). Jocul nu e sfat financiar.”
+- Jos pe pagină: „Datele vin din formularul Equi5, cu 73 de răspunsuri valide (noiembrie 2026). Jocul nu e sfat financiar.”

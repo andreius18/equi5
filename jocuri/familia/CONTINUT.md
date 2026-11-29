@@ -30,12 +30,12 @@ Reguli:
 - Familia, numele și magazinele sunt inventate. Nu folosim mărci reale.
 - Nu explicăm nimic sub formă de lecție. Jucătorul vede doar ce s-a întâmplat și cifrele lui de la final.
 - Prețurile vin de la noi, din facturi, cataloage și anunțuri reale. Jocul nu caută prețuri pe net.
-- Cifrele despre elevi vin doar din formularul nostru (72 de răspunsuri), cele de mai jos.
+- Cifrele despre elevi vin doar din formularul nostru (73 de răspunsuri), cele de mai jos.
 
 ## De ce jocul ăsta
-Dilema: cheltuielile impulsive și „unde dispar banii”. Din formular (72 de răspunsuri):
-- 35% nu știu cât au cheltuit luna trecută.
-- 38% rămân fără bani înainte de următoarea sumă, măcar „uneori”.
+Dilema: cheltuielile impulsive și „unde dispar banii”. Din formular (73 de răspunsuri):
+- 34% nu știu cât au cheltuit luna trecută.
+- 37% rămân fără bani înainte de următoarea sumă, măcar „uneori”.
 - 32% au regretat o cumpărătură văzută în reclame.
 - 36% vor să învețe să-și facă un buget.
 
@@ -510,9 +510,9 @@ Dobânda se adaugă separat, peste.
 
 ## Cei 3 indicatori
 Pe ecranul final, în blocul „Cele 3 măsurători ale lunii tale”. Totul e descris în `INDICATORI.md` (ce măsoară, cum se calculează, punctul de pornire din formular, cum măsurăm după o lună).
-1. **Estimarea cheltuielilor**: „Cât crezi că ai cheltuit în noiembrie?”, înainte să vezi totalul. Sub 10% diferență = „mică” (cifră inventată pentru joc). Formular: 35 din 72 (49%).
-2. **Cumpărat după plan**: ce procent din banii dați în magazin au fost pe produse de pe listă. Formular: 30 din 72 (42%).
-3. **Regret**: pentru fiecare cumpărătură în afara listei, „Aș mai cumpăra” / „Nu aș mai cumpăra”. Formular: 23 din 72 (32%).
+1. **Estimarea cheltuielilor**: „Cât crezi că ai cheltuit în noiembrie?”, înainte să vezi totalul. Sub 10% diferență = „mică” (cifră inventată pentru joc). Formular: 36 din 73 (49%).
+2. **Cumpărat după plan**: ce procent din banii dați în magazin au fost pe produse de pe listă. Formular: 30 din 73 (41%).
+3. **Regret**: pentru fiecare cumpărătură în afara listei, „Aș mai cumpăra” / „Nu aș mai cumpăra”. Formular: 23 din 73 (32%).
 Răspunsurile stau doar în pagină: fără cookie-uri, nu se trimit nicăieri.
 
 ## De făcut de echipă înainte de cod

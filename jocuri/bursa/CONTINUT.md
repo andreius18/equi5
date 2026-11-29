@@ -21,13 +21,13 @@ Semne folosite în fișier:
 - **Tipurile** de investiții sunt reale. **Cifrele** din joc (dobânzi, creșteri, scăderi) sunt inventate pentru joc și nu arată ce se întâmplă în realitate. Scriem asta în joc.
 - Jocul nu e sfat financiar. Arată riscul în cifre și nu spune nicăieri „fă așa”.
 - Nu explicăm nimic sub formă de lecție. Elevul învață din ce i se întâmplă și din cifrele lui de la final.
-- Cifrele despre elevi vin doar din formular: 19 din 72 și 23 din 72.
+- Cifrele despre elevi vin doar din formular: 19 din 73 și 23 din 73.
 - Site-ul e online (GitHub Pages). Fiecare îl deschide de acasă, pe telefon sau pe calculator, și joacă singur.
 
 ## De ce jocul ăsta
 - Evenimentul din 15 decembrie, la Filarmonica, e despre investiții. Mesajul din videoclip: „investițiile înseamnă răbdare și responsabilitate” și „nu aștepta să ai mulți bani ca să investești, începe prin a învăța”.
-- 19 din 72 de colegi (26%) vor să învețe despre investiții și riscuri.
-- 23 din 72 (32%) au cumpărat ceva din reclame și au regretat. Pentru ei e povestea cu @tavi.trending și moneda Zbang Coin.
+- 19 din 73 de colegi (26%) vor să învețe despre investiții și riscuri.
+- 23 din 73 (32%) au cumpărat ceva din reclame și au regretat. Pentru ei e povestea cu @tavi.trending și moneda Zbang Coin.
 
 ## Banii jucătorului
 - Pornește cu **1.000 de lei** (inventat pentru joc, nu o prognoză), toți în Pușculiță.
