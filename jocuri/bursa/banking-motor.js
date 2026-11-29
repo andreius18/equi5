@@ -338,6 +338,33 @@ var BankingMotor = (function () {
     return { ok: true };
   }
 
+  // ---------- Numărătoarea anonimă din localStorage ----------
+  // { start: { idRaspuns: câți }, final: { … } }. Fără localStorage (sau cu date stricate): pornim de la zero.
+  function citesteNumaratoare(stocare, cheie) {
+    var gol = { start: {}, final: {} };
+    try {
+      var n = stocare && JSON.parse(stocare.getItem(cheie));
+      return n && n.start && n.final ? n : gol;
+    } catch (e) { return gol; }
+  }
+  // Fiecare moment ('start', 'final') se numără o singură dată pe joc, chiar dacă jucătorul dă „Înapoi”
+  // și răspunde iar. Steagul stă în memorie, în obiectul ăsta: un joc nou = numaratoare() nouă.
+  // Nu șterge și nu scade nimic din localStorage, doar adaugă.
+  function numaratoare(stocare, cheie) {
+    var numarat = {}; // moment → id-ul primului răspuns
+    return {
+      numara: function (moment, id) {
+        if (numarat[moment]) return false;
+        numarat[moment] = id;
+        var n = citesteNumaratoare(stocare, cheie);
+        n[moment][id] = (n[moment][id] || 0) + 1;
+        try { stocare.setItem(cheie, JSON.stringify(n)); } catch (e) { /* fără localStorage: jocul merge oricum */ }
+        return true;
+      },
+      numarat: function (moment) { return numarat[moment] || null; }
+    };
+  }
+
   // Ce s-a schimbat față de luna trecută la o țintă cu preț, în procente (pentru „+3%” / „−8%” pe ecran)
   function schimbareLuna(s, id) {
     var ist = esteMoneda(id) ? s.zona.istoric[id] : s.istoric[id];
@@ -372,6 +399,8 @@ var BankingMotor = (function () {
     alegeScopPropriu: alegeScopPropriu,
     progresScop: progresScop,
     raspundeMasurare: raspundeMasurare,
+    citesteNumaratoare: citesteNumaratoare,
+    numaratoare: numaratoare,
     leiText: leiText,
     NUME_GRUPA: NUME_GRUPA
   };

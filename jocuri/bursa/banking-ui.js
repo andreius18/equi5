@@ -6,6 +6,10 @@
   var s = null;           // starea jocului
   var ultima = null;      // ce s-a întâmplat la începutul lunii curente (știri, cărți, surpriză, schimbări)
   var CHEIE = 'equi5-banking-masurare'; // răspunsurile anonime, doar pe telefonul ăsta
+  var numarare = null;    // numără fiecare răspuns o singură dată pe joc (vezi M.numaratoare)
+  // Butonul „Înapoi”: înainte de fiecare trecere la ecranul următor punem aici o copie a stării.
+  // { ecran, s, ultima }. „Înapoi” scoate ultima copie și redesenează ecranul de atunci.
+  var istoric = [];
 
   // ---------- Formatare ----------
   function lei(n) { return Math.round(n).toLocaleString('de-DE') + ' lei'; }
@@ -58,14 +62,14 @@
   }
 
   // ---------- Întrebarea de măsurare (anonim, localStorage) ----------
-  function citesteNumaratoare() {
-    try { return JSON.parse(localStorage.getItem(CHEIE)) || { start: {}, final: {} }; } catch (e) { return { start: {}, final: {} }; }
-  }
-  function numara(moment, id) {
-    var n = citesteNumaratoare();
-    n[moment][id] = (n[moment][id] || 0) + 1;
-    try { localStorage.setItem(CHEIE, JSON.stringify(n)); } catch (e) { /* fără localStorage: jocul merge oricum */ }
-  }
+  function stocare() { try { return window.localStorage; } catch (e) { return null; } }
+  function citesteNumaratoare() { return M.citesteNumaratoare(stocare(), CHEIE); }
+
+  // ---------- Copiile pentru „Înapoi” ----------
+  // Starea are doar date simple (numere, texte, liste, obiecte; fără funcții sau date calendaristice),
+  // deci o copie prin JSON e o copie completă, fără legături cu originalul.
+  function copie(x) { return x === null || x === undefined ? x : JSON.parse(JSON.stringify(x)); }
+  function tineMinte(ecran) { istoric.push({ ecran: ecran, s: copie(s), ultima: copie(ultima) }); }
   function deseneazaRaspunsuri(loc, moment, laAlegere) {
     $(loc).innerHTML = D.texte.raspunsuri.map(function (r) {
       return '<button type="button" class="buton buton-linie" data-raspuns="' + r.id + '" data-moment="' + moment + '">' + esc(r.text) + '</button>';
@@ -89,10 +93,13 @@
   function start() {
     s = M.creeaza();
     ultima = s.inceput;
+    istoric = [];                                  // joc nou: nimic de dat înapoi
+    numarare = M.numaratoare(stocare(), CHEIE);    // joc nou: se poate număra din nou
     $('intrebare-start').textContent = D.texte.intrebare;
     deseneazaRaspunsuri('raspunsuri-start', 'start', function (id) {
+      tineMinte('ecran-intrebare');
       M.raspundeMasurare(s, 'start', id);
-      numara('start', id);
+      numarare.numara('start', id); // a doua oară (după „Înapoi”) nu mai numără
       alegeScopul();
     });
     if (/[?&]echipa\b/.test(location.search)) deseneazaEchipa();
@@ -126,13 +133,16 @@
       }
       var b = e.target.closest('[data-scop]');
       if (!b) return;
+      tineMinte('ecran-scop');
       M.alegeScop(s, b.dataset.scop);
       incepeLuna();
     };
     $('scop-altceva').onsubmit = function (e) {
       e.preventDefault();
+      tineMinte('ecran-scop');
       var r = M.alegeScopPropriu(s, $('altceva-nume').value, citesteSuma($('altceva-suma').value));
       if (!r.ok) {
+        istoric.pop(); // am rămas pe ecranul scopului
         $('altceva-eroare').textContent = { nume: 'Scrie pentru ce strângi.', 'nume-lung': 'Scrie mai scurt, cel mult 40 de caractere.',
           suma: 'Scrie cât costă, în lei, de exemplu 1.200.' }[r.motiv];
         ($('altceva-eroare').textContent.indexOf('costă') >= 0 ? $('altceva-suma') : $('altceva-nume')).focus();
@@ -338,7 +348,8 @@
     traseazaLinii();
   }
 
-  function deseneazaLuna() {
+  // faraBreaking: la „Înapoi” nu mai deschidem din nou BREAKING-ul lunii (l-ai văzut deja)
+  function deseneazaLuna(faraBreaking) {
     $('titlu-luna').textContent = 'Luna ' + s.luna + (s.luna === D.luni ? ', ultima' : '');
     deseneazaStiri();
     deseneazaCarti();
@@ -348,7 +359,7 @@
     antet();
     // BREAKING ocupă tot ecranul și se închide cu „Am înțeles”
     var br = (ultima.stiri || []).filter(function (x) { return x.nivel === 'breaking'; })[0];
-    if (br) {
+    if (br && !faraBreaking) {
       $('breaking-text').textContent = br.text;
       $('breaking').hidden = false;
       document.body.classList.add('cu-breaking');
@@ -389,6 +400,7 @@
   }
 
   function lunaUrmatoare() {
+    tineMinte('ecran-luna'); // și pentru trecerea la final (luna 12 → final)
     var ev = M.lunaUrmatoare(s);
     if (!ev || ev.final) return finalul();
     ultima = ev;
@@ -412,16 +424,22 @@
     $('sectiune-la-tine').hidden = !e.laTine.length;
     $('intrebare-final').textContent = e.intrebare;
     $('multumim').hidden = true;
-    deseneazaRaspunsuri('raspunsuri-final', 'final', function (id) {
-      if (s.masurare.final) return; // o singură dată
-      M.raspundeMasurare(s, 'final', id);
-      numara('final', id);
+    var marcheaza = function (id) {
       $('raspunsuri-final').querySelectorAll('button').forEach(function (b) {
         b.disabled = true;
         if (b.dataset.raspuns === id) b.setAttribute('aria-pressed', 'true');
       });
       $('multumim').hidden = false;
+    };
+    deseneazaRaspunsuri('raspunsuri-final', 'final', function (id) {
+      if (s.masurare.final) return; // o singură dată
+      M.raspundeMasurare(s, 'final', id);
+      numarare.numara('final', id);
+      marcheaza(id);
     });
+    // Ai răspuns deja în jocul ăsta, apoi ai dat „Înapoi”: răspunsul rămâne cel de atunci
+    var deja = numarare.numarat('final');
+    if (deja) { M.raspundeMasurare(s, 'final', deja); marcheaza(deja); }
     arata('ecran-final');
     $('titlu-final').focus();
   }
@@ -449,14 +467,14 @@
       return;
     }
     if (b.id === 'luna-urmatoare') return lunaUrmatoare();
-    if (b.id === 'breaking-ok') {
-      $('breaking').hidden = true;
-      document.body.classList.remove('cu-breaking');
-      $('titlu-luna').focus();
-      return;
-    }
+    if (b.id === 'breaking-ok') return inchideBreaking();
     if (b.id === 'din-nou') { deschis = { actiuni: false }; grafice = {}; return start(); }
   });
+  function inchideBreaking() {
+    $('breaking').hidden = true;
+    document.body.classList.remove('cu-breaking');
+    $('titlu-luna').focus();
+  }
   function redeseneazaSiFocus(selector) {
     deseneazaTipuri();
     var el = document.querySelector(selector);
@@ -498,8 +516,35 @@
     muta: muta, redeseneaza: function () { deseneazaScop(); deseneazaTipuri(); antet(); }, anunta: anunta
   };
 
-  // Butonul „Înapoi” (js/inapoi.js): fără confirmare doar pe întrebarea de la început
-  if (window.Equi5Inapoi) window.Equi5Inapoi.porneste({ areProgres: function () { return $('ecran-intrebare').hidden; } });
+  // ---------- Butonul „Înapoi” (js/inapoi.js) ----------
+  // Întâi închide BREAKING-ul sau avertizarea Zonei de risc, dacă sunt deschise. Apoi: ecranul anterior
+  // (final → luna 12, luna k → luna k−1, luna 1 → scopul, scopul → întrebarea). Pe întrebare: false (acasă).
+  // Ce ai pus/scos într-o lună rămâne în luna aceea; „Înapoi” sare la luna de dinainte, cum o lăsaseși.
+  function inapoiPas() {
+    if (!$('breaking').hidden) { inchideBreaking(); return true; }
+    if (!$('avertizare').hidden) { $('avertizare-nu').click(); return true; }
+    if (!$('ecran-intrebare').hidden || !istoric.length) return false;
+    var p = istoric.pop();
+    s = p.s;
+    ultima = p.ultima;
+    if (p.ecran === 'ecran-intrebare') {
+      arata('ecran-intrebare');
+      $('titlu-intrebare').focus();
+    } else if (p.ecran === 'ecran-scop') {
+      alegeScopul();
+      $('titlu-scop').focus();
+    } else {
+      arata('ecran-luna');
+      deseneazaLuna(true);
+      $('titlu-luna').focus();
+    }
+    anunta('Înapoi: ' + document.querySelector('main.ecran:not([hidden]) h1').textContent + '.');
+    return true;
+  }
+  if (window.Equi5Inapoi) window.Equi5Inapoi.porneste({
+    areProgres: function () { return $('ecran-intrebare').hidden; },
+    inapoiPas: inapoiPas
+  });
 
   start();
 })();

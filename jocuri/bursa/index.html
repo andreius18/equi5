@@ -13,7 +13,7 @@
 
   <!-- Antetul: mereu sus -->
   <header class="antet">
-    <!-- „Înapoi”: duce la pagina principală; js/inapoi.js întreabă întâi dacă ai progres -->
+    <!-- „Înapoi”: ecranul anterior din joc (js/inapoi.js + banking-ui.js); de pe primul ecran, pagina principală -->
     <a class="inapoi" href="../../index.html" data-inapoi>Înapoi</a>
     <span class="marca"><img src="../../assets/logo/equi5-logo-hartie.png" alt="Equi5" width="1044" height="453"></span>
     <p class="nume-joc">Banking</p>
@@ -26,7 +26,7 @@
 
   <!-- 1. Întrebarea de măsurare (la început) -->
   <main class="ecran" id="ecran-intrebare">
-    <h1>Înainte să începi</h1>
+    <h1 id="titlu-intrebare" tabindex="-1">Înainte să începi</h1>
     <p class="intrebare" id="intrebare-start"></p>
     <div class="raspunsuri" id="raspunsuri-start"></div>
     <p class="nota">Răspunsul rămâne doar pe telefonul tău, fără nume.</p>
@@ -38,7 +38,7 @@
 
   <!-- 2. Scopul -->
   <main class="ecran" id="ecran-scop" hidden>
-    <h1>Pentru ce strângi?</h1>
+    <h1 id="titlu-scop" tabindex="-1">Pentru ce strângi?</h1>
     <p>Ai 1.000 de lei și primești 100 de lei de buzunar în fiecare lună, 12 luni. Alege un scop.</p>
     <p class="scopul-jocului"><b>Ce înveți:</b> cum funcționează investițiile. Vezi ce e sigur, ce e riscant și ce se întâmplă cu banii tăi în timp.</p>
     <section class="cum-se-joaca" aria-labelledby="titlu-cum">
