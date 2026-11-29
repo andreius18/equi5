@@ -13,9 +13,9 @@
 
   <!-- Antetul: mereu sus -->
   <header class="antet">
-    <a class="marca" href="../../index.html">
-      <img src="../../assets/logo/equi5-logo-hartie.png" alt="Equi5, înapoi la pagina principală" width="1044" height="453">
-    </a>
+    <!-- „Înapoi”: duce la pagina principală; js/inapoi.js întreabă întâi dacă ai progres -->
+    <a class="inapoi" href="../../index.html" data-inapoi>Înapoi</a>
+    <span class="marca"><img src="../../assets/logo/equi5-logo-hartie.png" alt="Equi5" width="1044" height="453"></span>
     <p class="nume-joc">The Breadwinner</p>
     <ol class="pasi" aria-label="Pașii">
       <li data-pas="lista">Lista</li>
@@ -265,13 +265,13 @@
     </div>
     <div class="actiuni">
       <a class="buton buton-plin" href="index.html">Joacă din nou</a>
-      <a class="buton" href="../../index.html">Înapoi la jocuri</a>
     </div>
     <p class="nota jos-pagina">Prețurile sunt orientative, luate din magazine online din România, în noiembrie 2026.</p>
   </main>
 
   <div class="ascuns-vizual" id="anunt" aria-live="polite"></div>
 
+  <script src="../../js/inapoi.js"></script>
   <script src="js/date.js"></script>
   <script src="js/logica.js"></script>
   <script src="js/cos.js"></script>

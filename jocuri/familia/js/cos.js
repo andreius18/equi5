@@ -615,6 +615,19 @@
     }
   };
 
+  // Butonul „Înapoi” (js/inapoi.js): progres = ai trecut de Listă sau ai scris ceva pe ea.
+  // La ieșire oprim ceasul magazinului, ca să nu rămână niciun timer pornit.
+  function opresteCeasul() {
+    if (ceas) Familia.cronometruOpreste(ceas, Date.now());
+    clearInterval(ticaie);
+    ticaie = null;
+  }
+  window.Cos.ceasPornit = function () { return ticaie !== null; };
+  if (window.Equi5Inapoi) window.Equi5Inapoi.porneste({
+    areProgres: function () { return faza !== 'lista' || !!drumInapoi || Object.keys(lista).some(function (id) { return lista[id] > 0; }); },
+    laIesire: opresteCeasul
+  });
+
   deseneazaFixe();
   actualizeazaLista();
   mergiLa('lista');

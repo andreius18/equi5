@@ -13,9 +13,9 @@
 
   <!-- Antetul: mereu sus -->
   <header class="antet">
-    <a class="marca" href="../../index.html">
-      <img src="../../assets/logo/equi5-logo-hartie.png" alt="Equi5, înapoi la pagina principală" width="1044" height="453">
-    </a>
+    <!-- „Înapoi”: duce la pagina principală; js/inapoi.js întreabă întâi dacă ai progres -->
+    <a class="inapoi" href="../../index.html" data-inapoi>Înapoi</a>
+    <span class="marca"><img src="../../assets/logo/equi5-logo-hartie.png" alt="Equi5" width="1044" height="453"></span>
     <p class="nume-joc">Banking</p>
     <dl class="sume-antet">
       <div><dt>Luna</dt><dd id="antet-luna">–</dd></div>
@@ -128,6 +128,7 @@
 
   <div class="ascuns-vizual" id="anunt" aria-live="polite"></div>
 
+  <script src="../../js/inapoi.js"></script>
   <script src="zona-risc-date.js"></script>
   <script src="zona-risc.js"></script>
   <script src="banking-date.js"></script>

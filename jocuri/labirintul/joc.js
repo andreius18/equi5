@@ -438,6 +438,13 @@ function calculeazaProfiluri(coduri) {
   $('scop-nu').textContent = TEXTE.raspunsNu;
   document.querySelector('.rezultat > .nota').textContent = TEXTE.notaDate;
 
+  // Butonul „Înapoi” (js/inapoi.js): fără confirmare pe ecranul de start și pe tabelul echipei.
+  // La ieșire oprim modul stand și pașii care încă așteaptă (runda nouă îi oprește).
+  if (window.Equi5Inapoi) window.Equi5Inapoi.porneste({
+    areProgres: function () { return !modEchipa && faza !== 'start'; },
+    laIesire: function () { clearTimeout(cronometru); runda++; }
+  });
+
   Labirint.creeaza($('harta'), N);
   if (modEchipa) arataEchipa(); else arataStart();
 })();

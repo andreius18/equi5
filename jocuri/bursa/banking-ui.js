@@ -498,5 +498,8 @@
     muta: muta, redeseneaza: function () { deseneazaScop(); deseneazaTipuri(); antet(); }, anunta: anunta
   };
 
+  // Butonul „Înapoi” (js/inapoi.js): fără confirmare doar pe întrebarea de la început
+  if (window.Equi5Inapoi) window.Equi5Inapoi.porneste({ areProgres: function () { return $('ecran-intrebare').hidden; } });
+
   start();
 })();

@@ -3,7 +3,7 @@
 
 body.familia {
   --pad: clamp(1rem, 2.2vw, 2.25rem);
-  --h-antet: 3.5rem;
+  --h-antet: 3.75rem; /* 44 px butonul „Înapoi” + spațiul de sus și de jos */
   --linie: color-mix(in srgb, var(--familia) 30%, var(--hartie));
   --linie-fina: color-mix(in srgb, var(--familia) 16%, var(--hartie));
   --nuanta: color-mix(in srgb, var(--familia) 7%, var(--hartie));
@@ -61,7 +61,7 @@ h1, h2, h3 { margin: 0; }
   .sume-antet dt { font-size: 0.6875rem; }
   .sume-antet dd { font-size: 0.875rem; }
   .sume-antet dd.lipsa { font-size: 0.6875rem; }
-  body.familia { --h-antet: 7.9rem; }
+  body.familia { --h-antet: 8.4rem; }
 }
 
 /* ---------- Butoane ---------- */

@@ -41,9 +41,13 @@ h2 { font-family: var(--font-titlu); font-weight: 700; font-size: 1.25rem; margi
 .sume-antet dt { font-size: 0.75rem; }
 .sume-antet dd { margin: 0; font-weight: 700; font-size: 1.125rem; line-height: 1.2; white-space: nowrap; }
 @media (max-width: 499px) {
+  /* pe telefon: „Înapoi” și logo-ul sus, sumele pe rândul lor (ca la Familia) */
+  .antet { flex-wrap: wrap; row-gap: 0.4rem; column-gap: 0.75rem; }
   .nume-joc { display: none; }
-  .sume-antet { gap: 0.9rem; }
+  .sume-antet { flex-basis: 100%; justify-content: space-between; gap: 0.6rem; margin: 0; text-align: left; }
+  .sume-antet > div:last-child { text-align: right; }
   .sume-antet dd { font-size: 0.9375rem; }
+  .breaking { padding-top: calc(var(--pad) + 6.75rem); }
 }
 
 /* ---------- Ecranele ---------- */
@@ -193,6 +197,9 @@ body.banking { --urca: #1E7A47; --scade: #B42A2A; }
   background: var(--bursa); color: var(--hartie);
 }
 .breaking[hidden] { display: none; }
+/* Antetul (cu butonul „Înapoi”) rămâne deasupra BREAKING-ului și a avertizării; textul începe sub el */
+body.cu-breaking .antet { z-index: 60; }
+.breaking { padding-top: calc(var(--pad) + 3.75rem); }
 .breaking-interior { max-width: 36rem; display: grid; gap: 1.25rem; }
 .breaking-text { font-family: var(--font-titlu); font-weight: 800; font-stretch: 105%; font-size: clamp(1.5rem, 5vw, 2.5rem); line-height: 1.15; }
 .breaking .buton-plin { background: var(--hartie); color: var(--bursa); border-color: var(--hartie); justify-self: start; }
