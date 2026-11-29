@@ -3,4 +3,5 @@ inspiratie/
 
 .agents/
 .claude/skills/
+.claude/settings.json
 skills-lock.json
