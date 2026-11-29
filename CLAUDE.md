@@ -34,11 +34,13 @@ Avem multe skilluri de design care se suprapun. Folosește doar cel pe care îl 
 ├── index.html                 pagina principală: intro + cele 3 panouri
 ├── css/
 │   ├── base.css               tokens, fonturi, reset
-│   └── home.css               intro + panouri
+│   ├── home.css               intro + panouri
+│   └── viu.css                mișcarea din cele 3 jocuri (cu js/viu.js)
 ├── js/
 │   ├── intro.js
 │   ├── panels.js              extinderea panourilor (hover, tap, tastatură)
-│   └── emblems.js             fasciculele de linii generate în SVG
+│   ├── emblems.js             fasciculele de linii generate în SVG
+│   └── viu.js                 mișcarea din cele 3 jocuri (GSAP, Lenis, confetti)
 ├── assets/
 │   ├── logo/                  equi5-logo-cerneala.png, equi5-logo-hartie.png
 │   └── fonts/
@@ -47,7 +49,7 @@ Avem multe skilluri de design care se suprapun. Folosește doar cel pe care îl 
     ├── familia/index.html
     └── labirintul/index.html
 ```
-Fiecare joc își are CSS-ul și JS-ul în folderul lui. Ce e comun stă în `css/base.css`.
+Fiecare joc își are CSS-ul și JS-ul în folderul lui. Ce e comun stă în `css/base.css`; mișcarea comună, în `css/viu.css` și `js/viu.js`.
 
 ## Direcția de design (respect-o, nu o „îmbunătăți" spre ceva generic)
 
@@ -76,15 +78,33 @@ Pentru nuanțe (linii de emblemă, stări de hover) folosește amestecuri ale ac
 - Ambele sunt OFL. Descarcă-le de pe GitHub / Google Fonts ca `.woff2` în `assets/fonts/` și încarcă-le cu `@font-face`.
 
 ### Ce NU facem (astea fac un site să pară generat de AI)
+Aspectul rămâne plat și precis, ca gravura de pe bancnote: colțuri drepte, linii subțiri, doar culorile din tabel. Mișcarea e cea care face site-ul viu, nu decorul.
 - Carduri rotunjite identice cu umbră gri.
 - Etichete MAJUSCULE deasupra titlurilor, „01 / 02 / 03" (jocurile nu sunt o ordine).
 - Săgeți „→" pe butoane, emoji ca iconițe.
 - Fundal crem cu accent teracotă, fundal negru cu verde neon.
-- Gradienți decorativi, animații de tip „fade-up" pe fiecare element.
+- Gradienți decorativi. Umplerea de la hover e o singură culoare plină care alunecă.
 - Un cuvânt colorat sau în italic în mijlocul unui titlu.
+- Confetti în curcubeu: confetti doar în culoarea jocului, Cerneală și Hârtie.
+- Două librării care fac același lucru (de exemplu GSAP și Motion, sau AOS).
 
 ### Mișcare
-Un singur moment orchestrat: intro-ul. În rest, mișcarea doar răspunde la ce face utilizatorul (hover, tap, click). Easing de bază: `cubic-bezier(0.77, 0, 0.175, 1)`.
+Jocurile sunt vii: fiecare gest primește răspuns, ecranele intră orchestrat, cifrele se mișcă. Toată mișcarea din jocuri stă în `css/viu.css` și `js/viu.js`. Pagina principală (intro + panouri) își păstrează mișcarea ei din `home.css`, `intro.js` și `panels.js`.
+- Librăriile vin de pe jsDelivr, cu versiunea fixată în adresă: GSAP (cu ScrollTrigger, SplitText, Flip, CustomEase), Lenis, canvas-confetti.
+- Easing de bază: `cubic-bezier(0.77, 0, 0.175, 1)` (în GSAP: `equi`). Pentru intrări: `cubic-bezier(0.23, 1, 0.32, 1)` (în GSAP: `iesire`).
+- Lățimea e gestul nostru: titlurile în Anybody se lățesc (`font-stretch`) când apar.
+- Momentele: cortina de intrare; intrarea ecranelor (titlul pe linii, cu mască, apoi cascadă scurtă, max. 12 elemente); BREAKING și Zona de risc cu ștergere și o bandă de gravură; cifrele din antet se rostogolesc, cu eticheta „+120”; finalurile numără de la 0; confetti o singură dată pe fiecare moment de reușită.
+- Doar cu mouse: Lenis, cursorul-inel, efectul magnetic, parallax-ul fundalului. Pe telefon, scroll nativ.
+
+Reguli pentru cod (vin din felul în care sunt scrise jocurile):
+- Pe containerele de ecran (`main`, `.pas-*`, `#ecran-*`, `#rezultat`) animezi doar opacitatea; transform doar pe copiii lor (coșul fix din Familia s-ar muta).
+- Clasele de stare stau pe `<html>`: Familia rescrie `body.className`.
+- Textul din DOM al jocurilor rămâne cel scris de joc: SplitText doar pe titluri statice, cu `revert()` la final; cifrele care se mișcă sunt copii decorative `aria-hidden`, puse peste cele reale.
+- Elementele decorative stau direct în `<body>`, cu `position: fixed`, `aria-hidden="true"` și `pointer-events: none`.
+- Efectul magnetic folosește proprietatea `translate` (`--mx`, `--my`), ca să rămână liber `transform`-ul de la `:active`.
+- Animezi doar transform, translate, opacity, clip-path și font-stretch. Ținta: peste 50 fps pe 390×844 cu CPU 4×.
+- `prefers-reduced-motion: reduce`: fără cortină, Lenis, parallax, cascade sau confetti; doar fade scurt.
+- Când `navigator.webdriver` e true (testele), animațiile sunt oprite; `?viu` în adresă le pornește, pentru capturi.
 
 ## Cele 3 jocuri (rezumat; fiecare primește prompt separat)
 

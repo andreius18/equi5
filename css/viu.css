@@ -156,6 +156,70 @@ html[data-joc="labirintul"] .buton-plin { --viu-umplere: var(--labirintul); }
   .breaking .buton-plin:hover:not(:disabled) { background-color: var(--cerneala); }
 }
 
+/* ---------- Scroll ---------- */
+/* Regulile de bază ale Lenis (în loc de lenis.css de pe CDN) */
+html.lenis, html.lenis body { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+.lenis.lenis-smooth [data-lenis-prevent] { overscroll-behavior: contain; }
+.lenis.lenis-stopped { overflow: hidden; }
+
+/* Bara de progres de 2 px, peste antet */
+.viu-progres {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  height: 2px;
+  z-index: 80;
+  pointer-events: none;
+  background: var(--hartie);
+  transform-origin: 0 50%;
+}
+/* Pe Labirint antetul e Hârtie, deci bara e în violet */
+html[data-joc="labirintul"] .viu-progres { background: var(--labirintul); }
+
+/* Antetul se strânge ușor după primii 80 px de scroll: logo-ul și numele jocului se micșorează */
+.antet .marca, .antet .nume-joc, .antet .zona-nume {
+  transform-origin: 0 50%;
+  transition: scale 0.35s var(--viu-iesire);
+}
+html.viu-strans .antet .marca,
+html.viu-strans .antet .nume-joc,
+html.viu-strans .antet .zona-nume { scale: 0.86; }
+
+/* ---------- Cursorul (doar cu mouse; cursorul normal rămâne) ---------- */
+.viu-cursor, .viu-cursor-bara {
+  position: fixed;
+  top: 0; left: 0;
+  z-index: 9000;
+  pointer-events: none;
+  mix-blend-mode: difference;   /* se vede și pe Hârtie, și pe culorile jocurilor */
+  opacity: 0;
+  transition: opacity 0.2s ease, scale 0.25s var(--viu-iesire);
+}
+.viu-cursor {
+  width: 32px; height: 32px;
+  margin: -16px 0 0 -16px;
+  border: 1.5px solid #fff;
+  border-radius: 50%;
+}
+.viu-cursor-bara {
+  width: 2px; height: 26px;
+  margin: -13px 0 0 -1px;
+  background: #fff;
+}
+html.viu-cursor-pe .viu-cursor { opacity: 1; }
+html.viu-cursor-buton .viu-cursor { scale: 1.7; }
+html.viu-cursor-pe.viu-cursor-text .viu-cursor { opacity: 0; }
+html.viu-cursor-pe.viu-cursor-text .viu-cursor-bara { opacity: 1; }
+
+/* ---------- Confetti ---------- */
+.viu-confetti {
+  position: fixed;
+  inset: 0;
+  width: 100%; height: 100%;
+  z-index: 9500;
+  pointer-events: none;
+}
+
 /* ---------- Fără mișcare ---------- */
 @media (prefers-reduced-motion: reduce) {
   html.viu-start::after, .cortina-viu { display: none; }

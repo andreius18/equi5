@@ -104,11 +104,13 @@
           clearProps: 'opacity,transform,translate'
         }, 0.2);
       }
+      sectiuniPeRand(ecran);
       ScrollTrigger_refresh();
     }
 
     // Când un ecran se ascunde: oprim ce rula pe el și curățăm stilurile puse de GSAP
     function opresteEcran(ecran) {
+      opresteSectiuni(ecran);
       var tl = activ.get(ecran);
       if (!tl) return;
       tl.progress(1).kill();
@@ -515,6 +517,148 @@
       document.documentElement.addEventListener('pointerleave', function () { if (magnet) { elibereaza(magnet); magnet = null; } }, cuSemnal());
     }
 
+    // ---------- 8. Scroll ----------
+    var ST = window.ScrollTrigger;
+    var lenis = null;
+    // Lenis (scroll fin) doar cu mouse; pe telefon rămâne scroll-ul nativ
+    if (c.mouse && c.miscare && window.Lenis && ST) {
+      lenis = new window.Lenis({ autoRaf: false, lerp: 0.12 });
+      lenis.on('scroll', ST.update);
+      var pasLenis = function (t) { lenis.raf(t * 1000); };
+      gsap.ticker.add(pasLenis);
+      gsap.ticker.lagSmoothing(0);
+      // Ce are scroll propriu nu trece prin Lenis
+      $$('.cos-foaie, #cos-continut, .tabel-loc').forEach(function (el) { el.setAttribute('data-lenis-prevent', ''); });
+      // Lenis se oprește cât e deschis un strat peste pagină, și în faza de joc din Labirint (fără scroll)
+      var potrivesteLenis = function () {
+        var b = document.body.classList;
+        var oprit = b.contains('cos-deschis') || b.contains('faza-joc') ||
+          $$('#breaking, #avertizare').some(function (e) { return !e.hidden; }) ||
+          !!$('dialog.inapoi-dialog[open]');
+        if (oprit) lenis.stop(); else lenis.start();
+      };
+      potrivesteLenis();
+      observa(document.body, { attributes: true, attributeFilter: ['class'] }, potrivesteLenis);
+      observa(document.body, { attributes: true, attributeFilter: ['open'], subtree: true }, potrivesteLenis);
+      $$('#breaking, #avertizare').forEach(function (e) { observa(e, { attributes: true, attributeFilter: ['hidden'] }, potrivesteLenis); });
+      curatFundal.push(function () { gsap.ticker.remove(pasLenis); lenis.destroy(); lenis = null; });
+    }
+
+    if (ST && !c.redus) {
+      // Bara de progres de 2 px, sus
+      var bara = decor('viu-progres');
+      gsap.set(bara, { scaleX: 0 });
+      // tot aici: antetul se strânge ușor după primii 80 px
+      ST.create({ start: 0, end: 'max', onUpdate: function (s) {
+        gsap.set(bara, { scaleX: s.progress });
+        html.classList.toggle('viu-strans', s.scroll() > 80);
+      } });
+      curatFundal.push(function () { bara.remove(); html.classList.remove('viu-strans'); });
+
+
+      // Titlurile h2 se lățesc când intră în ecran (doar cele în Anybody: Atkinson nu are axa de lățime)
+      $$('h2').filter(function (h) {
+        return !h.closest('#carte, .breaking, .cos') && /Anybody/.test(getComputedStyle(h).fontFamily);
+      }).forEach(function (h) {
+        var final = parseFloat(getComputedStyle(h).fontStretch) || 100;
+        gsap.fromTo(h, { fontStretch: Math.max(50, final - 22) + '%' }, {
+          fontStretch: final + '%', ease: 'none',
+          scrollTrigger: { trigger: h, start: 'top 98%', end: 'top 72%', scrub: 0.6 }
+        });
+      });
+    }
+
+    // Pe ecranele finale, secțiunile de sub ecran intră pe rând, când ajungi la ele
+    var sectiuniFinale = new Map();
+    function sectiuniPeRand(ecran) {
+      if (!ST || c.redus || !/^(ecran-final|pas-final|rezultat)$/.test(ecran.id)) return;
+      var lista = $$(':scope > section, :scope > .bloc, :scope > .actiuni, :scope > div', ecran)
+        .filter(function (e) { return vizibil(e) && e.getBoundingClientRect().top > window.innerHeight; });
+      var declansatori = lista.map(function (e) {
+        gsap.set(e, { opacity: 0, y: 28 });
+        return ST.create({
+          trigger: e, start: 'top 90%', once: true,
+          onEnter: function () { gsap.to(e, { opacity: 1, y: 0, duration: 0.7, ease: 'iesire', clearProps: 'opacity,transform,translate' }); }
+        });
+      });
+      sectiuniFinale.set(ecran, { lista: lista, declansatori: declansatori });
+    }
+    function opresteSectiuni(ecran) {
+      var s = sectiuniFinale.get(ecran);
+      if (!s) return;
+      s.declansatori.forEach(function (t) { t.kill(); });
+      gsap.set(s.lista, { clearProps: 'opacity,transform,translate' });
+      sectiuniFinale.delete(ecran);
+    }
+
+    // ---------- 9. Cursorul (doar cu mouse) ----------
+    if (c.mouse && c.miscare) {
+      var inel = decor('viu-cursor');
+      var bara2 = decor('viu-cursor-bara');
+      var cx = [gsap.quickTo(inel, 'x', { duration: 0.35, ease: 'power3' }), gsap.quickTo(bara2, 'x', { duration: 0.2, ease: 'power3' })];
+      var cy = [gsap.quickTo(inel, 'y', { duration: 0.35, ease: 'power3' }), gsap.quickTo(bara2, 'y', { duration: 0.2, ease: 'power3' })];
+      var stareCursor = '';
+      document.addEventListener('pointermove', function (e) {
+        if (e.pointerType !== 'mouse') return;
+        cx[0](e.clientX); cy[0](e.clientY); cx[1](e.clientX); cy[1](e.clientY);
+        var t = e.target;
+        var nou = t.closest && t.closest('input:not([type=checkbox]):not([type=radio]):not([type=range]), textarea') ? 'text'
+          : t.closest && t.closest('a, button, summary, label, select, [role=button], [role=radio]') ? 'buton' : 'liber';
+        if (nou !== stareCursor) {
+          stareCursor = nou;
+          html.classList.toggle('viu-cursor-text', nou === 'text');
+          html.classList.toggle('viu-cursor-buton', nou === 'buton');
+        }
+        html.classList.add('viu-cursor-pe');
+      }, cuSemnal({ passive: true }));
+      document.documentElement.addEventListener('pointerleave', function () { html.classList.remove('viu-cursor-pe'); }, cuSemnal());
+      curatFundal.push(function () { inel.remove(); bara2.remove(); html.classList.remove('viu-cursor-pe', 'viu-cursor-text', 'viu-cursor-buton'); });
+    }
+
+    // ---------- 10. Momente de reușită ----------
+    var CULORI = {
+      bursa: ['#23466E', '#1B2430', '#E6ECE4', '#7D93AE'],
+      familia: ['#A8325E', '#1B2430', '#E6ECE4', '#D29AB0'],
+      labirintul: ['#5B3F8C', '#1B2430', '#E6ECE4', '#A99AC6']
+    }[joc];
+    var tragere = null;
+    function confetti() {
+      if (c.redus || !window.confetti) return;
+      if (!tragere) {
+        // pânza noastră, decorativă, ca să o putem ascunde de cititoarele de ecran
+        var panza = document.createElement('canvas');
+        panza.className = 'viu-confetti';
+        panza.setAttribute('aria-hidden', 'true');
+        document.body.appendChild(panza);
+        tragere = window.confetti.create(panza, { resize: true, useWorker: true });
+      }
+      var baza = { particleCount: 70, spread: 62, startVelocity: 48, ticks: 240, gravity: 1.1, scalar: 0.9, shapes: ['square'], colors: CULORI };
+      tragere(Object.assign({ angle: 60, origin: { x: 0, y: 0.9 } }, baza));
+      tragere(Object.assign({ angle: 120, origin: { x: 1, y: 0.9 } }, baza));
+    }
+    var sarbatorit = {};
+    function oData(cheie) { if (sarbatorit[cheie]) return; sarbatorit[cheie] = true; confetti(); }
+    // Banking: bara scopului ajunge la 100% (doar când urcă la 100, nu dacă era deja acolo)
+    var textScop = $('#scop-text');
+    if (textScop) {
+      var procent = function () { var m = textScop.textContent.match(/(\d+)%/); return m ? +m[1] : null; };
+      var inainte = procent();
+      observa(textScop, { childList: true, characterData: true, subtree: true }, function () {
+        var acum = procent();
+        if (inainte !== null && inainte < 100 && acum >= 100 && vizibil(textScop)) oData('scop');
+        inainte = acum;
+      });
+    }
+    // Labirintul: ecranul de rezultat; Familia: ai pus ceva în pușculiță
+    observa($('#rezultat'), { attributes: true, attributeFilter: ['hidden'] }, function () {
+      if ($('#rezultat').hidden) sarbatorit.rezultat = false; // joc nou, moment nou
+      else gsap.delayedCall(0.6, function () { oData('rezultat'); });
+    });
+    observa($('#pusculita-ales'), { attributes: true, attributeFilter: ['hidden'] }, function () {
+      var el = $('#pusculita-ales');
+      if (!el.hidden && citeste(el.textContent) > 0) oData('pusculita');
+    });
+
     // ---------- 1. Cortina de intrare ----------
     function cortina() {
       var nume = { bursa: 'Banking', familia: 'The Breadwinner', labirintul: 'The Maze' }[joc] || '';
@@ -534,8 +678,16 @@
         onComplete: function () { split.revert(); el.remove(); sari(); }
       });
       // Numele jocului: literele apar și se lățesc de la 50% la 125%, una după alta
-      tl.fromTo(split.chars, { opacity: 0, fontStretch: '50%' },
-        { opacity: 1, fontStretch: '125%', duration: 0.55, ease: 'equi', stagger: { each: 0.025 } }, 0)
+      // Lățimea urcă în trepte de 5%: fontul nu mai e recalculat la fiecare cadru (pe telefon: de la ~43 la ~53 fps)
+      tl.fromTo(split.chars, { opacity: 0, '--latime': 50 }, {
+        opacity: 1, '--latime': 125, duration: 0.55, ease: 'equi', stagger: { each: 0.025 },
+        onUpdate: function () {
+          this.targets().forEach(function (e) {
+            var v = Math.round(parseFloat(e.style.getPropertyValue('--latime')) / 5) * 5 + '%';
+            if (e.style.fontStretch !== v) e.style.fontStretch = v;
+          });
+        }
+      }, 0)
         // Cortina se ridică; marginea de jos rămâne curbată (elipsa)
         .to(el, { clipPath: 'ellipse(150% 0% at 50% 0%)', duration: 0.5, ease: 'equi' }, 0.62)
         .to(p, { yPercent: -40, opacity: 0, duration: 0.35, ease: 'equi' }, 0.62);
