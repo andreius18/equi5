@@ -161,6 +161,8 @@ Surpriza din luna 8 vine imediat după criză, intenționat: cine n-are bani în
 
 **12 luni**, cam 30 de secunde pe lună: o partidă durează 6–8 minute.
 
+**Ce înveți** (rândul de deasupra instrucțiunilor, hotărât de echipă): „cum funcționează investițiile. Vezi ce e sigur, ce e riscant și ce se întâmplă cu banii tăi în timp.”
+
 **Instrucțiunile de pe ecranul cu scopul** („Cum se joacă”, scurte):
 1. Ai 12 luni. Fiecare lună e o tură: citești știrile, apoi hotărăști unde ții banii.
 2. Pui sau scoți bani din Depozit, Titluri de stat, Acțiuni, Aur și, din luna 9, din Zona de risc. Ce nu pui nicăieri rămâne în Pușculiță.

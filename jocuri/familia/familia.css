@@ -91,6 +91,7 @@ h1, h2, h3 { margin: 0; }
 .actiuni { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 1.5rem; }
 
 .nota { font-size: 0.875rem; color: var(--estompat); }
+.scopul-jocului { margin-top: 0.9rem; padding-left: 0.75rem; border-left: 3px solid var(--familia); }
 .gol { padding: 1rem 0; color: var(--estompat); }
 
 /* ---------- Pasul 1: lista ---------- */

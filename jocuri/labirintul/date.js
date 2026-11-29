@@ -147,6 +147,7 @@ var TEXTE = {
   propozitieStart: 'Opt răscruci, patru uși la fiecare. La ieșire afli pentru ce strângi, de fapt, bani.',
   faptStart: '29 din 69 de colegi din liceul nostru pun bani deoparte regulat, pentru ceva anume.',
   butonStart: 'Intră în labirint',
+  scopulJocului: 'să-ți găsești scopul financiar: pentru ce strângi bani și în cât timp ajungi la el.',
   // Instrucțiunile de pe ecranul de start (scurte)
   instructiuni: [
     'La fiecare răscruce citești întrebarea și alegi una din cele 4 uși.',

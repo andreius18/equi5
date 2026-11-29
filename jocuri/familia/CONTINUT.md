@@ -485,7 +485,7 @@ Sub ele, doar fapte cu cifrele tale (fără lecție):
 
 Jos pe pagină: „Prețurile sunt orientative, luate din magazine online din România, în noiembrie 2026.” (Fraza „Familia, venitul și situațiile sunt inventate” a fost scoasă, hotărât de echipă.)
 
-Pe ecranul cu lista e un bloc „Cum se joacă” (5 rânduri scurte): lista pentru 28 de zile, magazinul (3 minute sau „Joc fără timer”), săptămânile (contul și situațiile), magazinul de lângă casă când rămâi fără ceva, finalul cu pușculița.
+Pe ecranul cu lista e rândul „Ce înveți: să-ți gestionezi bugetul pe o lună și să reduci cheltuielile impulsive.” (hotărât de echipă), apoi un bloc „Cum se joacă” (5 rânduri scurte): lista pentru 28 de zile, magazinul (3 minute sau „Joc fără timer”), săptămânile (contul și situațiile), magazinul de lângă casă când rămâi fără ceva, finalul cu pușculița.
 
 ## Cartea de final a anului — păstrată pentru mai târziu, nu apare în joc
 E ecranul pe care elevii îl arată altora și pe care juriul îl vede ca o captură de ecran. Se citește dintr-o privire. Fără lecție, fără verdict („Bravo!”), fără profil (ca la Banking sau la The Maze), fără comparație cu alți jucători.
