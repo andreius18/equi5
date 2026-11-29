@@ -121,6 +121,16 @@ h2 { font-family: var(--font-titlu); font-weight: 700; font-size: 1.25rem; margi
 .firma { padding: 0.7rem 0; border-bottom: 1px solid var(--linie-fina); }
 .motto { font-size: 0.875rem; color: var(--estompat); }
 
+/* ---------- Zona de risc: sub o linie, bordură întreruptă ---------- */
+.zona { margin-top: 1.5rem; padding-top: 1.5rem; border-top: 1px solid var(--cerneala); }
+.zona[hidden] { display: none; }
+.tip-zona { border: 2px dashed var(--bursa); }
+.eticheta-zona { font-size: 0.75rem; font-weight: 800; letter-spacing: 0.04em; margin-bottom: 0.4rem; }
+.firma-nume { display: flex; align-items: center; gap: 0.4rem; }
+.avertizare-text { font-size: clamp(1.125rem, 3vw, 1.5rem); font-weight: 600; line-height: 1.35; }
+.avertizare-butoane { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+.avertizare .buton-linie { color: var(--hartie); border-color: var(--hartie); }
+
 .mai-departe { display: flex; justify-content: flex-end; margin-top: 1rem; }
 
 /* ---------- BREAKING pe tot ecranul ---------- */

@@ -100,6 +100,18 @@
     </div>
   </div>
 
+  <!-- Zona de risc: avertizarea cu riscul în cifre, o singură dată, prima oară când intri -->
+  <div class="breaking avertizare" id="avertizare" role="dialog" aria-modal="true" aria-labelledby="avertizare-eticheta" hidden>
+    <div class="breaking-interior">
+      <p class="eticheta" id="avertizare-eticheta">Zona de risc</p>
+      <p class="avertizare-text" id="avertizare-text"></p>
+      <div class="avertizare-butoane">
+        <button type="button" class="buton buton-plin" id="avertizare-intru"></button>
+        <button type="button" class="buton buton-linie" id="avertizare-nu"></button>
+      </div>
+    </div>
+  </div>
+
   <footer class="subsol"><p id="subsol"></p></footer>
 
   <div class="ascuns-vizual" id="anunt" aria-live="polite"></div>
@@ -110,5 +122,6 @@
   <script src="banking-motor.js"></script>
   <script src="banking-final.js"></script>
   <script src="banking-ui.js"></script>
+  <script src="banking-zona-ui.js"></script>
 </body>
 </html>
