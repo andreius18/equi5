@@ -1,26 +1,36 @@
 // inapoi.js: butonul „Înapoi” din antetul celor 3 jocuri. Un singur fișier pentru toate.
 // Butonul e un link real spre pagina principală (merge și fără JavaScript).
-// Dacă jocul are progres, întâi întrebăm „Ieși din joc?”; pe primul ecran ieșim direct.
+// La clic: întâi întrebăm jocul dacă poate face un pas înapoi (ecranul anterior). Dacă da, atât.
+// Dacă nu mai e nimic de dat înapoi: cu progres întrebăm „Ieși din joc?”, altfel ieșim direct.
 // Ieșirea încarcă altă pagină, deci starea jocului (memorie, DOM, timere) dispare toată.
 // Răspunsurile anonime din localStorage (măsurătorile echipei) NU se ating.
 (function (radacina) {
   var ACASA = '../../index.html';
+  var IESIRE = { titlu: 'Ieși din joc?', text: 'Pierzi tot progresul.', da: 'Ieși', nu: 'Rămân' };
 
   function creeaza(doc, win) {
-    var joc = { areProgres: function () { return false; }, laIesire: function () {} };
+    var joc = {
+      areProgres: function () { return false; },
+      laIesire: function () {},
+      inapoiPas: function () { return false; }
+    };
     var dialog = null;
+    var laDa = null;   // ce face „Ieși” (sau butonul de da al unei alte confirmări)
     var iesit = false;
 
     var api = {
-      // fiecare joc spune: are progres acum? ce oprește la ieșire (timere)?
+      // fiecare joc spune: are progres acum? ce oprește la ieșire (timere)? poate da un pas înapoi?
+      // inapoiPas() întoarce true dacă jocul a mers singur la ecranul anterior, false dacă nu mai are unde.
       porneste: function (optiuni) {
         if (optiuni && optiuni.areProgres) joc.areProgres = optiuni.areProgres;
         if (optiuni && optiuni.laIesire) joc.laIesire = optiuni.laIesire;
+        if (optiuni && optiuni.inapoiPas) joc.inapoiPas = optiuni.inapoiPas;
       },
       // separat, ca testele să o poată înlocui
       navigheaza: function (adresa) { win.location.href = adresa; },
       iesi: iesi,
       cere: cere,
+      confirma: confirma,
       deschis: function () { return !!(dialog && dialog.open); }
     };
 
@@ -38,20 +48,20 @@
       api.navigheaza(adresaAcasa());
     }
 
+    function esc(t) { return String(t).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+
     function construiesteDialog() {
       dialog = doc.createElement('dialog');
       dialog.className = 'inapoi-dialog';
       dialog.setAttribute('aria-labelledby', 'inapoi-titlu');
       dialog.setAttribute('aria-describedby', 'inapoi-text');
-      dialog.innerHTML =
-        '<p class="inapoi-titlu" id="inapoi-titlu">Ieși din joc?</p>' +
-        '<p id="inapoi-text">Pierzi tot progresul.</p>' +
-        '<div class="inapoi-butoane">' +
-          '<button type="button" class="buton buton-plin" data-inapoi-iesi>Ieși</button>' +
-          '<button type="button" class="buton buton-linie" data-inapoi-raman>Rămân</button>' +
-        '</div>';
       dialog.addEventListener('click', function (e) {
-        if (e.target.closest('[data-inapoi-iesi]')) return iesi();
+        if (e.target.closest('[data-inapoi-iesi]')) {
+          var f = laDa;
+          laDa = null;
+          if (dialog.open) dialog.close();
+          return f && f();
+        }
         if (e.target.closest('[data-inapoi-raman]') || e.target === dialog) dialog.close(); // clic pe fundal = Rămân
       });
       // Escape închide doar confirmarea, nu și BREAKING-ul sau coșul de sub ea
@@ -59,12 +69,31 @@
       doc.body.appendChild(dialog);
     }
 
-    function cere() {
-      if (!joc.areProgres()) return iesi();
+    // O confirmare cu două butoane. texte: { titlu, text, da, nu }; laConfirmare: ce facem la „da”.
+    // Familia o folosește pentru „Pierzi coșul”; ieșirea din joc o folosește cu textele IESIRE.
+    function confirma(texte, laConfirmare) {
       if (!dialog) construiesteDialog();
       if (dialog.open) return;
+      texte = texte || {};
+      dialog.innerHTML =
+        '<p class="inapoi-titlu" id="inapoi-titlu">' + esc(texte.titlu || IESIRE.titlu) + '</p>' +
+        '<p id="inapoi-text">' + esc(texte.text || IESIRE.text) + '</p>' +
+        '<div class="inapoi-butoane">' +
+          '<button type="button" class="buton buton-plin" data-inapoi-iesi>' + esc(texte.da || IESIRE.da) + '</button>' +
+          '<button type="button" class="buton buton-linie" data-inapoi-raman>' + esc(texte.nu || IESIRE.nu) + '</button>' +
+        '</div>';
+      laDa = laConfirmare;
       dialog.showModal();
       dialog.querySelector('[data-inapoi-raman]').focus(); // varianta sigură primește focusul
+    }
+
+    function cere() {
+      if (dialog && dialog.open) return;
+      var facut = false;
+      try { facut = joc.inapoiPas() === true; } catch (e) { facut = false; } // dacă pasul înapoi se strică, rămâne ieșirea
+      if (facut) return;
+      if (!joc.areProgres()) return iesi();
+      confirma(IESIRE, iesi);
     }
 
     doc.addEventListener('click', function (e) {

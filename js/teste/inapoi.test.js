@@ -141,3 +141,79 @@ test('dacă laIesire aruncă o eroare, tot ieșim', () => {
   p.apasaInapoi();
   assert.deepEqual(p.adrese, ['../../index.html']);
 });
+
+// ---------- Pasul înapoi (inapoiPas) ----------
+test('inapoiPas întoarce true: jocul a dat singur un pas înapoi, nu ieșim și nu întrebăm', () => {
+  const p = pagina('../../index.html');
+  let pasi = 0;
+  p.api.porneste({ areProgres: () => true, inapoiPas: () => { pasi++; return true; } });
+  const e = p.apasaInapoi();
+  assert.equal(e.oprit, true, 'linkul nu mai duce acasă');
+  assert.equal(pasi, 1);
+  assert.equal(p.dialog.open, false);
+  assert.deepEqual(p.adrese, []);
+});
+
+test('inapoiPas întoarce false: ca înainte (cu progres → confirmare, fără → acasă)', () => {
+  const p = pagina('../../index.html');
+  let progres = true;
+  p.api.porneste({ areProgres: () => progres, inapoiPas: () => false });
+  p.apasaInapoi();
+  assert.equal(p.dialog.open, true);
+  assert.match(p.dialog.innerHTML, /Ieși din joc\?/);
+  p.apasaRaman();
+  progres = false;
+  p.apasaInapoi();
+  assert.deepEqual(p.adrese, ['../../index.html']);
+});
+
+test('pași înapoi până pe primul ecran, apoi acasă', () => {
+  const p = pagina('../../index.html');
+  let ecran = 3; // 3 → 2 → 1 → 0 (primul ecran)
+  p.api.porneste({ areProgres: () => ecran > 0, inapoiPas: () => (ecran > 0 ? (ecran--, true) : false) });
+  p.apasaInapoi(); p.apasaInapoi(); p.apasaInapoi();
+  assert.equal(ecran, 0);
+  assert.deepEqual(p.adrese, []);
+  p.apasaInapoi();
+  assert.equal(p.dialog.open, false, 'pe primul ecran nu întrebăm');
+  assert.deepEqual(p.adrese, ['../../index.html']);
+});
+
+test('dacă inapoiPas aruncă o eroare, rămâne ieșirea obișnuită', () => {
+  const p = pagina('../../index.html');
+  p.api.porneste({ areProgres: () => false, inapoiPas: () => { throw new Error('x'); } });
+  p.apasaInapoi();
+  assert.deepEqual(p.adrese, ['../../index.html']);
+});
+
+test('inapoiPas întoarce ceva care nu e true (undefined): tratăm ca false', () => {
+  const p = pagina('../../index.html');
+  p.api.porneste({ areProgres: () => false, inapoiPas: () => undefined });
+  p.apasaInapoi();
+  assert.deepEqual(p.adrese, ['../../index.html']);
+});
+
+test('confirma(): alte texte (ca „Pierzi coșul”); „da” face pasul, „Rămân” nu face nimic', () => {
+  const p = pagina('../../index.html');
+  let facut = 0;
+  p.api.confirma({ titlu: 'Te întorci la listă?', text: 'Pierzi coșul.', da: 'Mă întorc' }, () => { facut++; });
+  assert.equal(p.dialog.open, true);
+  assert.match(p.dialog.innerHTML, /Pierzi coșul\./);
+  assert.match(p.dialog.innerHTML, /Mă întorc/);
+  p.apasaRaman();
+  assert.equal(facut, 0);
+  p.api.confirma({ text: 'Pierzi coșul.' }, () => { facut++; });
+  p.apasaIesi();
+  assert.equal(facut, 1);
+  assert.equal(p.dialog.open, false);
+  assert.deepEqual(p.adrese, [], 'confirmarea de pas nu iese din joc');
+});
+
+test('cât e deschisă o confirmare, „Înapoi” nu mai face încă un pas', () => {
+  const p = pagina('../../index.html');
+  let pasi = 0;
+  p.api.porneste({ inapoiPas: () => { pasi++; return true; } });
+  p.api.confirma({ text: 'Pierzi coșul.' }, () => {});
+  p.apasaInapoi();
+  assert.equal(pasi, 0);
+});
