@@ -1,2 +1,9 @@
 # Capturile de inspirație pentru faza de design: rămân doar local, nu ajung pe site
 inspiratie/
+
+.agents/
+.claude/skills/
+skills-lock.json
+.agents/
+.claude/skills/
+skills-lock.json
