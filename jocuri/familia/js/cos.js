@@ -598,6 +598,7 @@
     if (b.id === 'fara-timer') {
       faraTimer = !faraTimer;
       b.setAttribute('aria-pressed', faraTimer ? 'true' : 'false');
+      b.textContent = faraTimer ? 'Joc cu timer' : 'Joc fără timer';
       $('timer-nota').textContent = faraTimer
         ? 'Fără timer: stai în magazin cât vrei.'
         : 'În magazin ai 3 minute la fiecare drum. Lista o faci fără grabă.';
