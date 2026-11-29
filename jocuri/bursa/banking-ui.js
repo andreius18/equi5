@@ -167,6 +167,91 @@
 
   var deschis = { actiuni: false };
 
+  // ---------- Graficele (banking-grafic.js) ----------
+  // grafice[id] = intervalul ales, doar pentru graficele deschise
+  var grafice = {};
+  var animeaza = false; // la „Luna următoare”, liniile se trasează treptat
+
+  // Rândul pe care îl atingi ca să deschizi graficul (numele activului)
+  function capGrafic(id, interior) {
+    return '<button type="button" class="rand-grafic" data-act="grafic" data-id="' + id + '" aria-expanded="' + !!grafice[id] + '">' +
+      interior + '<span class="rand-grafic-indiciu">' + (grafice[id] ? 'Ascunde graficul' : 'Grafic') + '</span></button>';
+  }
+
+  function blocGrafic(id, nume) {
+    if (!grafice[id]) return '';
+    var G = BankingGrafic, ser = G.serie(s, id);
+    if (ser.length < 2) return '<div class="grafic"><p class="nota">Graficul apare după prima lună.</p></div>';
+    var al = grafice[id];
+    var luniJucate = ser.map(function (p) { return p.luna; });
+    var de = al.fel === 'intre' ? Math.min(al.de, al.la) : luniJucate[0];
+    var la = al.fel === 'intre' ? Math.max(al.de, al.la) : luniJucate[luniJucate.length - 1];
+    var bucata = G.interval(ser, al);
+    var d = G.desen(id, bucata, G.luniCuBani(s, id));
+    var ch = G.schimbare(bucata);
+    var buton = function (fel, luni, text) {
+      var activ = al.fel === fel && (fel !== 'ultimele' || al.luni === luni);
+      return '<button type="button" class="buton buton-mic buton-linie" data-act="interval" data-id="' + id + '" data-fel="' + fel + '"' +
+        (luni ? ' data-luni="' + luni + '"' : '') + ' aria-pressed="' + activ + '">' + text + '</button>';
+    };
+    var lista = function (cheie, eticheta, ales) {
+      return '<label>' + eticheta + ' <select data-act="interval-luna" data-id="' + id + '" data-cheie="' + cheie + '">' +
+        luniJucate.map(function (l) { return '<option value="' + l + '"' + (l === ales ? ' selected' : '') + '>' + l + '</option>'; }).join('') +
+        '</select></label>';
+    };
+    var primaB = bucata[0], ultimaB = bucata[bucata.length - 1];
+    return '<div class="grafic" data-grafic="' + id + '">' +
+      '<div class="grafic-intervale" role="group" aria-label="Intervalul graficului">' +
+      buton('tot', 0, 'Tot') + buton('ultimele', 3, 'Ultimele 3 luni') + buton('ultimele', 6, 'Ultimele 6 luni') + '</div>' +
+      '<div class="grafic-luni">' + lista('de', 'de la luna', de) + lista('la', 'la luna', la) + '</div>' +
+      '<div class="grafic-zona" tabindex="0" role="img" data-puncte=\'' + JSON.stringify(d.puncte) + '\' ' +
+      'aria-label="' + esc(nume) + ': 100 de lei puși când a apărut au ajuns la ' + lei(ultimaB.valoare) + ' în luna ' + ultimaB.luna +
+      '. Folosește săgețile ca să vezi fiecare lună.">' + d.svg + '</div>' +
+      '<p class="grafic-info" aria-live="polite">Atinge graficul ca să vezi luna și valoarea.</p>' +
+      '<p class="grafic-schimbare ' + ch.directie + '">' + procent(ch.procent) + ' de la luna ' + primaB.luna + ' la luna ' + ultimaB.luna +
+      ' <span class="nota">(100 de lei puși când a apărut, linia punctată = valoarea de start, cerc = ai pus bani)</span></p></div>';
+  }
+
+  // Atingere / mouse / săgeți: arată luna și valoarea cea mai apropiată
+  function arataPunct(zona, i) {
+    var p = JSON.parse(zona.dataset.puncte);
+    i = Math.max(0, Math.min(p.length - 1, i));
+    zona.dataset.ales = i;
+    var c = zona.querySelector('.grafic-cursor');
+    if (c) { c.setAttribute('cx', p[i].cx); c.setAttribute('cy', p[i].cy); c.setAttribute('visibility', 'visible'); }
+    zona.parentNode.querySelector('.grafic-info').textContent = 'Luna ' + p[i].luna + ': ' + lei(p[i].valoare);
+  }
+  function punctDinPozitie(zona, clientX) {
+    var r = zona.getBoundingClientRect(), x = (clientX - r.left) / r.width;
+    var p = JSON.parse(zona.dataset.puncte), best = 0;
+    p.forEach(function (q, i) { if (Math.abs(q.x - x) < Math.abs(p[best].x - x)) best = i; });
+    return best;
+  }
+  document.addEventListener('pointermove', function (e) {
+    var z = e.target.closest && e.target.closest('.grafic-zona');
+    if (z) arataPunct(z, punctDinPozitie(z, e.clientX));
+  });
+  document.addEventListener('pointerdown', function (e) {
+    var z = e.target.closest && e.target.closest('.grafic-zona');
+    if (z) arataPunct(z, punctDinPozitie(z, e.clientX));
+  });
+
+  // La „Luna următoare”: linia graficelor deschise se trasează treptat (fără animație cu prefers-reduced-motion)
+  function traseazaLinii() {
+    if (!animeaza) return;
+    animeaza = false;
+    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    document.querySelectorAll('.grafic-linie').forEach(function (l) {
+      var len = l.getTotalLength();
+      l.style.transition = 'none';
+      l.style.strokeDasharray = len;
+      l.style.strokeDashoffset = len;
+      l.getBoundingClientRect(); // ca browserul să ia în seamă pornirea
+      l.style.transition = 'stroke-dashoffset 0.9s var(--ease)';
+      l.style.strokeDashoffset = '0';
+    });
+  }
+
   function cardTip(t) {
     var v, ch = null, corp = '';
     if (t.id === 'pusculita') {
@@ -185,11 +270,13 @@
       corp = '<button type="button" class="buton buton-mic buton-linie" data-act="deschide" data-id="actiuni" aria-expanded="' + deschis.actiuni + '">' +
         (deschis.actiuni ? 'Ascunde firmele' : 'Vezi firmele') + '</button>' + (deschis.actiuni ? listaFirme() : '');
     }
+    var areGrafic = t.id === 'depozit' || t.id === 'titluri' || t.id === 'aur';
+    var cap = '<span class="tip-cap">' + icon(t.id) + '<span class="tip-nume">' + esc(t.nume) + '</span></span>';
     return '<article class="tip" id="tip-' + t.id + '">' +
-      '<div class="tip-cap">' + icon(t.id) + '<h3>' + esc(t.nume) + '</h3></div>' +
+      '<h3>' + (areGrafic ? capGrafic(t.id, cap) : cap) + '</h3>' +
       '<p class="tip-propozitie">' + esc(t.propozitie) + '</p>' +
       '<p class="tip-bani"><span>Banii tăi aici:</span> <b>' + lei(v) + '</b>' + (ch !== null && v > 0 ? ' <span class="schimbare">' + procent(ch) + ' luna asta</span>' : '') + '</p>' +
-      corp + '</article>';
+      (areGrafic ? blocGrafic(t.id, t.nume) : '') + corp + '</article>';
   }
 
   // Lista firmelor, grupată pe domenii, doar cele deblocate
@@ -200,11 +287,11 @@
         return '<section class="domeniu"><h4>' + icon(d.id) + esc(d.nume) + '</h4>' +
           firme.filter(function (f) { return f.domeniu === d.id; }).map(function (f) {
             var v = M.valoare(s, f.id), ch = M.schimbareLuna(s, f.id);
-            return '<div class="firma"><p class="firma-nume"><b>' + esc(f.nume) + '</b> · ' + esc(f.ceFace) + '</p>' +
+            return '<div class="firma"><p class="firma-nume">' + capGrafic(f.id, '<span><b>' + esc(f.nume) + '</b> · ' + esc(f.ceFace) + '</span>') + '</p>' +
               '<p class="motto">„' + esc(f.motto) + '”</p>' +
               '<p class="tip-bani"><span>Banii tăi aici:</span> <b>' + lei(v) + '</b>' +
               (ch !== null ? ' <span class="schimbare">' + procent(ch) + ' față de luna trecută</span>' : '') + '</p>' +
-              controale(f.id, f.nume) + '</div>';
+              blocGrafic(f.id, f.nume) + controale(f.id, f.nume) + '</div>';
           }).join('') + '</section>';
       }).join('') + '</div>';
   }
@@ -213,6 +300,7 @@
     var tipuri = M.tipuriDeblocate(s).filter(function (t) { return t.id !== 'cripto'; }); // Cripto stă în Zona de risc
     $('tipuri').innerHTML = tipuri.map(cardTip).join('');
     if (window.BankingZonaUI) window.BankingZonaUI.deseneaza(s, ultima);
+    traseazaLinii();
   }
 
   function deseneazaLuna() {
@@ -264,6 +352,7 @@
     var ev = M.lunaUrmatoare(s);
     if (!ev || ev.final) return finalul();
     ultima = ev;
+    animeaza = true;
     deseneazaLuna();
     window.scrollTo(0, 0);
     if ($('breaking').hidden) $('titlu-luna').focus();
@@ -302,6 +391,16 @@
     var b = e.target.closest('button');
     if (!b) return;
     if (b.dataset.act === 'pune' || b.dataset.act === 'scoate') return muta(b.dataset.act, b.dataset.id);
+    if (b.dataset.act === 'grafic') {
+      var gid = b.dataset.id;
+      if (grafice[gid]) delete grafice[gid]; else grafice[gid] = { fel: 'tot' };
+      return redeseneazaSiFocus('[data-act="grafic"][data-id="' + gid + '"]');
+    }
+    if (b.dataset.act === 'interval') {
+      grafice[b.dataset.id] = b.dataset.fel === 'ultimele' ? { fel: 'ultimele', luni: Number(b.dataset.luni) } : { fel: 'tot' };
+      return redeseneazaSiFocus('[data-act="interval"][data-id="' + b.dataset.id + '"][data-fel="' + b.dataset.fel + '"]' +
+        (b.dataset.luni ? '[data-luni="' + b.dataset.luni + '"]' : ''));
+    }
     if (b.dataset.act === 'deschide') {
       deschis[b.dataset.id] = !deschis[b.dataset.id];
       deseneazaTipuri();
@@ -316,8 +415,31 @@
       $('titlu-luna').focus();
       return;
     }
-    if (b.id === 'din-nou') { deschis = { actiuni: false }; return start(); }
+    if (b.id === 'din-nou') { deschis = { actiuni: false }; grafice = {}; return start(); }
   });
+  function redeseneazaSiFocus(selector) {
+    deseneazaTipuri();
+    var el = document.querySelector(selector);
+    if (el) el.focus();
+  }
+  // „de la luna X” / „la luna Y”
+  document.addEventListener('change', function (e) {
+    var sel = e.target;
+    if (!sel.matches || !sel.matches('select[data-act="interval-luna"]')) return;
+    var id = sel.dataset.id, bloc = sel.closest('.grafic');
+    var de = Number(bloc.querySelector('[data-cheie="de"]').value), la = Number(bloc.querySelector('[data-cheie="la"]').value);
+    grafice[id] = { fel: 'intre', de: de, la: la };
+    redeseneazaSiFocus('select[data-act="interval-luna"][data-id="' + id + '"][data-cheie="' + sel.dataset.cheie + '"]');
+  });
+  // Săgețile pe grafic: luna anterioară / următoare
+  document.addEventListener('keydown', function (e) {
+    if (!e.target.matches || !e.target.matches('.grafic-zona')) return;
+    if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
+    e.preventDefault();
+    var i = e.target.dataset.ales === undefined ? -1 : Number(e.target.dataset.ales);
+    arataPunct(e.target, e.key === 'ArrowRight' ? i + 1 : Math.max(0, i - 1));
+  });
+
   // Enter în câmpul de sumă = „Pune”
   document.addEventListener('keydown', function (e) {
     if (e.key === 'Escape' && !$('breaking').hidden) $('breaking-ok').click();
@@ -332,6 +454,7 @@
   // Ce folosește banking-zona-ui.js
   window.BankingUI = {
     stare: function () { return s; }, lei: lei, procent: procent, esc: esc, icon: icon, controale: controale,
+    capGrafic: capGrafic, blocGrafic: blocGrafic,
     muta: muta, redeseneaza: function () { deseneazaScop(); deseneazaTipuri(); antet(); }, anunta: anunta
   };
 

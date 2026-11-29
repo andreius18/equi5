@@ -102,7 +102,46 @@ h2 { font-family: var(--font-titlu); font-weight: 700; font-size: 1.25rem; margi
 .tipuri { display: grid; gap: 0.75rem; }
 .tip { padding: 1rem; border: 1px solid var(--linie); }
 .tip-cap { display: flex; align-items: center; gap: 0.5rem; }
-.tip-cap h3 { font-size: 1.125rem; }
+.tip h3 { font-size: 1.125rem; }
+
+/* ---------- Graficele (doar interfață) ---------- */
+/* Rândul pe care îl atingi ca să deschizi graficul */
+.rand-grafic {
+  display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; width: 100%;
+  min-height: 44px; padding: 0.2rem 0; margin: 0;
+  font: inherit; color: inherit; text-align: left; background: none; border: 0; cursor: pointer;
+}
+.rand-grafic-indiciu {
+  flex: none; font-size: 0.8125rem; font-weight: 600; padding: 0.25rem 0.6rem;
+  border: 1px solid var(--linie); font-family: var(--font-text); letter-spacing: 0;
+}
+@media (hover: hover) { .rand-grafic:hover .rand-grafic-indiciu { background: var(--cerneala); color: var(--hartie); border-color: var(--cerneala); } }
+.rand-grafic[aria-expanded="true"] .rand-grafic-indiciu { background: var(--nuanta); }
+.firma-nume .rand-grafic { font-weight: 400; }
+
+.grafic { margin: 0.6rem 0 0.4rem; padding: 0.75rem; background: var(--nuanta); border: 1px solid var(--linie-fina); }
+.grafic-intervale { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+.grafic-luni { display: flex; flex-wrap: wrap; gap: 0.75rem; margin: 0.5rem 0; font-size: 0.875rem; }
+.grafic-luni select {
+  min-height: 40px; min-width: 3.5rem; margin-left: 0.25rem; padding: 0 0.4rem;
+  font: inherit; color: inherit; background: var(--hartie); border: 1px solid var(--linie);
+}
+.grafic-zona { position: relative; width: 100%; max-width: 40rem; aspect-ratio: 320 / 150; touch-action: pan-y; cursor: crosshair; }
+.grafic-svg { width: 100%; height: 100%; overflow: visible; }
+/* verde peste start, roșu sub start (culori cerute de echipă, doar pentru linie; semnul + / − e și în text) */
+body.banking { --urca: #1E7A47; --scade: #B42A2A; }
+.grafic-linie { fill: none; stroke-width: 2.25; stroke-linejoin: round; stroke-linecap: round; vector-effect: non-scaling-stroke; }
+.grafic-linie.urca { stroke: var(--urca); }
+.grafic-linie.scade { stroke: var(--scade); }
+.grafic-start { stroke: var(--cerneala); stroke-width: 1; stroke-dasharray: 4 4; opacity: 0.55; vector-effect: non-scaling-stroke; }
+.grafic-eticheta { font-size: 12px; fill: var(--estompat); font-family: var(--font-text); }
+.grafic-pus { fill: var(--hartie); stroke: var(--bursa); stroke-width: 2; vector-effect: non-scaling-stroke; }
+.grafic-cursor { fill: var(--cerneala); }
+.grafic-info { font-weight: 600; font-size: 0.9375rem; margin-top: 0.4rem; }
+.grafic-schimbare { font-size: 0.9375rem; font-weight: 700; margin-top: 0.2rem; }
+.grafic-schimbare .nota { font-weight: 400; display: block; }
+.grafic-schimbare.urca { color: var(--urca); }
+.grafic-schimbare.scade { color: var(--scade); }
 .iconita { width: 22px; height: 22px; flex: none; fill: none; stroke: var(--bursa); stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }
 .tip-propozitie { color: var(--estompat); font-size: 0.9375rem; margin: 0.2rem 0 0.4rem; }
 .tip-bani b { font-size: 1.125rem; }

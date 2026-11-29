@@ -161,6 +161,16 @@ Surpriza din luna 8 vine imediat după criză, intenționat: cine n-are bani în
 
 **12 luni**, cam 30 de secunde pe lună: o partidă durează 6–8 minute.
 
+### Graficul fiecărui activ (doar pe ecran, nu schimbă cifrele)
+- Atingi rândul unui activ (Depozit, Titluri de stat, Aur, fiecare dintre cele 15 firme, fiecare dintre cele 4 monede din Zona de risc) și se deschide graficul lui. Atingi din nou și se închide.
+- Graficul arată cât au ajuns **100 de lei puși când a apărut** activul (doar lei, ca în tabelul de final), pe lunile deja jucate.
+- Intervalul: „Tot”, „Ultimele 3 luni”, „Ultimele 6 luni” sau „de la luna X la luna Y”.
+- Linia e **verde** dacă la sfârșitul intervalului valoarea e peste cea de la început, **roșie** dacă e sub. O linie punctată arată valoarea de start. Un cerc arată lunile în care ai pus bani. Sub grafic: schimbarea în procente pe interval (cu semn, nu doar culoare).
+- La atingere (sau cu săgețile) vezi luna și valoarea.
+- Între două luni, linia are 4 puncte intermediare, ca să pară vie. Sunt generate la fel la fiecare joc (fără noroc) și sunt **doar desen**: nu intră în calcule. Valorile de la începutul fiecărei luni sunt exact cele din joc. Depozitul nu tremură între luni (crește sigur).
+- La „Luna următoare”, linia se trasează treptat; fără animație dacă telefonul are setarea „mișcare redusă”.
+- Marcajul „(cifră inventată pentru joc)” rămâne o singură dată pe ecran.
+
 ## Știrile
 
 Trei niveluri:
@@ -316,7 +326,7 @@ Sus, sub titlu, un singur marcaj scurt pentru tot ecranul: „(cifră inventată
 
 Pentru noi: toate sumele și procentele de pe ecranul final (exemplele 140, 2.340, 2.050, 120 și 200 de lei, −18%, 0%, X, Y) sunt inventate pentru joc, nu o prognoză.
 
-Tăiat: graficul, „Stilul tău”, comparația cu „împărțit egal” (spunea indirect „așa trebuia să faci”).
+Tăiat: graficul de pe ecranul de final, „Stilul tău”, comparația cu „împărțit egal” (spunea indirect „așa trebuia să faci”). (Graficul pe fiecare activ, în timpul lunii, nu mai e tăiat: vezi „Graficul fiecărui activ”.)
 
 ## Întrebarea de măsurare (la început și la final, anonim)
 „Dacă ai avea 1.000 de lei reali, ce ai face cu ei?”

@@ -32,10 +32,11 @@
     if (intrat && deschis) {
       h += '<div class="lista-firme">' + monede.map(function (m) {
         var v = M.valoare(s, m.id), p = M.schimbareLuna(s, m.id);
-        return '<div class="firma"><p class="firma-nume">' + UI.icon('cripto') + '<b>' + UI.esc(m.nume) + '</b></p>' +
+        // același grafic ca la celelalte active: se vede forma monedei (urcare, prăbușire)
+        return '<div class="firma"><p class="firma-nume">' + UI.capGrafic(m.id, '<span class="tip-cap">' + UI.icon('cripto') + '<b>' + UI.esc(m.nume) + '</b></span>') + '</p>' +
           '<p class="tip-bani"><span>Banii tăi aici:</span> <b>' + UI.lei(v) + '</b>' +
           (p !== null ? ' <span class="schimbare">' + UI.procent(p) + ' față de luna trecută</span>' : '') + '</p>' +
-          UI.controale(m.id, m.nume) + '</div>';
+          UI.blocGrafic(m.id, m.nume) + UI.controale(m.id, m.nume) + '</div>';
       }).join('') + '</div>';
     }
     loc.innerHTML = h + '</article>';

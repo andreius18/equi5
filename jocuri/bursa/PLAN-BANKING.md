@@ -36,7 +36,8 @@ Ziua 1: etapele 1 și 2. Ziua 2: etapele 3 și 4.
 - v1 la predare: nu rămâne într-un folder public.
   - La etapa 3, doar dacă v3 merge cap-coadă: creez local ramura `banking-v1-arhiva` (o urcă echipa), apoi scot fișierele v1 din `banking-v2`.
   - v1 nu se curăță: rămâne întreg pe ramura de arhivă.
-- Ideile tăiate în CONTINUT.md (graficul, „stilul”, „împărțit egal”) **rămân tăiate**. Zvonurile cu dezmințire vin după 15 decembrie.
+- Ideile tăiate în CONTINUT.md („stilul”, „împărțit egal”, graficul de pe ecranul de final) **rămân tăiate**. Zvonurile cu dezmințire vin după 15 decembrie.
+- **Graficul pe fiecare activ nu mai e tăiat** (hotărât de echipă): doar în interfață, în `banking-grafic.js`, fără să schimbe motorul sau cifrele. Pentru fiecare activ: intervale, verde sau roșu față de start, linia punctată, semnul pe lunile cu bani puși, 4 puncte intermediare deterministe între luni, trasare treptată, cu `prefers-reduced-motion` respectat.
 - Surprize fără bani destui în Pușculiță: ordinea e Depozit → Titluri → Aur → Acțiuni → Cripto. La Acțiuni și Cripto, întâi din firma sau moneda cu cei mai mulți bani.
 - Depozit: dobânda se adaugă la trecerea lunii, doar pe banii care au stat în el. Ce scoți în luna aceea nu o primește.
 
@@ -84,6 +85,8 @@ Un înmulțitor se aplică la începutul lunii, odată cu știrile ei. Totul st�
 - [x] Cardul Cripto sub linie, cu bordură întreruptă și eticheta „Zona de risc”.
 - [x] Lista de monede, avertizarea o singură dată, butoanele „Intru” și „Mă mai gândesc”.
 - [x] Rândurile cripto în tabelul final.
+
+**Graficele (făcute):** `banking-grafic.js` (funcții pure și SVG), `teste/banking-grafic.test.js` (8 teste); legate în `banking-ui.js` și `banking-zona-ui.js`.
 
 **Rămase după etapa 4:**
 - [ ] Textul panoului Banking de pe pagina principală („Ai 1.000 de lei și o piață care nu stă pe loc…”) e încă cel de la v1. Nu l-am schimbat: e text al echipei.
