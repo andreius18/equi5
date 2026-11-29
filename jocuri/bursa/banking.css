@@ -212,6 +212,7 @@ h2 { font-family: var(--font-titlu); font-weight: 750; font-stretch: 112%; font-
 .firma-nume .rand-grafic { font-weight: 400; }
 
 .grafic { margin: 0.7rem 0 0.5rem; padding: 0.9rem; background: var(--joc-fundal); border: 1px solid var(--linie-fina); border-radius: var(--raza-mijlocie); }
+.grafic-explicatie { margin: 0 0 0.6rem; }
 .grafic-intervale { display: flex; flex-wrap: wrap; gap: 0.4rem; }
 .grafic-luni { display: flex; flex-wrap: wrap; gap: 0.75rem; margin: 0.6rem 0; font-size: 0.875rem; }
 .grafic-luni select {

@@ -236,6 +236,8 @@
     };
     var primaB = bucata[0], ultimaB = bucata[bucata.length - 1];
     return '<div class="grafic" data-grafic="' + id + '">' +
+      // Graficul nu arată banii jucătorului, ci un exemplu: 100 de lei puși la apariție
+      '<p class="nota grafic-explicatie">Graficul nu arată banii tăi. Arată cât ar fi ajuns 100 de lei dacă i-ai fi pus aici din prima lună în care a apărut.</p>' +
       '<div class="grafic-intervale" role="group" aria-label="Intervalul graficului">' +
       buton('tot', 0, 'Tot') + buton('ultimele', 3, 'Ultimele 3 luni') + buton('ultimele', 6, 'Ultimele 6 luni') + '</div>' +
       '<div class="grafic-luni">' + lista('de', 'de la luna', de) + lista('la', 'la luna', la) + '</div>' +
@@ -244,7 +246,7 @@
       '. Folosește săgețile ca să vezi fiecare lună.">' + d.svg + '</div>' +
       '<p class="grafic-info" aria-live="polite">Atinge graficul ca să vezi luna și valoarea.</p>' +
       '<p class="grafic-schimbare ' + ch.directie + '">' + procent(ch.procent) + ' de la luna ' + primaB.luna + ' la luna ' + ultimaB.luna +
-      ' <span class="nota">(100 de lei puși când a apărut, linia punctată = valoarea de start, cerc = ai pus bani)</span></p></div>';
+      ' <span class="nota">(linia punctată = valoarea de start, cerc = luna în care ai pus bani)</span></p></div>';
   }
 
   // Atingere / mouse / săgeți: arată luna și valoarea cea mai apropiată

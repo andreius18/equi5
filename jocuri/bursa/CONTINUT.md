@@ -188,7 +188,7 @@ Surpriza din luna 8 vine imediat după criză, intenționat: cine n-are bani în
 
 ### Graficul fiecărui activ (doar pe ecran, nu schimbă cifrele)
 - Atingi rândul unui activ (Depozit, Titluri de stat, Aur, fiecare dintre cele 15 firme, fiecare dintre cele 4 monede din Zona de risc) și se deschide graficul lui. Atingi din nou și se închide.
-- Graficul arată cât au ajuns **100 de lei puși când a apărut** activul (doar lei, ca în tabelul de final), pe lunile deja jucate.
+- Graficul arată cât au ajuns **100 de lei puși când a apărut** activul (doar lei, ca în tabelul de final), pe lunile deja jucate. Deasupra graficului scrie: „Graficul nu arată banii tăi. Arată cât ar fi ajuns 100 de lei dacă i-ai fi pus aici din prima lună în care a apărut.”
 - Intervalul: „Tot”, „Ultimele 3 luni”, „Ultimele 6 luni” sau „de la luna X la luna Y”.
 - Linia e **verde** dacă la sfârșitul intervalului valoarea e peste cea de la început, **roșie** dacă e sub. O linie punctată arată valoarea de start. Un cerc arată lunile în care ai pus bani. Sub grafic: schimbarea în procente pe interval (cu semn, nu doar culoare).
 - La atingere (sau cu săgețile) vezi luna și valoarea.
