@@ -126,11 +126,18 @@ var BankingMotor = (function () {
     return s.investit[id];
   }
 
+  // Pe ecran sumele apar rotunjite la leu (642,66 lei → „643 lei”). Dacă jucătorul cere exact suma de pe ecran,
+  // înseamnă „tot”: folosim valoarea reală, cu zecimale. Așa „Scoate 643” nu mai e refuzat și nici nu rămân 0,36 lei uitați.
+  function sumaCeruta(lei, are) {
+    return Math.abs(lei - Math.round(are)) < 1e-9 ? are : lei;
+  }
+
   function pune(s, id, lei) {
     if (s.terminat) return { ok: false, motiv: 'terminat' };
     if (id === 'pusculita' || apareLuna(id) === null) return { ok: false, motiv: 'tinta' };
     if (!deblocat(s, id)) return { ok: false, motiv: 'blocat' };
     if (!(lei > 0)) return { ok: false, motiv: 'suma' };
+    lei = sumaCeruta(lei, s.buget.pusculita);
     if (lei > s.buget.pusculita + 1e-9) return { ok: false, motiv: 'bani' };
     if (esteMoneda(id)) {
       var r = Z.pune(s.zona, s.buget, id, lei, s.luna);
@@ -142,7 +149,7 @@ var BankingMotor = (function () {
       else { s.unitati[id] += lei / s.pret[id]; s.investit[id] = r2(s.investit[id] + lei); }
     }
     s.jurnal.push({ luna: s.luna, fel: 'pune', tinta: id, lei: lei });
-    return { ok: true, valoare: valoare(s, id) };
+    return { ok: true, valoare: valoare(s, id), lei: lei };
   }
 
   // Scoate lei dintr-o țintă, la valoarea din luna asta (și pe minus). fel: 'scoate' sau 'surpriza'.
@@ -150,6 +157,8 @@ var BankingMotor = (function () {
     if (s.terminat && fel !== 'surpriza') return { ok: false, motiv: 'terminat' };
     if (!(lei > 0)) return { ok: false, motiv: 'suma' };
     var are = valoare(s, id);
+    // jucătorul: suma de pe ecran (rotunjită) = tot; surprizele scot exact suma de care e nevoie, ca înainte
+    if (fel !== 'surpriza') lei = sumaCeruta(lei, are);
     if (lei > are + 1e-9) return { ok: false, motiv: 'prea-mult' };
     var parte = are > 0 ? lei / are : 0;        // ce parte din poziție vinzi
     var cost = r2(investit(s, id) * parte);     // cât ai pus pe partea asta
@@ -166,7 +175,7 @@ var BankingMotor = (function () {
       }
     }
     s.jurnal.push({ luna: s.luna, fel: fel || 'scoate', tinta: id, lei: lei, cost: cost });
-    return { ok: true, valoare: valoare(s, id), cost: cost };
+    return { ok: true, valoare: valoare(s, id), cost: cost, lei: lei };
   }
 
   function intraZonaRisc(s) { return Z.intra(s.zona); }

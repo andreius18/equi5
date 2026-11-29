@@ -222,3 +222,52 @@ test('fără tickere și fără nume interzise în textele de pe ecran', () => {
     interzise.forEach((n) => assert.ok(!t.includes(n), n + ' în: ' + t));
   });
 });
+
+// Bug: pe ecran sumele sunt rotunjite la leu (642,66 → „643 lei”). Suma de pe ecran trebuie să însemne „tot”.
+test('valoare cu zecimale: „Scoate” cu suma de pe ecran (rotunjită) scoate tot, fără rest uitat', () => {
+  // în sus: Pomme valorează 642,66, pe ecran „643 lei”
+  const s = joaca(7, (st, l) => { if (l === 5) M.pune(st, 'pomme', 600); });
+  const v = M.valoare(s, 'pomme');
+  assert.ok(v % 1 !== 0, 'valoarea are zecimale: ' + v);
+  assert.ok(Math.round(v) > v, 'rotunjită în sus pe ecran');
+  const p = s.buget.pusculita;
+  const r = M.scoate(s, 'pomme', Math.round(v));
+  assert.equal(r.ok, true);
+  assert.equal(r.lei, v);                       // a scos exact valoarea reală
+  assert.equal(M.valoare(s, 'pomme'), 0);
+  assert.equal(s.buget.pusculita, Math.round((p + v) * 100) / 100);
+  // peste suma de pe ecran: tot refuzat
+  M.pune(s, 'pomme', 100);
+  assert.equal(M.scoate(s, 'pomme', Math.round(M.valoare(s, 'pomme')) + 1).motiv, 'prea-mult');
+  // mai puțin decât suma de pe ecran: scoate doar cât ai cerut
+  assert.equal(M.scoate(s, 'pomme', 10).lei, 10);
+});
+
+test('valoare cu zecimale, rotunjită în jos (și la monede): suma de pe ecran scoate tot, nu lasă 0,36 lei', () => {
+  const s = joaca(10, (st, l) => { if (l === 9) { M.intraZonaRisc(st); M.pune(st, 'krawel', 333); } });
+  const v = M.valoare(s, 'krawel'); // 306,36 → „306 lei”
+  assert.ok(Math.round(v) < v);
+  const r = M.scoate(s, 'krawel', Math.round(v));
+  assert.equal(r.lei, v);
+  assert.equal(M.valoare(s, 'krawel'), 0);
+});
+
+test('„Pune” din Pușculiță cu suma de pe ecran (rotunjită) pune tot', () => {
+  const s = M.creeaza();
+  s.buget.pusculita = 1234.56;                   // pe ecran „1.235 lei”
+  const r = M.pune(s, 'depozit', 1235);
+  assert.equal(r.ok, true);
+  assert.equal(r.lei, 1234.56);
+  assert.equal(s.buget.pusculita, 0);
+  assert.equal(M.valoare(s, 'depozit'), 1234.56);
+  assert.equal(M.pune(s, 'depozit', 1).motiv, 'bani');
+});
+
+test('surprizele scot în continuare exact suma de care e nevoie (cifrele scenariului rămân 1.650 / 1.706)', () => {
+  const doar = M.creeaza(); while (!doar.terminat) M.lunaUrmatoare(doar);
+  assert.equal(M.total(doar), 1650);
+  const sig = M.creeaza();
+  const plan = (st) => { const x = st.buget.pusculita - 250; if (x <= 0) return; if (st.luna >= 3) { M.pune(st, 'titluri', x / 2); M.pune(st, 'depozit', x / 2); } else M.pune(st, 'depozit', x); };
+  plan(sig); while (!sig.terminat) { M.lunaUrmatoare(sig); if (!sig.terminat) plan(sig); }
+  assert.equal(Math.round(M.total(sig)), 1706);
+});

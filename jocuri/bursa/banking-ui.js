@@ -194,6 +194,9 @@
       '<input type="text" inputmode="decimal" autocomplete="off" id="suma-' + id + '" placeholder="lei">' +
       '<button type="button" class="buton buton-mic" data-act="pune" data-id="' + id + '">Pune</button>' +
       '<button type="button" class="buton buton-mic buton-linie" data-act="scoate" data-id="' + id + '">Scoate</button>' +
+      // „tot”: toți banii din Pușculiță / toți banii de aici, la leu și ban (fără să scrii suma)
+      '<button type="button" class="buton buton-mic buton-linie" data-act="pune-tot" data-id="' + id + '" aria-label="Pune tot din Pușculiță în ' + esc(eticheta) + '">Pune tot</button>' +
+      '<button type="button" class="buton buton-mic buton-linie" data-act="scoate-tot" data-id="' + id + '" aria-label="Scoate tot din ' + esc(eticheta) + '">Scoate tot</button>' +
       '<p class="eroare" id="eroare-' + id + '" role="alert"></p></div>';
   }
 
@@ -355,21 +358,26 @@
 
   var MESAJ = {
     bani: 'Nu ai atâția lei în Pușculiță.', 'prea-mult': 'Nu ai atâția lei aici.', suma: 'Scrie o sumă mai mare ca 0, de exemplu 100.',
-    blocat: 'Încă nu se poate.', blocata: 'Încă nu se poate.', terminat: 'Anul s-a terminat.'
+    blocat: 'Încă nu se poate.', blocata: 'Încă nu se poate.', terminat: 'Anul s-a terminat.',
+    'pusculita-goala': 'Pușculița e goală.', 'nimic-aici': 'Nu ai bani aici.'
   };
 
   // Pune / scoate: aceeași funcție și pentru Zona de risc (banking-zona-ui.js o folosește)
+  // act: 'pune' | 'scoate' (suma din câmp) sau 'pune-tot' | 'scoate-tot' (toată suma, cu zecimale)
   function muta(act, id) {
     var camp = $('suma-' + id), err = $('eroare-' + id);
-    var n = citesteSuma(camp.value);
-    var r = n === null ? { ok: false, motiv: 'suma' } : (act === 'pune' ? M.pune(s, id, n) : M.scoate(s, id, n));
+    var n = act === 'pune-tot' ? s.buget.pusculita : act === 'scoate-tot' ? M.valoare(s, id) : citesteSuma(camp.value);
+    if ((act === 'pune-tot' || act === 'scoate-tot') && !(n > 0)) n = null;
+    var pune = act === 'pune' || act === 'pune-tot';
+    var r = n === null ? { ok: false, motiv: act === 'pune-tot' ? 'pusculita-goala' : act === 'scoate-tot' ? 'nimic-aici' : 'suma' }
+      : (pune ? M.pune(s, id, n) : M.scoate(s, id, n));
     if (!r.ok) {
       if (r.motiv === 'avertizare' && window.BankingZonaUI) return window.BankingZonaUI.cereAvertizarea(s);
       err.textContent = MESAJ[r.motiv] || 'Nu s-a putut.';
       camp.setAttribute('aria-invalid', 'true');
       return;
     }
-    anunta((act === 'pune' ? 'Ai pus ' : 'Ai scos ') + lei(n) + '. În Pușculiță: ' + lei(s.buget.pusculita) + '.');
+    anunta((pune ? 'Ai pus ' : 'Ai scos ') + lei(r.lei) + '. În Pușculiță: ' + lei(s.buget.pusculita) + '.');
     redeseneazaPastrandFocus(act, id);
   }
   function redeseneazaPastrandFocus(act, id) {
@@ -422,7 +430,7 @@
   document.addEventListener('click', function (e) {
     var b = e.target.closest('button');
     if (!b) return;
-    if (b.dataset.act === 'pune' || b.dataset.act === 'scoate') return muta(b.dataset.act, b.dataset.id);
+    if (['pune', 'scoate', 'pune-tot', 'scoate-tot'].indexOf(b.dataset.act) >= 0) return muta(b.dataset.act, b.dataset.id);
     if (b.dataset.act === 'grafic') {
       var gid = b.dataset.id;
       if (grafice[gid]) delete grafice[gid]; else grafice[gid] = { fel: 'tot' };
