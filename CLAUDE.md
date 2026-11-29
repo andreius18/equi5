@@ -58,7 +58,7 @@ Pornim de la două lucruri:
 1. **Logo-ul Equi5.** Între E și q are un fascicul de linii fine care curg una lângă alta. Ăsta e motivul vizual al site-ului. Îl refolosim, generat din cod, ca emblemă pentru fiecare joc.
 2. **Bancnotele românești.** Nu le copiem (e interzis), luăm doar culorile și senzația de gravură fină de siguranță.
 
-Un singur lucru e „îndrăzneț": **titlul fiecărui panou se lățește când panoul se extinde** (fontul Anybody are axa de lățime). Restul paginii e liniștit.
+Stilul e dinamic: fiecare gest primește răspuns, ecranele intră orchestrat, cifrele se mișcă (detaliile la „Mișcare”). Gestul care ne definește e **lățirea**: fontul Anybody are axa de lățime, așa că titlul fiecărui panou se lățește când panoul se extinde, iar în jocuri titlurile se lățesc când apar. Aspectul rămâne plat și precis, ca gravura de pe bancnote; viața vine din mișcare.
 
 ### Culori
 | Rol | Nume | Hex |
