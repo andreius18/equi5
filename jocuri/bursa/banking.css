@@ -22,7 +22,9 @@ body.banking {
 }
 body.banking :focus-visible { outline: 2px solid var(--joc-text); outline-offset: 3px; }
 body.banking .antet :focus-visible, body.banking .breaking :focus-visible, body.banking .scop-bara :focus-visible { outline-color: var(--joc-pe-scena); }
-body.cu-breaking { overflow: hidden; }
+/* Pagina nu se derulează sub BREAKING. Blocarea stă pe <html>, nu pe <body>: cu overflow pe amândouă
+   (Lenis oprit pune și el pe <html>), body devenea container de scroll și antetul sticky ieșea din ecran */
+html:has(> body.cu-breaking) { overflow: hidden; }
 
 h1, h2, h3, h4 { margin: 0; }
 /* Titlurile mari, lățite: gestul nostru (viu.js le lățește când apar, până la valoarea de aici) */
