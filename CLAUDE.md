@@ -114,10 +114,10 @@ Reguli pentru cod (vin din felul în care sunt scrise jocurile):
 
 **The Maze.** 6 răscruci cu câte 4 uși (întrebări grilă), fiecare ușă legată de un profil (Exploratorul, Vânătorul de upgrade, Independentul, Constructorul, Investitorul, Generosul). La ieșire primești profilul, îți alegi un scop de economisire și afli în câte săptămâni ajungi la el. Avem deja un prototip (verde cu coral) care trebuie restilizat în violet.
 
-## Date din formularul nostru (72 de răspunsuri valide)
+## Date din formularul nostru (73 de răspunsuri valide)
 Folosește doar astea dacă un text are nevoie de cifre:
-- 30 de elevi din 72 (42%) pun bani deoparte regulat pentru ceva anume.
-- 16 (22%) spun că obstacolul principal e „nu am un obiectiv clar".
-- Impulsivitatea e obstacolul principal în economisire pentru 19 din 72 (26%); împreună cu lipsa unui obiectiv clar, 35 din 72 (49%).
+- 30 de elevi din 73 (41%) pun bani deoparte regulat pentru ceva anume.
+- 17 (23%) spun că obstacolul principal e „nu am un obiectiv clar".
+- Impulsivitatea e obstacolul principal în economisire pentru 19 din 73 (26%); împreună cu lipsa unui obiectiv clar, 36 din 73 (49%).
 - 23 (32%) au regretat o cumpărătură din reclame.
-- 63 (88%) primesc bani de la părinți.
+- 64 (88%) primesc bani de la părinți.

@@ -10,7 +10,7 @@ var PROFILURI = {
     peScurt: 'Pentru tine, banii sunt bilete spre locuri noi și amintiri cu oamenii tăi. Nu strângi „ca să ai”, strângi ca să trăiești ceva.',
     scopuri: ['Excursie de weekend cu prietenii', 'Bilet la un festival', 'Excursia cu clasa', 'Primul city-break'],
     sfat: 'Când îți vine să cumperi ceva din impuls, întreabă-te: mă apropie de excursie sau mă îndepărtează? Dacă nu știi, așteaptă 24 de ore.',
-    colegii: '41 din 69 au simțit măcar o dată presiunea de a cheltui ca să nu se simtă excluși.'
+    colegii: '41 din 73 au simțit măcar o dată presiunea de a cheltui ca să nu se simtă excluși.'
   },
   U: {
     nume: 'Vânătorul de upgrade',
@@ -19,7 +19,7 @@ var PROFILURI = {
     peScurt: 'Știi exact ce vrei și nu te mulțumești cu orice. Scopul tău e un lucru bun, ales cu cap, nu zece lucruri mici luate din impuls.',
     scopuri: ['Telefon sau laptop nou', 'Căști sau consolă', 'O haină de calitate', 'Bicicletă sau trotinetă'],
     sfat: 'Fiecare cumpărătură mică „din trend” îți amână lucrul mare. Pune-ți poza lui ca wallpaper: te ajută să zici „nu” mai ușor.',
-    colegii: '22 din 69 au cumpărat ceva văzut pe TikTok sau Instagram și au regretat.'
+    colegii: '23 din 73 au cumpărat ceva văzut pe TikTok sau Instagram și au regretat.'
   },
   I: {
     nume: 'Independentul',
@@ -28,7 +28,7 @@ var PROFILURI = {
     peScurt: 'Pentru tine, banii înseamnă libertate: să nu ceri, să nu dai explicații, să fii pregătit când apare ceva neprevăzut.',
     scopuri: ['Fond pentru neprevăzute', 'Permisul auto', 'Primele luni de student în alt oraș', 'Să-mi plătesc singur abonamentele'],
     sfat: 'Începe cu un fond mic pentru neprevăzute. Când știi că ai o rezervă, ceri mai rar și alegi mai liniștit.',
-    colegii: '35 din 69 vor să afle cât costă viața de student în alt oraș.'
+    colegii: '38 din 73 vor să afle cât costă viața de student în alt oraș.'
   },
   C: {
     nume: 'Constructorul',
@@ -37,7 +37,7 @@ var PROFILURI = {
     peScurt: 'Tu investești în tine. Banii sunt unelte: un curs, un echipament, primul pas spre ceva ce construiești tu.',
     scopuri: ['Un curs sau certificat', 'Echipament pentru hobby', 'Primul meu mic business', 'Un laptop pentru proiecte'],
     sfat: 'Scrie pe ce proiect vei folosi lucrul pe care îl cumperi. Dacă nu poți scrie, poate nu e încă momentul.',
-    colegii: '28 din 69 vor să afle cum funcționează primul salariu, taxele și contractul de muncă.'
+    colegii: '30 din 73 vor să afle cum funcționează primul salariu, taxele și contractul de muncă.'
   },
   V: {
     nume: 'Investitorul',
@@ -46,7 +46,7 @@ var PROFILURI = {
     peScurt: 'Te interesează ca banii să crească în timp. Ai răbdare și gândești pe termen lung, lucru rar la orice vârstă.',
     scopuri: ['Primii 1.000 de lei puși deoparte', 'Un cont de economii, cu ajutorul părinților', 'Fond pentru facultate', 'Să învăț cum funcționează bursa, cu sume mici'],
     sfat: 'Orice investiție are riscuri. Mai întâi pui deoparte constant, apoi înveți cum funcționează și vorbești cu un adult de încredere.',
-    colegii: '18 din 69 vor să învețe despre investiții și riscurile lor.'
+    colegii: '19 din 73 vor să învețe despre investiții și riscurile lor.'
   },
   G: {
     nume: 'Generosul',
@@ -55,7 +55,7 @@ var PROFILURI = {
     peScurt: 'Pe tine te bucură cel mai mult când îi vezi pe ceilalți bine. Scopul tău e legat de oamenii dragi.',
     scopuri: ['Cadouri de sărbători fără stres', 'O surpriză mare pentru cineva drag', 'Să contribui la o cheltuială a familiei', 'Donație pentru o cauză'],
     sfat: 'Planifică darurile din timp: banii puși puțin câte puțin nu se mai simt ca o gaură în buget în decembrie.',
-    colegii: '24 din 69 vor să învețe cum să economisească pentru ceva important.'
+    colegii: '25 din 73 vor să învețe cum să economisească pentru ceva important.'
   },
   P: {
     nume: 'Planificatorul',
@@ -64,7 +64,7 @@ var PROFILURI = {
     peScurt: 'Îți place să știi unde se duce fiecare leu. Pentru tine, un plan nu e plictisitor: e motivul pentru care ajungi unde vrei.',
     scopuri: ['Un buget lunar care chiar ține', 'Fond pentru vacanța de vară', 'Banii pentru tot anul școlar', 'Fond pentru balul de absolvire'],
     sfat: 'Împarte banii din prima zi, nu din ce rămâne. Ce pui deoparte la început nu mai apucă să fie cheltuit din impuls.',
-    colegii: '24 din 69 nu știu deloc cât au cheltuit luna trecută.'
+    colegii: '25 din 73 nu știu deloc cât au cheltuit luna trecută.'
   },
   S: {
     nume: 'Spontanul',
@@ -73,7 +73,7 @@ var PROFILURI = {
     peScurt: 'Trăiești pe moment și de-asta e fain să ieși cu tine. Doar că banii tăi pleacă la fel de repede ca ideile.',
     scopuri: ['Primii 200 de lei pe care nu-i ating o lună', 'Un lucru mare, în loc de zece mici', 'O lună fără cumpărături din reclame', 'Banii de weekend, puși deoparte de luni'],
     sfat: 'Regula celor 24 de ore: orice vrei și costă peste 50 de lei, pui în coș și decizi mâine. Dacă mâine încă îl vrei, ia-l.',
-    colegii: '19 din 69 spun că impulsivitatea e cel mai mare obstacol când vor să pună bani deoparte.'
+    colegii: '19 din 73 spun că impulsivitatea e cel mai mare obstacol când vor să pună bani deoparte.'
   }
 };
 
@@ -145,7 +145,7 @@ var INTREBARI = [
 var TEXTE = {
   titluStart: 'Pentru ce strângi, de fapt, bani?',
   propozitieStart: 'Opt răscruci, patru uși la fiecare. La ieșire afli pentru ce strângi, de fapt, bani.',
-  faptStart: '29 din 69 de colegi din liceul nostru pun bani deoparte regulat, pentru ceva anume.',
+  faptStart: '30 din 73 de colegi din liceul nostru pun bani deoparte regulat, pentru ceva anume.',
   butonStart: 'Intră în labirint',
   scopulJocului: 'să-ți găsești scopul financiar: pentru ce strângi bani și în cât timp ajungi la el.',
   // Instrucțiunile de pe ecranul de start (scurte)
@@ -157,7 +157,7 @@ var TEXTE = {
   intrebareScop: 'Ți-ai ales un scop?',
   raspunsDa: 'Da',
   raspunsNu: 'Încă nu',
-  notaDate: 'Datele vin din formularul Equi5, cu 69 de răspunsuri valide (noiembrie 2026). Jocul nu e sfat financiar.'
+  notaDate: 'Datele vin din formularul Equi5, cu 73 de răspunsuri valide (noiembrie 2026). Jocul nu e sfat financiar.'
 };
 
 // Se verifică singur la încărcare: fiecare profil de exact 4 ori, fiecare întrebare cu 4 profiluri diferite
