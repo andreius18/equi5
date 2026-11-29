@@ -16,6 +16,7 @@ var Labirint = (function () {
   var svg, camera, jeton, dara, litere, clipuri = [];
   var poz, punctePerete = [], puncteDara = [];
   var zonaCamera = 1, latimeVedere = 0, animatie = null;
+  var generatie = 0; // crește la reset: gravările vechi încă în curs se opresc singure
   var faraMiscare = window.matchMedia('(prefers-reduced-motion: reduce)');
 
   // Generator de numere pseudo-aleatoare cu seed (mulberry32): același seed, același labirint
@@ -193,9 +194,11 @@ var Labirint = (function () {
     var r = clipuri[z];
     if (!r) return Promise.resolve();
     if (instant || faraMiscare.matches) { r.setAttribute('width', r._latime); return Promise.resolve(); }
+    var g = generatie;
     return new Promise(function (gata) {
       var t0 = performance.now(), durata = 700;
       (function pas(t) {
+        if (g !== generatie) return gata(); // harta a fost refăcută între timp („Înapoi”)
         var p = Math.max(0, Math.min(1, (t - t0) / durata)); // t poate fi puțin înainte de t0
         var e = 1 - Math.pow(1 - p, 3); // pornește repede, se oprește lin
         r.setAttribute('width', r._latime * e);
@@ -292,6 +295,7 @@ var Labirint = (function () {
     },
     reset: function () {
       oprește();
+      generatie++;
       for (var z = 1; z <= zone; z++) clipuri[z].setAttribute('width', 0);
       // la început jetonul stă în fața intrării, în afara hărții
       poz = [-0.6, INTRARE_Y];
@@ -314,6 +318,24 @@ var Labirint = (function () {
         puncte = [[-0.6, INTRARE_Y]].concat(drum(tinta, 1));
       } else puncte = drum(tinta, z);
       return parcurge(puncte);
+    },
+    // „Înapoi”: harta de la zero, apoi, fără animație, drumul prin ușile deja alese (0..3, câte una pe zonă).
+    // Jetonul ajunge la ultima ușă aleasă, zona următoare e gravată și camera stă pe ea.
+    refa: function (usi) {
+      this.reset();
+      for (var i = 0; i < usi.length; i++) {
+        var z = i + 1, tinta = [4 * z, RANDURI_USI[usi[i]]], puncte;
+        clipuri[z].setAttribute('width', clipuri[z]._latime);
+        if (z === 1) { poz = [0, INTRARE_Y]; puncte = [[0, INTRARE_Y]].concat(drum(tinta, 1).slice(1)); }
+        else puncte = drum(tinta, z).slice(1);
+        puncte.forEach(function (pt) { puncteDara.push(pt); });
+        poz = puncte[puncte.length - 1] || poz;
+      }
+      var urm = Math.min(usi.length + 1, zone);
+      clipuri[urm].setAttribute('width', clipuri[urm]._latime);
+      puneJeton(poz);
+      actualizeazaDara();
+      misca(urm, true);
     },
     // După ultima ușă, jetonul iese pe dreapta
     iesi: function () {

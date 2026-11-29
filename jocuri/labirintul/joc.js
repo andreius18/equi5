@@ -45,6 +45,16 @@ function calculeazaProfiluri(coduri) {
     fn(n);
     try { localStorage.setItem(CHEIE, JSON.stringify(n)); } catch (e) { /* fără localStorage: nu numărăm */ }
   }
+  // Fiecare număr se adună o singură dată pe joc, chiar dacă jucătorul dă „Înapoi” și ajunge iar acolo.
+  // Steagurile stau în memorie și se resetează doar la joc nou (pagină nouă, „Joacă din nou”, modul stand).
+  var numarat = {};
+  function oData(ce, fn) {
+    if (numarat[ce]) return false;
+    numarat[ce] = true;
+    numara(fn);
+    return true;
+  }
+  function jocNou() { numarat = {}; arataStart(); }
 
   // ---------- Mici ajutoare de limbă ----------
   // „1 ușă”, „5 uși”, „20 de uși” (în română, de la 20 în sus se pune „de”)
@@ -106,7 +116,7 @@ function calculeazaProfiluri(coduri) {
 
   function porneste() {
     var r = ++runda;
-    numara(function (n) { n.inceput++; });
+    oData('inceput', function (n) { n.inceput++; });
     faza = 'replica'; zona = 1;
     actualizeazaAntet();
     Labirint.graveaza(1).then(function () { if (r === runda) intraInZona(1, r); });
@@ -214,11 +224,13 @@ function calculeazaProfiluri(coduri) {
     profil = ordine[0];
     alDoilea = ordine[1] || null;
     var p = PROFILURI[profil.cod];
-    numara(function (n) { n.terminat++; n.profiluri[profil.cod] = (n.profiluri[profil.cod] || 0) + 1; });
+    // profilul se numără doar prima dată (dacă după „Înapoi” alegi altă ușă, rămâne cel de atunci)
+    oData('terminat', function (n) { n.terminat++; n.profiluri[profil.cod] = (n.profiluri[profil.cod] || 0) + 1; });
 
     corp.className = corp.className.replace(/\bfaza-\S+/g, '').trim() + ' faza-rezultat';
     corp.style.setProperty('--culoare-profil', p.culoare);
     $('ecran-joc').hidden = true;
+    $('rezultat').hidden = false;
     actualizeazaAntet();
     var rez = $('rezultat');
     rez.hidden = false;
@@ -255,8 +267,9 @@ function calculeazaProfiluri(coduri) {
     $('scop-liber').value = '';
     $('cost').value = '';
     $('pe-saptamana').value = '30';
-    $('scop-da').disabled = $('scop-nu').disabled = false;
-    $('scop-multumim').hidden = true;
+    // ai răspuns deja în jocul ăsta (apoi ai dat „Înapoi”): butoanele rămân blocate
+    $('scop-da').disabled = $('scop-nu').disabled = !!numarat.scop;
+    $('scop-multumim').hidden = !numarat.scop;
     actualizeazaCardul();
 
     anunta('Ai ieșit din labirint ca ' + p.nume + '.');
@@ -356,14 +369,14 @@ function calculeazaProfiluri(coduri) {
   }
 
   $('joaca-din-nou').addEventListener('click', function () {
-    arataStart();
+    jocNou();
     setTimeout(function () { var b = $('buton-start'); if (b) b.focus(); }, 30);
   });
 
   // Întrebarea de măsurare: o singură dată pe joc
   ['scop-da', 'scop-nu'].forEach(function (id) {
     $(id).addEventListener('click', function () {
-      numara(function (n) { if (id === 'scop-da') n.scopDa++; else n.scopNu++; });
+      oData('scop', function (n) { if (id === 'scop-da') n.scopDa++; else n.scopNu++; });
       $('scop-da').disabled = $('scop-nu').disabled = true;
       $('scop-multumim').hidden = false;
     });
@@ -396,7 +409,7 @@ function calculeazaProfiluri(coduri) {
     if (!modStand) return;
     clearTimeout(cronometru);
     if (faza === 'start') return;
-    cronometru = setTimeout(arataStart, 90000);
+    cronometru = setTimeout(jocNou, 90000); // alt om la stand = joc nou
   }
   if (modStand) {
     corp.classList.add('mod-stand');
@@ -438,13 +451,45 @@ function calculeazaProfiluri(coduri) {
   $('scop-nu').textContent = TEXTE.raspunsNu;
   document.querySelector('.rezultat > .nota').textContent = TEXTE.notaDate;
 
+  // ---------- Butonul „Înapoi”: anulează ultima ușă aleasă ----------
+  // Pe întrebarea k (sau pe replica ei) → întrebarea k−1. Pe întrebarea 1 → ecranul de start.
+  // Pe rezultat → ultima întrebare. Cu ușa în mers → aceeași întrebare, ca să alegi altă ușă.
+  // Mereu: întrebarea la care te întorci = câte uși ai ales până acum.
+  function inapoiPas() {
+    if (modEchipa || faza === 'start') return false;
+    runda++;                        // pașii care încă așteaptă (replica, gravarea, jetonul) se opresc singuri
+    var k = raspunsuri.length;
+    if (k === 0) {                  // n-ai ales încă nicio ușă
+      arataStart();
+      $('buton-start').focus();
+      anunta('Înapoi la început.');
+      return true;
+    }
+    raspunsuri.pop();
+    usiAlese.pop();
+    zona = k;
+    corp.className = corp.className.replace(/\bfaza-\S+/g, '').trim() + ' faza-joc';
+    corp.style.removeProperty('--culoare-profil');
+    $('rezultat').hidden = true;
+    $('ecran-joc').hidden = false;
+    Labirint.refa(usiAlese);
+    Labirint.arataUsi(k);
+    faza = 'intrebare';
+    actualizeazaAntet();
+    arataIntrebarea(k);
+    window.scrollTo(0, 0);
+    $('intrebare-text').focus({ preventScroll: true });
+    return true;
+  }
+
   // Butonul „Înapoi” (js/inapoi.js): fără confirmare pe ecranul de start și pe tabelul echipei.
   // La ieșire oprim modul stand și pașii care încă așteaptă (runda nouă îi oprește).
   if (window.Equi5Inapoi) window.Equi5Inapoi.porneste({
     areProgres: function () { return !modEchipa && faza !== 'start'; },
-    laIesire: function () { clearTimeout(cronometru); runda++; }
+    laIesire: function () { clearTimeout(cronometru); runda++; },
+    inapoiPas: inapoiPas
   });
 
   Labirint.creeaza($('harta'), N);
-  if (modEchipa) arataEchipa(); else arataStart();
+  if (modEchipa) arataEchipa(); else jocNou();
 })();
