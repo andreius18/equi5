@@ -35,13 +35,13 @@ test('luna 1: 1.000 de lei + 100 de buzunar în Pușculiță; se văd doar Pușc
   assert.equal(s.inceput.linistit, true);
 });
 
-test('cele 6 tipuri se deblochează pe rând: Titluri 3, Acțiuni 5–6 (6, apoi 15 firme), Aur 7, Cripto 9–10', () => {
+test('cele 6 tipuri se deblochează pe rând: Titluri 3, Acțiuni 5–6 (7, apoi 15 firme), Aur 7, Cripto 9–10', () => {
   const vazut = {};
   joaca(12, (s, l) => { vazut[l] = { tipuri: M.tipuriDeblocate(s).map((t) => t.id), firme: M.firmeDeblocate(s).length, monede: Z.deblocate(l).length }; });
   assert.deepEqual(vazut[2].tipuri, ['pusculita', 'depozit']);
   assert.deepEqual(vazut[3].tipuri, ['pusculita', 'depozit', 'titluri']);
   assert.equal(vazut[4].firme, 0);
-  assert.equal(vazut[5].firme, 6);
+  assert.equal(vazut[5].firme, 7);
   assert.equal(vazut[6].firme, 15);
   assert.ok(!vazut[6].tipuri.includes('aur') && vazut[7].tipuri.includes('aur'));
   assert.equal(vazut[8].monede, 0);
@@ -81,7 +81,7 @@ test('un singur buget: banii ies din Pușculiță, se întorc acolo, mutările n
   assert.equal(M.pune(s, 'depozit', 1101).motiv, 'bani');
   assert.equal(M.pune(s, 'depozit', 0).motiv, 'suma');
   assert.equal(M.pune(s, 'titluri', 10).motiv, 'blocat');
-  assert.equal(M.pune(s, 'zmeuGames', 10).motiv, 'blocat');
+  assert.equal(M.pune(s, 'kiteGames', 10).motiv, 'blocat');
   assert.equal(M.pune(s, 'pusculita', 10).motiv, 'tinta');
   assert.equal(M.scoate(s, 'depozit', 1).motiv, 'prea-mult');
 });
@@ -187,18 +187,34 @@ test('știrile: luna 8 nu mai spune „Cripto”; „criza trece” e în luna 1
   D.stiri.filter((x) => x.tinta === 'depozit' || x.tinta === 'titluri').forEach((x) => assert.notEqual(x.nivel, 'breaking'));
 });
 
-test('firmele: 15, câte 3 pe domeniu (calmă, medie, sare), toate marcate NEVERIFICATE', () => {
+test('firmele: 15 (Consum 3, Tehnologie 4, Energie 2, Bănci 3, Sănătate 3), verificate, fiecare cu motto', () => {
   assert.equal(D.firme.length, 15);
-  D.domenii.forEach((d) => assert.deepEqual(D.firme.filter((f) => f.domeniu === d.id).map((f) => f.profil), ['calma', 'medie', 'sare']));
-  D.firme.forEach((f) => assert.equal(f.neverificat, true, f.nume));
+  const cate = {};
+  D.firme.forEach((f) => { cate[f.domeniu] = (cate[f.domeniu] || 0) + 1; });
+  assert.deepEqual(cate, { consum: 3, tehnologie: 4, energie: 2, banci: 3, sanatate: 3 });
+  D.firme.forEach((f) => {
+    assert.equal(f.neverificat, false, f.nume);
+    assert.ok(typeof f.motto === 'string' && /^\p{Lu}/u.test(f.motto), f.nume + ': motto cu majusculă la început');
+  });
+});
+
+test('profilurile: fiecare domeniu are o firmă calmă și una care sare mult, iar media lor e 1 (domeniul scade cât e hotărât)', () => {
+  D.domenii.forEach((d) => {
+    const p = D.firme.filter((f) => f.domeniu === d.id).map((f) => f.profil);
+    assert.ok(p.includes('calma') && p.includes('sare'), d.id);
+    const media = p.reduce((a, x) => a + D.parametri.profil[x], 0) / p.length;
+    assert.ok(Math.abs(media - 1) < 1e-9, d.id + ': ' + media);
+  });
 });
 
 test('fără tickere și fără nume interzise în textele de pe ecran', () => {
   const texte = [].concat(
-    D.tipuri.map((t) => t.nume + ' ' + t.propozitie), Object.values(D.carti), D.firme.map((f) => f.nume + ' ' + f.ceFace),
+    D.tipuri.map((t) => t.nume + ' ' + t.propozitie), Object.values(D.carti), D.firme.map((f) => f.nume + ' ' + f.ceFace + ' ' + f.motto),
     D.stiri.map((x) => x.text), D.scopuri.map((x) => x.nume), Object.values(D.surprize).map((x) => x.text),
     [D.texte.subsol, D.texte.intrebare, D.linistit], D.texte.raspunsuri.map((x) => x.text));
-  const permise = ['FLASH', 'BREAKING'];
+  const permise = ['FLASH', 'BREAKING', 'LIVE']; // LIVE: din motto-ul bleu apps, nu e o prescurtare
+  const vechi = ['Covrig', 'Zmeu', 'Ghiocel', 'Melcul', 'Nasture', 'Bufnița', 'Licurici', 'Priza', 'Floarea', 'Morișca', 'Seiful', 'Stup', 'Racheta', 'Mușețel', 'Zâmbet'];
+  texte.forEach((t) => vechi.forEach((n) => assert.ok(!t.includes(n), 'nume vechi ' + n + ' în: ' + t)));
   const interzise = ['TikTok', '@vibe', 'ȘOC', 'ZVÂC', 'Tezaur', 'Fidelis'];
   texte.forEach((t) => {
     const gasite = (t.match(/(?<!\p{L})\p{Lu}{3,5}(?!\p{L})/gu) || []).filter((x) => !permise.includes(x));

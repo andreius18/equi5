@@ -67,8 +67,8 @@ Notă pentru Claude Code: în modul aleator de după eveniment (nu acum), Cripto
 
 ### Cărțile de deblocare (PROPUNERE, o propoziție plus riscul; câte un marcaj scurt pe carte)
 - **Titluri de stat** (luna 3): „Acum poți împrumuta bani statului și primești dobândă. Aproape nu scade. În joc, cea mai proastă lună: −1%. (cifră inventată pentru joc)”
-- **Acțiuni** (luna 5): „Acum poți cumpăra bucăți din firme. Primele 6: Consum și Tehnologie. Crește mai mult, dar poate și să scadă. În joc, cea mai proastă lună: −20%. (cifră inventată pentru joc)”
-- **Acțiuni, valul 2** (luna 6): „Au apărut încă 9 firme: Energie, Sănătate și Bănci. Domeniile nu se mișcă la fel.”
+- **Acțiuni** (luna 5): „Acum poți cumpăra bucăți din firme. Primele 7: Consum și Tehnologie. Crește mai mult, dar poate și să scadă. În joc, cea mai proastă lună: −20%. (cifră inventată pentru joc)”
+- **Acțiuni, valul 2** (luna 6): „Au apărut încă 8 firme: Energie, Sănătate și Bănci. Domeniile nu se mișcă la fel.”
 - **Aur** (luna 7): „Acum poți pune bani în aur. Se mișcă și el, dar mai puțin decât acțiunile. În joc, cea mai proastă lună: −8%. (cifră inventată pentru joc)”
 - **Cripto** (luna 9): „A apărut Zona de risc: două monede digitale inventate, Zbang Coin și Krawel.” (hotărât de echipă; avertizarea cu riscul vine la prima intrare)
 - **Cripto** (luna 10): vezi Zona de risc.
@@ -77,29 +77,27 @@ Notă pentru Claude Code: în modul aleator de după eveniment (nu acum), Cripto
 
 Atingi cardul Acțiuni și se deschide lista, grupată pe domenii, cu scroll. Pe fiecare rând: iconița (SVG, nu emoji), numele, ce face, „Banii tăi aici” și schimbarea din luna trecută (+/−%, cu semn). Atingi o firmă și pui sau scoți bani, ca la celelalte tipuri. Pe listă stă un singur marcaj scurt: „(cifră inventată pentru joc)”.
 
-Numele noi sunt toate **PROPUNERE**. Nu le pot verifica pe internet, deci niciunul nu e declarat „liber”. **Toate cele 15 sunt NEVERIFICATE** (în date: `neverificat: true`); echipa le verifică și vine cu numele finale. Rămân 15 firme, cu valuri (hotărât de echipă). Am evitat nume care sună ca firme cunoscute de la BVB sau din SUA.
+Numele sunt ale echipei, **finale și verificate** pe Google și ONRC. Se scriu exact așa (unele cu litere mici). Fiecare firmă are motto-ul ei. „Ce face” e o descriere generică, fără branduri reale.
 
-În fiecare domeniu e o firmă **calmă**, una **medie** și una care **sare mult**.
+În fiecare domeniu e o firmă **calmă** și una care **sare mult**; la Tehnologie mai sunt două **medii**, iar la Consum, Bănci și Sănătate una. Media pe domeniu e aceeași, ca domeniul să scadă în criză cât e hotărât.
 
-| Domeniu | Apare în | Firma | Ce face | Cum se poartă în joc |
-|---|---|---|---|---|
-| **Consum** | luna 5 | Covrigul de Aur | covrigării în tot orașul | calmă |
-| | | Melcul Expres | livrează colete | medie |
-| | | Nasture Online (PROPUNERE) | magazin de haine online | sare mult |
-| **Tehnologie** | luna 5 | Bufnița Cloud (PROPUNERE) | servere pentru alte firme | calmă |
-| | | Licurici Apps (PROPUNERE) | aplicații pentru telefon | medie |
-| | | Zmeu Games | jocuri video | sare mult |
-| **Energie** | luna 6 | Priza Bună (PROPUNERE) | aduce curentul în case | calmă |
-| | | Floarea-Soarelui | panouri solare | medie |
-| | | Morișca (PROPUNERE) | turbine eoliene | sare mult |
-| **Bănci** | luna 6 | Seiful Verde (PROPUNERE) | bancă pentru familii | calmă |
-| | | Stup Credit (PROPUNERE) | împrumuturi pentru firme mici | medie |
-| | | Racheta Plăți (PROPUNERE) | plăți cu telefonul | sare mult |
-| **Sănătate** | luna 6 | Mușețel Farm (PROPUNERE) | medicamente obișnuite | calmă |
-| | | Zâmbet Dental (PROPUNERE) | clinici dentare | medie |
-| | | Ghiocel Bio (PROPUNERE) | cercetează medicamente noi | sare mult |
-
-De verificat de voi la nume: nume de plante și animale (Mușețel, Ghiocel, Licurici, Bufnița, Stup) sunt folosite des de magazine, farmacii și grădinițe mici. Nu știu de o firmă mare cu numele astea, dar nu pot exclude una mică. „Zâmbet Dental” e un nume des întâlnit la cabinete. Dacă vreți să fiți siguri, îl schimbați.
+| Domeniu | Apare în | Firma | Ce face | Motto | Cum se poartă în joc |
+|---|---|---|---|---|---|
+| **Consum** | luna 5 | Pomme | telefoane și laptopuri | Simplu. Splendid. Inteligent. | calmă |
+| | | shoppa | magazin online | Prețurile nu te pot aștepta la nesfârșit! | medie |
+| | | trendable | haine la modă, online | Nu lăsa trendurile să te poarte pe tine. | sare mult |
+| **Tehnologie** | luna 5 | SkyCloud | spațiu de stocare online | Acces necondiționat la amintirile tale. Oriunde. Oricând. | calmă |
+| | | Lumen Labs | programe inteligente pentru firme | Genial de rapid. Inteligent. | medie |
+| | | bleu apps | aplicații pentru telefon | Toată lumea e LIVE. Tu? | medie |
+| | | Kite Games | jocuri video | Încă un nivel. Încă unul. | sare mult |
+| **Energie** | luna 6 | Gen Power | aduce curentul în case | Tehnologie de ultimă generație pentru noua generație. | calmă |
+| | | sunlike | panouri solare și baterii | Chiar și când crezi că nu mai ai net. | sare mult |
+| **Bănci** | luna 6 | Money Nest | economii pentru familii | Banii tăi în confortul lor propriu. | calmă |
+| | | CreditCon | împrumuturi | Finanțare inteligentă pentru fiecare plan de-al tău. | medie |
+| | | safelake | plăți și conturi online | Și datele tale au nevoie de un adăpost. | sare mult |
+| **Sănătate** | luna 6 | obio products | produse naturale | Natural, pur și simplu. | calmă |
+| | | Shinedent | clinici dentare | Strălucirea pe care o meriți. | medie |
+| | | NeoPharma | cercetează medicamente noi | Grija de a fi bine. | sare mult |
 
 ### Cum se poartă domeniile în criză (regulă a jocului, nu o afirmație despre lumea reală)
 - **Tehnologie și Bănci:** scad mult. Revin și ele cel mai repede când trece criza.
@@ -175,44 +173,43 @@ Semne: ↑ crește, ↓ scade, = nu mișcă.
 O știre despre o **firmă** mișcă doar firma aceea. O știre despre un **domeniu** mișcă toate cele 3 firme din el. Firmele fără știre proprie în scenariu se mișcă doar cu știrile de domeniu și de piață.
 
 ### Consum
-- Știre ↑ Covrigul de Aur deschide covrigării în încă trei orașe.
-- Știre ↓ S-a scumpit făina. Covrigii costă cu 50 de bani mai mult.
-- FLASH ↑ Reduceri mari de sărbători: Melcul Expres livrează de două ori mai multe colete.
-- BREAKING ↓ Atac informatic: site-ul Melcul Expres e căzut de două zile.
-- FLASH ↑ Geaca de la Nasture Online e peste tot în pauza mare.
-- FLASH ↓ Nasture Online: hainele vin altfel decât în poze. Clienții cer banii înapoi.
+- Știre ↑ Pomme lansează un telefon nou. Se fac cozi la magazine.
+- Știre ↓ S-au scumpit cipurile. Telefoanele Pomme costă mai mult.
+- FLASH ↑ Reduceri mari de sărbători: shoppa trimite de două ori mai multe colete.
+- BREAKING ↓ Atac informatic: site-ul shoppa e căzut de două zile.
+- FLASH ↑ Geaca de la trendable e peste tot în pauza mare.
+- FLASH ↓ trendable: hainele vin altfel decât în poze. Clienții cer banii înapoi.
 - Domeniu ↑ Oamenii cumpără mai mult de sărbători. Consumul e pe plus.
 
 ### Tehnologie
-- Știre ↑ Bufnița Cloud semnează un contract cu o rețea de spitale.
-- Știre ↓ Serverele Bufnița Cloud au căzut o oră. Clienții se plâng.
-- Știre ↑ Aplicația nouă de la Licurici Apps e prima în magazinul de aplicații.
-- FLASH ↓ Licurici Apps a pierdut datele unor utilizatori.
-- FLASH ↑ Trailerul noului joc de la Zmeu Games are un milion de vizualizări într-o zi.
-- FLASH ↓ Lansare cu probleme: jucătorii se plâng de buguri la jocul Zmeu.
+- Știre ↑ SkyCloud semnează un contract cu o rețea de spitale.
+- Știre ↓ Serverele SkyCloud au căzut o oră. Clienții se plâng.
+- Știre = Lumen Labs angajează 100 de programatori.
+- Știre ↑ Aplicația nouă de la bleu apps e prima în magazinul de aplicații.
+- FLASH ↓ bleu apps a pierdut datele unor utilizatori.
+- FLASH ↑ Trailerul noului joc de la Kite Games are un milion de vizualizări într-o zi.
+- FLASH ↓ Lansare cu probleme: jucătorii se plâng de buguri la noul joc Kite Games.
 - Domeniu ↓ Atac informatic la mai multe firme de tehnologie. Tot domeniul scade.
 
 ### Energie
-- Știre = Priza Bună schimbă stâlpii vechi din trei cartiere.
-- Știre ↑ Floarea-Soarelui pune panouri solare pe acoperișurile a 30 de școli.
-- FLASH ↑ Statul dă bani pentru panouri solare pe case. Floarea-Soarelui are comenzi pentru un an.
-- FLASH ↑ O lună cu vânt mult: turbinele Morișca produc record.
-- FLASH ↓ O furtună a stricat două turbine Morișca.
+- Știre = Gen Power schimbă stâlpii vechi din trei cartiere.
+- Știre ↑ sunlike pune panouri solare pe acoperișurile a 30 de școli.
+- FLASH ↑ Statul dă bani pentru panouri solare pe case. sunlike are comenzi pentru un an.
 - Domeniu ↓ O toamnă înnorată și fără vânt. Toată energia verde produce mai puțin.
 
 ### Bănci
-- Știre ↑ Seiful Verde deschide agenții în orașe mici.
-- Știre ↑ Stup Credit dă împrumuturi la 200 de ateliere noi.
-- Știre ↓ Unele firme mici nu-și mai pot plăti împrumuturile la Stup Credit.
-- FLASH ↑ Racheta Plăți: un milion de oameni plătesc cu aplicația.
-- FLASH ↓ Racheta Plăți a fost amendată: plățile au întârziat o săptămână.
+- Știre ↑ Money Nest deschide agenții în orașe mici.
+- Știre ↑ CreditCon dă împrumuturi la 200 de ateliere noi.
+- Știre ↓ Unele firme mici nu-și mai pot plăti împrumuturile la CreditCon.
+- FLASH ↑ safelake: un milion de oameni plătesc cu aplicația.
+- FLASH ↓ safelake a fost amendată: plățile au întârziat o săptămână.
 - Domeniu ↑ Băncile câștigă mai mult din împrumuturi. Tot domeniul urcă.
 
 ### Sănătate
-- Știre = Mușețel Farm își schimbă ambalajele.
-- Știre ↑ Zâmbet Dental deschide clinici noi în două orașe.
-- FLASH ↑ Ghiocel Bio: medicamentul nou a fost aprobat.
-- FLASH ↓ Ghiocel Bio: testele pentru alt medicament au ieșit prost.
+- Știre = obio products își schimbă ambalajele.
+- Știre ↑ Shinedent deschide clinici noi în două orașe.
+- FLASH ↑ NeoPharma: medicamentul nou a fost aprobat.
+- FLASH ↓ NeoPharma: testele pentru alt medicament au ieșit prost.
 - Domeniu ↑ Iarnă cu multe răceli: se vând mai multe medicamente.
 
 ### Toată piața
@@ -251,7 +248,7 @@ O știre despre o **firmă** mișcă doar firma aceea. O știre despre un **dome
 
 ### Neutre
 - Știre = Un analist zice că acțiunile vor crește. Altul zice că vor scădea.
-- Știre = Covrigul de Aur și-a schimbat logo-ul.
+- Știre = Pomme și-a schimbat logo-ul.
 
 ## Scenariul de prezentare (`?prezentare`, același pentru toți)
 
@@ -261,13 +258,13 @@ O știre despre o **firmă** mișcă doar firma aceea. O știre despre un **dome
 | 2 | Știre = Dobânzile la depozite rămân la fel. |
 | 3 | **Apar Titlurile de stat.** |
 | 4 | **Surpriza 1:** ecranul spart. |
-| 5 | **Apar Acțiunile: Consum și Tehnologie.** Știre ↑ Covrigul de Aur deschide în trei orașe. |
-| 6 | **Apar Energie, Sănătate și Bănci.** FLASH ↑ Trailerul Zmeu Games, un milion de vizualizări. |
+| 5 | **Apar Acțiunile: Consum și Tehnologie.** Știre ↑ Pomme lansează un telefon nou. |
+| 6 | **Apar Energie, Sănătate și Bănci.** FLASH ↑ Trailerul Kite Games, un milion de vizualizări. |
 | 7 | **Apare Aurul.** Domeniu ↓ Energie: o toamnă înnorată și fără vânt. |
 | 8 | **BREAKING ↓ Criză: Tehnologia și Băncile pierd mult, Energia mediu, Consumul și Sănătatea puțin.** Apoi **Surpriza 2:** cadoul pentru mama. |
-| 9 | **Apare Zona de risc: Zbang Coin și Krawel** (cartea: „A apărut Zona de risc: două monede digitale inventate, Zbang Coin și Krawel.”). FLASH ↑ @tavi.trending postează despre Zbang Coin. FLASH ↑ Ghiocel Bio: medicamentul nou a fost aprobat. |
+| 9 | **Apare Zona de risc: Zbang Coin și Krawel** (cartea: „A apărut Zona de risc: două monede digitale inventate, Zbang Coin și Krawel.”). FLASH ↑ @tavi.trending postează despre Zbang Coin. FLASH ↑ NeoPharma: medicamentul nou a fost aprobat. |
 | 10 | **Apar Bism Coin și Nexus.** **BREAKING ↑ Zbang Coin e viral.** (FLASH „criza trece” s-a mutat în luna 11: luna 10 era prea aglomerată.) |
-| 11 | FLASH ↑ Criza trece: Băncile și Tehnologia revin cel mai repede. FLASH ↓ @tavi.trending a fost plătit și n-a spus. FLASH ↓ Lansare cu probleme la jocul Zmeu. Știre ↓ Echipa Krawel nu mai postează nimic. **Surpriza 3:** geaca. |
+| 11 | FLASH ↑ Criza trece: Băncile și Tehnologia revin cel mai repede. FLASH ↓ @tavi.trending a fost plătit și n-a spus. FLASH ↓ Lansare cu probleme la noul joc Kite Games. Știre ↓ Echipa Krawel nu mai postează nimic. **Surpriza 3:** geaca. |
 | 12 | **BREAKING ↓ Zbang Coin se prăbușește.** Știre = Bism Coin urcă și coboară mult săptămâna asta, fără o știre anume. Domeniu ↑ Consum: oamenii cumpără mai mult de sărbători. Final. |
 
 Știrile despre celelalte firme rămân pregătite pentru modul aleator de după eveniment.
@@ -312,7 +309,7 @@ Sus, sub titlu, un singur marcaj scurt pentru tot ecranul: „(cifră inventată
    - Criza: „Ai scos banii din Acțiuni după criză. Dacă îi lăsai, acum aveai X lei în plus.” / „Ai lăsat banii în Acțiuni în criză. Au scăzut cu X%, apoi au revenit.”
    - Zona de risc: „Ai intrat în Zona de risc cu X lei (în Zbang Coin și Krawel). Au ajuns la Y lei.” La Zbang Coin, dacă ai ieșit aproape de vârf: „Ai ieșit în luna 10. Cine a rămas până la final a pierdut X%.”
    - Totul într-un singur loc: „Peste 60% din bani au stat într-un singur tip.” / „Toate acțiunile tale au fost într-un singur domeniu. În criză au scăzut cu X%.”
-   - O firmă după știre: „Ai pus 200 de lei în Zmeu Games după trailer. În luna 11 au scăzut cu X%.”
+   - O firmă după știre: „Ai pus 200 de lei în Kite Games după trailer. În luna 11 au scăzut cu X%.”
    - Bani care au stat: „Mare parte din bani au stat în Pușculiță tot anul.”
 5. **Întrebarea de măsurare**, a doua oară.
 6. Buton „Joacă din nou”.

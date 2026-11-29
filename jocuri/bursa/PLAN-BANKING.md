@@ -5,7 +5,7 @@ Fișierul ăsta ține evidența: ce am hotărât și ce n-a intrat încă în co
 ## Etapele
 1. **Motorul** (fără DOM, cu teste): ture, 12 luni, deblocări, un singur buget, cele 6 tipuri, Zona de risc legată de buget. Fișierele `banking-date.js`, `banking-motor.js`, `teste/banking-motor.test.js`.
 2. **Scopul, surprizele, finalul** (fără DOM, cu teste).
-3. **Interfața simplă**, în fișiere noi (`v3.html`, `banking-ui.js`, `banking.css`). Dacă merge cap-coadă, v1 se mută în `v1/`, iar `index.html` devine v3.
+3. **Interfața simplă**, în fișiere noi (`v3.html`, `banking-ui.js`, `banking.css`). Dacă merge cap-coadă, v1 trece pe ramura `banking-v1-arhiva`, iar `index.html` devine v3.
 4. **Zona de risc pe ecran.**
 
 Ziua 1: etapele 1 și 2. Ziua 2: etapele 3 și 4.
@@ -13,7 +13,17 @@ Ziua 1: etapele 1 și 2. Ziua 2: etapele 3 și 4.
 ## Decizii luate
 - banking-v2 a fost adus la zi din origin (fast-forward 2906a6f → 6bbd79b, cu cele 2 merge-uri Familia). Push face doar echipa.
 - Acțiuni: rămân **15 firme în 5 domenii, cu valuri** (luna 5: Consum și Tehnologie; luna 6: Energie, Bănci, Sănătate).
-- Numele firmelor sunt provizorii și **NEVERIFICATE** (`neverificat: true` în date). Echipa le verifică și vine cu numele finale.
+- Numele celor 15 firme sunt **finale și verificate** de echipă pe Google și ONRC (`neverificat: false`). În joc sunt **doar aceste 15 firme**, fără altele:
+  - Consum: Pomme, shoppa, trendable;
+  - Tehnologie: SkyCloud, Lumen Labs, bleu apps, Kite Games;
+  - Energie: Gen Power, sunlike;
+  - Bănci: Money Nest, CreditCon, safelake;
+  - Sănătate: obio products, Shinedent, NeoPharma.
+  - Numele se scriu exact așa, unele cu litere mici. Fiecare firmă are motto-ul echipei.
+- Profilurile cu 4 și 2 firme pe domeniu: Tehnologie are una calmă, două medii și una care sare mult; Energie are una calmă și una care sare mult. Media pe fiecare domeniu rămâne 1.
+- Cărțile de deblocare spun acum „Primele 7” și „încă 8 firme”.
+- Știrile firmelor vechi au trecut pe firmele noi cu același rol. Știrile cu turbine eoliene au dispărut.
+- Surpriza din luna 8 (100 de lei) vine **înaintea** banilor de buzunar: **confirmat** de echipă.
 - Numele monedelor sunt **finale**: Zbang Coin, Krawel, Bism Coin, Nexus.
 - Parametrii de mișcare: valorile propuse de Claude, marcate „cifră inventată pentru joc” (tabelul de mai jos).
 - Krawel: **scade treptat** (ca în CONTINUT.md).
@@ -23,7 +33,9 @@ Ziua 1: etapele 1 și 2. Ziua 2: etapele 3 și 4.
 - Regula „toate 4 monedele sub Acțiuni” se compară **pe aceeași perioadă**: 100 de lei în fiecare monedă când apare, față de 100 de lei în Acțiuni (15 firme, egal) în aceeași lună. Tabelul de final rămâne cum e în CONTINUT.md.
 - Surprize: 200 (luna 4), 100 (luna 8), 250 (luna 11), adică 550 de lei. Toate „? DE VERIFICAT”.
 - Scopul: **1.700 de lei** la toate trei (căști, excursie, telefon), „? DE VERIFICAT”. Doar Pușculiță: 1.000 + 12 × 100 − 550 = 1.650 de lei.
-- v1 la predare: se înlocuiește cu v3, doar dacă v3 merge cap-coadă. v1 se mută în `jocuri/bursa/v1/`, fără să fie șters și fără link spre el.
+- v1 la predare: nu rămâne într-un folder public.
+  - La etapa 3, doar dacă v3 merge cap-coadă: creez local ramura `banking-v1-arhiva` (o urcă echipa), apoi scot fișierele v1 din `banking-v2`.
+  - v1 nu se curăță: rămâne întreg pe ramura de arhivă.
 - Ideile tăiate în CONTINUT.md (graficul, „stilul”, „împărțit egal”) **rămân tăiate**. Zvonurile cu dezmințire vin după 15 decembrie.
 - Surprize fără bani destui în Pușculiță: ordinea e Depozit → Titluri → Aur → Acțiuni → Cripto. La Acțiuni și Cripto, întâi din firma sau moneda cu cei mai mulți bani.
 - Depozit: dobânda se adaugă la trecerea lunii, doar pe banii care au stat în el. Ce scoți în luna aceea nu o primește.
@@ -40,7 +52,7 @@ Un înmulțitor se aplică la începutul lunii, odată cu știrile ei. Totul st�
 | Criza (luna 8) | Tehnologie și Bănci −20%, Energie −12%, Consum −6%, Sănătate −5% |
 | Revenirea (luna 11) | Tehnologie și Bănci +15%, Energie +8%, Sănătate +3% |
 | Firmele | calma urmează domeniul pe jumătate, medie la fel, sare de 1,5 ori |
-| Știri pe firme | Covrigul de Aur +5% (luna 6), Zmeu Games +12% (luna 6) și −22% (luna 11), Ghiocel Bio +12% (luna 9) |
+| Știri pe firme | Pomme +5% (luna 6), Kite Games +12% (luna 6) și −22% (luna 11), NeoPharma +12% (luna 9) |
 | Zbang Coin | 100 → 160 (luna 10) → 120 → 60 (luna 12) |
 | Krawel | 100 → 92 → 78 → 70 |
 | Bism Coin | 100 → 65 (luna 11) → 114 |
@@ -58,7 +70,7 @@ Un înmulțitor se aplică la începutul lunii, odată cu știrile ei. Totul st�
 - [x] Testele regulii scopului.
 
 **De confirmat de echipă (etapa 2):**
-- [ ] Surpriza vine **înaintea** banilor de buzunar din luna ei. Altfel surpriza de 100 de lei din luna 8 s-ar plăti mereu din cei 100 de lei de buzunar, și nimeni n-ar mai vinde pe minus după criză, deși CONTINUT.md o vrea intenționat. Alternativa: surpriza din luna 8 mai mare de 100 de lei.
+- [x] Surpriza vine **înaintea** banilor de buzunar din luna ei (confirmat).
 - [ ] Jucătorul „sigur” (ține 250 de lei în Pușculiță, restul în Depozit și Titluri) ajunge la 1.706 lei, la doar 6 lei peste scop. Dacă schimbați sumele, reverificați regula (testul o face singur).
 
 **Etapa 3 (ziua 2):**
@@ -66,7 +78,7 @@ Un înmulțitor se aplică la începutul lunii, odată cu știrile ei. Totul st�
 - [ ] `?prezentare`.
 - [ ] Întrebarea de măsurare în `localStorage`; `?echipa`.
 - [ ] Iconițe SVG desenate în cod (nu emoji).
-- [ ] Dacă merge cap-coadă: v1 în `v1/`, `index.html` = v3.
+- [ ] Dacă merge cap-coadă: ramura `banking-v1-arhiva`, fișierele v1 scoase din `banking-v2`, `index.html` = v3.
 
 **Etapa 4 (ziua 2):**
 - [ ] Cardul Cripto sub linie, cu bordură întreruptă și eticheta „Zona de risc”.
@@ -74,13 +86,13 @@ Un înmulțitor se aplică la începutul lunii, odată cu știrile ei. Totul st�
 - [ ] Rândurile cripto în tabelul final.
 
 **De la echipă:**
-- [ ] Numele finale ale celor 15 firme (acum NEVERIFICATE).
+- [x] Numele finale ale celor 15 firme (verificate de echipă).
 - [ ] Sumele scopurilor și ale surprizelor (acum PROPUNERE, „? DE VERIFICAT”).
 
 ## Neclarități în CONTINUT.md (găsite la etapa 1)
 - Cartea Aurului spune „cea mai proastă lună: −8%”, dar în scenariu aurul scade cel mult 3%. Cifra de pe carte e „în joc”, în general (și pentru modul aleator de mai târziu), nu doar în scenariu. Rămâne așa până hotărâți.
-- Știrea din luna 5 („Covrigul de Aur deschide în trei orașe”) apare în luna în care firma abia apare, deci n-are ce mișca. Efectul ei se vede la trecerea în luna 6.
+- Știrea din luna 5 („Pomme lansează un telefon nou”) apare în luna în care firma abia apare, deci n-are ce mișca. Efectul ei se vede la trecerea în luna 6.
 - Tabelul final are rânduri pe domenii („Acțiuni: Consum” …), nu pe firme. Le calculez cu 100 de lei împărțiți egal între firmele domeniului.
-- „Cum decurge o lună” nu spune dacă surpriza vine înainte sau după banii de buzunar. Am pus-o înainte (vezi „De confirmat”).
+- „Cum decurge o lună” nu spune dacă surpriza vine înainte sau după banii de buzunar. Am pus-o înainte, iar echipa a confirmat.
 - „Cine a rămas până la final a pierdut X%” (Zbang Coin): X e socotit de la prețul din luna în care ai ieșit tu până la final.
 - „Peste 60% din bani au stat într-un singur tip” e socotit la final, fără Pușculiță. Pentru Pușculiță e rândul separat „Mare parte din bani au stat în Pușculiță tot anul” (media pe luni).

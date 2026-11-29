@@ -20,8 +20,8 @@ const sigur = (s) => {
   if (x <= 0) return;
   if (s.luna >= 3) { M.pune(s, 'titluri', x / 2); M.pune(s, 'depozit', x / 2); } else M.pune(s, 'depozit', x);
 };
-// Jucătorul cu Pușculița goală: din luna 6 pune tot în Zmeu Games
-const totInActiuni = (s) => { if (s.luna >= 6 && s.buget.pusculita > 0) M.pune(s, 'zmeuGames', s.buget.pusculita); };
+// Jucătorul cu Pușculița goală: din luna 6 pune tot în Kite Games
+const totInActiuni = (s) => { if (s.luna >= 6 && s.buget.pusculita > 0) M.pune(s, 'kiteGames', s.buget.pusculita); };
 
 test('scopul: se alege dintre cele 3; bara „Spre scop” arată procentul din total', () => {
   const s = M.creeaza();

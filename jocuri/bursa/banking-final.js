@@ -141,10 +141,10 @@ var BankingFinal = (function () {
 
   // Ai pus bani într-o firmă în luna știrii ei bune, iar mai târziu firma a scăzut
   function randStire(s) {
-    var j = s.jurnal.filter(function (x) { return x.fel === 'pune' && x.tinta === 'zmeuGames' && x.luna === 6; })[0];
+    var j = s.jurnal.filter(function (x) { return x.fel === 'pune' && x.tinta === 'kiteGames' && x.luna === 6; })[0];
     if (!j) return null;
-    var scadere = Math.round((1 - pretLa(s, 'zmeuGames', 11) / pretLa(s, 'zmeuGames', 10)) * 100);
-    return 'Ai pus ' + lei(j.lei) + ' în Zmeu Games după trailer. În luna 11 au scăzut cu ' + scadere + '%.';
+    var scadere = Math.round((1 - pretLa(s, 'kiteGames', 11) / pretLa(s, 'kiteGames', 10)) * 100);
+    return 'Ai pus ' + lei(j.lei) + ' în Kite Games după trailer. În luna 11 au scăzut cu ' + scadere + '%.';
   }
 
   // Pușculița a ținut, în medie, peste 60% din bani
