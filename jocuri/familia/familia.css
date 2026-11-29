@@ -49,8 +49,8 @@ h1, h2, h3 { margin: 0; }
 .sume-antet dt { font-size: 0.75rem; color: var(--joc-pe-scena-2); }
 .sume-antet dd { margin: 0; font-weight: 800; font-size: 1.25rem; line-height: 1.15; white-space: nowrap; }
 .sume-antet dd.lipsa { font-weight: 600; font-size: 0.875rem; }
-/* Banii liberi: cifra care contează, în caisă pe carmin */
-.sume-antet #bani-liberi { color: var(--joc-accent); }
+/* Banii liberi: cifra care contează, în caisă pe carmin (3,6:1, deci doar cât e text mare; pe telefon rămâne hârtie) */
+@media (min-width: 700px) { .sume-antet #bani-liberi { color: var(--joc-accent); } }
 /* minus: o pastilă de hârtie în jurul sumei, cu textul în culoarea de scădere */
 .sume-antet dd.minus { padding: 0 0.45rem; color: var(--joc-scade); background: var(--joc-pe-scena); border-radius: var(--raza-pilula); }
 
@@ -567,7 +567,7 @@ body.familia .platit:focus-visible, body.familia #titlu-casa:focus-visible, body
 .bloc-cont .titlu-bloc { border-bottom-color: color-mix(in srgb, var(--joc-pe-scena) 35%, var(--joc-scena)); }
 .bloc-cont .nota, .bloc-cont .suma-lei, .bloc-cont .suma-cont label { color: var(--joc-pe-scena-2); }
 .bloc-cont .buton:not(.buton-plin) { color: var(--joc-pe-scena); border-color: var(--joc-pe-scena); }
-.bloc-cont .eroare { color: var(--joc-accent); }
+.bloc-cont .eroare { color: var(--joc-pe-scena); text-decoration: underline; text-underline-offset: 0.2em; }
 .bloc-cont :focus-visible { outline-color: var(--joc-pe-scena); }
 /* Pe carmin, umplerea de la hover nu poate fi tot carmin: butoanele de aici se umplu cu hârtie, iar cel principal cu cerneală */
 .bloc-cont .buton:not(.buton-plin) { --viu-umplere: var(--joc-pe-scena); }
@@ -577,7 +577,7 @@ body.familia .platit:focus-visible, body.familia #titlu-casa:focus-visible, body
   .bloc-cont .buton-plin:hover:not(:disabled) { background-color: var(--joc-text); border-color: var(--joc-text); color: var(--joc-fundal); }
 }
 .cont-ales { margin-top: 0.5rem; font-weight: 600; color: var(--joc-scena); }
-.bloc-cont .cont-ales { color: var(--joc-accent); }
+.bloc-cont .cont-ales { color: var(--joc-pe-scena); font-weight: 700; }
 #cont-mai-departe { margin-top: 1rem; }
 #cont-mai-departe[hidden], .cont-ales[hidden] { display: none; }
 .cont-ramas { margin-top: 0.25rem; font-size: 1.125rem; }
