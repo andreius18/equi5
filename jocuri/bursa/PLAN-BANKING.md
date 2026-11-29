@@ -73,17 +73,22 @@ Un înmulțitor se aplică la începutul lunii, odată cu știrile ei. Totul st�
 - [x] Surpriza vine **înaintea** banilor de buzunar din luna ei (confirmat).
 - [ ] Jucătorul „sigur” (ține 250 de lei în Pușculiță, restul în Depozit și Titluri) ajunge la 1.706 lei, la doar 6 lei peste scop. Dacă schimbați sumele, reverificați regula (testul o face singur).
 
-**Etapa 3 (ziua 2):**
-- [ ] Interfața simplă în fișiere noi: ecranele lunii, cardurile, lista de firme, cărțile, BREAKING pe tot ecranul, finalul, marcajul scurt o dată pe ecran, subsolul.
-- [ ] `?prezentare`.
-- [ ] Întrebarea de măsurare în `localStorage`; `?echipa`.
-- [ ] Iconițe SVG desenate în cod (nu emoji).
-- [ ] Dacă merge cap-coadă: ramura `banking-v1-arhiva`, fișierele v1 scoase din `banking-v2`, `index.html` = v3.
+**Etapa 3 (ziua 2): făcută** în `index.html` (fostul `v3.html`), `banking-ui.js`, `banking.css`.
+- [x] Interfața simplă în fișiere noi: ecranele lunii, cardurile, lista de firme, cărțile, BREAKING pe tot ecranul, finalul, marcajul scurt o dată pe ecran, subsolul.
+- [x] `?prezentare`: jocul are un singur scenariu, cel de prezentare, așa că merge cu sau fără `?prezentare`. Modul aleator vine după 15 decembrie.
+- [x] Întrebarea de măsurare în `localStorage` (anonim); `?echipa` arată numărătoarea de pe telefonul respectiv.
+- [x] Iconițe SVG desenate în cod (nu emoji).
+- [x] Ramura locală `banking-v1-arhiva` (v1 întreg; o urcă echipa). Fișierele v1 au fost scoase din `banking-v2`, iar `index.html` = v3.
 
-**Etapa 4 (ziua 2):**
-- [ ] Cardul Cripto sub linie, cu bordură întreruptă și eticheta „Zona de risc”.
-- [ ] Lista de monede, avertizarea o singură dată, butoanele „Intru” și „Mă mai gândesc”.
-- [ ] Rândurile cripto în tabelul final.
+**Etapa 4 (ziua 2): făcută** în `banking-zona-ui.js`.
+- [x] Cardul Cripto sub linie, cu bordură întreruptă și eticheta „Zona de risc”.
+- [x] Lista de monede, avertizarea o singură dată, butoanele „Intru” și „Mă mai gândesc”.
+- [x] Rândurile cripto în tabelul final.
+
+**Rămase după etapa 4:**
+- [ ] Textul panoului Banking de pe pagina principală („Ai 1.000 de lei și o piață care nu stă pe loc…”) e încă cel de la v1. Nu l-am schimbat: e text al echipei.
+- [ ] Lustruirea interfeței (am făcut doar strictul necesar), cu skill-ul de design pe care îl alegeți.
+- [ ] Modul aleator, comisionul, zvonurile: după 15 decembrie.
 
 **De la echipă:**
 - [x] Numele finale ale celor 15 firme (verificate de echipă).
@@ -95,4 +100,5 @@ Un înmulțitor se aplică la începutul lunii, odată cu știrile ei. Totul st�
 - Tabelul final are rânduri pe domenii („Acțiuni: Consum” …), nu pe firme. Le calculez cu 100 de lei împărțiți egal între firmele domeniului.
 - „Cum decurge o lună” nu spune dacă surpriza vine înainte sau după banii de buzunar. Am pus-o înainte, iar echipa a confirmat.
 - „Cine a rămas până la final a pierdut X%” (Zbang Coin): X e socotit de la prețul din luna în care ai ieșit tu până la final.
+- Marcajul scurt: cărțile de deblocare și surprizele au marcajul lor (CONTINUT.md), iar ecranul lunii mai are unul jos. Ca să apară o singură dată pe ecran, cel de jos se ascunde când o carte îl are deja.
 - „Peste 60% din bani au stat într-un singur tip” e socotit la final, fără Pușculiță. Pentru Pușculiță e rândul separat „Mare parte din bani au stat în Pușculiță tot anul” (media pe luni).
