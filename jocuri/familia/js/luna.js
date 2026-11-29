@@ -225,6 +225,8 @@
 
   function mutaInCont(sumaLei) {
     var r = Familia.puneInCont(stare(), sumaLei);
+    // după mutare, blocul arată ce a rămas liber (altfel rămânea suma de dinainte)
+    $('cont-ramas').innerHTML = 'Acum ai <b>' + Cos.bani(Familia.totaluri(stare()).liberi) + '</b> liberi.';
     gataCont(r.mutat
       ? 'Ai pus ' + Cos.bani(r.mutat) + ' în cont. În cont ai acum ' + Cos.bani(r.cont) + '.'
       : 'Săptămâna asta n-ai pus nimic în cont.');
