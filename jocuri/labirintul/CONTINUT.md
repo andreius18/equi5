@@ -128,7 +128,7 @@ E: 1, 2, 4, 5 · U: 1, 6, 7, 8 · I: 1, 2, 3, 6 · C: 2, 5, 6, 8 · V: 3, 4, 5, 
 Se numără ușile pe profil. Câștigă profilul cu cele mai multe. La egalitate câștigă cel ales mai aproape de final. Se arată și al doilea profil.
 
 ## Alte texte
-- Panoul de pe prima pagină: „Opt răscruci, patru uși la fiecare. La ieșire afli pentru ce strângi, de fapt, bani.” Buton: „Intră în labirint”.
+- Panoul de pe prima pagină: „Opt răscruci, patru uși la fiecare. La ieșire afli ce fel de economisitor ești și în cât timp ajungi la ce-ți dorești.” Buton: „Intră în labirint”.
 - Ecranul de start: titlul „Pentru ce strângi, de fapt, bani?” și faptul „30 din 73 de colegi din liceul nostru pun bani deoparte regulat, pentru ceva anume.”
 - Întrebarea de la final (pentru măsurare): „Ți-ai ales un scop?” · Da · Încă nu.
 - Jos pe pagină: „Datele vin din formularul Equi5, cu 73 de răspunsuri valide (noiembrie 2026). Jocul nu e sfat financiar.”

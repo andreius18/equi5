@@ -144,7 +144,7 @@ var INTREBARI = [
 // Celelalte texte din CONTINUT.md („Alte texte”)
 var TEXTE = {
   titluStart: 'Pentru ce strângi, de fapt, bani?',
-  propozitieStart: 'Opt răscruci, patru uși la fiecare. La ieșire afli pentru ce strângi, de fapt, bani.',
+  propozitieStart: 'Opt răscruci, patru uși la fiecare. La ieșire afli ce fel de economisitor ești și în cât timp ajungi la ce-ți dorești.',
   faptStart: '30 din 73 de colegi din liceul nostru pun bani deoparte regulat, pentru ceva anume.',
   butonStart: 'Intră în labirint',
   scopulJocului: 'să-ți găsești scopul financiar: pentru ce strângi bani și în cât timp ajungi la el.',
