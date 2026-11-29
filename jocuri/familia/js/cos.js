@@ -490,6 +490,41 @@
     $('platit').focus();
   }
 
+  // De la casă înapoi la rafturi (butonul „Înapoi la rafturi” și butonul „Înapoi” din antet).
+  // După ce s-a închis magazinul nu se mai poate: întoarce false.
+  function inapoiLaRaft() {
+    if (inchis) return false;
+    mergiLa('magazin');
+    actualizeazaMagazin();
+    return true;
+  }
+
+  // Ai pus tu ceva în coș (sau ai amânat ceva)? Produsul pus de Matei nu se socotește: nu l-ai ales tu.
+  function cosulTau() {
+    var c = cos();
+    return amanate.length > 0 || Object.keys(c).some(function (id) {
+      return (c[id] || 0) - (id === mateiId && !mateiScos ? 1 : 0) > 0;
+    });
+  }
+
+  // Din magazin înapoi la Listă: coșul se golește, lista rămâne cum ai scris-o.
+  // Ceasul se oprește de tot; la reintrare pornește un drum nou, cu 3 minute întregi.
+  function inapoiLaLista() {
+    opresteCeasul();
+    ceas = null;
+    inchis = false;
+    stare = null;
+    amanate = [];
+    mateiScos = false;
+    $('ceas').hidden = true;
+    $('caut').value = '';
+    $('caut').dispatchEvent(new Event('input'));
+    mergiLa('lista');
+    actualizeazaLista();
+    $('titlu-lista').focus({ preventScroll: true });
+    anunt.textContent = 'Înapoi la listă. Coșul s-a golit.';
+  }
+
   // ---------- Foaia coșului pe telefon ----------
   function deschideCos() {
     document.body.classList.add('cos-deschis');
@@ -559,7 +594,7 @@
       else if (faza === 'casa') plateste();
       return;
     }
-    if (b.id === 'inapoi-raft') { if (inchis) return; mergiLa('magazin'); actualizeazaMagazin(); return; }
+    if (b.id === 'inapoi-raft') { inapoiLaRaft(); return; }
     if (b.id === 'fara-timer') {
       faraTimer = !faraTimer;
       b.setAttribute('aria-pressed', faraTimer ? 'true' : 'false');
@@ -623,9 +658,28 @@
     ticaie = null;
   }
   window.Cos.ceasPornit = function () { return ticaie !== null; };
+
+  // Butonul „Înapoi” din antet: foaia coșului deschisă → o închide; casa → rafturi; magazin → Listă
+  // (cu „Pierzi coșul” dacă ai pus ceva în coș). Pe Listă, după plată, în săptămâni și la final: false,
+  // deci rămâne „Ieși din joc?”. La drumul scurt din timpul lunii: doar casa → rafturi.
+  function inapoiPas() {
+    if (document.body.classList.contains('cos-deschis')) { inchideCos(true); return true; }
+    if (faza === 'casa' && inapoiLaRaft()) { $('caut').focus({ preventScroll: true }); return true; }
+    if ((faza !== 'magazin' && faza !== 'casa') || drumInapoi) return false;
+    if (!cosulTau()) { inapoiLaLista(); return true; }
+    window.Equi5Inapoi.confirma({
+      titlu: 'Te întorci la listă?',
+      text: 'Pierzi coșul. Lista rămâne cum ai scris-o.',
+      da: 'Mă întorc la listă',
+      nu: 'Rămân în magazin'
+    }, inapoiLaLista);
+    return true;
+  }
+  window.Cos.inapoiPas = inapoiPas;
   if (window.Equi5Inapoi) window.Equi5Inapoi.porneste({
     areProgres: function () { return faza !== 'lista' || !!drumInapoi || Object.keys(lista).some(function (id) { return lista[id] > 0; }); },
-    laIesire: opresteCeasul
+    laIesire: opresteCeasul,
+    inapoiPas: inapoiPas
   });
 
   deseneazaFixe();
