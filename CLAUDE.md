@@ -35,6 +35,7 @@ Avem multe skilluri de design care se suprapun. Folosește doar cel pe care îl 
 ├── css/
 │   ├── base.css               tokens, fonturi, reset
 │   ├── home.css               intro + panouri
+│   ├── tokens-jocuri.css      paleta și razele de colț ale jocurilor (doar în jocuri)
 │   └── viu.css                mișcarea din cele 3 jocuri (cu js/viu.js)
 ├── js/
 │   ├── intro.js
@@ -49,7 +50,7 @@ Avem multe skilluri de design care se suprapun. Folosește doar cel pe care îl 
     ├── familia/index.html
     └── labirintul/index.html
 ```
-Fiecare joc își are CSS-ul și JS-ul în folderul lui. Ce e comun stă în `css/base.css`; mișcarea comună, în `css/viu.css` și `js/viu.js`.
+Fiecare joc își are CSS-ul și JS-ul în folderul lui. Ce e comun stă în `css/base.css`; culorile și razele jocurilor, în `css/tokens-jocuri.css`; mișcarea comună, în `css/viu.css` și `js/viu.js`.
 
 ## Direcția de design (respect-o, nu o „îmbunătăți" spre ceva generic)
 
@@ -58,9 +59,10 @@ Pornim de la două lucruri:
 1. **Logo-ul Equi5.** Între E și q are un fascicul de linii fine care curg una lângă alta. Ăsta e motivul vizual al site-ului. Îl refolosim, generat din cod, ca emblemă pentru fiecare joc.
 2. **Bancnotele românești.** Nu le copiem (e interzis), luăm doar culorile și senzația de gravură fină de siguranță.
 
-Stilul e dinamic: fiecare gest primește răspuns, ecranele intră orchestrat, cifrele se mișcă (detaliile la „Mișcare”). Gestul care ne definește e **lățirea**: fontul Anybody are axa de lățime, așa că titlul fiecărui panou se lățește când panoul se extinde, iar în jocuri titlurile se lățesc când apar. Aspectul rămâne plat și precis, ca gravura de pe bancnote; viața vine din mișcare.
+Stilul e dinamic, nu „liniștit”: fiecare gest primește răspuns, ecranele intră orchestrat, cifrele se mișcă (detaliile la „Mișcare”), iar culoarea jocului ocupă suprafețe mari (antetul, blocurile cu cifrele importante), nu doar accente. Gestul care ne definește e **lățirea**: fontul Anybody are axa de lățime, așa că titlul fiecărui panou se lățește când panoul se extinde, iar în jocuri titlurile, mari și lățite, se lățesc când apar. În jocuri, formele sunt rotunjite (vezi „Forme”); pagina principală rămâne cu colțuri drepte.
 
 ### Culori
+**Pagina principală** (intro + panouri) păstrează culorile din `css/base.css`:
 | Rol | Nume | Hex |
 |---|---|---|
 | Fundal intro, text pe panouri | Hârtie | `#E6ECE4` |
@@ -69,8 +71,15 @@ Stilul e dinamic: fiecare gest primește răspuns, ecranele intră orchestrat, c
 | The Breadwinner | Carmin 10 | `#A8325E` |
 | The Maze | Violet 5 | `#5B3F8C` |
 
-Contrast verificat pentru textul Hârtie pe fiecare culoare: 8.0 / 5.3 / 6.9 (toate trec AA).
-Pentru nuanțe (linii de emblemă, stări de hover) folosește amestecuri ale acestor culori (`color-mix`), nu culori noi.
+**Jocurile** au paleta lor, în `css/tokens-jocuri.css` (încărcat doar de jocuri, după `base.css`). Culoarea de mai sus rămâne ancora fiecărui joc, ca trecerea de pe pagina principală să rămână legată:
+- **Banking, direcția „Scenă”:** albastrul 100 e scena (antet, blocul scopului, BREAKING); acțiunea e galbenul de pe 50 de lei (`oklch(0.85 0.155 88)`), cu contur de cerneală.
+- **The Breadwinner, direcția „Scenă”:** carminul 10 e scena (antet, blocul „Câți pui în cont”); acțiunea e caisa de pe 200 de lei (`oklch(0.82 0.115 62)`), cu contur de cerneală.
+- **The Maze, direcția „Gravură”:** hârtie, cerneală și violetul 5 în trepte; antetul e o nuanță deschisă de violet, acțiunea e chiar violetul.
+
+Folosește doar variabilele `--joc-*` (fundal, suprafață, nuanță, linie, text, text-2, scenă, pe-scenă, accent, pe-accent, contur, hover, urcă, scade), nu culori scrise direct. Fiecare pereche text / fundal din `tokens-jocuri.css` trece AA; caisa pe carmin are doar 3,6:1, deci acolo merge numai la text mare. Nu amesteca în `oklch` două culori cu nuanțe diferite (`color-mix(in oklch, galben, albastru)` iese verde); folosește `in srgb` sau o variabilă gata făcută.
+
+### Forme (doar în jocuri)
+Toate elementele din jocuri au colțuri rotunjite, din 4 variabile din `tokens-jocuri.css`: `--raza-mica` (butoane mici, chip-uri, câmpuri), `--raza-mijlocie` (carduri, panouri, dialoguri), `--raza-mare` (blocuri mari, antet), `--raza-pilula` (butoane principale, etichete). The Maze are razele puțin mai mici. Ce atinge marginea ecranului (antetul, bara de jos, coșul fix pe telefon) se rotunjește doar pe colțurile libere; BREAKING, pe tot ecranul, rămâne drept.
 
 ### Fonturi
 - **Anybody** (variabil, lățime 50–150, greutate 100–900): titluri. Lățimea e parte din design.
@@ -78,14 +87,15 @@ Pentru nuanțe (linii de emblemă, stări de hover) folosește amestecuri ale ac
 - Ambele sunt OFL. Descarcă-le de pe GitHub / Google Fonts ca `.woff2` în `assets/fonts/` și încarcă-le cu `@font-face`.
 
 ### Ce NU facem (astea fac un site să pară generat de AI)
-Aspectul rămâne plat și precis, ca gravura de pe bancnote: colțuri drepte, linii subțiri, doar culorile din tabel. Mișcarea e cea care face site-ul viu, nu decorul.
-- Carduri rotunjite identice cu umbră gri.
+Aspectul rămâne precis, ca gravura de pe bancnote: linii subțiri, doar culorile din paletă, fără umbre decorative. Mișcarea și culoarea pusă pe suprafețe mari fac site-ul viu, nu decorul.
+- Carduri identice cu umbră gri (în jocuri cardurile sunt rotunjite, dar plate: margine subțire, fără umbră).
+- O bară colorată pe o singură latură a unui bloc („Ce înveți” e un bloc nuanțat, nu o bordură pe stânga).
 - Etichete MAJUSCULE deasupra titlurilor, „01 / 02 / 03" (jocurile nu sunt o ordine).
 - Săgeți „→" pe butoane, emoji ca iconițe.
 - Fundal crem cu accent teracotă, fundal negru cu verde neon.
 - Gradienți decorativi. Umplerea de la hover e o singură culoare plină care alunecă.
 - Un cuvânt colorat sau în italic în mijlocul unui titlu.
-- Confetti în curcubeu: confetti doar în culoarea jocului, Cerneală și Hârtie.
+- Confetti în curcubeu: confetti doar în culorile jocului (ancora, accentul, cerneala, hârtia; lista `CULORI` din `js/viu.js`).
 - Două librării care fac același lucru (de exemplu GSAP și Motion, sau AOS).
 
 ### Mișcare
