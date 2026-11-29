@@ -10,6 +10,11 @@ body.familia {
   --linie-fina: color-mix(in srgb, var(--joc-linie) 55%, var(--joc-fundal));
   --nuanta: var(--joc-nuanta);
   --estompat: var(--joc-text-2);
+}
+/* Cu Tab, ce primește focus nu ajunge sub antet, sub căutare sau sub bara de jos (bara-actiune) */
+html[data-joc="familia"] { scroll-padding: 9rem 0 6.5rem; }
+@media (max-width: 699px) { html[data-joc="familia"] { scroll-padding-top: 14rem; } }
+body.familia {
   background: var(--joc-fundal);
   color: var(--joc-text);
   font-variant-numeric: tabular-nums;
@@ -491,6 +496,9 @@ body.familia .platit:focus-visible, body.familia #titlu-casa:focus-visible, body
 .acoperire-nota { margin: 0.5rem 0 0; padding: 0.6rem 0.85rem; background: var(--joc-accent-deschis); border-radius: var(--raza-mica); font-size: 0.875rem; }
 .acoperire-cos { margin: 0.75rem 0; }
 .cos .acoperire { grid-template-columns: 1fr; }
+/* În coș nu e loc pe un rând: zilele trec sub numele categoriei, altfel „Curățenie” intră peste ele */
+.cos .acoperire-rand { grid-template-columns: 1fr; }
+.cos .acoperire-rand dd { text-align: left; }
 @media (max-width: 479px) {
   .acoperire { grid-template-columns: 1fr; }
   /* pe telefon, zilele trec sub numele categoriei, ca numele să nu se rupă pe mai multe rânduri */
