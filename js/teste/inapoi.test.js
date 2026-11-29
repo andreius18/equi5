@@ -44,13 +44,18 @@ function pagina(href) {
   api.navigheaza = (a) => adrese.push(a);
   const eveniment = (potriviri, extra) => Object.assign({
     oprit: false,
-    target: { closest: (sel) => (potriviri.indexOf(sel) >= 0 ? {} : null) },
+    // closest('[data-inapoi], [data-acasa]'): primul selector din listă pe care îl „are” elementul apăsat
+    target: { closest: (sel) => {
+      const gasit = sel.split(',').map((x) => x.trim()).filter((x) => potriviri.indexOf(x) >= 0)[0];
+      return gasit ? { hasAttribute: (atr) => gasit === '[' + atr + ']' } : null;
+    } },
     preventDefault() { this.oprit = true; },
     stopPropagation() {}
   }, extra || {});
   return {
     api, dialog, adrese, win,
     apasaInapoi: (extra) => { const e = eveniment(['[data-inapoi]'], extra); ascultatori.doc.click(e); return e; },
+    apasaLogo: (extra) => { const e = eveniment(['[data-acasa]'], extra); ascultatori.doc.click(e); return e; },
     apasaIesi: () => dialog.ascultatori.click(eveniment(['[data-inapoi-iesi]'])),
     apasaRaman: () => dialog.ascultatori.click(eveniment(['[data-inapoi-raman]'])),
     revineDinCache: () => ascultatori.win.pageshow({ persisted: true })
@@ -216,4 +221,82 @@ test('cât e deschisă o confirmare, „Înapoi” nu mai face încă un pas', (
   p.api.confirma({ text: 'Pierzi coșul.' }, () => {});
   p.apasaInapoi();
   assert.equal(pasi, 0);
+});
+
+// ---------- Logo-ul Equi5 ([data-acasa]): mereu spre pagina principală ----------
+test('logo pe primul ecran (fără progres): direct acasă, fără confirmare', () => {
+  const p = pagina('../../index.html');
+  let pasi = 0;
+  p.api.porneste({ areProgres: () => false, inapoiPas: () => { pasi++; return true; } });
+  const e = p.apasaLogo();
+  assert.equal(e.oprit, true);
+  assert.equal(p.dialog.open, false);
+  assert.equal(pasi, 0, 'logo-ul nu face pas înapoi');
+  assert.deepEqual(p.adrese, ['../../index.html']);
+});
+
+test('logo cu progres: „Ieși din joc?”; „Rămân” nu schimbă nimic, „Ieși” oprește timerele și iese', () => {
+  const p = pagina('../../index.html?prezentare');
+  let pasi = 0, oprit = 0;
+  p.api.porneste({ areProgres: () => true, inapoiPas: () => { pasi++; return true; }, laIesire: () => { oprit++; } });
+  p.apasaLogo();
+  assert.equal(p.dialog.open, true);
+  assert.match(p.dialog.innerHTML, /Ieși din joc?/);
+  assert.match(p.dialog.innerHTML, /Pierzi tot progresul./);
+  assert.match(p.dialog.innerHTML, />Ieși</);
+  assert.match(p.dialog.innerHTML, />Rămân</);
+  assert.equal(p.dialog.querySelector('[data-inapoi-raman]').focusat, true);
+  p.apasaRaman();
+  assert.deepEqual([p.dialog.open, pasi, oprit, p.adrese.length], [false, 0, 0, 0], '„Rămân”: jocul rămâne neatins');
+  p.apasaLogo();
+  p.apasaIesi();
+  assert.deepEqual([pasi, oprit], [0, 1]);
+  assert.deepEqual(p.adrese, ['../../index.html'], 'fără ?prezentare');
+});
+
+test('logo + „Înapoi” apăsate repede: o singură confirmare, niciun pas înapoi', () => {
+  const p = pagina('../../index.html');
+  let deschideri = 0, pasi = 0;
+  const show = p.dialog.showModal;
+  p.dialog.showModal = function () { deschideri++; show.call(this); };
+  p.api.porneste({ areProgres: () => true, inapoiPas: () => { pasi++; return true; } });
+  p.apasaLogo();
+  p.apasaInapoi();
+  p.apasaLogo();
+  assert.deepEqual([deschideri, pasi, p.dialog.open], [1, 0, true]);
+  // și invers: confirmarea de la „Înapoi” (ex. „Pierzi coșul”) e deschisă, logo-ul nu deschide alta
+  p.apasaRaman();
+  p.api.confirma({ text: 'Pierzi coșul.' }, () => {});
+  p.apasaLogo();
+  assert.equal(deschideri, 2);
+  assert.match(p.dialog.innerHTML, /Pierzi coșul/);
+});
+
+test('Ctrl / Cmd / Shift-clic și clic de mijloc pe logo: lăsăm browserul', () => {
+  const p = pagina('../../index.html');
+  p.api.porneste({ areProgres: () => true });
+  for (const x of [{ ctrlKey: true }, { metaKey: true }, { shiftKey: true }, { button: 1 }]) assert.equal(p.apasaLogo(x).oprit, false);
+  assert.equal(p.dialog.open, false);
+  assert.deepEqual(p.adrese, []);
+});
+
+test('Escape în confirmarea logo-ului închide doar confirmarea (nu ajunge la joc)', () => {
+  const p = pagina('../../index.html');
+  p.api.porneste({ areProgres: () => true });
+  p.apasaLogo();
+  let oprita = false;
+  p.dialog.ascultatori.keydown({ key: 'Escape', stopPropagation() { oprita = true; } });
+  assert.equal(oprita, true);
+});
+
+test('logo: măsurătorile din localStorage rămân după ieșire', () => {
+  const ls = stocare({ 'equi5-banking-masurare': '{"start":{"a":2},"final":{}}', 'equi5-labirint-numere': '{"inceput":3}' });
+  globalThis.localStorage = ls;
+  const inainte = JSON.stringify(ls.date);
+  const p = pagina('../../index.html');
+  p.api.porneste({ areProgres: () => true });
+  p.apasaLogo();
+  p.apasaIesi();
+  assert.equal(JSON.stringify(ls.date), inainte);
+  delete globalThis.localStorage;
 });

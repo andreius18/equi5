@@ -148,6 +148,11 @@ body.labirint { --culoare-joc: var(--labirintul); }
 }
 .inapoi:active { background: color-mix(in srgb, currentColor 24%, transparent); }
 
+/* Logo-ul din antetul jocurilor e link spre pagina principală (js/inapoi.js). Arată la fel ca înainte;
+   conturul de focus are culoarea textului din antet, ca să se vadă și pe Labirint (fundal Hârtie). */
+a.marca { cursor: pointer; text-decoration: none; }
+a.marca:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
+
 /* Confirmarea „Ieși din joc?”: <dialog> nativ, deasupra oricărui ecran (și peste BREAKING) */
 .inapoi-dialog {
   width: min(22rem, calc(100vw - 2rem));

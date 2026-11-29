@@ -5,6 +5,7 @@
 // Pe fiecare ecran verifică: butonul se vede, are cel puțin 44 px, nu e acoperit și nu acoperă nimic din antet.
 // Pe fiecare joc: un traseu înainte 2–3 pași, înapoi pas cu pas până pe primul ecran, apoi acasă.
 // Plus: numărătoarea anonimă din localStorage nu crește a doua oară când te întorci și răspunzi iar.
+// Logo-ul Equi5 (linkul [data-acasa]): pe primul ecran direct acasă; în joc „Ieși din joc?” → Rămân / Ieși.
 const http = require('node:http');
 const fs = require('node:fs');
 const path = require('node:path');
@@ -158,6 +159,12 @@ async function banking(page, baza, latime) {
     if (await page.isVisible('#breaking')) {
       if (!vazutBreaking) {
         await verificaButon(page, J, 'breaking', latime);
+        // logo peste BREAKING: confirmarea apare deasupra; Escape o închide doar pe ea
+        await page.click('a.marca');
+        assert.equal(await dialogDeschis(page), true, 'logo peste BREAKING: confirmare');
+        await page.keyboard.press('Escape');
+        assert.equal(await dialogDeschis(page), false);
+        assert.equal(await page.isVisible('#breaking'), true, 'Escape nu închide și BREAKING-ul');
         const inainte = await page.textContent('#titlu-luna');
         await pasInapoi(page, J, latime, 'închide BREAKING');
         assert.equal(await page.isVisible('#breaking'), false, '„Înapoi” închide BREAKING-ul');
@@ -408,6 +415,110 @@ async function labirintul(page, baza, latime) {
   await iesiDirect(page, baza);
 }
 
+// ---------- Logo-ul Equi5, în toate cele 3 jocuri ----------
+// stare(): o poză a jocului (ecran, sume, ce e scris) care trebuie să rămână identică după „Rămân”
+const JOCURI_LOGO = {
+  banking: {
+    adresa: '/jocuri/bursa/index.html?prezentare',
+    primulEcran: () => document.getElementById('ecran-intrebare').hidden === false,
+    inJoc: async (page) => {
+      await page.click('#raspunsuri-start [data-raspuns]');
+      await page.click('#scopuri [data-scop]');
+      await page.fill('#suma-depozit', '100');
+      await page.click('[data-act="pune"][data-id="depozit"]');
+      await page.click('#luna-urmatoare');
+      if (await page.isVisible('#breaking')) await page.click('#breaking-ok');
+      await page.fill('#suma-depozit', '234'); // ceva scris, netrimis
+    },
+    stare: () => ({
+      ecran: [...document.querySelectorAll('main.ecran')].filter((m) => !m.hidden).map((m) => m.id).join(),
+      antet: document.querySelector('.sume-antet').textContent, camp: document.getElementById('suma-depozit').value,
+      depozit: document.getElementById('tip-depozit').textContent
+    })
+  },
+  familia: {
+    adresa: '/jocuri/familia/index.html',
+    primulEcran: () => document.body.classList.contains('faza-lista') && !Object.values(Cos.lista()).some((n) => n > 0),
+    inJoc: async (page) => {
+      await page.click('#raft-lista [data-act="plus"]');
+      await page.click('#intra-magazin');
+      await page.click('#raft-magazin [data-act="plus"] >> nth=2');
+    },
+    stare: () => ({ faza: document.body.className, cos: JSON.stringify(Cos.stare().cos), lista: JSON.stringify(Cos.lista()), ceas: Cos.ceasPornit() })
+  },
+  labirintul: {
+    adresa: '/jocuri/labirintul/index.html',
+    primulEcran: () => !!document.getElementById('buton-start'),
+    inJoc: async (page) => {
+      await page.click('#buton-start');
+      for (let k = 0; k < 2; k++) { await page.waitForSelector('.usa:enabled'); await page.click('.usa:enabled >> nth=' + k); }
+      await page.waitForSelector('.usa:enabled');
+    },
+    stare: () => ({
+      intrebare: document.getElementById('intrebare-text').innerHTML, facute: document.querySelectorAll('#progres li.facut').length,
+      zona: document.getElementById('zona-nume').textContent, dara: document.querySelector('.dara').getAttribute('points')
+    })
+  }
+};
+
+async function logo(page, baza, latime) {
+  for (const [J, g] of Object.entries(JOCURI_LOGO)) {
+    // iconița din tab se încarcă (calea corectă)
+    await page.goto(baza + g.adresa);
+    const icon = await page.evaluate(() => document.querySelector('link[rel="icon"]').href);
+    assert.equal((await page.request.get(icon)).status(), 200, J + ': iconița din tab există');
+    // logo: link real, aceeași imagine, etichetă pentru cititoare de ecran
+    assert.deepEqual(await page.evaluate(() => { const a = document.querySelector('a.marca'); return [a.getAttribute('href'), a.hasAttribute('data-acasa'), a.getAttribute('aria-label'), a.querySelector('img').alt]; }),
+      ['../../index.html', true, 'Equi5, pagina principală', 'Equi5']);
+    // focus la tastatură: din „Înapoi”, Tab ajunge pe logo, care are contur vizibil
+    await page.focus('a.inapoi');
+    await page.keyboard.press('Tab');
+    assert.deepEqual(await page.evaluate(() => { const a = document.activeElement; const c = getComputedStyle(a); return [a.className, a.matches(':focus-visible'), c.outlineStyle, c.outlineWidth, c.cursor]; }),
+      ['marca', true, 'solid', '2px', 'pointer'], J + ': focus vizibil pe logo');
+    await page.screenshot({ path: path.join(POZE, `${latime}-${J}-logo-focus.png`), clip: { x: 0, y: 0, width: Math.min(latime, 480), height: 80 } });
+
+    // primul ecran: direct acasă
+    assert.equal(await page.evaluate(g.primulEcran), true);
+    await page.click('a.marca');
+    await page.waitForURL(baza + '/index.html');
+    traseu.push(`${latime} ${J}: logo pe primul ecran → acasă (fără confirmare)`);
+
+    // în mijlocul jocului: confirmare; „Rămân” lasă jocul neatins
+    await page.goto(baza + g.adresa);
+    await g.inJoc(page);
+    const inainte = await page.evaluate(g.stare);
+    await page.click('a.marca');
+    assert.equal(await dialogDeschis(page), true, J + ': logo în joc → confirmare');
+    assert.match(await textDialog(page), /Ieși din joc\?\s*Pierzi tot progresul\./);
+    assert.equal(await focusPe(page), 'Rămân');
+    await page.screenshot({ path: path.join(POZE, `${latime}-${J}-logo-confirmare.png`) });
+    await page.click('[data-inapoi-raman]');
+    assert.equal(await dialogDeschis(page), false);
+    assert.deepEqual(await page.evaluate(g.stare), inainte, J + ': „Rămân” → același ecran, jocul intact');
+    // Escape: închide doar confirmarea
+    await page.click('a.marca');
+    await page.keyboard.press('Escape');
+    assert.equal(await dialogDeschis(page), false);
+    assert.deepEqual(await page.evaluate(g.stare), inainte, J + ': Escape → jocul intact');
+    // logo + „Înapoi” apăsate repede (în același moment): un singur dialog, niciun pas înapoi
+    await page.evaluate(() => { document.querySelector('a.marca').click(); document.querySelector('a.inapoi').click(); document.querySelector('a.marca').click(); });
+    assert.equal(await page.evaluate(() => document.querySelectorAll('dialog[open]').length), 1, J + ': un singur dialog');
+    await page.click('[data-inapoi-raman]');
+    assert.deepEqual(await page.evaluate(g.stare), inainte, J + ': logo + Înapoi repede → niciun pas înapoi');
+    // Ctrl+clic: browserul (tab nou), jocul nu cere nimic
+    const [tabNou] = await Promise.all([page.context().waitForEvent('page'), page.click('a.marca', { modifiers: [process.platform === 'darwin' ? 'Meta' : 'Control'] })]);
+    await tabNou.close();
+    assert.equal(await dialogDeschis(page), false, J + ': Ctrl+clic nu deschide confirmarea');
+    // „Ieși”: acasă, iar la reintrare jocul e de la zero
+    await page.click('a.marca');
+    await page.click('[data-inapoi-iesi]');
+    await page.waitForURL(baza + '/index.html');
+    await page.goto(baza + g.adresa);
+    assert.equal(await page.evaluate(g.primulEcran), true, J + ': reintrare de la zero');
+    traseu.push(`${latime} ${J}: logo în joc → „Ieși din joc?” → Rămân (intact) / Escape / Ieși → acasă → reintrare de la zero`);
+  }
+}
+
 (async () => {
   const s = await server();
   const baza = 'http://localhost:' + s.address().port;
@@ -419,7 +530,7 @@ async function labirintul(page, baza, latime) {
       const page = await ctx.newPage();
       const erori = [];
       page.on('pageerror', (e) => erori.push(e.message));
-      for (const joc of [banking, familia, labirintul]) await joc(page, baza, w);
+      for (const joc of [banking, familia, labirintul, logo]) await joc(page, baza, w);
       assert.deepEqual(erori, [], 'fără erori JavaScript');
       await ctx.close();
     }

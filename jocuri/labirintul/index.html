@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>The Maze · Equi5</title>
   <meta name="theme-color" content="#E6ECE4">
-  <link rel="icon" href="../assets/logo/money_1.png">
+  <link rel="icon" href="../../assets/logo/money_1.png">
   <link rel="stylesheet" href="../../css/base.css">
   <link rel="stylesheet" href="labirint.css">
 </head>
@@ -14,7 +14,8 @@
   <header class="antet">
     <!-- „Înapoi”: anulează ultima ușă (joc.js); de pe ecranul de start, pagina principală (js/inapoi.js) -->
     <a class="inapoi" href="../../index.html" data-inapoi>Înapoi</a>
-    <span class="marca"><img src="../../assets/logo/equi5-logo-cerneala.png" alt="Equi5" width="1044" height="453"></span>
+    <!-- Logo-ul: pagina principală; js/inapoi.js întreabă întâi „Ieși din joc?” dacă ai progres -->
+    <a class="marca" href="../../index.html" data-acasa aria-label="Equi5, pagina principală"><img src="../../assets/logo/equi5-logo-cerneala.png" alt="Equi5" width="1044" height="453"></a>
     <p class="zona-nume" id="zona-nume">The Maze</p>
     <div class="progres-zona">
       <ol class="progres" id="progres" aria-hidden="true"></ol>

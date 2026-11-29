@@ -2,6 +2,7 @@
 // Butonul e un link real spre pagina principală (merge și fără JavaScript).
 // La clic: întâi întrebăm jocul dacă poate face un pas înapoi (ecranul anterior). Dacă da, atât.
 // Dacă nu mai e nimic de dat înapoi: cu progres întrebăm „Ieși din joc?”, altfel ieșim direct.
+// Logo-ul Equi5 din antet ([data-acasa]) duce mereu acasă: cu progres întâi „Ieși din joc?”, fără, direct.
 // Ieșirea încarcă altă pagină, deci starea jocului (memorie, DOM, timere) dispare toată.
 // Răspunsurile anonime din localStorage (măsurătorile echipei) NU se ating.
 (function (radacina) {
@@ -30,6 +31,7 @@
       navigheaza: function (adresa) { win.location.href = adresa; },
       iesi: iesi,
       cere: cere,
+      acasa: acasa,
       confirma: confirma,
       deschis: function () { return !!(dialog && dialog.open); }
     };
@@ -96,12 +98,19 @@
       confirma(IESIRE, iesi);
     }
 
+    // Logo-ul: fără pas înapoi, direct ieșirea (cu confirmare dacă ai progres)
+    function acasa() {
+      if (dialog && dialog.open) return; // o singură confirmare deodată (logo + „Înapoi” apăsate repede)
+      if (!joc.areProgres()) return iesi();
+      confirma(IESIRE, iesi);
+    }
+
     doc.addEventListener('click', function (e) {
-      var a = e.target.closest && e.target.closest('[data-inapoi]');
+      var a = e.target.closest && e.target.closest('[data-inapoi], [data-acasa]');
       if (!a) return;
       if (e.ctrlKey || e.metaKey || e.shiftKey || e.button > 0) return; // tab nou: browserul se ocupă
       e.preventDefault();
-      cere();
+      if (a.hasAttribute('data-acasa')) acasa(); else cere();
     });
 
     // Dacă browserul readuce jocul din cache după ce am ieșit (back pe telefon), îl pornim de la zero
