@@ -172,14 +172,27 @@ h1, h2, h3 { margin: 0; }
 .bara-sumar b { font-weight: 700; }
 /* Pe Listă bara are mereu aceeași înălțime: textul nu se rupe pe rânduri noi și butonul nu coboară sub el.
    Altfel, la 360 px bara sărea de la 127 la 74 px la primul „+” și mișca pagina. */
-.pas-lista .bara-actiune { flex-wrap: nowrap; }
-.pas-lista .bara-sumar { flex: 1 1 auto; min-width: 0; grid-auto-rows: 1.35em; }
+.pas-lista .bara-actiune { display: grid; grid-template-columns: minmax(0, 1fr) auto; row-gap: 0.5rem; }
+.pas-lista .bara-sumar { min-width: 0; grid-auto-rows: 1.35em; }
 .pas-lista .bara-sumar > span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.pas-lista #intra-magazin { flex: none; }
 @media (max-width: 399px) {
   .pas-lista .bara-actiune { column-gap: 0.75rem; }
   .pas-lista .bara-sumar { font-size: 0.875rem; }
 }
+/* Rândul de sus din bară: câte categorii ajung + câte un segment pe categorie */
+.bara-acoperire { grid-column: 1 / -1; min-width: 0; margin: -0.25rem -0.4rem 0; padding: 0.25rem 0.4rem 0.3rem; }
+.bara-acoperire-text { margin: 0; font-size: 0.875rem; line-height: 1.35; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-variant-numeric: tabular-nums; }
+.bara-acoperire-text b { color: var(--familia); font-weight: 700; }
+.bara-segmente { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 3px; height: 4px; margin-top: 0.3rem; }
+.bara-segmente > span { background: var(--linie-fina); overflow: hidden; }
+.bara-segmente > span > span { display: block; height: 100%; background: var(--familia); }
+
+/* Puls scurt când se schimbă zilele unei categorii (și rândul din bară) */
+@keyframes puls-acoperire {
+  from { background-color: color-mix(in srgb, var(--familia) 18%, var(--hartie)); }
+  to { background-color: transparent; }
+}
+.acoperire-rand.creste, .acoperire-rand.scade, .bara-acoperire.puls { animation: puls-acoperire 450ms cubic-bezier(0.77, 0, 0.175, 1); }
 
 /* Tapuri rapide pe telefon: fără zoom la dublu-tap (iOS) și fără selectarea cifrei de lângă butoane */
 .buton, .cant-buton, .cos-comutator { touch-action: manipulation; }
@@ -679,4 +692,5 @@ body[data-fictiv] .antet::after {
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition-duration: 0s !important; transition-delay: 0s !important; }
   .cos-foaie { transform: none !important; }
+  .acoperire-rand.creste, .acoperire-rand.scade, .bara-acoperire.puls { animation: none; }
 }

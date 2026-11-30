@@ -956,3 +956,17 @@ test('textul vizibil nu conține «colț»', () => {
     assert.equal(gasit, null, f + ': „' + (gasit && gasit[0]) + '”');
   });
 });
+
+// ---------- Bara de jos a Listei: câte categorii ajung ----------
+test('sumarAcoperire: 0, 3 și 8 din 8 categorii ajung; lipsă = sub 28 de zile', () => {
+  const D = require('./date.js');
+  const toate = D.rezerve.map((r) => r.id);
+  const zile = (cate) => Object.fromEntries(toate.map((id, i) => [id, i < cate ? 28 : 27.99]));
+  assert.deepEqual(Familia.sumarAcoperire(D, {}, 28), { total: 8, ajung: 0, lipsesc: toate });
+  assert.deepEqual(Familia.sumarAcoperire(D, zile(3), 28), { total: 8, ajung: 3, lipsesc: toate.slice(3) });
+  assert.deepEqual(Familia.sumarAcoperire(D, zile(8), 28), { total: 8, ajung: 8, lipsesc: [] });
+  // aceleași cifre ca indicatorul de pe ecran: din zileDin
+  const s = Familia.sumarAcoperire(D, Familia.zileDin(D, { caiete: 2 }), 28);
+  assert.equal(s.ajung, 1);
+  assert.ok(!s.lipsesc.includes('scoala'));
+});

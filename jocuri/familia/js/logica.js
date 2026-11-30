@@ -201,6 +201,12 @@ var Familia = (function () {
     return z;
   }
 
+  // Rezumatul pentru bara de jos a Listei: câte rezerve ajung (z >= tinta) și care mai lipsesc, în ordinea din date.
+  function sumarAcoperire(date, zile, tinta) {
+    var lipsesc = date.rezerve.filter(function (r) { return (zile[r.id] || 0) < tinta; }).map(function (r) { return r.id; });
+    return { total: date.rezerve.length, ajung: date.rezerve.length - lipsesc.length, lipsesc: lipsesc };
+  }
+
   // Plătește plățile amânate care au ajuns la termen (după săptămână sau după lună).
   function platesteScadente(s, cheie, valoare) {
     var ramase = [];
@@ -593,6 +599,7 @@ var Familia = (function () {
     incepeSaptamana: incepeSaptamana,
     rezerve: rezerve,
     zileDin: zileDin,
+    sumarAcoperire: sumarAcoperire,
     cronometruNou: cronometruNou,
     cronometruPorneste: cronometruPorneste,
     cronometruOpreste: cronometruOpreste,

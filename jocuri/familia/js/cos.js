@@ -192,14 +192,60 @@
     $('fixe-luna').innerHTML = html;
   }
 
-  // Lista: câte zile acoperă ce ai scris, pe fiecare categorie, din cele 28 ale lunii
-  function deseneazaRezerve() {
-    $('rezerve').innerHTML = acoperire(Familia.zileDin(D, lista), 28, lista);
+  // Lista: câte zile acoperă ce ai scris, pe fiecare categorie, din cele 28 ale lunii.
+  // Rândurile care s-au schimbat de data trecută pulsează scurt (clasa creste / scade), ca să se vadă că urcă.
+  // Întoarce categoriile schimbate, pentru anunțul cititorului de ecran.
+  var zileInainte = null;
+  function deseneazaRezerve(zile) {
+    $('rezerve').innerHTML = acoperire(zile, 28, lista);
+    var schimbate = [];
+    if (zileInainte) {
+      var randuri = $('rezerve').querySelectorAll('.acoperire-rand');
+      D.rezerve.forEach(function (r, i) {
+        var acum = zile[r.id] || 0, inainte = zileInainte[r.id] || 0;
+        if (acum === inainte) return;
+        randuri[i].classList.add(acum > inainte ? 'creste' : 'scade');
+        schimbate.push(r);
+      });
+    }
+    zileInainte = zile;
+    return schimbate;
   }
 
+  // Bara de jos a Listei: un rând scurt cu câte categorii ajung și 8 segmente, câte unul pe categorie.
+  // Stă în bara fixă, deci se vede și când derulezi lista.
+  var baraAcoperire = document.createElement('div');
+  baraAcoperire.className = 'bara-acoperire';
+  $('sumar-lista').parentNode.insertBefore(baraAcoperire, $('sumar-lista'));
+  function deseneazaBaraAcoperire(zile, puls) {
+    var s = Familia.sumarAcoperire(D, zile, 28);
+    var text = s.ajung === s.total
+      ? 'Toate cele ' + s.total + ' categorii ajung pentru 28 de zile'
+      : 'Ajung: <b>' + s.ajung + ' din ' + s.total + '</b> categorii · ' +
+        (s.lipsesc.length === 1 ? 'mai lipsește 1' : 'mai lipsesc ' + s.lipsesc.length);
+    var segmente = D.rezerve.map(function (r) {
+      return '<span><span style="width:' + Math.min(100, Math.round((zile[r.id] || 0) / 28 * 100)) + '%"></span></span>';
+    }).join('');
+    baraAcoperire.innerHTML = '<p class="bara-acoperire-text">' + text + '</p><span class="bara-segmente" aria-hidden="true">' + segmente + '</span>';
+    if (puls) {
+      // pornește animația din nou, chiar dacă rulează deja (tapuri rapide)
+      baraAcoperire.classList.remove('puls');
+      void baraAcoperire.offsetWidth;
+      baraAcoperire.classList.add('puls');
+    }
+  }
+
+  // „lactate și ouă: 12 din 28 de zile”, pentru anunț
+  function textRezerva(r, z) {
+    return r.nume + ': ' + (z >= 28 ? textZile(z) + ', ajunge' : Math.floor(z) + ' din ' + zile(28));
+  }
+
+  var schimbateLista = [];
   function actualizeazaLista() {
     Object.keys(randuriLista).forEach(function (id) { seteazaCant(randuriLista[id], lista[id] || 0); });
-    deseneazaRezerve();
+    var zileLista = Familia.zileDin(D, lista);
+    schimbateLista = deseneazaRezerve(zileLista).map(function (r) { return textRezerva(r, zileLista[r.id] || 0); });
+    deseneazaBaraAcoperire(zileLista, schimbateLista.length > 0);
     var v = valoare(lista);
     $('sumar-lista').innerHTML = v.produse
       ? '<span>Pe listă: ' + bucati(v.produse) + '</span><span>Total listă: <b>' + textValoare(v) + '</b></span>'
@@ -570,7 +616,7 @@
       if (faza === 'lista') {
         lista[id] = Math.max(0, (lista[id] || 0) + (act === 'plus' ? 1 : -1));
         actualizeazaLista();
-        anunt.textContent = p.nume + ': ' + lista[id] + ' pe listă';
+        anunt.textContent = p.nume + ': ' + lista[id] + ' pe listă' + (schimbateLista.length ? ' · ' + schimbateLista.join(' · ') : '');
       } else if (faza === 'magazin' || faza === 'casa') {
         if (act === 'plus') Familia.adaugaInCos(stare, id, 1);
         else Familia.scoateDinCos(stare, id, 1);

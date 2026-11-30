@@ -99,6 +99,7 @@ Cei 3 jucători de mai jos sunt jucați la fel și de testul „cei 3 jucători 
 - [ ] Pe laptop (cam 1440 × 900): rândul pentru decembrie încape, nimic nu iese din pagină.
 - [ ] Pe telefon (cam 390 × 844, sau pe telefonul cuiva, cu adresa site-ului): rândul pentru decembrie se citește fără zoom.
 - [ ] Pe telefon, pe Listă: apăsați „+” repede de 15 ori la același produs. Ecranul nu se mărește, iar bara de jos și rândul nu se mișcă. Pe iPhone e important de încercat pe telefonul real: emularea din Playwright nu face zoom la dublu-tap.
+- [ ] Pe Listă, derulați până jos și apăsați „+” la un produs: în bara de jos, „Ajung: X din 8 categorii” se schimbă și clipește scurt, iar segmentul categoriei crește. Sus, rândul categoriei clipește și el. Cu „Reduce motion” pornit în telefon nu clipește nimic, dar cifrele se schimbă.
 - [ ] Pe telefon îngust (360 px): bara de jos are aceeași înălțime cu lista goală și cu lista plină; „Intră în magazin” stă lângă text, nu sub el.
 - [ ] Doar cu tastatura (Tab, Enter): se poate juca o lună întreagă, iar butonul pe care ești se vede.
 
