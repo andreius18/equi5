@@ -1001,3 +1001,12 @@ test('adaugaInCos nu trece de stoc; „+” la stoc nu schimbă nimic', () => {
   assert.equal(Familia.adaugaInCos(s, id, 2).ok, true);
   assert.equal(s.cos[id], 5);
 });
+
+test('date.js: fiecare produs are stoc întreg > 0 și nicio categorie nu e imposibil de acoperit din stoc', () => {
+  const D = require('./date.js');
+  D.produse.forEach((p) => assert.ok(Number.isInteger(p.stoc) && p.stoc > 0, p.id + ': ' + p.stoc));
+  D.rezerve.forEach((r) => {
+    const zile = D.produse.filter((p) => p.rezerva === r.id).reduce((a, p) => a + p.stoc * p.tine, 0);
+    assert.ok(zile >= 28, r.id + ': din tot stocul ies doar ' + zile + ' zile');
+  });
+});
