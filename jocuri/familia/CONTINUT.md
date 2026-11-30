@@ -143,7 +143,7 @@ Notă: cele 8 rezerve ale Cămării sunt elemente ale jocului. Nu sunt cei 3 ind
 
 Câte zile ține fiecare produs pentru 4 persoane stabiliți voi, după ce se consumă la voi acasă. Toate sunt ? DE VERIFICAT.
 
-## Catalogul (~60 de produse)
+## Catalogul (~70 de produse)
 Coloane:
 - **Nevoie?** da = umple Cămara. nu = tentație, nu umple nimic.
 - **Ține** = câte zile ajunge pentru 4 persoane.
@@ -195,6 +195,12 @@ Fără mărci. Produsele sunt descrise generic.
 | Gel de duș | Igienă | da | ? | ? | DE VERIFICAT |
 | Caiete, 5 buc. | Școală | da | ? | ? | DE VERIFICAT |
 | Pixuri și creioane, set | Școală | da | ? | ? | DE VERIFICAT |
+| Caiete de matematică, 5 buc. | Școală | da | ? | ? | DE VERIFICAT |
+| Bloc de desen A4 | Școală | da | ? | ? | DE VERIFICAT |
+| Creioane colorate, 12 buc. | Școală | da | ? | ? | DE VERIFICAT |
+| Radieră și ascuțitoare | Școală | da | ? | ? | DE VERIFICAT |
+| Lipici stick 20 g | Școală | da | ? | ? | DE VERIFICAT |
+| Textmarkere, 4 buc. | Școală | da | ? | ? | DE VERIFICAT |
 | Detergent rufe, ofertă 2+1 (3 × 2 L) | Curățenie | da | ? | ? | DE VERIFICAT |
 | Suc carbogazos 2 L | Băuturi | nu | — | ? | DE VERIFICAT |
 | Suc carbogazos, ofertă 2+1 (3 × 2 L) | Băuturi | nu | — | ? | DE VERIFICAT |
@@ -210,12 +216,15 @@ Fără mărci. Produsele sunt descrise generic.
 | Ou de ciocolată cu jucărie (la casă) | Snackuri și dulciuri | nu | — | ? | DE VERIFICAT |
 | Cartonașe cu fotbaliști, plic | Diverse | nu | — | ? | DE VERIFICAT |
 | Jucărie mică | Diverse | nu | — | ? | DE VERIFICAT |
+| Stickere, set | Școală | nu | — | ? | DE VERIFICAT |
+| Agendă colorată A5 | Școală | nu | — | ? | DE VERIFICAT |
+| Pix cu LED | Școală | nu | — | ? | DE VERIFICAT |
 | Carte de colorat | Diverse | nu | — | ? | DE VERIFICAT |
 | Lumânare parfumată | Diverse | nu | — | ? | DE VERIFICAT |
 | Husă de telefon | Diverse | nu | — | ? | DE VERIFICAT |
 | Pizza congelată | Diverse | nu | — | ? | DE VERIFICAT |
 
-Total: 62 de produse.
+Total: 71 de produse (30.11.2026: +6 la Școală, „da”, și 3 tentații de Școală: stickere pentru Matei, agendă și pix cu LED). Prețurile și zilele lor sunt în `js/date.js`, `SURSE-PRETURI.md` și `DE-COMPLETAT-CANTITATI.md`.
 
 Observații:
 - Detergentul 2+1 e o ofertă **bună** dacă ai nevoie de el: dacă pui 3 pe listă, nu e neplanificat. Sucul și biscuiții 2+1 sunt tentații.

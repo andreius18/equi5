@@ -165,7 +165,7 @@ test('cei 3 jucători pe datele reale: atent > listă prea mică > „da” la t
     'piept-pui': 5, 'pulpe-pui': 5, 'carne-tocata': 8, carnati: 4, peste: 2, cartofi: 6, ceapa: 6, morcovi: 4, rosii: 10, castraveti: 8,
     mere: 6, banane: 5, portocale: 4, ulei: 4, faina: 2, zahar: 3, orez: 2, paste: 8, malai: 2, fasole: 4, cafea: 2, apa: 4,
     'detergent-rufe': 1, 'detergent-vase': 2, 'solutie-pardoseala': 1, 'saci-menajeri': 2, 'hartie-bucatarie': 2, 'hartie-igienica': 3,
-    'pasta-dinti': 2, sapun: 1, sampon: 1, 'gel-dus': 2, caiete: 1, pixuri: 1 };
+    'pasta-dinti': 2, sapun: 1, sampon: 1, 'gel-dus': 2, caiete: 1, pixuri: 1, 'caiete-mate': 1, 'bloc-desen': 1, lipici: 1 };
   // dacă se schimbă prețurile și lista normală nu mai ține 28 de zile, testul spune asta, nu compară două liste proaste
   const z = Familia.zileDin(D, normala);
   D.rezerve.forEach((r) => assert.ok(z[r.id] >= 28, r.id + ': ' + z[r.id] + ' zile'));
@@ -200,8 +200,8 @@ test('cei 3 jucători pe datele reale: atent > listă prea mică > „da” la t
   assert.equal(a.extraColt, 0); // atentul nu ajunge niciodată la magazinul de lângă casă
   assert.ok(m.extraColt > 0);
   assert.ok(a.liberi > m.liberi && m.liberi > d.liberi, a.liberi + ' > ' + m.liberi + ' > ' + d.liberi);
-  // cifrele de pe ecran la prețurile din 29.11.2026 și adaosul de 20%; dacă se schimbă prețurile, se actualizează aici și în VERIFICARE.md
-  assert.deepEqual([a.liberi, m.liberi, d.liberi], [2221, 1773, 417]);
+  // cifrele de pe ecran la prețurile din 29.11.2026 (Școală: 30.11.2026) și adaosul de 20%; dacă se schimbă prețurile, se actualizează aici și în VERIFICARE.md
+  assert.deepEqual([a.liberi, m.liberi, d.liberi], [2185, 1726, 381]);
 });
 
 test('situații: tentația acceptată → neplanificate, refuzată → nimic, neprevăzutul → neprevăzute reale', () => {
@@ -315,10 +315,10 @@ function fixeDate(D, luna) {
   return D.fixe.filter((f) => !f.sezon || f.sezon === sez).reduce((a, f) => a + (f.suma || 0), 0);
 }
 
-test('date.js: 62 de produse, 8 rezerve, fiecare produs „de nevoie” are o rezervă, sumele sunt număr sau null', () => {
+test('date.js: 71 de produse, 8 rezerve, fiecare produs „de nevoie” are o rezervă, sumele sunt număr sau null', () => {
   const D = require('./date.js');
   assert.equal(D.venit, 11700); // cifră inventată pentru joc
-  assert.equal(D.produse.length, 62);
+  assert.equal(D.produse.length, 71);
   assert.equal(D.rezerve.length, 8);
   const rezerve = D.rezerve.map((r) => r.id);
   D.produse.forEach((p) => {
@@ -820,7 +820,7 @@ test('zileDin pe datele reale: coșul normal din consum acoperă cel puțin 28 d
     'piept-pui': 5, 'pulpe-pui': 5, 'carne-tocata': 8, carnati: 4, peste: 2, cartofi: 6, ceapa: 6, morcovi: 4, rosii: 10, castraveti: 8,
     mere: 6, banane: 5, portocale: 4, ulei: 4, faina: 2, zahar: 3, orez: 2, paste: 8, malai: 2, fasole: 4, cafea: 2, apa: 4,
     'detergent-rufe': 1, 'detergent-vase': 2, 'solutie-pardoseala': 1, 'saci-menajeri': 2, 'hartie-bucatarie': 2, 'hartie-igienica': 3,
-    'pasta-dinti': 2, sapun: 1, sampon: 1, 'gel-dus': 2, caiete: 1, pixuri: 1 };
+    'pasta-dinti': 2, sapun: 1, sampon: 1, 'gel-dus': 2, caiete: 1, pixuri: 1, 'caiete-mate': 1, 'bloc-desen': 1, lipici: 1 };
   const z = Familia.zileDin(D, normal);
   D.rezerve.forEach((r) => assert.ok(z[r.id] >= 28, r.id + ': ' + z[r.id]));
 });
@@ -966,7 +966,7 @@ test('sumarAcoperire: 0, 3 și 8 din 8 categorii ajung; lipsă = sub 28 de zile'
   assert.deepEqual(Familia.sumarAcoperire(D, zile(3), 28), { total: 8, ajung: 3, lipsesc: toate.slice(3) });
   assert.deepEqual(Familia.sumarAcoperire(D, zile(8), 28), { total: 8, ajung: 8, lipsesc: [] });
   // aceleași cifre ca indicatorul de pe ecran: din zileDin
-  const s = Familia.sumarAcoperire(D, Familia.zileDin(D, { caiete: 2 }), 28);
+  const s = Familia.sumarAcoperire(D, Familia.zileDin(D, { caiete: 3 }), 28);
   assert.equal(s.ajung, 1);
   assert.ok(!s.lipsesc.includes('scoala'));
 });

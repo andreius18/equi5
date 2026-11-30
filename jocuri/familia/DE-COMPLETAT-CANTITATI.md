@@ -9,7 +9,7 @@ Completat de Claude Code în noiembrie 2026, la cererea echipei. Cifrele de aici
 
 **Cum se calculează zilele (varianta aleasă: „după bani”):** zile pe unitate = 7 × prețul unității ÷ cât dă familia pe săptămână pe rezerva respectivă. Așa, consumul real pe o săptămână umple exact 7 zile, oricâte produse are rezerva. Zilele sunt rotunjite în sus, la sutimi.
 
-**Coșul normal pe o lună** (consumul de mai jos × 4 săptămâni, în bucăți întregi): **2.659 de lei**.
+**Coșul normal pe o lună** (consumul de mai jos × 4 săptămâni, în bucăți întregi): **2.729 de lei**.
 
 ## Lactate și ouă (familia dă ~167 lei pe săptămână)
 
@@ -74,12 +74,20 @@ Completat de Claude Code în noiembrie 2026, la cererea echipei. Cifrele de aici
 | Hârtie de bucătărie, 2 role | 2 role | 0,5 | 3,09 | E: o rolă pe săptămână |
 | Detergent rufe, ofertă 2+1 (3 × 2 L) | 3 × 2 L | — (același detergent) | 52,41 | de 3 ori detergentul de 2 L |
 
-## Școală (familia dă ~6 lei pe săptămână)
+## Școală (familia dă ~15 lei pe săptămână)
 
 | Produs | Într-o unitate | Consum pe săptămână (unități) | Zile pe unitate | Sursa |
 |---|---|---|---|---|
-| Caiete, 5 buc. | 5 buc. | 0,2 | 25 | E: un caiet pe săptămână, la 2 copii |
-| Pixuri și creioane, set | set de 10 (E) | 0,1 | 20 | E: set de 10, un pix pe săptămână |
+| Caiete, 5 buc. | 5 buc. | 0,2 | 9,45 | E: un caiet pe săptămână, la 2 copii |
+| Pixuri și creioane, set | set de 10 (E) | 0,1 | 7,56 | E: set de 10, un pix pe săptămână |
+| Caiete de matematică, 5 buc. | 5 buc. | 0,1 | 8,51 | E: un caiet la două săptămâni, la 2 copii |
+| Bloc de desen A4 | 16 file | 0,25 | 3,31 | E: Matei, un bloc pe lună |
+| Creioane colorate, 12 buc. | 12 buc. | 0,08 | 8,03 | E: Matei, un set la 3 luni |
+| Radieră și ascuțitoare | 1 + 1 | 0,15 | 2,84 | E: un set la 6–7 săptămâni, la 2 copii |
+| Lipici stick 20 g | 20 g | 0,25 | 5,2 | E: Matei, un lipici pe lună |
+| Textmarkere, 4 buc. | 4 buc. | 0,06 | 5,2 | E: Ioana, un set la 4 luni |
+
+Lista normală din `VERIFICARE.md` ia la Școală doar caietele, pixurile, caietele de matematică, blocul de desen și lipiciul (34 de zile). Creioanele colorate, radiera și textmarkerele se cumpără o dată la câteva luni; cu ele, coșul de mai sus are 50 de zile la Școală.
 
 ## Alimente de bază și apă (familia dă ~84 lei pe săptămână)
 

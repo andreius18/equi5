@@ -70,7 +70,7 @@
   // Indicatorul de acoperire: pe fiecare rezervă, „12 din 28 de zile · mai trebuie 16 zile”, cu o bară.
   // tinta = câte zile trebuie să ai (28 la începutul lunii). Bara e doar decor: textul spune tot.
   // cantitati = lista sau coșul din care vin zilele: nota „prea mult” apare doar dacă puteai lua o bucată mai puțin
-  // și tot îți ajungea (un caiet ține 25 de zile, deci un caiet + un set de pixuri nu e „prea mult”).
+  // și tot îți ajungea (un set de radieră și ascuțitoare ține ~3 zile, deci un set în plus la Școală nu e „prea mult”).
   function acoperire(zileRez, tinta, cantitati) {
     var html = '<dl class="acoperire">';
     var preaMult = [];

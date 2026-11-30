@@ -1,6 +1,6 @@
-# Sursele prețurilor din magazin (cele 62 de produse)
+# Sursele prețurilor din magazin (cele 71 de produse)
 
-Căutate de Claude Code pe **29.11.2026**, pe site-urile lanțurilor de supermarketuri din România. Fișier intern: mărcile apar doar aici, nu pe ecran.
+Căutate de Claude Code pe **29.11.2026** (produsele noi de la Școală: **30.11.2026**), pe site-urile lanțurilor de supermarketuri din România. Fișier intern: mărcile apar doar aici, nu pe ecran.
 
 **Cum s-a calculat prețul din joc**
 - Pentru fiecare lanț s-a ales un singur produs obișnuit, de preț mediu (nici cel mai ieftin, nici premium), normalizat la mărimea din joc.
@@ -169,6 +169,21 @@ Prescurtări: MI = Mega Image, KF = Kaufland. „căutare” = prețul a fost v�
 | Pixuri și creioane, set | **16** (era 15) | Auchan | Bic Round Stic, 8 buc. | 6,99 → 11,11 | https://www.auchan.ro/pachet-pixuri-bic-round-stic-albastre-punga-cu-8-bucati/p | redus, normal 8,89; ×10/8 |
 | | | Carrefour | creioane HB Carioca, 12 buc. | 14,90 → 12,42 | https://carrefour.ro/produse/set-creioane-hb-carioca-12-buc-cutie-19-32541712 | ×10/12 |
 | | | MI | Bic Round Stic, 4 buc. | 9,89 → 24,73 | https://www.mega-image.ro/Curatenie-si-nealimentare/Decoratiuni-si-papetarie/Papetarie/Pix-albastru-Round-Stic-Classic-4-bucati/p/29422 | ×10/4 |
+| Caiete de matematică, 5 buc. | **18** (nou, 30.11.2026) **DE VERIFICAT** | Auchan | Pigna Clasic A5 matematică, 60 file | 3,59 → 17,95 | https://www.auchan.ro/caiet%20matematica | căutare; ×5; o singură sursă de preț mediu (Pigna Basic 2,39 e cel mai ieftin, nu se ia) |
+| Bloc de desen A4 | **7** (nou) | Auchan | Arhi Design A4, 16 file | 5,99 | https://www.auchan.ro/bloc-desen-a4-arhi-design-16-file/p | |
+| | | Carrefour | Pigna A4, 16 file, 110 g/mp | 7,99 | https://carrefour.ro/produse/bloc-desen-a4-pigna-110-g-mp-16-file-19-36008310 | |
+| Creioane colorate, 12 buc. | **17** (nou) | Auchan | BIC Color Up, 12 buc. | 19,99 | https://www.auchan.ro/set-12-creioane-colorate-bic-color-up/p | marca Auchan, 7,99, e cea mai ieftină, nu se ia |
+| | | Carrefour | Tita Clasic, 12 buc. | 14,90 | https://carrefour.ro/carti-papetarie-si-educatie/papetarie/desen/creioane-colorate?p=5 | căutare |
+| Radieră și ascuțitoare | **6** (nou) | Auchan | ascuțitoare metal cu radieră, 1 gaură | 3,89 | https://www.auchan.ro/store/Accesorii-scolare/c/u11t3c2s40000?q=:bestseller:productStatuses:Toate produsele&page=1&pageSize=48 | căutare |
+| | | Carrefour | Herlitz 2 în 1, ascuțitoare și radieră | 8,99 | https://carrefour.ro/campanii/back-to-school?l1Category=papetarie-scolara | căutare; redus 7,00, normal 8,99 |
+| Lipici stick 20 g | **11** (nou) | Auchan | Bic, 21 g | 7,99 | https://www.auchan.ro/lipici-solid-fara-solventi-bic-21-g/p | |
+| | | Carrefour | UHU stick, 21 g | 14,90 | https://carrefour.ro/produse/lipici-stick-uhu-21-g-1-buc-19-32555105 | nu era în stoc |
+| Textmarkere, 4 buc. | **11** (nou) | Auchan | Auchan, 4 culori | 13,49 | https://www.auchan.ro/auchan-textmarkere-4-culori-asortate-407600/p | |
+| | | Carrefour | set clasic, 4 culori | 7,99 | https://carrefour.ro/carti-papetarie-si-educatie/papetarie/instrumente-de-scris/markere?p=5 | căutare; redus 5,00, normal 7,99 |
+| Stickere, set (tentație) | **12** (nou) | Carrefour | Moxy, rolă, peste 350 buc. | 15,90 | https://carrefour.ro/produse/set-stickere-paste-pe-rola-moxy-peste-350-piese-multicolor-19-32561625/ | normal 15,90 |
+| | | Auchan | set 4 planșe de stickere | 8,20 | https://www.auchan.ro/store/Papetarie/c/u11t3c0s0000?siteUid=auchan&siteName=Auchan+online&needsStoreSelection=true | căutare; moneda nu apare pe pagină |
+| Agendă colorată A5 (tentație) | **34** (nou) **DE VERIFICAT** | Auchan | Herlitz A5 datată, 352 pagini | 33,99 | https://www.auchan.ro/agenda-datata-herlitz-a5-352-de-pagini-coperti-buretate/p | o singură sursă; Carrefour nu avea agende A5 cu preț |
+| Pix cu LED (tentație) | **19** (nou) **DE VERIFICAT** | eMAG | pix cu LED „Top Model” / pix Unicorn cu LED | 20,33 / 18 | https://www.emag.ro/search/pix+led | supermarketurile nu au; media celor două, căutare |
 
 ## Băuturi
 
