@@ -940,7 +940,7 @@ test('cronometrul: oprit (pe Listă sau la casă) nu scade; pornit din nou conti
 });
 
 // Pe ecran se spune „magazinul de lângă casă”, niciodată „colț” (în nicio formă). Numele din cod (colt, coltAdaos) rămân.
-// Caută în tot ce poate ajunge pe ecran: textul din index.html și șirurile din cos.js, luna.js, date.js (fără comentarii).
+// Caută în tot ce poate ajunge pe ecran: textul din index.html și șirurile din cos.js, luna.js, date.js, varietate.js (fără comentarii).
 test('textul vizibil nu conține «colț»', () => {
   const fs = require('fs');
   const path = require('path');
@@ -950,7 +950,7 @@ test('textul vizibil nu conține «colț»', () => {
   // comentariile JS: /* … */ și // până la capătul rândului (dar nu „//” din „https://”)
   const faraComentarii = (js) => js.replace(/\/\*[\s\S]*?\*\//g, '').replace(/(^|[^:'"])\/\/.*$/gm, '$1');
   const surse = { 'index.html': html, 'cos.js': faraComentarii(citeste('cos.js')), 'luna.js': faraComentarii(citeste('luna.js')),
-    'date.js': faraComentarii(citeste('date.js')) };
+    'date.js': faraComentarii(citeste('date.js')), 'varietate.js': faraComentarii(citeste('varietate.js')) };
   Object.entries(surse).forEach(([f, text]) => {
     const gasit = text.match(/.{0,30}colț.{0,30}/i);
     assert.equal(gasit, null, f + ': „' + (gasit && gasit[0]) + '”');

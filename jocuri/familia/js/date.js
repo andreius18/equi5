@@ -155,6 +155,38 @@ var DATE_FAMILIA = {
     casa: ['baton', 'guma', 'ou-jucarie'] // ecranul de la casă
   },
 
+  // Nota de varietate de pe Listă (doar informare: nu schimbă zilele, plata sau scorul; calculul e în varietate.js).
+  // Apare când un singur produs dă cel puțin `prag` din zilele categoriei și categoria are cel puțin `minZile`.
+  // sugestii: ce propunem, în ordine (primele 2 care nu sunt deja pe listă). Dacă nu ajung, se iau celelalte produse ale categoriei.
+  // scurt: numele din notă („Doar lapte.”). Ofertele 2+1 se socotesc cu produsul lor (detergentul 2+1 = detergent de rufe).
+  varietate: {
+    prag: 0.7,
+    minZile: 7,
+    sugestii: {
+      lactate: ['iaurt', 'oua', 'telemea', 'lapte'],
+      paine: ['paine-integrala', 'paine-alba'],
+      carne: ['pulpe-pui', 'peste', 'carne-tocata'],
+      legume: ['morcovi', 'mere', 'ceapa', 'banane'],
+      igiena: ['pasta-dinti', 'sapun', 'hartie-igienica'],
+      curatenie: ['detergent-vase', 'saci-menajeri', 'hartie-bucatarie'],
+      scoala: ['caiete', 'pixuri', 'bloc-desen', 'lipici'],
+      baza: ['orez', 'paste', 'fasole', 'ulei']
+    },
+    scurt: {
+      lapte: 'lapte', iaurt: 'iaurt', telemea: 'telemea', cascaval: 'cașcaval', unt: 'unt', oua: 'ouă',
+      'paine-alba': 'pâine albă', 'paine-integrala': 'pâine integrală', cornuri: 'cornuri',
+      'piept-pui': 'piept de pui', 'pulpe-pui': 'pulpe de pui', 'carne-tocata': 'carne tocată', carnati: 'cârnați', peste: 'pește',
+      cartofi: 'cartofi', ceapa: 'ceapă', morcovi: 'morcovi', rosii: 'roșii', castraveti: 'castraveți',
+      mere: 'mere', banane: 'banane', portocale: 'portocale',
+      ulei: 'ulei', faina: 'făină', zahar: 'zahăr', orez: 'orez', paste: 'paste', malai: 'mălai', fasole: 'fasole', cafea: 'cafea', apa: 'apă',
+      'detergent-rufe': 'detergent de rufe', 'detergent-vase': 'detergent de vase', 'solutie-pardoseala': 'soluție de pardoseală',
+      'saci-menajeri': 'saci menajeri', 'hartie-bucatarie': 'hârtie de bucătărie',
+      'hartie-igienica': 'hârtie igienică', 'pasta-dinti': 'pastă de dinți', sapun: 'săpun', sampon: 'șampon', 'gel-dus': 'gel de duș',
+      caiete: 'caiete', pixuri: 'pixuri', 'caiete-mate': 'caiete de matematică', 'bloc-desen': 'bloc de desen',
+      'creioane-colorate': 'creioane colorate', 'radiera-ascutitoare': 'radieră și ascuțitoare', lipici: 'lipici', textmarkere: 'textmarkere'
+    }
+  },
+
   // Situațiile pe săptămâni. tip: 'tentatie' (→ neplanificate) sau 'neprevazut' (→ neprevăzute reale).
   // seAmana: varianta care se plătește dacă amâni și apoi spui „da”. Neprevăzutele nu se amână.
   // cost în lei.
