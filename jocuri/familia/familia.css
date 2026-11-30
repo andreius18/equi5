@@ -546,6 +546,10 @@ body.familia .platit:focus-visible, body.familia #titlu-casa:focus-visible, body
 .acoperire-bara { grid-column: 1 / -1; display: block; height: 6px; margin-top: 0.35rem; background: var(--linie-fina); border-radius: var(--raza-pilula); }
 .acoperire-bara span { display: block; height: 100%; background: var(--joc-scena); border-radius: var(--raza-pilula); }
 .acoperire-nota { margin: 0.5rem 0 0; padding: 0.6rem 0.85rem; background: var(--joc-accent-deschis); border-radius: var(--raza-mica); font-size: 0.875rem; }
+/* Nota de varietate (doar pe Listă): bloc nuanțat, plat, sub rândul categoriei, în coloana ei. Fără animație proprie. */
+.acoperire-rand .acoperire-varietate { grid-column: 1 / -1; margin: 0.4rem 0 0; padding: 0.3rem 0.55rem; background: var(--joc-accent-deschis); color: var(--joc-text); border-radius: var(--raza-mica); font-size: 0.8125rem; line-height: 1.35; text-align: left; font-variant-numeric: normal; }
+/* Pe telefon se vede o singură notă, la prima categorie dominată; celelalte apar când dispare prima. */
+@media (max-width: 479px) { .acoperire-rand .acoperire-varietate:not(.prima) { display: none; } }
 .acoperire-cos { margin: 0.75rem 0; }
 .cos .acoperire { grid-template-columns: 1fr; }
 /* În coș nu e loc pe un rând: zilele trec sub numele categoriei, altfel „Curățenie” intră peste ele */

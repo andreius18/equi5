@@ -71,7 +71,10 @@
   // tinta = câte zile trebuie să ai (28 la începutul lunii). Bara e doar decor: textul spune tot.
   // cantitati = lista sau coșul din care vin zilele: nota „prea mult” apare doar dacă puteai lua o bucată mai puțin
   // și tot îți ajungea (un set de radieră și ascuțitoare ține ~3 zile, deci un set în plus la Școală nu e „prea mult”).
-  function acoperire(zileRez, tinta, cantitati) {
+  // noteVarietate = { idRezervă: notă } din varietate.js; doar Lista le trimite (în coș nu apar).
+  // Nota stă într-un <dd> al rândului; prima din listă are clasa „prima” (pe telefon se vede doar ea, vezi familia.css).
+  function acoperire(zileRez, tinta, cantitati, noteVarietate) {
+    var primaNota = true;
     var html = '<dl class="acoperire">';
     var preaMult = [];
     D.rezerve.forEach(function (r) {
@@ -83,7 +86,8 @@
       var plin = Math.min(100, Math.round(z / tinta * 100));
       html += '<div class="acoperire-rand' + (ajunge ? ' ajunge' : '') + '"><dt>' + mare(r.nume) + '</dt>' +
         '<dd>' + cat + ' · ' + stare + '</dd>' +
-        '<span class="acoperire-bara" aria-hidden="true"><span style="width:' + plin + '%"></span></span></div>';
+        '<span class="acoperire-bara" aria-hidden="true"><span style="width:' + plin + '%"></span></span>' +
+        notaVarietate(noteVarietate && noteVarietate[r.id]) + '</div>';
       // mult peste ce trebuie (o dată și jumătate): o notă, fără să blocheze nimic
       var oBucataInPlus = Object.keys(cantitati || {}).some(function (id) {
         var p = PRODUSE[id];
@@ -92,6 +96,12 @@
       if (z > tinta * 1.5 && oBucataInPlus) preaMult.push(mare(r.nume) + ': ai pentru ' + textZile(z) + '.');
     });
     html += '</dl>';
+    function notaVarietate(n) {
+      if (!n) return '';
+      var cls = 'acoperire-varietate' + (primaNota ? ' prima' : '');
+      primaNota = false;
+      return '<dd class="' + cls + '"><span role="status">' + n.text + '</span></dd>';
+    }
     if (preaMult.length) html += '<p class="acoperire-nota">' + preaMult.join(' ') + ' Ce rămâne după noiembrie a costat tot acum.</p>';
     return html;
   }
@@ -211,8 +221,8 @@
   // Rândurile care s-au schimbat de data trecută pulsează scurt (clasa creste / scade), ca să se vadă că urcă.
   // Întoarce categoriile schimbate, pentru anunțul cititorului de ecran.
   var zileInainte = null;
-  function deseneazaRezerve(zile) {
-    $('rezerve').innerHTML = acoperire(zile, 28, lista);
+  function deseneazaRezerve(zile, noteVarietate) {
+    $('rezerve').innerHTML = acoperire(zile, 28, lista, noteVarietate);
     var schimbate = [];
     if (zileInainte) {
       var randuri = $('rezerve').querySelectorAll('.acoperire-rand');
@@ -255,11 +265,35 @@
     return r.nume + ': ' + (z >= 28 ? textZile(z) + ', ajunge' : Math.floor(z) + ' din ' + zile(28));
   }
 
+  // Nota de varietate (varietate.js), doar informare. Pe telefon se vede doar prima, deci și anunțul spune doar ce se vede.
+  // În anunț intră o notă doar când apare sau i se schimbă textul, nu la fiecare +.
+  var telefon = window.matchMedia('(max-width: 479px)');
+  var noteVizibileInainte = {};
+  function noteVizibile(note) {
+    var vizibile = {};
+    D.rezerve.forEach(function (r) {
+      if (!note[r.id] || (telefon.matches && Object.keys(vizibile).length)) return;
+      vizibile[r.id] = note[r.id].text;
+    });
+    return vizibile;
+  }
+
   var schimbateLista = [];
+  var noteNoiLista = [];
+  // „Lapte 1 L: 20 pe listă · lactate și ouă: 9 din 28 de zile · Doar lapte. Adaugă și iaurt sau ouă.”
+  function anuntLista(nume, n) {
+    return nume + ': ' + n + ' pe listă' + (schimbateLista.length ? ' · ' + schimbateLista.join(' · ') : '') +
+      (noteNoiLista.length ? ' · ' + noteNoiLista.join(' ') : '');
+  }
   function actualizeazaLista() {
     Object.keys(randuriLista).forEach(function (id) { seteazaCant(randuriLista[id], lista[id] || 0); });
     var zileLista = Familia.zileDin(D, lista);
-    schimbateLista = deseneazaRezerve(zileLista).map(function (r) { return textRezerva(r, zileLista[r.id] || 0); });
+    var note = Varietate.note(D, lista);
+    var vizibile = noteVizibile(note);
+    noteNoiLista = Object.keys(vizibile).filter(function (id) { return vizibile[id] !== noteVizibileInainte[id]; })
+      .map(function (id) { return vizibile[id]; });
+    noteVizibileInainte = vizibile;
+    schimbateLista = deseneazaRezerve(zileLista, note).map(function (r) { return textRezerva(r, zileLista[r.id] || 0); });
     deseneazaBaraAcoperire(zileLista, schimbateLista.length > 0);
     var v = valoare(lista);
     $('sumar-lista').innerHTML = v.produse
@@ -635,7 +669,7 @@
       if (faza === 'lista') {
         lista[id] = Familia.limiteazaLaStoc(D, id, acumCant + (act === 'plus' ? 1 : -1)).cant;
         actualizeazaLista();
-        anunt.textContent = p.nume + ': ' + lista[id] + ' pe listă' + (schimbateLista.length ? ' · ' + schimbateLista.join(' · ') : '');
+        anunt.textContent = anuntLista(p.nume, lista[id]);
       } else if (faza === 'magazin' || faza === 'casa') {
         if (act === 'plus') Familia.adaugaInCos(stare, id, 1);
         else Familia.scoateDinCos(stare, id, 1);
@@ -714,7 +748,7 @@
       if (n === (lista[id] || 0)) { camp.value = n; mesajStoc(id, lim.taiat); return; }
       lista[id] = n;
       actualizeazaLista();
-      anunt.textContent = p.nume + ': ' + n + ' pe listă' + (schimbateLista.length ? ' · ' + schimbateLista.join(' · ') : '');
+      anunt.textContent = anuntLista(p.nume, n);
     } else if (faza === 'magazin' || faza === 'casa') {
       var acum = cos()[id] || 0;
       // după ce s-a închis magazinul poți doar scoate
