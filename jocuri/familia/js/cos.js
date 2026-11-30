@@ -239,12 +239,17 @@
 
   // Bara de jos a Listei: un rând scurt cu câte categorii ajung și 8 segmente, câte unul pe categorie.
   // Stă în bara fixă, deci se vede și când derulezi lista.
+  // Cu o notă de varietate, rândul devine „Ajung: 3 din 8 · Lactate: doar lapte. Adaugă iaurt sau ouă.” (prima categorie
+  // cu notă), pe același rând tăiat cu „…”, ca bara să nu-și schimbe înălțimea. Nu intră în #anunt: nota de sub rând e anunțată deja.
   var baraAcoperire = document.createElement('div');
   baraAcoperire.className = 'bara-acoperire';
   $('sumar-lista').parentNode.insertBefore(baraAcoperire, $('sumar-lista'));
-  function deseneazaBaraAcoperire(zile, puls) {
+  function deseneazaBaraAcoperire(zile, puls, noteVarietate) {
     var s = Familia.sumarAcoperire(D, zile, 28);
-    var text = s.ajung === s.total
+    var sfat = D.rezerve.map(function (r) { return noteVarietate && noteVarietate[r.id]; }).filter(Boolean)[0];
+    var text = sfat
+      ? 'Ajung: <b>' + s.ajung + ' din ' + s.total + '</b> · ' + sfat.textBara
+      : s.ajung === s.total
       ? 'Toate cele ' + s.total + ' categorii ajung pentru 28 de zile'
       : 'Ajung: <b>' + s.ajung + ' din ' + s.total + '</b> categorii · ' +
         (s.lipsesc.length === 1 ? 'mai lipsește 1' : 'mai lipsesc ' + s.lipsesc.length);
@@ -294,7 +299,7 @@
       .map(function (id) { return vizibile[id]; });
     noteVizibileInainte = vizibile;
     schimbateLista = deseneazaRezerve(zileLista, note).map(function (r) { return textRezerva(r, zileLista[r.id] || 0); });
-    deseneazaBaraAcoperire(zileLista, schimbateLista.length > 0);
+    deseneazaBaraAcoperire(zileLista, schimbateLista.length > 0, note);
     var v = valoare(lista);
     $('sumar-lista').innerHTML = v.produse
       ? '<span>Pe listă: ' + bucati(v.produse) + '</span><span>Total listă: <b>' + textValoare(v) + '</b></span>'

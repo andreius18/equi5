@@ -20,7 +20,8 @@ var Varietate = (function () {
   function textSugestii(nume) { return nume.length === 2 ? nume[0] + ' sau ' + nume[1] : nume[0]; }
 
   // cantitati = { id: bucăți }, ca lista. Întoarce { idRezervă: notă } doar pentru categoriile cu notă.
-  // notă = { produs, cota (0–1), zile (ale categoriei), singur, sugestii: [id], text }
+  // notă = { produs, cota (0–1), zile (ale categoriei), singur, sugestii: [id], text, textBara }
+  // text: sub rândul categoriei („Doar lapte. Adaugă și iaurt sau ouă.”); textBara: în bara de jos („Lactate: doar lapte. Adaugă iaurt sau ouă.”)
   function note(date, cantitati) {
     var cfg = date.varietate;
     var rezultat = {};
@@ -56,9 +57,12 @@ var Varietate = (function () {
       if (!sugestii.length) return;
 
       var singur = ids.length === 1;
-      var text = (singur ? 'Doar ' : 'Mai ales ') + cfg.scurt[mare] + '. Adaugă și ' +
-        textSugestii(sugestii.map(function (id) { return cfg.scurt[id]; })) + '.';
-      rezultat[rez] = { produs: mare, cota: cota, zile: total, singur: singur, sugestii: sugestii, text: text };
+      var cat = singur ? 'doar ' : cota >= (cfg.maiAles || 1) ? 'mai ales ' : 'cel mai mult ';
+      var deAdaugat = textSugestii(sugestii.map(function (id) { return cfg.scurt[id]; }));
+      var text = cat.charAt(0).toUpperCase() + cat.slice(1) + cfg.scurt[mare] + '. Adaugă și ' + deAdaugat + '.';
+      var eticheta = (cfg.eticheta && cfg.eticheta[rez]) || rez;
+      var textBara = eticheta + ': ' + cat + cfg.scurt[mare] + '. Adaugă ' + deAdaugat + '.';
+      rezultat[rez] = { produs: mare, cota: cota, zile: total, singur: singur, sugestii: sugestii, text: text, textBara: textBara };
     });
     return rezultat;
   }

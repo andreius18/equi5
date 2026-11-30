@@ -157,11 +157,16 @@ var DATE_FAMILIA = {
 
   // Nota de varietate de pe Listă (doar informare: nu schimbă zilele, plata sau scorul; calculul e în varietate.js).
   // Apare când un singur produs dă cel puțin `prag` din zilele categoriei și categoria are cel puțin `minZile`.
+  // Textul: „Doar lapte” (singurul produs), „Mai ales lapte” (cel puțin `maiAles`), altfel „Cel mai mult lapte”.
+  // eticheta: numele scurt al categoriei, pentru sfatul din bara de jos („Lactate: doar lapte. Adaugă iaurt sau ouă.”).
   // sugestii: ce propunem, în ordine (primele 2 care nu sunt deja pe listă). Dacă nu ajung, se iau celelalte produse ale categoriei.
   // scurt: numele din notă („Doar lapte.”). Ofertele 2+1 se socotesc cu produsul lor (detergentul 2+1 = detergent de rufe).
   varietate: {
-    prag: 0.7,
+    prag: 0.45,
+    maiAles: 0.6,
     minZile: 7,
+    eticheta: { lactate: 'Lactate', paine: 'Pâine', carne: 'Carne', legume: 'Legume', igiena: 'Igienă', curatenie: 'Curățenie',
+      scoala: 'Școală', baza: 'Bază' },
     sugestii: {
       lactate: ['iaurt', 'oua', 'telemea', 'lapte'],
       paine: ['paine-integrala', 'paine-alba'],
