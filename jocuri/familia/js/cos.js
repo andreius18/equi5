@@ -115,9 +115,11 @@
       '</div>' +
       '<div class="pas-cant" role="group">' +
         '<button type="button" class="cant-buton" data-act="minus" data-id="' + p.id + '">' + SVG_MINUS + '</button>' +
-        '<output class="cant">0</output>' +
+        // cantitatea se poate și scrie (tastatura cu cifre pe telefon), ca să nu apeși „+” de zeci de ori
+        '<input class="cant" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="4" autocomplete="off" value="0" data-id="' + p.id + '">' +
         '<button type="button" class="cant-buton" data-act="plus" data-id="' + p.id + '">' + SVG_PLUS + '</button>' +
-      '</div>';
+      '</div>' +
+      '<p class="cant-mesaj" role="status"></p>';
     el.querySelector('.produs-nume').textContent = nume(p.id);
     var pret = el.querySelector('.produs-pret');
     pret.textContent = textPret(p.id);
@@ -128,6 +130,7 @@
     el.querySelector('.pas-cant').setAttribute('aria-label', p.nume);
     el.querySelector('[data-act="minus"]').setAttribute('aria-label', 'Scoate: ' + p.nume);
     el.querySelector('[data-act="plus"]').setAttribute('aria-label', 'Adaugă: ' + p.nume);
+    el.querySelector('.cant').setAttribute('aria-label', 'Câte: ' + p.nume);
     el.dataset.unde = unde;
     el.dataset.cauta = simplu(p.nume + ' ' + p.categorie);
     return el;
@@ -155,9 +158,21 @@
   }
 
   function seteazaCant(r, n, min) {
-    r.querySelector('.cant').textContent = n;
+    var c = r.querySelector('.cant');
+    // câmpul în care scrie jucătorul nu se rescrie cât timp e în el
+    if (c.tagName === 'INPUT') { if (document.activeElement !== c) c.value = n; } else c.textContent = n;
     r.querySelector('[data-act="minus"]').disabled = n <= (min || 0);
+    r.querySelector('[data-act="plus"]').disabled = laStoc(r.dataset.id, n);
     r.classList.toggle('ales', n > 0);
+  }
+
+  // ---------- Stocul magazinului ----------
+  // Pe raft e un număr limitat din fiecare produs (date.js, câmpul stoc). Fără stoc în date: fără limită.
+  function laStoc(id, n) { var st = Familia.stoc(D, id); return st !== null && n >= st; }
+  function mesajStoc(id, arata) {
+    document.querySelectorAll('.produs[data-id="' + id + '"] .cant-mesaj').forEach(function (m) {
+      m.textContent = arata ? 'Sunt doar ' + Familia.stoc(D, id) + ' în magazin.' : '';
+    });
   }
 
   // ---------- Pasul 1: lista ----------
@@ -382,9 +397,10 @@
     actualizeazaRaft(randuriMagazin);
     actualizeazaRaft(randuriCasa);
     deseneazaCos();
-    // magazin închis: butoanele de adăugat (la casă și în coș) nu mai merg
+    // magazin închis: butoanele de adăugat (la casă și în coș) nu mai merg; nici când tot raftul e deja în coș
+    var c = cos();
     document.querySelectorAll('#raft-casa [data-act="plus"], #cos-continut [data-act="plus"], #raft-magazin [data-act="plus"]')
-      .forEach(function (b) { b.disabled = inchis; });
+      .forEach(function (b) { b.disabled = inchis || laStoc(b.dataset.id, c[b.dataset.id] || 0); });
   }
 
   // ---------- Banii din antet: liberi, pușculiță, cont ----------
@@ -613,8 +629,11 @@
       // după ce s-a închis magazinul, la casă poți doar scoate
       if (act === 'plus' && inchis && faza !== 'lista') return;
       var p = PRODUSE[id];
+      var acumCant = faza === 'lista' ? (lista[id] || 0) : (cos()[id] || 0);
+      // „Sunt doar N în magazin” apare când ajungi la stoc cu „+” și dispare la „−”
+      mesajStoc(id, act === 'plus' && laStoc(id, acumCant + 1));
       if (faza === 'lista') {
-        lista[id] = Math.max(0, (lista[id] || 0) + (act === 'plus' ? 1 : -1));
+        lista[id] = Familia.limiteazaLaStoc(D, id, acumCant + (act === 'plus' ? 1 : -1)).cant;
         actualizeazaLista();
         anunt.textContent = p.nume + ': ' + lista[id] + ' pe listă' + (schimbateLista.length ? ' · ' + schimbateLista.join(' · ') : '');
       } else if (faza === 'magazin' || faza === 'casa') {
@@ -669,7 +688,45 @@
 
   document.addEventListener('keydown', function (e) {
     if (e.key === 'Escape') inchideCos(true);
+    if (e.key === 'Enter' && e.target.matches('input.cant')) { e.preventDefault(); aplicaCantitate(e.target); }
   });
+
+  // ---------- Cantitatea scrisă de mână ----------
+  // Doar cifre, pe loc (și la lipire). Se aplică la Enter sau când ieși din câmp.
+  document.addEventListener('input', function (e) {
+    if (!e.target.matches('input.cant')) return;
+    var curat = e.target.value.replace(/\D/g, '');
+    if (curat !== e.target.value) e.target.value = curat;
+  });
+  document.addEventListener('change', function (e) {
+    if (e.target.matches('input.cant')) aplicaCantitate(e.target);
+  });
+  // la intrare în câmp, cifra se selectează: scrii direct numărul nou peste ea
+  document.addEventListener('focusin', function (e) {
+    if (e.target.matches('input.cant')) e.target.select();
+  });
+
+  function aplicaCantitate(camp) {
+    var id = camp.dataset.id, p = PRODUSE[id];
+    var lim = Familia.limiteazaLaStoc(D, id, camp.value === '' ? 0 : camp.value);
+    var n = lim.cant;
+    if (faza === 'lista') {
+      if (n === (lista[id] || 0)) { camp.value = n; mesajStoc(id, lim.taiat); return; }
+      lista[id] = n;
+      actualizeazaLista();
+      anunt.textContent = p.nume + ': ' + n + ' pe listă' + (schimbateLista.length ? ' · ' + schimbateLista.join(' · ') : '');
+    } else if (faza === 'magazin' || faza === 'casa') {
+      var acum = cos()[id] || 0;
+      // după ce s-a închis magazinul poți doar scoate
+      if (inchis && n > acum) n = acum;
+      if (n > acum) Familia.adaugaInCos(stare, id, n - acum);
+      else if (n < acum) Familia.scoateDinCos(stare, id, acum - n);
+      actualizeazaMagazin();
+      anunt.textContent = p.nume + ': ' + (cos()[id] || 0) + ' în coș';
+    }
+    camp.value = faza === 'lista' ? (lista[id] || 0) : (cos()[id] || 0);
+    mesajStoc(id, lim.taiat);
+  }
 
   // Marcaj pentru pagina de probă cu prețuri fictive
   if (window.PRETURI_FICTIVE) document.body.dataset.fictiv = 'da';

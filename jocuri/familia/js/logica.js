@@ -82,12 +82,32 @@ var Familia = (function () {
     if (s.lipsuri[tip].indexOf(id) < 0) s.lipsuri[tip].push(id);
   }
 
+  // Cât e pe raft în magazin (câmpul stoc din date.js). null = nu știm, deci fără limită.
+  function stoc(date, id) {
+    var p = date.produse.filter(function (x) { return x.id === id; })[0];
+    return p && typeof p.stoc === 'number' ? p.stoc : null;
+  }
+
+  // Cantitatea cerută de jucător (scrisă sau cu +): număr întreg, între 0 și stoc.
+  // taiat = a cerut mai mult decât e pe raft.
+  function limiteazaLaStoc(date, id, n) {
+    var c = Math.floor(Number(n));
+    if (!isFinite(c) || c < 0) c = 0;
+    var st = stoc(date, id);
+    if (st !== null && c > st) return { cant: st, taiat: true, stoc: st };
+    return { cant: c, taiat: false, stoc: st };
+  }
+
   function adaugaInCos(s, id, cant) {
     var p = produs(s, id);
     if (!p) return { ok: false, motiv: 'produs necunoscut' };
-    s.cos[id] = (s.cos[id] || 0) + cant;
-    if (p.pret === null) { noteazaLipsa(s, 'produseFaraPret', id); return { ok: true, pretLipsa: true }; }
-    return { ok: true, pretLipsa: false };
+    // nu iei de pe raft mai mult decât e acolo
+    var inCos = s.cos[id] || 0;
+    var lim = limiteazaLaStoc(s.date, id, inCos + cant);
+    if (lim.cant <= inCos) return { ok: false, motiv: 'stoc', stoc: lim.stoc };
+    s.cos[id] = lim.cant;
+    if (p.pret === null) { noteazaLipsa(s, 'produseFaraPret', id); return { ok: true, pretLipsa: true, taiat: lim.taiat }; }
+    return { ok: true, pretLipsa: false, taiat: lim.taiat };
   }
 
   function scoateDinCos(s, id, cant) {
@@ -600,6 +620,8 @@ var Familia = (function () {
     rezerve: rezerve,
     zileDin: zileDin,
     sumarAcoperire: sumarAcoperire,
+    stoc: stoc,
+    limiteazaLaStoc: limiteazaLaStoc,
     cronometruNou: cronometruNou,
     cronometruPorneste: cronometruPorneste,
     cronometruOpreste: cronometruOpreste,

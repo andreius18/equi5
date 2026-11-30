@@ -970,3 +970,34 @@ test('sumarAcoperire: 0, 3 și 8 din 8 categorii ajung; lipsă = sub 28 de zile'
   assert.equal(s.ajung, 1);
   assert.ok(!s.lipsesc.includes('scoala'));
 });
+
+// ---------- Stocul magazinului ----------
+test('limiteazaLaStoc: întreg între 0 și stoc; fără stoc în date, fără limită', () => {
+  const D = { produse: [{ id: 'lapte', stoc: 43 }, { id: 'paine' }], rezerve: [] };
+  assert.deepEqual(Familia.limiteazaLaStoc(D, 'lapte', 0), { cant: 0, taiat: false, stoc: 43 });
+  assert.deepEqual(Familia.limiteazaLaStoc(D, 'lapte', -3), { cant: 0, taiat: false, stoc: 43 });
+  assert.deepEqual(Familia.limiteazaLaStoc(D, 'lapte', '10'), { cant: 10, taiat: false, stoc: 43 });
+  assert.deepEqual(Familia.limiteazaLaStoc(D, 'lapte', 43), { cant: 43, taiat: false, stoc: 43 });
+  assert.deepEqual(Familia.limiteazaLaStoc(D, 'lapte', 44), { cant: 43, taiat: true, stoc: 43 });
+  assert.deepEqual(Familia.limiteazaLaStoc(D, 'lapte', 'abc'), { cant: 0, taiat: false, stoc: 43 });
+  assert.deepEqual(Familia.limiteazaLaStoc(D, 'paine', 5000), { cant: 5000, taiat: false, stoc: null });
+  assert.equal(Familia.stoc(D, 'lapte'), 43);
+  assert.equal(Familia.stoc(D, 'paine'), null);
+});
+
+test('adaugaInCos nu trece de stoc; „+” la stoc nu schimbă nimic', () => {
+  const d = dateTest();
+  d.produse = d.produse.map((p, i) => (i === 0 ? Object.assign({}, p, { stoc: 5 }) : p));
+  const id = d.produse[0].id;
+  const s = Familia.stareNoua(d, {});
+  assert.equal(Familia.adaugaInCos(s, id, 3).taiat, false);
+  assert.equal(s.cos[id], 3);
+  assert.equal(Familia.adaugaInCos(s, id, 10).taiat, true);
+  assert.equal(s.cos[id], 5);
+  assert.deepEqual(Familia.adaugaInCos(s, id, 1), { ok: false, motiv: 'stoc', stoc: 5 });
+  assert.equal(s.cos[id], 5);
+  // după ce scoți, poți pune la loc până la stoc
+  Familia.scoateDinCos(s, id, 2);
+  assert.equal(Familia.adaugaInCos(s, id, 2).ok, true);
+  assert.equal(s.cos[id], 5);
+});
