@@ -170,6 +170,20 @@ h1, h2, h3 { margin: 0; }
 @media (min-width: 700px) { .bara-actiune { margin-inline: 0; padding-inline: 1.25rem; } }
 .bara-sumar { display: grid; font-size: 0.9375rem; line-height: 1.35; }
 .bara-sumar b { font-weight: 700; }
+/* Pe Listă bara are mereu aceeași înălțime: textul nu se rupe pe rânduri noi și butonul nu coboară sub el.
+   Altfel, la 360 px bara sărea de la 127 la 74 px la primul „+” și mișca pagina. */
+.pas-lista .bara-actiune { flex-wrap: nowrap; }
+.pas-lista .bara-sumar { flex: 1 1 auto; min-width: 0; grid-auto-rows: 1.35em; }
+.pas-lista .bara-sumar > span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.pas-lista #intra-magazin { flex: none; }
+@media (max-width: 399px) {
+  .pas-lista .bara-actiune { column-gap: 0.75rem; }
+  .pas-lista .bara-sumar { font-size: 0.875rem; }
+}
+
+/* Tapuri rapide pe telefon: fără zoom la dublu-tap (iOS) și fără selectarea cifrei de lângă butoane */
+.buton, .cant-buton, .cos-comutator { touch-action: manipulation; }
+.cant { -webkit-user-select: none; user-select: none; }
 
 /* ---------- Un rând de produs ---------- */
 .categorie + .categorie { margin-top: 1.25rem; }
