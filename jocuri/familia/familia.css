@@ -45,15 +45,15 @@ h1, h2, h3 { margin: 0; }
 }
 .marca { display: block; flex: none; }
 .marca img { height: 22px; width: auto; }
-.nume-joc { font-family: var(--font-titlu); font-weight: 800; font-stretch: 125%; font-size: 1.25rem; white-space: nowrap; }
+.nume-joc { font-family: var(--font-titlu); font-weight: var(--bold-titlu); font-stretch: 125%; font-size: 1.25rem; white-space: nowrap; }
 /* Pașii jocului: pastile; pasul curent e plin, în caisă */
 .pasi { display: flex; gap: 0.3rem; margin: 0; padding: 0; list-style: none; font-size: 0.875rem; }
 .pasi li { padding: 0.25rem 0.75rem; border: 1px solid color-mix(in srgb, var(--joc-pe-scena) 45%, var(--joc-scena)); border-radius: var(--raza-pilula); }
-.pasi li[aria-current] { background: var(--joc-accent); color: var(--joc-pe-accent); font-weight: 700; border-color: var(--joc-accent); }
+.pasi li[aria-current] { background: var(--joc-accent); color: var(--joc-pe-accent); font-weight: var(--bold); border-color: var(--joc-accent); }
 .sume-antet { display: flex; gap: 1.5rem; margin: 0 0 0 auto; text-align: right; }
 .sume-antet dt { font-size: 0.75rem; color: var(--joc-pe-scena-2); }
-.sume-antet dd { margin: 0; font-weight: 800; font-size: 1.25rem; line-height: 1.15; white-space: nowrap; }
-.sume-antet dd.lipsa { font-weight: 600; font-size: 0.875rem; }
+.sume-antet dd { margin: 0; font-weight: var(--bold); font-size: 1.25rem; line-height: 1.15; white-space: nowrap; }
+.sume-antet dd.lipsa { font-weight: var(--bold); font-size: 0.875rem; }
 /* Banii liberi: cifra care contează, în caisă pe carmin (3,6:1, deci doar cât e text mare; pe telefon rămâne hârtie) */
 @media (min-width: 700px) { .sume-antet #bani-liberi { color: var(--joc-accent); } }
 /* minus: o pastilă de hârtie în jurul sumei, cu textul în culoarea de scădere */
@@ -81,7 +81,7 @@ h1, h2, h3 { margin: 0; }
   min-height: 48px;
   padding: 0.7em 1.45em;
   font: inherit;
-  font-weight: 700;
+  font-weight: var(--bold);
   color: var(--joc-text);
   background: transparent;
   border: 1.5px solid var(--joc-text);
@@ -121,7 +121,7 @@ h1, h2, h3 { margin: 0; }
 }
 .carte-start h1, .la-casa h1, .platit h1 {
   font-family: var(--font-titlu);
-  font-weight: 800;
+  font-weight: var(--bold-titlu);
   font-stretch: 125%;
   font-size: clamp(2.25rem, 6vw, 4rem);
   line-height: 0.95;
@@ -129,21 +129,21 @@ h1, h2, h3 { margin: 0; }
   text-wrap: balance;
 }
 .carte-start > p { margin-top: 0.9rem; max-width: 52ch; }
-.titlu-mic { margin-top: 1.75rem; font-size: 1.0625rem; font-weight: 700; }
+.titlu-mic { margin-top: 1.75rem; font-size: 1.0625rem; font-weight: var(--bold-titlu); }
 .cum-se-joaca ol { padding-left: 1.2rem; display: grid; gap: 0.3rem; }
 
 .rezerve { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 1.25rem; margin: 0.5rem 0 0; }
 .rezerva { display: flex; justify-content: space-between; gap: 0.5rem; padding: 0.4rem 0; border-bottom: 1px solid var(--linie-fina); font-size: 0.875rem; }
-.rezerva dt { font-weight: 600; }
+.rezerva dt { font-weight: var(--bold); }
 .rezerva dd { margin: 0; color: var(--estompat); text-align: right; }
-.rezerva.are dd { color: var(--joc-scena); font-weight: 700; }
+.rezerva.are dd { color: var(--joc-scena); font-weight: var(--bold); }
 @media (max-width: 479px) { .rezerve { grid-template-columns: 1fr; } }
 
 .raft-lista { margin-top: 1.5rem; }
 .alte-produse { margin: 1.5rem 0 0; border-top: 1px solid var(--linie); }
 .alte-produse summary {
   padding: 0.9rem 0;
-  font-weight: 700;
+  font-weight: var(--bold);
   cursor: pointer;
   list-style-position: inside;
 }
@@ -169,7 +169,7 @@ h1, h2, h3 { margin: 0; }
 }
 @media (min-width: 700px) { .bara-actiune { margin-inline: 0; padding-inline: 1.25rem; } }
 .bara-sumar { display: grid; font-size: 0.9375rem; line-height: 1.35; }
-.bara-sumar b { font-weight: 700; }
+.bara-sumar b { font-weight: var(--bold); }
 /* Pe Listă bara are mereu aceeași înălțime: textul nu se rupe pe rânduri noi și butonul nu coboară sub el.
    Altfel, la 360 px bara sărea de la 127 la 74 px la primul „+” și mișca pagina. */
 .pas-lista .bara-actiune { display: grid; grid-template-columns: minmax(0, 1fr) auto; row-gap: 0.5rem; }
@@ -182,7 +182,7 @@ h1, h2, h3 { margin: 0; }
 /* Rândul de sus din bară: câte categorii ajung + câte un segment pe categorie */
 .bara-acoperire { grid-column: 1 / -1; min-width: 0; margin: -0.25rem -0.4rem 0; padding: 0.25rem 0.4rem 0.3rem; }
 .bara-acoperire-text { margin: 0; font-size: 0.875rem; line-height: 1.35; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-variant-numeric: tabular-nums; }
-.bara-acoperire-text b { color: var(--familia); font-weight: 700; }
+.bara-acoperire-text b { color: var(--familia); font-weight: var(--bold); }
 .bara-segmente { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 3px; height: 4px; margin-top: 0.3rem; }
 .bara-segmente > span { background: var(--linie-fina); overflow: hidden; }
 .bara-segmente > span > span { display: block; height: 100%; background: var(--familia); }
@@ -203,7 +203,7 @@ h1, h2, h3 { margin: 0; }
 .categorie[hidden], .produs[hidden] { display: none; }
 .categorie-titlu {
   font-family: var(--font-titlu);
-  font-weight: 800;
+  font-weight: var(--bold-titlu);
   font-stretch: 118%;
   font-size: 1.3125rem;
   padding-bottom: 0.35rem;
@@ -220,11 +220,11 @@ h1, h2, h3 { margin: 0; }
 }
 /* produsul ales: rândul se colorează și se rotunjește, ca o etichetă de raft */
 .produs.ales { background: var(--nuanta); border-radius: var(--raza-mica); border-bottom-color: transparent; }
-.produs-nume { font-weight: 600; line-height: 1.25; }
+.produs-nume { font-weight: var(--bold); line-height: 1.25; }
 .produs-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 0.25rem 0.5rem; margin-top: 0.15rem; font-size: 0.8125rem; color: var(--estompat); }
-.produs-pret { font-weight: 600; color: var(--joc-text); }
-.produs-pret.lipsa, .cos-suma.lipsa { font-weight: 400; color: var(--estompat); text-decoration: underline dotted; text-underline-offset: 0.2em; }
-.eticheta { padding: 0 0.55rem; border: 1px solid var(--joc-scena); border-radius: var(--raza-pilula); color: var(--joc-scena); font-weight: 600; font-size: 0.75rem; line-height: 1.5; }
+.produs-pret { font-weight: var(--bold); color: var(--joc-text); }
+.produs-pret.lipsa, .cos-suma.lipsa { font-weight: var(--light); color: var(--estompat); text-decoration: underline dotted; text-underline-offset: 0.2em; }
+.eticheta { padding: 0 0.55rem; border: 1px solid var(--joc-scena); border-radius: var(--raza-pilula); color: var(--joc-scena); font-weight: var(--bold); font-size: 0.75rem; line-height: 1.5; }
 .eticheta[hidden] { display: none; }
 .eticheta-plina { background: var(--joc-scena); color: var(--joc-pe-scena); }
 
@@ -254,7 +254,7 @@ h1, h2, h3 { margin: 0; }
   min-width: 2.5rem;
   border-block: 1px solid var(--linie);
   background: var(--joc-suprafata);
-  font-weight: 700;
+  font-weight: var(--bold);
 }
 .produs.ales .cant { color: var(--joc-scena); }
 @media (hover: hover) { .cant-buton:hover:not(:disabled) { background: var(--joc-scena); color: var(--joc-pe-scena); border-color: var(--joc-scena); } }
@@ -269,7 +269,7 @@ input.cant {
   color: inherit;
   font: inherit;
   font-size: max(16px, 1rem);
-  font-weight: 700;
+  font-weight: var(--bold);
   text-align: center;
   font-variant-numeric: tabular-nums;
   -webkit-user-select: text;
@@ -279,7 +279,7 @@ input.cant {
 }
 body.familia input.cant:focus-visible { outline-offset: -2px; }
 /* „Sunt doar 43 în magazin.” sub rândul produsului (text simplu, fără bară pe o latură) */
-.cant-mesaj { grid-column: 1 / -1; margin: 0; font-size: 0.875rem; font-weight: 600; color: var(--joc-scena); }
+.cant-mesaj { grid-column: 1 / -1; margin: 0; font-size: 0.875rem; font-weight: var(--bold); color: var(--joc-scena); }
 .cant-mesaj:empty { display: none; }
 .cant-buton:disabled { color: var(--linie); cursor: default; }
 .pas-cant-mic .cant-buton { width: 40px; height: 40px; }
@@ -303,10 +303,10 @@ body.familia input.cant:focus-visible { outline-offset: -2px; }
 /* Ceasul magazinului, sub căutare. La 30 de secunde: Carmin plin, text Hârtie. Fără animații. */
 .cautare { flex-wrap: wrap; row-gap: 0.5rem; }
 .ceas { flex-basis: 100%; margin: 0; padding: 0.4rem 0.85rem; font-size: 0.9375rem; font-variant-numeric: tabular-nums; border: 1px solid var(--linie); border-radius: var(--raza-mica); }
-.ceas b { font-weight: 700; }
-.ceas.avertizare { background: var(--joc-scena); border-color: var(--joc-scena); color: var(--joc-pe-scena); font-weight: 600; }
+.ceas b { font-weight: var(--bold); }
+.ceas.avertizare { background: var(--joc-scena); border-color: var(--joc-scena); color: var(--joc-pe-scena); font-weight: var(--bold); }
 .ceas[hidden] { display: none; }
-.magazin-inchis { margin: 0.5rem 0 0.75rem; padding: 0.7rem 1rem; background: var(--joc-scena); color: var(--joc-pe-scena); font-weight: 600; border-radius: var(--raza-mijlocie); }
+.magazin-inchis { margin: 0.5rem 0 0.75rem; padding: 0.7rem 1rem; background: var(--joc-scena); color: var(--joc-pe-scena); font-weight: var(--bold); border-radius: var(--raza-mijlocie); }
 .magazin-inchis[hidden] { display: none; }
 /* „Joc fără timer”, pe Listă */
 .timer-alegere { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 1rem; margin: 0.5rem 0 0.25rem; }
@@ -346,7 +346,7 @@ body.familia .cautare input:focus-visible { outline-offset: 0; }
   background: var(--joc-suprafata);
 }
 .matei[hidden] { display: none; }
-.matei p { font-weight: 600; }
+.matei p { font-weight: var(--bold); }
 .matei-actiuni { display: flex; gap: 0.5rem; }
 
 .la-casa, .platit { padding-top: var(--pad); }
@@ -365,30 +365,30 @@ body.familia .platit:focus-visible, body.familia #titlu-casa:focus-visible, body
 /* Bonul: rânduri sumă + total cu linie dublă */
 .bon { margin: 0; }
 .bon div { display: flex; justify-content: space-between; gap: 1rem; padding: 0.3rem 0; font-size: 0.9375rem; }
-.bon dd { margin: 0; text-align: right; font-weight: 600; }
+.bon dd { margin: 0; text-align: right; font-weight: var(--bold); }
 .bon .afara dd { color: var(--joc-scena); }
-.bon .total { margin-top: 0.25rem; padding-top: 0.5rem; border-top: 3px double var(--joc-scena); font-weight: 700; font-size: 1.0625rem; }
-.bon .total dd { font-weight: 700; }
+.bon .total { margin-top: 0.25rem; padding-top: 0.5rem; border-top: 3px double var(--joc-scena); font-weight: var(--bold); font-size: 1.0625rem; }
+.bon .total dd { font-weight: var(--bold); }
 
 /* Coșul */
 .cos { background: var(--joc-fundal); }
 .cos-cap { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 1rem 0 0.5rem; }
-.cos-cap h2 { font-family: var(--font-titlu); font-weight: 800; font-stretch: 125%; font-size: 1.75rem; }
+.cos-cap h2 { font-family: var(--font-titlu); font-weight: var(--bold-titlu); font-stretch: 125%; font-size: 1.75rem; }
 .cos-cap h2:focus { outline: none; }
-.cos-grup { margin-top: 1rem; font-size: 0.875rem; font-weight: 700; padding-bottom: 0.3rem; border-bottom: 1px solid var(--linie); }
+.cos-grup { margin-top: 1rem; font-size: 0.875rem; font-weight: var(--bold); padding-bottom: 0.3rem; border-bottom: 1px solid var(--linie); }
 .cos-grup-afara { color: var(--joc-scena); border-bottom-color: var(--joc-scena); }
 .cos-lista, .cos-amanate, .lista-ta-randuri { margin: 0; padding: 0; list-style: none; }
 .cos-rand { padding: 0.5rem 0; border-bottom: 1px solid var(--linie-fina); }
 .cos-rand.afara { background: var(--nuanta); padding-inline: 0.6rem; border-radius: var(--raza-mica); }
 .cos-rand-sus { display: flex; justify-content: space-between; gap: 0.75rem; }
-.cos-nume { font-weight: 600; line-height: 1.25; }
-.cos-suma { flex: none; font-weight: 600; }
+.cos-nume { font-weight: var(--bold); line-height: 1.25; }
+.cos-suma { flex: none; font-weight: var(--bold); }
 .cos-rand-jos { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 0.75rem; margin-top: 0.4rem; }
 .cos-nota { flex-basis: 100%; font-size: 0.8125rem; color: var(--estompat); }
 .cos-amanate li { display: flex; justify-content: space-between; padding: 0.35rem 0; font-size: 0.875rem; border-bottom: 1px solid var(--linie-fina); }
 .cos-amanate span { color: var(--estompat); }
 .lista-ta { margin-top: 1.25rem; border-top: 1px solid var(--linie); }
-.lista-ta summary { padding: 0.75rem 0; font-weight: 700; cursor: pointer; }
+.lista-ta summary { padding: 0.75rem 0; font-weight: var(--bold); cursor: pointer; }
 .lista-ta summary::marker { color: var(--joc-scena); }
 .lista-ta-randuri li { display: flex; justify-content: space-between; gap: 1rem; padding: 0.3rem 0; font-size: 0.875rem; border-bottom: 1px solid var(--linie-fina); }
 .lista-ta-randuri li.bifat span:first-child { text-decoration: line-through; text-decoration-color: var(--joc-scena); color: var(--estompat); }
@@ -423,7 +423,7 @@ body.familia .platit:focus-visible, body.familia #titlu-casa:focus-visible, body
     border-radius: var(--raza-mijlocie);
     cursor: pointer;
   }
-  .cos-comutator-nume { font-weight: 700; }
+  .cos-comutator-nume { font-weight: var(--bold); }
   .cos-comutator-sumar { font-size: 0.8125rem; color: var(--estompat); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .cos-bara .actiune-faza { flex: none; }
   .cos-foaie {
@@ -478,7 +478,7 @@ body.familia .platit:focus-visible, body.familia #titlu-casa:focus-visible, body
   gap: 1rem;
   padding: 0.45rem 0;
   font-size: 0.9375rem;
-  font-weight: 600;
+  font-weight: var(--bold);
   cursor: pointer;
   list-style: none;
 }
@@ -497,7 +497,7 @@ body.familia .platit:focus-visible, body.familia #titlu-casa:focus-visible, body
 .fix-grupa ul { margin: 0 0 0.5rem; padding: 0 0 0 1.1rem; list-style: none; }
 .fix-grupa li { display: flex; justify-content: space-between; gap: 1rem; padding: 0.2rem 0; font-size: 0.875rem; }
 .fix-grupa li > span:last-child, .fix-grupa summary > span:last-child { flex: none; white-space: nowrap; }
-.fixe .lipsa, .bon dd.lipsa, .carte .lipsa, .colt .lipsa { color: var(--estompat); font-weight: 400; text-decoration: underline dotted; text-underline-offset: 0.2em; }
+.fixe .lipsa, .bon dd.lipsa, .carte .lipsa, .colt .lipsa { color: var(--estompat); font-weight: var(--light); text-decoration: underline dotted; text-underline-offset: 0.2em; }
 
 /* ---------- Săptămânile ---------- */
 .pas-luna, .pas-final { width: min(100%, 50rem); margin: 0 auto; padding: var(--pad) var(--pad) 0; }
@@ -506,7 +506,7 @@ body.familia .platit:focus-visible, body.familia #titlu-casa:focus-visible, body
 .luna-cap { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 0.75rem 1.5rem; }
 .luna-cap h1, .pas-final h1 {
   font-family: var(--font-titlu);
-  font-weight: 800;
+  font-weight: var(--bold-titlu);
   font-stretch: 125%;
   font-size: clamp(2.25rem, 6vw, 4rem);
   line-height: 0.95;
@@ -524,7 +524,7 @@ body.familia .platit:focus-visible, body.familia #titlu-casa:focus-visible, body
 .bloc[hidden] { display: none; }
 .titlu-bloc {
   font-family: var(--font-titlu);
-  font-weight: 800;
+  font-weight: var(--bold-titlu);
   font-stretch: 118%;
   font-size: 1.3125rem;
   padding-bottom: 0.35rem;
@@ -534,12 +534,12 @@ body.familia .platit:focus-visible, body.familia #titlu-casa:focus-visible, body
 .pas-final .titlu-bloc { margin-top: 1.75rem; }
 .rezerve-luna { margin-top: 0.25rem; grid-template-columns: repeat(2, minmax(0, 1fr)) !important; column-gap: 1rem; }
 .rezerve-luna .rezerva { font-size: 0.8125rem; padding: 0.3rem 0; }
-.rezerva.gol dd { color: var(--joc-scena); font-weight: 700; }
+.rezerva.gol dd { color: var(--joc-scena); font-weight: var(--bold); }
 /* Indicatorul „X din 28 de zile” (Lista și coșul). Bara e Carmin pe o linie fină; „ajunge” e îngroșat. */
 .regula-lista { margin: 0.25rem 0 0.5rem; font-size: 0.9375rem; }
 .acoperire { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 1.25rem; margin: 0.25rem 0 0; }
 .acoperire-rand { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 0.5rem; align-items: baseline; padding: 0.45rem 0 0.5rem; font-size: 0.875rem; }
-.acoperire-rand dt { font-weight: 600; }
+.acoperire-rand dt { font-weight: var(--bold); }
 .acoperire-rand dd { margin: 0; color: var(--estompat); text-align: right; font-variant-numeric: tabular-nums; }
 .acoperire-rand.ajunge dd { color: var(--joc-text); }
 .acoperire-rand.ajunge b { color: var(--joc-scena); }
@@ -566,13 +566,13 @@ body.familia .platit:focus-visible, body.familia #titlu-casa:focus-visible, body
 .rezerve-luna .rezerva { padding: 0.35rem 0.6rem; align-items: baseline; border-radius: var(--raza-mica); }
 .rezerve-luna .rezerva dd { white-space: nowrap; }
 @media (max-width: 479px) { .rezerve-luna { grid-template-columns: 1fr !important; } }
-.rezerva .stare { font-weight: 700; margin-left: 0.25rem; }
-.rezerva.stare-ajunge .stare { font-weight: 400; color: var(--estompat); }
+.rezerva .stare { font-weight: var(--bold); margin-left: 0.25rem; }
+.rezerva.stare-ajunge .stare { font-weight: var(--light); color: var(--estompat); }
 .rezerva.stare-putin { background: color-mix(in srgb, var(--joc-scena) 16%, var(--joc-fundal)); }
 .rezerva.stare-putin dd { color: var(--joc-text); }
 .rezerva.stare-gol { background: var(--joc-scena); color: var(--joc-pe-scena); border-bottom-color: var(--joc-scena); }
 .rezerva.stare-gol dd { color: var(--joc-pe-scena); }
-.colt-total { margin: 0.5rem 0 0; font-weight: 700; font-variant-numeric: tabular-nums; }
+.colt-total { margin: 0.5rem 0 0; font-weight: var(--bold); font-variant-numeric: tabular-nums; }
 .colt li small { color: var(--estompat); font-size: 0.8125rem; }
 .colt li > span:last-child { text-align: right; font-variant-numeric: tabular-nums; }
 .colt-lipsa { margin: 0.5rem 0 0; padding: 0.6rem 0.85rem; background: var(--joc-accent-deschis); border-radius: var(--raza-mica); }
@@ -589,9 +589,9 @@ body.familia .platit:focus-visible, body.familia #titlu-casa:focus-visible, body
 .carti { display: grid; gap: 1rem; }
 .carte { padding: 1.1rem 1.25rem 1.25rem; border: 1px solid var(--linie); border-radius: var(--raza-mijlocie); background: var(--joc-suprafata); }
 .carte-neprevazut { border: 2px solid var(--joc-scena); }
-.carte-eticheta { display: inline-block; margin-bottom: 0.5rem; padding: 0.1rem 0.65rem; font-size: 0.75rem; font-weight: 700; color: var(--joc-pe-scena); background: var(--joc-scena); border-radius: var(--raza-pilula); }
-.carte-titlu { font-size: 1.125rem; font-weight: 700; line-height: 1.3; text-wrap: pretty; }
-.carte-text { font-weight: 600; line-height: 1.3; }
+.carte-eticheta { display: inline-block; margin-bottom: 0.5rem; padding: 0.1rem 0.65rem; font-size: 0.75rem; font-weight: var(--bold); color: var(--joc-pe-scena); background: var(--joc-scena); border-radius: var(--raza-pilula); }
+.carte-titlu { font-size: 1.125rem; font-weight: var(--bold-titlu); line-height: 1.3; text-wrap: pretty; }
+.carte-text { font-weight: var(--bold); line-height: 1.3; }
 .carte-parte + .carte-parte { margin-top: 1rem; padding-top: 1rem; border-top: 1px solid var(--linie-fina); }
 .carte-variante { display: grid; gap: 0.4rem; margin-top: 0.75rem; }
 .varianta {
@@ -611,7 +611,7 @@ body.familia .platit:focus-visible, body.familia #titlu-casa:focus-visible, body
   transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease, transform 0.16s var(--viu-iesire, ease);
 }
 .varianta:active:not(:disabled) { transform: scale(0.98); }
-.varianta span { font-weight: 600; }
+.varianta span { font-weight: var(--bold); }
 .varianta small { font-size: 0.8125rem; color: var(--estompat); text-align: right; }
 .varianta small + small { grid-column: 1 / -1; text-align: left; }
 .varianta-amana { border-style: dashed; border-color: var(--joc-text-2); }
@@ -620,7 +620,7 @@ body.familia .platit:focus-visible, body.familia #titlu-casa:focus-visible, body
 .varianta:disabled { cursor: default; opacity: 0.55; }
 .varianta.aleasa { opacity: 1; background: var(--joc-scena); border-color: var(--joc-scena); color: var(--joc-pe-scena); }
 .varianta.aleasa small, .varianta.aleasa .lipsa { color: var(--joc-pe-scena); }
-.carte-rezultat { margin-top: 0.6rem; font-size: 0.9375rem; font-weight: 600; color: var(--joc-scena); }
+.carte-rezultat { margin-top: 0.6rem; font-size: 0.9375rem; font-weight: var(--bold); color: var(--joc-scena); }
 .carte-rezultat[hidden] { display: none; }
 #drum-scurt[hidden], #drum-facut[hidden] { display: none; }
 #bloc-drum .buton { margin-top: 0.5rem; }
@@ -640,13 +640,13 @@ body.familia .platit:focus-visible, body.familia #titlu-casa:focus-visible, body
   .bloc-cont .buton:not(.buton-plin):hover:not(:disabled) { background-color: var(--joc-pe-scena); border-color: var(--joc-pe-scena); color: var(--joc-scena); }
   .bloc-cont .buton-plin:hover:not(:disabled) { background-color: var(--joc-text); border-color: var(--joc-text); color: var(--joc-fundal); }
 }
-.cont-ales { margin-top: 0.5rem; font-weight: 600; color: var(--joc-scena); }
-.bloc-cont .cont-ales { color: var(--joc-pe-scena); font-weight: 700; }
+.cont-ales { margin-top: 0.5rem; font-weight: var(--bold); color: var(--joc-scena); }
+.bloc-cont .cont-ales { color: var(--joc-pe-scena); font-weight: var(--bold); }
 #cont-mai-departe { margin-top: 1rem; }
 #cont-mai-departe[hidden], .cont-ales[hidden] { display: none; }
 .cont-ramas { margin-top: 0.25rem; font-size: 1.125rem; }
 /* suma rămasă: cifra mare, în caisă pe carmin */
-.cont-ramas b { font-family: var(--font-titlu); font-weight: 800; font-stretch: 120%; font-size: clamp(1.75rem, 4.5vw, 2.5rem); letter-spacing: -0.015em; }
+.cont-ramas b { font-family: var(--font-titlu); font-weight: var(--bold-titlu); font-stretch: 120%; font-size: clamp(1.75rem, 4.5vw, 2.5rem); letter-spacing: -0.015em; }
 .bloc-cont .cont-ramas b { color: var(--joc-accent); }
 .bloc-cont .nota { margin-top: 0.5rem; max-width: 52ch; }
 .variante-cont { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.5rem; margin-top: 1.25rem; }
@@ -666,9 +666,9 @@ body.familia .platit:focus-visible, body.familia #titlu-casa:focus-visible, body
 .regret-lista li { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.4rem 1rem; padding: 0.5rem 0; border-bottom: 1px solid var(--linie-fina); }
 .regret-butoane { display: flex; gap: 0.4rem; flex-wrap: wrap; }
 .regret-butoane [aria-pressed="true"] { background: var(--joc-text); border-color: var(--joc-text); color: var(--joc-pe-scena); }
-#regret-rezultat { margin-top: 0.6rem; font-weight: 600; }
+#regret-rezultat { margin-top: 0.6rem; font-weight: var(--bold); }
 .suma-cont { margin-top: 1.25rem; }
-.suma-cont label { display: block; font-weight: 600; font-size: 0.9375rem; margin-bottom: 0.35rem; }
+.suma-cont label { display: block; font-weight: var(--bold); font-size: 0.9375rem; margin-bottom: 0.35rem; }
 .suma-rand { display: flex; flex-wrap: wrap; align-items: stretch; gap: 0.5rem; }
 .suma-rand input {
   flex: 1 1 8rem;
@@ -676,7 +676,7 @@ body.familia .platit:focus-visible, body.familia #titlu-casa:focus-visible, body
   min-height: 48px;
   padding: 0.5rem 0.75rem;
   font: inherit;
-  font-weight: 700;
+  font-weight: var(--bold);
   color: var(--joc-text);
   background: var(--joc-suprafata);
   border: 1.5px solid var(--joc-scena);
@@ -686,8 +686,8 @@ body.familia .platit:focus-visible, body.familia #titlu-casa:focus-visible, body
 }
 .bloc-cont .suma-rand input { border-color: var(--joc-suprafata); }
 .suma-rand input[aria-invalid="true"] { border-width: 2.5px; }
-.suma-lei { align-self: center; font-weight: 600; }
-.eroare { min-height: 1.5em; margin-top: 0.35rem; font-size: 0.875rem; font-weight: 600; color: var(--joc-scena); }
+.suma-lei { align-self: center; font-weight: var(--bold); }
+.eroare { min-height: 1.5em; margin-top: 0.35rem; font-size: 0.875rem; font-weight: var(--bold); color: var(--joc-scena); }
 #cont-alegere[hidden] { display: none; }
 
 /* ---------- Finalul lunii ---------- */
@@ -695,7 +695,7 @@ body.familia .platit:focus-visible, body.familia #titlu-casa:focus-visible, body
 .bon-mare { margin-top: 1.25rem; padding: 1rem 1.25rem; background: var(--joc-suprafata); border: 1px solid var(--linie); border-radius: var(--raza-mijlocie); }
 .bon-mare div { font-size: 1rem; }
 .bon .sub { padding: 0.1rem 0 0.1rem 1rem; font-size: 0.875rem; color: var(--estompat); }
-.bon .sub dd { font-weight: 400; }
+.bon .sub dd { font-weight: var(--light); }
 .fapte { margin: 0; padding: 0; list-style: none; }
 .fapte li { padding: 0.45rem 0; border-bottom: 1px solid var(--linie-fina); }
 .pas-final .actiuni { margin-top: 1.75rem; }
@@ -711,7 +711,7 @@ body[data-fictiv] .antet::after {
   bottom: -1.4rem;
   padding: 0.1rem 0.5rem;
   font-size: 0.75rem;
-  font-weight: 700;
+  font-weight: var(--bold);
   background: var(--joc-text);
   color: var(--joc-pe-scena);
 }

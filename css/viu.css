@@ -39,7 +39,7 @@ html.viu-start::after {
 }
 .cortina-viu p {
   font-family: var(--font-titlu);
-  font-weight: 800;
+  font-weight: var(--bold-titlu);
   font-stretch: 50%;
   /* „Breadwinner” lățit la 125% trebuie să încapă pe un telefon de 360 px */
   font-size: clamp(2.25rem, 9vw, 8.5rem);
@@ -74,7 +74,7 @@ html.viu-start::after {
 .viu-anim { will-change: transform, opacity; }
 
 /* ---------- BREAKING și Zona de risc ---------- */
-/* Eticheta trece pe Anybody, ca să se poată lăți (Atkinson nu are axa de lățime) */
+/* Eticheta se lățește (Nunito Sans are axa de lățime, 75–125%) */
 .breaking .eticheta,
 .stire.nivel-flash .eticheta,
 .stire.nivel-breaking .eticheta {
@@ -117,7 +117,7 @@ html.viu-start::after {
   pointer-events: none;
   padding: 0.15rem 0.6rem;
   font-family: var(--font-text);
-  font-weight: 700;
+  font-weight: var(--bold);
   font-size: 0.8125rem;
   font-variant-numeric: tabular-nums;
   color: var(--hartie);

@@ -10,7 +10,7 @@ Vorbește cu noi în română, simplu. Suntem începători: când termini un tas
 ## Reguli tehnice
 - HTML + CSS + JavaScript, publicat pe GitHub Pages, fără pas de build. Librăriile de frontend (animație, scroll, efecte) se încarcă de pe CDN (jsDelivr sau unpkg), cu versiunea fixată în adresă.
 - Toate textele vizibile sunt în română, cu diacritice corecte: ș, ț (cu virgulă, nu cu sedilă), ă, î, â.
-- Site-ul e mereu online. Fonturile Anybody și Atkinson rămân în `assets/fonts/`; librăriile noi le încarci de pe CDN.
+- Site-ul e mereu online. Fontul Nunito Sans rămâne în `assets/fonts/`; librăriile noi le încarci de pe CDN.
 - Fără cookie-uri, fără date personale. Contoarele pentru măsurare (mai târziu) sunt anonime.
 - Nu inventa statistici. Cifrele despre elevi vin doar din formularul nostru (vezi mai jos).
 - Responsive de la 360px la 1920px. Focus vizibil la tastatură. `prefers-reduced-motion` respectat peste tot.
@@ -59,7 +59,7 @@ Pornim de la două lucruri:
 1. **Logo-ul Equi5.** Între E și q are un fascicul de linii fine care curg una lângă alta. Ăsta e motivul vizual al site-ului. Îl refolosim, generat din cod, ca emblemă pentru fiecare joc.
 2. **Bancnotele românești.** Nu le copiem (e interzis), luăm doar culorile și senzația de gravură fină de siguranță.
 
-Stilul e dinamic, nu „liniștit”: fiecare gest primește răspuns, ecranele intră orchestrat, cifrele se mișcă (detaliile la „Mișcare”), iar culoarea jocului ocupă suprafețe mari (antetul, blocurile cu cifrele importante), nu doar accente. Gestul care ne definește e **lățirea**: fontul Anybody are axa de lățime, așa că titlul fiecărui panou se lățește când panoul se extinde, iar în jocuri titlurile, mari și lățite, se lățesc când apar. În jocuri, formele sunt rotunjite (vezi „Forme”); pagina principală rămâne cu colțuri drepte.
+Stilul e dinamic, nu „liniștit”: fiecare gest primește răspuns, ecranele intră orchestrat, cifrele se mișcă (detaliile la „Mișcare”), iar culoarea jocului ocupă suprafețe mari (antetul, blocurile cu cifrele importante), nu doar accente. Gestul care ne definește e **lățirea**: fontul Nunito Sans are axa de lățime (75–125%), așa că titlul fiecărui panou se lățește când panoul se extinde, iar în jocuri titlurile, mari și lățite, se lățesc când apar. În jocuri, formele sunt rotunjite (vezi „Forme”); pagina principală rămâne cu colțuri drepte.
 
 ### Culori
 **Pagina principală** (intro + panouri) păstrează culorile din `css/base.css`:
@@ -82,9 +82,9 @@ Folosește doar variabilele `--joc-*` (fundal, suprafață, nuanță, linie, tex
 Toate elementele din jocuri au colțuri rotunjite, din 4 variabile din `tokens-jocuri.css`: `--raza-mica` (butoane mici, chip-uri, câmpuri), `--raza-mijlocie` (carduri, panouri, dialoguri), `--raza-mare` (blocuri mari, antet), `--raza-pilula` (butoane principale, etichete). The Maze are razele puțin mai mici. Ce atinge marginea ecranului (antetul, bara de jos, coșul fix pe telefon) se rotunjește doar pe colțurile libere; BREAKING, pe tot ecranul, rămâne drept.
 
 ### Fonturi
-- **Anybody** (variabil, lățime 50–150, greutate 100–900): titluri. Lățimea e parte din design.
-- **Atkinson Hyperlegible Next** (variabil): text, butoane, cifre (`font-variant-numeric: tabular-nums` unde sunt sume).
-- Ambele sunt OFL. Descarcă-le de pe GitHub / Google Fonts ca `.woff2` în `assets/fonts/` și încarcă-le cu `@font-face`.
+- **Nunito Sans** (variabil, greutate 200–1000, lățime 75–125): tot site-ul, titluri și text. Doar două greutăți: **bold (700)** pentru titluri și texte importante, **light (300)** pentru restul. În CSS folosește `var(--bold)` și `var(--light)`, nu numere. Lățimea (`font-stretch`) e parte din design.
+- Cifrele din Nunito Sans au toate aceeași lățime, deci sumele stau aliniate fără `tabular-nums`.
+- Fontul e OFL (licența în `assets/fonts/NUNITO-SANS-OFL.txt`). Fișierele `.woff2` (latin și latin-ext, pentru ș, ț, ă, î, â) sunt în `assets/fonts/`, încărcate cu `@font-face` în `css/base.css`.
 
 ### Ce NU facem (astea fac un site să pară generat de AI)
 Aspectul rămâne precis, ca gravura de pe bancnote: linii subțiri, doar culorile din paletă, fără umbre decorative. Mișcarea și culoarea pusă pe suprafețe mari fac site-ul viu, nu decorul.
@@ -102,7 +102,7 @@ Aspectul rămâne precis, ca gravura de pe bancnote: linii subțiri, doar culori
 Jocurile sunt vii: fiecare gest primește răspuns, ecranele intră orchestrat, cifrele se mișcă. Toată mișcarea din jocuri stă în `css/viu.css` și `js/viu.js`. Pagina principală (intro + panouri) își păstrează mișcarea ei din `home.css`, `intro.js` și `panels.js`.
 - Librăriile vin de pe jsDelivr, cu versiunea fixată în adresă: GSAP (cu ScrollTrigger, SplitText, Flip, CustomEase), Lenis, canvas-confetti.
 - Easing de bază: `cubic-bezier(0.77, 0, 0.175, 1)` (în GSAP: `equi`). Pentru intrări: `cubic-bezier(0.23, 1, 0.32, 1)` (în GSAP: `iesire`).
-- Lățimea e gestul nostru: titlurile în Anybody se lățesc (`font-stretch`) când apar.
+- Lățimea e gestul nostru: titlurile se lățesc (`font-stretch`) când apar.
 - Momentele: cortina de intrare; intrarea ecranelor (titlul pe linii, cu mască, apoi cascadă scurtă, max. 12 elemente); BREAKING și Zona de risc cu ștergere și o bandă de gravură; cifrele din antet se rostogolesc, cu eticheta „+120”; finalurile numără de la 0; confetti o singură dată pe fiecare moment de reușită.
 - Doar cu mouse: Lenis, cursorul-inel, efectul magnetic, parallax-ul fundalului. Pe telefon, scroll nativ.
 

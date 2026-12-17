@@ -47,29 +47,29 @@ var Card = (function () {
     ctx.beginPath(); ctx.arc(cx, cy, 110, 0, Math.PI * 2); ctx.fill();
     ctx.fillStyle = HARTIE;
     ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-    ctx.font = '700 120px Anybody';
+    ctx.font = '900 120px "Nunito Sans"';
     ctx.fillText(d.profil, cx, cy + 6);
 
     ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic';
     y = 680;
     ctx.fillStyle = CERNEALA;
-    ctx.font = '400 40px "Atkinson Hyperlegible Next"';
+    ctx.font = '300 40px "Nunito Sans"';
     ctx.fillText('Am ieșit din labirint ca', x, y);
     y += 90;
-    ctx.font = '700 84px Anybody';
+    ctx.font = '900 84px "Nunito Sans"';
     ctx.fillStyle = p.culoare;
     randuri(ctx, p.nume, lat).forEach(function (r) { ctx.fillText(r, x, y); y += 92; });
 
     y += 50;
     ctx.fillStyle = CERNEALA;
-    ctx.font = '700 40px "Atkinson Hyperlegible Next"';
+    ctx.font = '700 40px "Nunito Sans"';
     ctx.fillText('Scopul meu de economisire', x, y);
     y += 80;
-    ctx.font = '700 64px Anybody';
+    ctx.font = '900 64px "Nunito Sans"';
     randuri(ctx, d.scop, lat).slice(0, 4).forEach(function (r) { ctx.fillText(r, x, y); y += 74; });
 
     y += 40;
-    ctx.font = '400 44px "Atkinson Hyperlegible Next"';
+    ctx.font = '300 44px "Nunito Sans"';
     var saptamani = d.saptamani === 1 ? '1 săptămână' : d.saptamani + (d.saptamani % 100 >= 20 || d.saptamani % 100 === 0 ? ' de săptămâni' : ' săptămâni');
     [ 'În ' + saptamani + ',', 'pe la ' + d.data + '.' ].forEach(function (r) { ctx.fillText(r, x, y); y += 60; });
 
@@ -82,7 +82,7 @@ var Card = (function () {
     // Logo-ul (dacă browserul ne lasă să-l desenăm) și semnătura
     if (logo) ctx.drawImage(logo, x, H - 260, 230, 230 * 453 / 1044);
     ctx.fillStyle = CERNEALA;
-    ctx.font = '400 36px "Atkinson Hyperlegible Next"';
+    ctx.font = '300 36px "Nunito Sans"';
     ctx.textAlign = 'right';
     ctx.fillText('The Maze · Equi5', L - x, H - 170);
     return c;
@@ -107,9 +107,8 @@ var Card = (function () {
     descarca: function (d) {
       // fonturile trebuie să fie încărcate înainte să scriem pe canvas
       return Promise.all([
-        document.fonts.load('700 84px Anybody'),
-        document.fonts.load('400 40px "Atkinson Hyperlegible Next"'),
-        document.fonts.load('700 40px "Atkinson Hyperlegible Next"'),
+        document.fonts.load('900 84px "Nunito Sans"'),
+        document.fonts.load('300 40px "Nunito Sans"'),
         document.fonts.ready,
         incarcaLogo()
       ]).then(function (r) {

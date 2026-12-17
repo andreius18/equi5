@@ -73,7 +73,7 @@ body.acasa {
    Mărimea urmează lățimea panoului, deci crește odată cu el și nu iese niciodată din panou. */
 .titlu {
   font-family: var(--font-titlu);
-  font-weight: 700;
+  font-weight: var(--bold-titlu);
   font-stretch: 75%;
   font-size: min(6rem, 13cqi, 30cqb);
   line-height: 0.95;
@@ -118,7 +118,7 @@ body.acasa {
   margin: 1.25rem 0 0.25rem;
   padding: 0.75em 1.25em;
   border: 1.5px solid var(--hartie);
-  font-weight: 600;
+  font-weight: var(--bold);
   line-height: 1.2;
   transition: background-color 0.2s ease, color 0.2s ease;
 }

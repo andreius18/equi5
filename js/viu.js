@@ -558,9 +558,9 @@
       curatFundal.push(function () { bara.remove(); html.classList.remove('viu-strans'); });
 
 
-      // Titlurile h2 se lățesc când intră în ecran (doar cele în Anybody: Atkinson nu are axa de lățime)
+      // Titlurile h2 se lățesc când intră în ecran (doar cele care au deja font-stretch peste 100%)
       $$('h2').filter(function (h) {
-        return !h.closest('#carte, .breaking, .cos') && /Anybody/.test(getComputedStyle(h).fontFamily);
+        return !h.closest('#carte, .breaking, .cos') && (parseFloat(getComputedStyle(h).fontStretch) || 100) > 100;
       }).forEach(function (h) {
         var final = parseFloat(getComputedStyle(h).fontStretch) || 100;
         gsap.fromTo(h, { fontStretch: Math.max(50, final - 22) + '%' }, {

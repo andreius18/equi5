@@ -16,7 +16,7 @@ Claude din chat a scos tot ce ținea de modul eveniment: ?stand și brățara di
 ## Ce vrem
 Un redesign care să arate și să se simtă ca site-urile de pe Awwwards și Dribbble: dinamic, nimic static, fiecare gest primește răspuns, ecranele intră orchestrat, cifrele „trăiesc”. Site-ul e online, deci folosești liber librării de frontend de pe CDN.
 
-Identitatea rămâne aceeași, doar dusă mult mai departe: culorile din CLAUDE.md, fonturile Anybody (cu axa de lățime) și Atkinson, fasciculul de linii din logo (js/emblems.js) și titlul care se lățește.
+Identitatea rămâne aceeași, doar dusă mult mai departe: culorile din CLAUDE.md, fontul Nunito Sans (cu axa de lățime), fasciculul de linii din logo (js/emblems.js) și titlul care se lățește.
 
 Actualizează în CLAUDE.md secțiunile „Mișcare” și „Ce NU facem”, ca să descrie noul stil. Păstrează interdicțiile care țin de aspect: fără carduri identice cu umbră gri, fără emoji ca iconițe, fără gradienți decorativi, fără neon pe negru.
 
