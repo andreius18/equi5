@@ -1,0 +1,255 @@
+/* acasa.css: prima pagină nouă (Promptul 3, sesiunea 3A: scheletul).
+   Aici stau așezarea și forma. Fundalul cu lumini e în css/fundal.css (secțiunea „Pagina principală”),
+   iar sticla cardurilor și a butoanelor în css/sticla.css (tot la „Pagina principală”).
+
+   Ce e pe pagină:
+   - colțurile: sus logo-ul, „Equi5 · Banometru” și ora din Pitești; jos creditul. Text mic, cifre tabulare;
+   - titlul paginii și cele 3 jocuri, ca o listă reală (<ul>), fiecare un card de sticlă cu „poster”, nume, propoziție și „Intră”.
+   Din 3B / 3C, deasupra listei vine scena WebGL (.scena); lista rămâne pentru tastatură, cititoare de ecran
+   și ca fallback (fără WebGL sau cu „reduce motion”). Pagina principală nu încarcă tokens-jocuri.css și
+   componente.css (sunt doar pentru jocuri), deci are aici valorile ei, copiate din aceeași paletă. */
+
+/* ---------- Valorile paginii (aceeași paletă ca jocurile, css/base.css) ---------- */
+html[data-acasa] {
+  --acasa-text: oklch(0.25 0.03 250);     /* cerneala (aceeași ca --joc-text) */
+  --acasa-text-2: oklch(0.45 0.035 250);  /* textul secundar: peste 4,5:1 și pe vârful luminilor (Regula luminii la 50%) */
+  --acasa-suprafata: oklch(0.99 0.004 250);
+  --acasa-linie: oklch(0.80 0.02 250);
+  --raza-mica: 10px;
+  --raza-mijlocie: 16px;
+  --raza-mare: 26px;
+  --raza-pilula: 999px;
+  --pad: clamp(1rem, 2.4vw, 2.5rem);
+  --iesire: cubic-bezier(0.23, 1, 0.32, 1); /* easing-ul de intrare din DESIGN.md („iesire” în GSAP) */
+}
+/* Fiecare joc își aduce tenta (lumina din spatele posterului) și accentul (liniile din poster) */
+.joc[data-forma="bursa"]      { --tenta: var(--tenta-bursa);    --accent: oklch(0.44 0.085 245); }
+.joc[data-forma="familia"]    { --tenta: var(--tenta-familia);  --accent: oklch(0.44 0.085 12); }
+.joc[data-forma="labirintul"] { --tenta: var(--tenta-labirint); --accent: oklch(0.44 0.085 295); }
+
+/* ---------- Pagina: colțul de sus, conținutul, colțul de jos ---------- */
+body.acasa {
+  min-height: 100svh;
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  color: var(--acasa-text);
+  overflow-x: clip;
+}
+html[data-acasa] :focus-visible { outline: 2px solid var(--acasa-text); outline-offset: 3px; }
+
+/* ---------- Colțurile: text mic, ca pe marginea unei bancnote ---------- */
+.colt {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem 1.5rem;
+  padding: var(--pad);
+  padding-top: max(var(--pad), env(safe-area-inset-top));
+}
+.colt-jos { padding-bottom: max(var(--pad), env(safe-area-inset-bottom)); }
+.marca {
+  display: block;
+  flex: none;
+  width: clamp(5.5rem, 9vw, 7.5rem);
+  min-height: 44px;            /* țintă de atins */
+  border-radius: var(--raza-mica);
+}
+.marca img { width: 100%; height: auto; }
+.colt-text {
+  display: flex;
+  flex-direction: column;
+  font-size: 0.8125rem;
+  line-height: 1.35;
+  font-variant-numeric: tabular-nums;   /* ora nu „tremură” când se schimbă cifrele */
+  color: var(--acasa-text-2);
+  font-weight: 400;                      /* textul mic: 400, ca să rămână ușor de citit la 13 px */
+}
+.colt-tare { font-weight: var(--bold); color: var(--acasa-text); }
+.colt-dreapta { margin-left: auto; text-align: right; }
+.ora { color: var(--acasa-text); font-weight: var(--bold); }
+
+/* ---------- Conținutul ---------- */
+.scena { display: none; }  /* scena WebGL: se arată doar cât rulează intro-ul (mai jos, „Intro”) */
+
+.acasa-main {
+  width: min(100%, 78rem);
+  margin-inline: auto;
+  padding: clamp(1rem, 4vw, 3rem) var(--pad) clamp(2rem, 5vw, 4rem);
+}
+.titlu-pagina {
+  font-size: clamp(2.25rem, 6.2vw, 4.25rem);
+  line-height: 0.95;
+  letter-spacing: -0.025em;
+  font-stretch: 125%;           /* lățimea e gestul nostru */
+  text-wrap: balance;
+  max-width: 14ch;
+}
+.intro-pagina {
+  margin-top: 1rem;
+  max-width: 40rem;
+  font-size: clamp(1.0625rem, 1.6vw, 1.25rem);
+  color: var(--acasa-text-2);
+  font-weight: 400;
+}
+
+/* ---------- Cele 3 jocuri ---------- */
+.jocuri {
+  list-style: none;
+  margin: clamp(2rem, 5vw, 3.5rem) 0 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 18.5rem), 1fr));
+  gap: clamp(1rem, 2vw, 1.5rem);
+}
+.joc {
+  position: relative;            /* linkul „Intră” se întinde peste tot cardul (::after) */
+  display: flex;
+  flex-direction: column;
+  padding: 0.625rem;
+  border-radius: var(--raza-mare);
+}
+/* Posterul: din 3C aici va sta captura din joc. Până atunci, fasciculul de linii al jocului peste lumina lui. */
+.joc-poster {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  border-radius: calc(var(--raza-mare) - 0.625rem);  /* concentric cu cardul */
+}
+.joc-poster .emblema {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+}
+.joc-poster .emblema path {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 1;
+  vector-effect: non-scaling-stroke;
+  opacity: 0.55;
+}
+.joc-text {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.6rem;
+  flex: 1;
+  padding: 1rem 0.75rem 0.75rem;
+}
+.joc-titlu {
+  font-size: clamp(1.5rem, 2.4vw, 1.875rem);
+  line-height: 1.05;
+  letter-spacing: -0.015em;
+  font-stretch: 112%;
+}
+.joc-despre {
+  max-width: 36ch;
+  color: var(--acasa-text-2);
+  font-weight: 400;
+  text-wrap: pretty;
+}
+
+/* „Intră”: butonul secundar din jocuri (pastilă cu contur de cerneală), refăcut aici fără --joc-* */
+.buton-intra {
+  margin-top: auto;              /* butoanele stau pe același rând, oricât de lung e textul */
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: 0.7em 1.6em;
+  font-weight: var(--bold);
+  text-decoration: none;
+  color: var(--acasa-text);
+  border: 1.5px solid var(--acasa-text);
+  border-radius: var(--raza-pilula);
+  touch-action: manipulation;
+}
+.joc-text > .buton-intra { margin-top: 0.4rem; }
+/* Tot cardul e clicabil: linkul se întinde peste el (un singur link pe card, o singură oprire la Tab) */
+.buton-intra::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: var(--raza-mare);
+}
+@media (hover: hover) {
+  .joc:hover .buton-intra,
+  .buton-intra:focus-visible { background-color: var(--acasa-text); color: var(--ceata); }
+}
+.buton-intra:active { scale: 0.97; }
+
+/* Lățirea: titlul jocului se lățește când îl alegi (hover sau focus) */
+@media (prefers-reduced-motion: no-preference) {
+  .joc-titlu { transition: font-stretch 0.5s var(--iesire); }
+  .joc-poster .emblema { transition: transform 0.8s var(--iesire); }
+  .buton-intra { transition: background-color 0.15s ease, color 0.15s ease, scale 0.12s ease; }
+  .joc:hover .joc-titlu,
+  .joc:focus-within .joc-titlu { font-stretch: 125%; }
+  .joc:hover .joc-poster .emblema,
+  .joc:focus-within .joc-poster .emblema { transform: scale(1.04); }
+}
+
+/* ---------- Telefon ---------- */
+@media (max-width: 480px) {
+  .colt-sus { flex-wrap: wrap; }
+  .joc-text { padding-inline: 0.5rem; }
+}
+
+/* ---------- Intro: logo-ul din sticlă 3D (sesiunea 3B, js/intro-sticla.js) ----------
+   Clasele de pe <html> le pune js/intro-plan.js (în <head>) și le schimbă js/intro-sticla.js:
+   - .intro: rulează intro-ul. Până apare logo-ul de sticlă, scena arată logo-ul static în mijloc (ecranul de încărcare).
+     Scena acoperă pagina (un click pe ea sare intro-ul), iar conținutul stă ascuns
+     (opacitate 0, nu „hidden”: Tab și cititoarele de ecran îl găsesc; prima tastă sare intro-ul);
+   - .intro-iese: logo-ul zboară în colț și scena se stinge; click-urile trec deja spre pagină;
+   - .intro-intrare: pagina intră (1,6 s); .intro-rapid: intro-ul n-a apucat să se vadă, pagina apare în 0,2 s. Fără „reduce motion” nu se ajunge aici: atunci nu există intro. */
+html.intro { overflow: hidden; }
+html:is(.intro, .intro-iese) .scena {
+  display: block;
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  cursor: pointer;
+}
+html.intro-iese .scena { pointer-events: none; }
+/* Ecranul de încărcare: cât se descarcă Three.js, logo-ul static (cerneală) stă în mijloc, la mărimea logo-ului
+   de sticlă (62% din lățime, cel mult 820 px; 84% pe telefon). Pagina nu e goală nicio clipă: canvasul apare
+   peste el, iar dacă intro-ul renunță, clasa „intro” pleacă și pagina apare. */
+html.intro:not(.intro-iese) .scena::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: url("../assets/logo/equi5-logo-cerneala.png") center / min(62vw, 820px) auto no-repeat;
+  transition: opacity 0.15s linear;
+}
+@media (pointer: coarse), (max-width: 699px) {
+  html.intro:not(.intro-iese) .scena::before { background-size: 84vw auto; }
+}
+/* Când pornește animația 3D (data-intro-pornire), logo-ul static pleacă mai repede decât apare canvasul (0,3 s),
+   ca să nu se vadă două logo-uri suprapuse */
+html.intro[data-intro-pornire] .scena::before { opacity: 0; }
+.scena canvas {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  opacity: 0;   /* apare din ceață (GSAP) */
+}
+/* 0,001, nu 0: browserul pictează conținutul (sticla cardurilor) încă de sub scenă, ca la intrare să nu sară cadre */
+html.intro :is(.marca img, .colt-text, .acasa-main, .colt-jos) { opacity: 0.001; }
+
+/* Intrarea paginii, după ce logo-ul a ajuns în colț: logo-ul obișnuit îl înlocuiește pe cel de sticlă,
+   titlul se lățește (gestul nostru), apoi cardurile urcă în cascadă scurtă */
+/* --intro-marca: întârzierea pusă de js/intro-sticla.js, ca logo-ul de cerneală să apară când ajunge cel de sticlă */
+html.intro-intrare .marca img { animation: intro-apare 0.3s ease var(--intro-marca, 0s) both; }
+html.intro-intrare :is(.colt-text, .colt-jos) { animation: intro-apare 0.6s var(--iesire) 0.1s both; }
+html.intro-intrare .titlu-pagina { animation: intro-latire 1s var(--iesire) both; }
+html.intro-intrare .intro-pagina { animation: intro-urca 0.8s var(--iesire) 0.12s both; }
+html.intro-intrare .joc { animation: intro-urca 0.9s var(--iesire) calc(0.2s + var(--i, 0) * 0.08s) both; }
+.joc:nth-child(2) { --i: 1; }
+.joc:nth-child(3) { --i: 2; }
+/* Intro-ul n-a apucat să apară (rețea lentă, sărit devreme): pagina vine imediat, cu o estompare scurtă */
+html.intro-rapid :is(.marca img, .colt-text, .acasa-main, .colt-jos) { animation: intro-apare 0.2s ease both; }
+@keyframes intro-apare { from { opacity: 0.001; } }
+@keyframes intro-latire { from { opacity: 0.001; font-stretch: 75%; } }
+@keyframes intro-urca { from { opacity: 0.001; transform: translateY(1.5rem); } }

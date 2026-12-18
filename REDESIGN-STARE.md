@@ -564,7 +564,74 @@ Un sub-agent care n-a văzut munca a trecut prin tot site-ul cu scripturile lui.
 
 Mărunțișuri rămase (nu blochează): cod mort `--culoare-profil` în `joc.js`; o sumă cu zecimale pe finalul Familiei, mai veche (vezi „De decis”).
 
+## Sesiunea 3A: prima pagină nouă, etapele 1 și 2 (gata, 18 decembrie 2026)
+Promptul e în `docs/PROMPT-3.md` (copiat cuvânt cu cuvânt, cu împărțirea pe sesiuni 3A–3D). Skill de design folosit: doar `impeccable` (etapa 2, structura).
+
+### Etapa 1: referința
+Studiată cu chrome-devtools la 1440×900 și 390×844; observațiile sunt în `docs/PRIMA-PAGINA-REFERINTA.md`. Pe scurt: cilindru de ecrane văzut din interior, margini încețoșate și colorate (aberație), îndoire după viteză, inerție cu snap, pagina nu derulează (roata învârte caruselul), pixelRatio 1,5 pe telefon, lista numerotată pe un arc, ora locală sus în dreapta. Capturile referinței NU sunt în proiect.
+
+### Etapa 2: arhiva și scheletul
+- **Arhivat** (mutat, nu șters) în `_arhiva-prima-pagina/`: `index.html` (copie), `css/home.css`, `js/intro.js`, `js/panels.js`, plus `CITESTE.md`. Grep pe tot site-ul (fără arhivă și docs): nimic nu le mai cere. `js/emblems.js` rămâne (fundalul jocurilor + posterele noi). `assets/logo/equi5-logo-hartie.png` a rămas în `assets/`, nefolosit.
+- **Scheletul** (`index.html`):
+  - colțul de sus: logo-ul în cerneală (link spre pagină, 44 px), „Banometru / Echipa Equi5, Pitești”, „Ora la noi” (ora României, din `js/acasa.js`; fără JavaScript rămâne ascunsă);
+  - `<div class="scena" aria-hidden="true">`: locul scenei WebGL, gol și ascuns până în 3B;
+  - `<main>`: titlul „Trei jocuri despre bani” (h1, 900, lățit 125%), o propoziție, apoi lista `<ul class="jocuri">` cu 3 `<li class="joc">`: poster (fasciculul de linii al jocului peste lumina tentei, până la capturile din 3C), `<h2>` cu numele, propoziția „ce afli” și un singur link „Intră” (nume accesibil „Intră în Banking” etc., propoziția ca descriere). Linkul se întinde peste tot cardul, deci tot cardul e clicabil, cu o singură oprire la Tab;
+  - jos: „Un proiect Equi5 pentru Banometru”.
+- **Fallback-ul** e chiar scheletul: carduri de sticlă cu poster, totul funcțional fără WebGL, fără JS, cu „reduce motion” și „reduce transparency” (96%, fără blur), fără `backdrop-filter` (88% cu margine fină).
+- **Sticla** paginii e în `css/sticla.css` (secțiunea „Pagina principală (Promptul 3, sesiunea 3A)”); regulile vechi pentru panouri (`body.acasa .buton`, `.credit`) au fost scoase. `js/sticla.js` urmărește acum `.joc` și `.buton-intra`.
+- **Luminile** sunt în `css/fundal.css` (secțiunea „Pagina principală”): toate trei tentele + lumina caldă, statice, cel mult 50% (55% lumina caldă, ca în jocuri). Pe telefon, pictate direct în fundal.
+- **„Înapoi” din jocuri:** neschimbat (`../../index.html`), deci duce acum la scheletul nou. Selecția jocului din care vii și intrarea directă la carusel vin în 3D.
+- **Propozițiile „ce afli”** de pe carduri sunt noi (scrise după `PRODUCT.md`, fără cifre din sondaj): „12 luni, șase feluri de a-ți ține banii, de la pușculiță la cripto. Afli cât risc îți asumi pentru un câștig.”, „O familie de patru, 11.700 de lei și o lună de cumpărături, facturi și surprize. Afli cât rămâne deoparte.”, „Opt răscruci, câte patru uși. Afli ce fel de economisitor ești și în câte săptămâni ajungi la ce-ți dorești.” Se pot trece prin `copy-editing` + `humanizer` în 3C.
+
+### Teste noi
+`js/teste/acasa-schelet.e2e.js` (Playwright, ca celelalte e2e): la 1440×900, 390×844 și 360×800 verifică lista (3 `<li>`, titlu, propoziție, un singur link, numele accesibil), ora, ținte de 44 px, contrast AA (cu `contrast.js`, pe toată pagina), Tab în ordine cu focus vizibil, Enter care deschide jocul, „Înapoi” din The Maze care revine pe pagină, fără scroll orizontal, fără erori, fără 404 și fără cereri spre fișierele arhivate; apoi, la 390×844: fără JavaScript, reduce motion, reduce transparency (fără blur) și fără `backdrop-filter` (blocul de rezervă forțat).
+
+### Verificat
+- `node --test`: 226 / 226. Toate cele 7 e2e de dinainte trec, plus cel nou (8 în total).
+- chrome-devtools: 1440×900 și 360×800 (DPR 2, touch): fără erori în consolă, fără scroll orizontal, titlul lățit la 125%, ora scrisă.
+- Detectorul Impeccable pe fișierele noi: 0 probleme. Recomandările rămase: trei mărimi de text noi (trecute în `DESIGN.md`, la Typography) și culorile albe ale muchiei sticlei (excepția sticlei).
+- „Fără WebGL” și fps: încă nu se aplică (nu există WebGL pe pagină). Clipul scurt din `docs/capturi/`: nu l-am făcut, pagina n-are încă mișcare de arătat în afară de hover. `ffmpeg` nu e instalat (contează pentru clipurile din 3C).
+- Capturi: `docs/capturi/3a/` (1440, 360, focusul la 390, cele 4 fallback-uri la 390).
+
+## Sesiunea 3B: logo-ul Equi5 din sticlă 3D și intro-ul (gata, 18 decembrie 2026)
+Etapa 3 din `docs/PROMPT-3.md`. Skilluri: `gsap-timeline` (coregrafia), fără skill de design (n-a fost nevoie de unul; regula „unul pe etapă” e respectată). Documentația Three.js: Context7 (`MeshPhysicalMaterial`: transmission, thickness, ior, dispersion; `transmissionResolutionScale`).
+
+### Ce am ales la logo: vectorizarea (refăcut după măsurători), nu textul din Nunito Sans
+Logo-ul nu e scris cu Nunito Sans (literele sunt linii subțiri de aceeași grosime, alt desen), deci un „Equi5” din Nunito Sans n-ar fi fost logo-ul nostru. N-aveam unelte de vectorizare automată (potrace, Python), așa că am măsurat PNG-ul pixel cu pixel, în browser (unde trece fiecare linie groasă, grosimea ~16 px din 1044), și am refăcut literele din linii drepte, arce de cerc și colțuri rotunjite; burta lui 5 e netezită prin puncte măsurate. Desenul refăcut se suprapune peste PNG (verificat cu o captură, peste imagine). Fasciculul de linii fine e aproximat (30 de curbe între o margine exterioară și una interioară): se recunoaște, nu e linie cu linie.
+
+Forma 3D: fiecare traseu e un **tub de sticlă** cu secțiune ovală (raza 9,5 px față de 8 px în PNG, de 1,35 ori mai adânc decât lat), punctul lui i e o mărgică. Am ales tuburile în locul literelor plate extrudate: o placă plată de sticlă aproape nu refractă (lumina trece drept), iar tubul rotunjit îndoaie ce e în spate și prinde reflexii pe margini. Fasciculul stă în spatele literelor, în cerneală (70%), și se vede îndoit prin cercul lui q și prin bara din mijloc a lui E.
+
+### Cum merge intro-ul
+- `js/intro-plan.js` (în `<head>`, înainte de prima afișare): „lung” la prima vizită, „scurt” la a doua din sesiune (`sessionStorage`, cheia `equi5-intro-vazut`), „fara” fără WebGL / cu WebGL pe procesor / cu „reduce motion” / cu „reduce transparency” / în teste. Pune `data-intro` și clasa `intro` pe `<html>`; conținutul stă la opacitate 0,001 (pictat, dar nevăzut).
+- `js/intro-sticla.js` încarcă Three.js și GSAP doar atunci, construiește scena (fundalul = aceeași ceață cu lumini, desenată în canvas; logo-ul; reflexii din `RoomEnvironment`), compilează shaderele, apoi socotește calendarul: intrare 1,3 s (rotire de la −83° la 0, liniile curg de la E spre q), așteptare cât se încarcă pagina (leagăn ușor), ieșire 1 s (zbor în colț, peste logo-ul de cerneală; din a doua jumătate a zborului pagina intră și scena se stinge). Scurt: 0,45 s + 0,7 s.
+- Limitele: 4 s de la începutul încărcării (1,8 s scurt), cu 250 ms rezervă și un ceas de siguranță care închide intro-ul la limită. Dacă animația n-a pornit până la 2,25 s (0,6 s scurt), pagina apare fără intro, în 0,2 s (rețea lentă).
+- Sărit cu click (pe scenă, deci nu deschide jocul de dedesubt), tastă, roată sau atingere: ieșire de 0,45 s.
+- După intro, scena e scoasă de tot (geometrii, texturi, renderer). Caruselul din 3C își face scena lui; pentru resursele lui, poate pune un `Promise` în `window.equi5Resurse` (logo-ul așteaptă și după el).
+
+### Decizii (mici, ale mele)
+- **WebGL pe procesor (SwiftShader, llvmpipe) = fără intro.** Acolo un cadru durează până la 185 ms; mai bine pagina direct.
+- **„Reduce transparency” = fără intro.** Logo-ul e sticlă transparentă; cine a cerut mai puțină transparență primește logo-ul static.
+- **Tuburile sunt cu ~19% mai groase decât liniile din PNG**, ca sticla să aibă ce arăta. În colț, la final, rămâne logo-ul original.
+- **GSAP `lagSmoothing(0)` pe pagina principală:** animația urmează timpul real, ca să nu depășească limita când un cadru întârzie.
+
+### Verificat
+- `node --test`: 239 / 239 (13 noi). Toate cele 9 e2e trec, inclusiv cel nou, `js/teste/acasa-intro.e2e.js` (12 verificări: durata lung / scurt, sărirea cu tastă și cu click, telefonul cu pixelRatio 1,5, rețea lentă sub 2,5 s, fără intro cu reduce motion / reduce transparency / fără WebGL / fără `?viu`, fără erori). Testul are nevoie de placa video (pornește Chromium cu `--use-angle=d3d11`).
+- Durate măsurate (Playwright, placa video): lung, scena dispare la ~3,0–3,5 s; scurt, la ~1,25 s; sărit cu tasta: pagina intră după ~0,2 s. În Chrome-ul real (chrome-devtools): 1440×900, 3,68 s; 390×844 cu CPU 4×, 3,43 s; 360×800 cu CPU 4×, 3,27 s.
+- **Fps** (390×844, CPU 4×, Playwright cu placa video): în animație, p95 16,8 ms; după ultima schimbare (pagina intră din zbor) un singur cadru de 50 ms, primul cadru vizibil (prima trecere de refracție), și unul de 33 ms când intră pagina. 360×800: niciunul. 1440×900: 59 fps. Singurele cadre lungi (200–380 ms) sunt la compilarea shaderelor, înainte să apară logo-ul (nu se văd). Prima variantă avea și un cadru de 167 ms când intra pagina (cardurile de sticlă pictate prima oară); reparat cu opacitatea 0,001 în timpul intro-ului.
+- chrome-devtools: fără erori în consolă și fără scroll orizontal la 1440×900, 390×844, 360×800; „reduce motion” și „fără WebGL”: fără scenă, fără Three.js descărcat, conținutul vizibil imediat. **Slow 4G**: Three.js ajunge abia la ~4 s, deci intro-ul renunță și pagina apare la 2,25 s (fără intro, pagina ar apărea la 1,6 s).
+- Contrastul paginii nu s-a schimbat (intro-ul nu are text); `acasa-schelet.e2e.js` trece.
+- Detectorul Impeccable pe fișierele atinse: 5 recomandări, toate vechi din 3A (textul mic, două culori); niciuna nouă.
+- Capturi și un clip (`intro-1440.mp4`, din Chrome-ul real, înregistrat înainte de reparațiile de după elev): `docs/capturi/3b/` (`zbor-*`: ieșirea după reparație).
+
+### Elevul care intră prima oară (sub-agent separat, la sfârșitul sesiunii)
+Notă pentru prima impresie: 8/10. A mers: intro-ul se înțelege și „arată fain”, a doua vizită e mai scurtă, sărirea (tastă, click) e imediată și click-ul nu deschide jocul de dedesubt, pe telefon încape tot, fără scroll orizontal, Tab în ordine cu focus vizibil, Enter deschide jocurile, „Înapoi” revine, 0 erori. Ce l-a încurcat și ce am făcut:
+- **„O pată gri” peste „Eq” când logo-ul ajunge în colț** (calculator după sărire, telefon): erau cele 30 de linii fine, care rămân de 1 px și se strâng într-o pată când logo-ul e mic. **Reparat:** liniile se topesc în ceață pe măsură ce logo-ul se micșorează.
+- **„O secundă goală” în timpul zborului:** pagina începea să intre abia la jumătatea zborului. **Reparat:** intră de la un sfert din zbor; logo-ul de cerneală din colț apare abia când ajunge cel de sticlă (`--intro-marca`).
+- Neschimbate (nu țin de 3B; vezi „De decis”): focusul de pe „Intră” e subțire (contur de 2 px, cerneală); pe telefon, în primul ecran se vede doar Banking (caruselul din 3C schimbă asta); numele jocurilor sunt în engleză; nu scrie cât durează un joc; în Banking scrie „Răspunsul rămâne doar pe telefonul tău” și pe calculator.
+
 ## Excepții Impeccable
+- **Sesiunea 3B:** nicio excepție nouă. Detectorul n-a semnalat logo-ul de sticlă, WebGL-ul sau fundalul scenei.
+- **Sesiunea 3A:** nicio excepție nouă. Detectorul n-a semnalat sticla cardurilor sau luminile paginii principale (0 anti-patterns); recomandările „design-system-color” despre `rgb(255 255 255 / …)` sunt muchia sticlei, deci intră în excepția existentă.
 - **Sticla (liquid glass)** e direcția aleasă, deci semnalările despre sticlă, glassmorphism și gradienții luciului nu se aplică (regula e în `CLAUDE.md`, la „Reguli de lucru permanente”). În `.impeccable/config.json` sunt oprite `radial-spotlight-glow`, `radial-halo`, `dark-glow` și `gpt-thin-border-wide-shadow`, doar pentru `css/sticla.css` și `js/sticla.js`. Impeccable n-are o regulă separată pentru „glassmorphism”; acestea 4 sunt cele care prind luciul și muchia sticlei.
 - **`bounce-easing` în `sticla.css`** (revenirea elastică a butoanelor): e doar o recomandare și e în audit ca P3. N-am schimbat-o în runda asta, nu era în listă.
 - **Contrast mic la hover pe `.buton-plin`** (Banking, Familia): semnalare falsă în etapa 3 (atunci textul era cerneală pe caisă). Din sesiunea 2A butonul e accentul închis cu text deschis, iar detectorul nu l-a mai semnalat.
@@ -574,7 +641,50 @@ Mărunțișuri rămase (nu blochează): cod mort `--culoare-profil` în `joc.js`
 - **Sesiunea 2B:** nicio excepție nouă. Detectorul n-a semnalat sticla din `componente.css` sau de pe cardurile noi; singura lui semnalare (card în card în Familia) era reală și a fost reparată.
 - **Sesiunea 2A:** detectorul n-a semnalat nimic despre sticlă, gradienți sau luminile din fundal (nici în `css/fundal.css`), deci n-a fost nevoie de excepții noi în `.impeccable/config.json`.
 
-## Unde am rămas (sesiunea 2E, 18 decembrie 2026: Promptul 2 e gata)
+## Unde am rămas (sesiunea 3B, 18 decembrie 2026: Promptul 3, etapele 1, 2 și 3 gata; plus reparația de după 3B)
+
+### Bug raportat după 3B: „intro-ul nu apare, ecran gol, apoi jocurile statice, fără logo”
+**Reprodus** (Playwright pe placa video și chrome-devtools, fără să schimb nimic întâi):
+- Server local, fără WebGL / cu „reduce motion” / cu „reduce transparency”: pagina și logo-ul din colț se văd de la primul cadru, nu era bug aici.
+- **Deschisă cu dublu-click (`file://`): bug real.** Browserul blochează modulele ES pe `file://` (CORS, origine „null”), deci `intro-sticla.js` nu rulează deloc; pagina rămânea ascunsă (fără logo, fără conținut) până la plasa din `<head>`, la 2,27 s, apoi apărea fără intro. Și fontul e blocat pe `file://`.
+- **Linkul GitHub arată pagina veche:** tot ce s-a făcut în 3A și 3B e doar local, necomis (`git status`: `index.html` modificat, `js/intro-*.js`, `css/acasa.css` netrimise). Pe GitHub Pages e încă pagina veche: 3 panouri colorate, „statice” cu „reduce motion”, cu logo-ul mic și deschis la culoare.
+- **Euristica „fără placă video” nu era cauza.** `eSoftware()` exclude doar numele de randare pe procesor (SwiftShader, llvmpipe, softpipe, „software”); Intel UHD / Iris Xe / HD, AMD Radeon / Vega, Apple M1, Mali trec (test nou cu 10 nume reale). Exclus rămâne doar ce `chrome://gpu` arată ca „Software only”.
+- Pe Windows, „Efecte de animație” oprite = `prefers-reduced-motion: reduce` în Chrome: atunci intro-ul nu rulează intenționat (pagina apare direct, cu logo-ul în colț).
+- Încă un gol găsit: cât se descarcă Three.js (~0,4 s pe rețea bună, ~1,3 s pe Fast 4G cu CPU 4×), ecranul era doar ceață.
+
+**Reparat:**
+- Fără intro, pagina nu mai e ascunsă nicio clipă: `motiv()` din `js/intro-plan.js` hotărăște în `<head>`, înainte de prima afișare; `file://` e acum un motiv („fisier-local”).
+- `data-intro="fara"` și `data-intro-motiv` (fisier-local / reduce-motion / reduce-transparency / test-automat / fara-webgl / webgl-software) apar pe `<html>` și când nu e intro: pe orice PC, în consolă, `document.documentElement.dataset` spune de ce.
+- Ecranul de încărcare: cât se descarcă Three.js, logo-ul static (cerneală) stă în mijloc, la mărimea logo-ului de sticlă (`.scena::before` în `css/acasa.css`); pleacă în 0,15 s când pornește animația 3D (`data-intro-pornire`), ca să nu se vadă două logo-uri.
+- GSAP, CustomEase și `RoomEnvironment.js` se preîncarcă din `<head>`, în paralel cu Three.js (înainte veneau unul după altul). Fast 4G + CPU 4×: librăriile la 1,06 s (erau 1,26 s), animația pornește la 1,33 s (era 1,56 s).
+- Repere de timp pe `<html>`: `data-intro-modul`, `data-intro-librarii`, `data-intro-compilat` (ms).
+
+**Teste:** `intro-plan.test.js` (+2: motivele; plăcile integrate nu sunt excluse); `acasa-intro.e2e.js` are acum 13 verificări: în toate cazurile fără intro, logo-ul static din antet e încărcat, opac, în ecran și de mărime normală imediat după încărcare, iar un paznic pe fiecare cadru arată că ecranul n-a fost gol nicio clipă (și pe rețea lentă); cazul nou `file://`. `node --test` 241/241, toate cele 9 e2e trec.
+
+**Pentru echipă:** ca să vedeți intro-ul acasă, deschideți pagina printr-un server local (de exemplu `npx.cmd serve` în `equi5-site`), nu cu dublu-click; pe GitHub apare abia după ce faceți commit și push.
+
+### Sesiunea 3B
+- **Gata:** etapa 3, logo-ul Equi5 din sticlă 3D și intro-ul (`js/logo-traseu.js`, `js/intro-plan.js`, `js/intro-sticla.js`, secțiunea „Intro” din `css/acasa.css`, harta de import din `index.html`), cu teste (`intro-plan.test.js`, `logo-traseu.test.js`, `acasa-intro.e2e.js`). Pagina merge: jocurile se deschid, „Înapoi” revine pe ea (cu intro-ul scurt), toate testele trec. Detaliile: „Sesiunea 3B”, mai sus.
+- **Început și neterminat:** nimic pe jumătate. Caruselul nu e început. După intro, scena 3D e scoasă de tot; `.scena` e din nou goală și ascunsă.
+- **Următorul pas exact (sesiunea 3C, etapa 4):** caruselul cu cele 3 jocuri. Întâi Context7 pentru Three.js (shader pentru ecranele curbate) și Lenis. Clipurile: Playwright are un ffmpeg propriu (`%LOCALAPPDATA%\ms-playwright\ffmpeg-1013`), `ffmpeg` de sistem nu e instalat. Caruselul pornește la evenimentul `equi5:intro-gata` (vine și când intro-ul e sărit sau n-a rulat deloc: atunci ascultă și `data-intro` = `fara` / `renuntat` / `gata`); resursele lui (posterul primului ecran) le pune în `window.equi5Resurse`, ca logo-ul să plece abia când sunt gata. Harta de import pentru `three` e deja în `index.html`. Hotărâți înainte: lista „01 / 02 / 03” și numele din listă (vezi „De decis”, mai jos).
+- **De decis de echipă (din 3B):**
+  - **Logo-ul 3D e refăcut după măsurători**, nu vectorizat automat; fasciculul de linii fine e aproximat. Uitați-vă la `docs/capturi/3b/intro-1440-1800ms.png` și spuneți dacă seamănă destul cu logo-ul.
+  - **Tuburile sunt cu ~19% mai groase** decât liniile din logo (ca sticla să se vadă). Se schimbă cu `RAZA` din `js/intro-sticla.js` (8 = exact ca în PNG).
+  - La prima vizită, cât se descarcă Three.js, se vede logo-ul static în mijloc (din reparația de după 3B; înainte era doar ceață).
+  - Fără intro și când browserul desenează WebGL pe procesor (calculatoare fără placă video), și cu „reduce transparency”.
+  - Din testul elevului: vreți pe pagină cât durează fiecare joc (de exemplu „~5 minute”)? Focusul pe „Intră” mai gros? În Banking, „Răspunsul rămâne doar pe telefonul tău” apare și pe calculator (text din joc, nu l-am schimbat: „pe dispozitivul tău”?).
+
+### Sesiunea 3A
+- **Gata:** etapa 1 (referința, `docs/PRIMA-PAGINA-REFERINTA.md`) și etapa 2 (pagina veche arhivată în `_arhiva-prima-pagina/`, scheletul accesibil în `index.html` + `css/acasa.css` + `js/acasa.js`, testul `js/teste/acasa-schelet.e2e.js`). Pagina merge: jocurile se deschid, „Înapoi” revine pe ea, toate testele trec. Detaliile: „Sesiunea 3A”, mai sus.
+- **Început și neterminat:** nimic pe jumătate. `.scena` e un loc gol, ascuns, pregătit pentru 3B.
+- **Următorul pas exact (sesiunea 3B, etapa 3):** logo-ul Equi5 din sticlă 3D. Întâi Context7 pentru Three.js (versiunea actuală, `MeshPhysicalMaterial`: transmission, ior, thickness, dispersion), apoi: încerci vectorizarea `assets/logo/equi5-logo-cerneala.png` și extrudarea (SVG → `ExtrudeGeometry`); dacă iese prost, refaci „Equi5” din text Nunito Sans (`TextGeometry` / font convertit). Scena în `.scena` (canvas fix, `aria-hidden`), lumina refractată = ceața cu cele trei tente; pornire din `js/acasa.js` (sau un modul nou documentat). Intro ≤ 3–4 s, sărit cu click / tastă / scroll, scurt la a doua vizită în sesiune (`sessionStorage`). Fără WebGL sau cu „reduce motion”: logo static (imaginea de acum). La final: sub-agentul „elev care intră prima oară”.
+- **De decis de echipă (din 3A):**
+  - **Lista numerotată „01 / 02 / 03”** cerută în Promptul 3 (jos în stânga, la carusel) se bate cu regula din `CLAUDE.md`, „Ce NU facem”: „01 / 02 / 03 (jocurile nu sunt o ordine)”. Scheletul nu are numere. Spuneți-ne dacă le vreți în 3C (și atunci schimbăm regula) sau rămâne lista fără numere.
+  - **Numele din listă:** promptul scrie „01 Banking, 02 Familia, 03 Labirintul”, dar pe ecran jocurile se numesc Banking, The Breadwinner, The Maze. Scheletul folosește numele de pe ecran.
+  - **Textele de pe pagină** („Trei jocuri despre bani”, „Scurte, fără cont, pe telefon sau pe calculator. Alege unul.”, cele trei propoziții, „Ora la noi”) sunt noi; verificați-le.
+  - `.impeccable/design.json` trebuie regenerat după `DESIGN.md` (`/impeccable document` sau `doctor`).
+
+### Promptul 2 (sesiunea 2E, 18 decembrie 2026: gata)
 
 ### Gata
 - Etapele 1, 2, 3, runda de închidere și sesiunea 2A (vezi mai sus).
@@ -586,13 +696,12 @@ Mărunțișuri rămase (nu blochează): cod mort `--culoare-profil` în `joc.js`
 ### Început și neterminat
 Nimic pe jumătate. Promptul 2 (sesiunile 2A–2E) e terminat.
 
-### Ce urmează
-**Prima pagină nouă (Promptul 3):** intro cu logo-ul Equi5 din sticlă 3D și un carusel cu cele 3 jocuri. Atunci se șterg blocul temporar cu culorile vechi din `css/home.css`, `--culoare-joc` din `js/panels.js`, culorile din atributele `style` ale panourilor din `index.html` și `theme-color` `#E6ECE4` din `index.html`. Până atunci, prima pagină rămâne cum e (verificat în 2E: nestricată).
+### Ce urma
+**Prima pagină nouă (Promptul 3):** începută în sesiunea 3A (vezi „Unde am rămas”, mai sus). Culorile vechi de pe pagina principală au plecat odată cu ea, în `_arhiva-prima-pagina/`; `theme-color` e acum `#F3F6FA` (ceața).
 
 ### De decis de echipă
 - **Starea „ales” din Familia s-a schimbat:** era umplută cu cerneală, acum e sticla nuanțată cu contur gros în accent, ca în Banking (vezi „Sesiunea 2B”, „Decizii”). Dacă vreți altfel, se schimbă într-un singur loc (`componente.css`, secțiunea 2).
 - `.impeccable/design.json` trebuie regenerat după `DESIGN.md` (`/impeccable doctor`); nu l-am regenerat eu.
-- Blocul temporar din `css/home.css` (culorile vechi ale primei pagini), până la Promptul 3.
 - Fundalul pe telefon e static (luminile se văd, dar nu se mișcă). Pe calculator se mișcă.
 - Cifrele „de verificat” din `docs/CIFRE-SONDAJ.md` (două apar pe ecran, în The Maze).
 - **Iconițele din Banking au acum aceeași nuanță** (înainte, 6 culori de la sigur la riscant). Dacă vreți scara înapoi, trebuie să aibă și altceva decât culoarea (de exemplu un cuvânt: „sigur”, „riscant”).
@@ -627,8 +736,8 @@ Nimic pe jumătate. Promptul 2 (sesiunile 2A–2E) e terminat.
 - Două cifre de pe ecran, din The Maze (19 „investiții”, 25 „să economisească”), nu sunt în lista verificată. Vezi `docs/CIFRE-SONDAJ.md`.
 
 ## Teste: ce rulează și ce nu
-- **`node --test`** (din `equi5-site`): **226 trec, 0 pică** (ultima rulare: sesiunea 2E). Sunt 220 de dinainte plus 6 noi: 3 în `js/teste/lei.test.js` și 3 în `scop-familie.test.js` (limita de 5 ani).
-- **e2e** (`jocuri/bursa/teste/sume-campuri.e2e.js`, `js/teste/inapoi-ecran.e2e.js` din 2B `js/teste/tinte-44.e2e.js`, din 2C `jocuri/bursa/teste/grafic-forma.e2e.js` și `jocuri/labirintul/teste/tentatie-focus.e2e.js`, din 2D `jocuri/familia/teste/stari-forma.e2e.js`, din 2E `jocuri/labirintul/teste/card-png.e2e.js`): **toate șapte trec** după sesiunea 2E. Rulare (PowerShell): `$env:PLAYWRIGHT="<cale spre node_modules\playwright>"; node js/teste/inapoi-ecran.e2e.js`.
+- **`node --test`** (din `equi5-site`): **239 trec, 0 pică** (ultima rulare: sesiunea 3B; 13 noi în `intro-plan.test.js` și `logo-traseu.test.js`). Sunt 220 de dinainte plus 6 noi: 3 în `js/teste/lei.test.js` și 3 în `scop-familie.test.js` (limita de 5 ani).
+- **e2e** (din 3B și `js/teste/acasa-intro.e2e.js`, care cere placa video; toate nouă trec după sesiunea 3B) (`jocuri/bursa/teste/sume-campuri.e2e.js`, `js/teste/inapoi-ecran.e2e.js` din 2B `js/teste/tinte-44.e2e.js`, din 2C `jocuri/bursa/teste/grafic-forma.e2e.js` și `jocuri/labirintul/teste/tentatie-focus.e2e.js`, din 2D `jocuri/familia/teste/stari-forma.e2e.js`, din 2E `jocuri/labirintul/teste/card-png.e2e.js`, din 3A `js/teste/acasa-schelet.e2e.js`): **toate opt trec** după sesiunea 3A. Rulare (PowerShell): `$env:PLAYWRIGHT="<cale spre node_modules\playwright>"; node js/teste/inapoi-ecran.e2e.js`.
 - **Playwright, runda de închidere:**
   - la 1440×900, 390×844 și 360×800: pagina principală, Banking (tentația), Familia (raftul) și Labirint (provocarea);
   - fără erori în consolă, fără scroll orizontal, butoanele de tentație au 44 px;

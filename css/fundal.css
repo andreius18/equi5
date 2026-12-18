@@ -81,3 +81,43 @@ html[data-joc] body::before {
 /* Pe Labirint luminile sunt puțin mai slabe, ca să nu se încurce cu harta */
 html[data-joc="labirintul"]::before,
 html[data-joc="labirintul"] body::before { opacity: 0.8; }
+
+/* ---------- Pagina principală (Promptul 3, sesiunea 3A) ----------
+   Aceeași ceață, dar cu toate cele trei tente (câte una pentru fiecare joc) plus lumina caldă, fiecare cel mult
+   50% peste ceață (Regula luminii la 50%). Un singur strat fix, static: din 3B, scena WebGL vine peste el.
+   Pe telefon, luminile sunt pictate direct în fundalul paginii (fără strat fix), ca în jocuri. */
+html[data-acasa] { background: var(--ceata); }
+html[data-acasa] body { background: transparent; }
+html[data-acasa]::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-repeat: no-repeat;
+  background-image:
+    radial-gradient(42vmax 32vmax at 12% 30%, color-mix(in srgb, var(--tenta-bursa) 50%, transparent), transparent 70%),
+    radial-gradient(40vmax 30vmax at 55% 92%, color-mix(in srgb, var(--tenta-familia) 45%, transparent), transparent 70%),
+    radial-gradient(42vmax 32vmax at 92% 36%, color-mix(in srgb, var(--tenta-labirint) 50%, transparent), transparent 70%),
+    radial-gradient(34vmax 26vmax at 62% 6%, color-mix(in srgb, var(--tenta-calda) 55%, transparent), transparent 70%);
+}
+@media (pointer: coarse) {
+  html[data-acasa]::before { content: none; }
+  html[data-acasa] {
+    background-color: var(--ceata);
+    background-image:
+      radial-gradient(60vmax 44vmax at 8% 14%, color-mix(in srgb, var(--tenta-bursa) 50%, transparent), transparent 70%),
+      radial-gradient(50vmax 40vmax at 95% 10%, color-mix(in srgb, var(--tenta-calda) 55%, transparent), transparent 70%),
+      radial-gradient(58vmax 44vmax at 92% 60%, color-mix(in srgb, var(--tenta-labirint) 45%, transparent), transparent 70%),
+      radial-gradient(58vmax 44vmax at 6% 92%, color-mix(in srgb, var(--tenta-familia) 45%, transparent), transparent 70%);
+    background-size: 100% 100lvh;
+    background-repeat: repeat-y;
+  }
+}
+/* Posterul fiecărui joc (până la capturile din 3C): lumina jocului în spatele liniilor, ca lumină, nu ca umplere */
+html[data-acasa] .joc-poster {
+  background-color: color-mix(in srgb, var(--ceata) 70%, transparent);
+  background-image:
+    radial-gradient(80% 90% at 30% 40%, color-mix(in srgb, var(--tenta) 50%, transparent), transparent 75%),
+    radial-gradient(60% 70% at 85% 90%, color-mix(in srgb, var(--tenta-calda) 45%, transparent), transparent 75%);
+}

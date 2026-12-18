@@ -46,28 +46,31 @@ Avem multe skilluri de design care se suprapun. Folosește doar cel pe care îl 
 ├── CLAUDE.md
 ├── PRODUCT.md                 ce e Equi5, pentru cine, principiile (pentru Impeccable și pentru noi)
 ├── DESIGN.md                  sistemul vizual „liquid glass”: paleta, sticla, fundalul, fonturile, regulile
-├── index.html                 pagina principală: intro + cele 3 panouri (încă pe culorile vechi, până la Promptul 3)
+├── index.html                 pagina principală nouă (Promptul 3, docs/PROMPT-3.md); din 3A: scheletul accesibil (colțuri cu text mic, lista reală cu cele 3 jocuri, carduri de sticlă). Locul scenei 3D: <div class="scena">. Din 3B: harta de import pentru Three.js (CDN, versiune fixată) și, în <head>, alegerea intro-ului (js/intro-plan.js)
 ├── css/
 │   ├── base.css               paleta (6 tente), fonturi, reset
-│   ├── home.css               intro + panouri; aici, și doar aici, stau încă culorile vechi (temporar)
+│   ├── acasa.css              pagina principală: valorile ei (--acasa-*, razele), colțurile, titlul, cardurile jocurilor, „Intră”; din 3B, „Intro” (clasele .intro / .intro-iese / .intro-intrare / .intro-rapid pe <html>)
 │   ├── tokens-jocuri.css      paleta pe roluri (--joc-*) și razele de colț ale jocurilor (doar în jocuri)
-│   ├── fundal.css             fundalul comun al jocurilor: ceața cu lumini moi care plutesc
+│   ├── fundal.css             ceața cu lumini moi: a jocurilor (plutesc) și a paginii principale (statică, toate trei tentele)
 │   ├── componente.css         componentele comune ale jocurilor: butoane, „Înapoi”, câmpuri, carduri, „Ieși din joc?”, antet, bara de jos
-│   ├── sticla.css             sticla „liquid glass” (jocuri + butonul și creditul de pe pagina principală)
+│   ├── sticla.css             sticla „liquid glass” (jocuri + cardurile și „Intră” de pe pagina principală)
 │   └── viu.css                mișcarea din cele 3 jocuri (cu js/viu.js)
 ├── js/
-│   ├── intro.js
-│   ├── panels.js              extinderea panourilor (hover, tap, tastatură)
-│   ├── emblems.js             fasciculele de linii generate în SVG
+│   ├── acasa.js               pagina principală: ora din colț (Europe/Bucharest)
+│   ├── intro-plan.js          (3B) are pagina intro? „lung” / „scurt” (a doua vizită din sesiune) / „fara”, cu motivul (motiv()); calendarul (cel mult 4 s / 1,8 s), ultimul moment de pornire; fără DOM în partea testată
+│   ├── logo-traseu.js         (3B) logo-ul Equi5 ca trasee măsurate din PNG + tuburile 3D și fasciculul de linii, doar numere (fără Three.js)
+│   ├── intro-sticla.js        (3B, modul ES) intro-ul: scena Three.js (logo-ul din sticlă), animația GSAP, sărirea, curățenia; la final trimite „equi5:intro-gata”
+│   ├── emblems.js             fasciculele de linii generate în SVG (fundalul jocurilor, posterele de pe pagina principală)
 │   ├── lei.js                 leiText(): „1 leu”, „19 lei”, „120 de lei” în fraze (Banking + Familia)
 │   ├── sticla.js              luciul sticlei după cursor (sau înclinarea telefonului), refracția doar în Chromium
 │   ├── viu.js                 mișcarea din cele 3 jocuri (GSAP, Lenis, confetti)
-│   └── teste/                 contrast.js (verificatorul de contrast AA, merge și peste sticlă), lei.test.js, inapoi*.js, tinte-44.e2e.js (tot ce se atinge are cel puțin 44 px)
+│   └── teste/                 contrast.js (verificatorul de contrast AA, merge și peste sticlă), lei.test.js, inapoi*.js, tinte-44.e2e.js (tot ce se atinge are cel puțin 44 px), acasa-schelet.e2e.js (pagina principală: lista, tastatura, fără JS, fallback-urile), intro-plan.test.js și logo-traseu.test.js (3B), acasa-intro.e2e.js (3B: intro-ul cu ?viu: durata, sărirea, a doua vizită, telefonul, rețea lentă, fără WebGL / reduce motion / reduce transparency / file://; fără intro, logo-ul din antet se vede imediat și ecranul nu e gol nicio clipă; are nevoie de placa video)
 ├── assets/
-│   ├── logo/                  equi5-logo-cerneala.png (jocurile, pe fundalul deschis), equi5-logo-hartie.png (pagina principală, pe panourile colorate)
+│   ├── logo/                  equi5-logo-cerneala.png (jocurile și pagina principală), equi5-logo-hartie.png (logo-ul deschis; nefolosit din 3A)
 │   └── fonts/                 doar Nunito Sans (+ licența OFL)
 ├── _arhiva-fonturi/           fonturile vechi (Anybody, Atkinson), nefolosite; păstrate, nu șterse
-├── docs/                      REGULI-STICLA.md (regulile sesiunilor 2A–2E), CHANGELOG-REDESIGN.md, CIFRE-SONDAJ.md, AUDIT-ETAPA-*.md, IDEI-*.md, capturi/
+├── _arhiva-prima-pagina/      pagina principală veche (index.html, home.css, intro.js, panels.js), nefolosită din 3A; CITESTE.md spune cum o aduci înapoi
+├── docs/                      PROMPT-3.md (prima pagină nouă, sesiunile 3A–3D), PRIMA-PAGINA-REFERINTA.md (ce am învățat din referință), REGULI-STICLA.md (regulile sesiunilor 2A–2E), CHANGELOG-REDESIGN.md, CIFRE-SONDAJ.md, AUDIT-ETAPA-*.md, IDEI-*.md, capturi/
 ├── .impeccable/config.json    excepția „liquid glass” pentru detectorul Impeccable (vezi „Reguli de lucru permanente”)
 ├── .impeccable/design.json    DESIGN.md în format pentru uneltele Impeccable (se regenerează odată cu DESIGN.md)
 └── jocuri/
@@ -84,10 +87,10 @@ Pornim de la două lucruri:
 1. **Logo-ul Equi5.** Între E și q are un fascicul de linii fine care curg una lângă alta. Ăsta e motivul vizual al site-ului. Îl refolosim, generat din cod, ca emblemă pentru fiecare joc.
 2. **Liquid glass.** Din redesignul 2 (sesiunea 2A), jocurile sunt sticlă transparentă peste un fundal luminos, cu lumini moi. Culoarea e rară. De la bancnotele românești păstrăm doar senzația de gravură fină (liniile subțiri), nu culorile.
 
-Stilul e dinamic, nu „liniștit”: fiecare gest primește răspuns, ecranele intră orchestrat, cifrele se mișcă (detaliile la „Mișcare”). Culoarea jocului NU mai ocupă suprafețe mari: e o tentă discretă în lumina din fundal și un singur accent pe ecran. Gestul care ne definește e **lățirea**: fontul Nunito Sans are axa de lățime (75–125%), așa că titlul fiecărui panou se lățește când panoul se extinde, iar în jocuri titlurile, mari și lățite, se lățesc când apar. În jocuri, formele sunt rotunjite (vezi „Forme”); pagina principală rămâne cu colțuri drepte.
+Stilul e dinamic, nu „liniștit”: fiecare gest primește răspuns, ecranele intră orchestrat, cifrele se mișcă (detaliile la „Mișcare”). Culoarea jocului NU mai ocupă suprafețe mari: e o tentă discretă în lumina din fundal și un singur accent pe ecran. Gestul care ne definește e **lățirea**: fontul Nunito Sans are axa de lățime (75–125%), așa că titlurile, mari și lățite, se lățesc când apar (în jocuri) sau când alegi un joc (pe pagina principală). Formele sunt rotunjite (vezi „Forme”), și pe pagina principală nouă.
 
 ### Culori (sistemul „liquid glass”, din sesiunea 2A)
-Culorile pline vechi (Banking `#23466E`, Familia `#A8325E`, Labirint `#5B3F8C`, Hârtie `#E6ECE4`), accentele vechi (galbenul de pe 50 de lei, caisa de pe 200) și variabilele lor (`--bursa`, `--familia`, `--labirintul`, `--hartie`, `--culoare-joc`) nu mai apar în jocuri. Singura excepție: blocul temporar din `css/home.css`, pe care îl folosește pagina principală actuală până o înlocuim (Promptul 3).
+Culorile pline vechi (Banking `#23466E`, Familia `#A8325E`, Labirint `#5B3F8C`, Hârtie `#E6ECE4`), accentele vechi (galbenul de pe 50 de lei, caisa de pe 200) și variabilele lor (`--bursa`, `--familia`, `--labirintul`, `--hartie`, `--culoare-joc`) nu mai apar nicăieri pe site. Din sesiunea 3A, pagina principală veche (singura care le mai folosea) stă în `_arhiva-prima-pagina/`.
 
 **Paleta: 6 tente**, în `css/base.css`:
 | Rol | Nume | Valoare |
@@ -106,7 +109,7 @@ Culorile pline vechi (Banking `#23466E`, Familia `#A8325E`, Labirint `#5B3F8C`, 
 - `--joc-urca` / `--joc-scade`: verde și roșu stinse, mereu cu semnul + / − sau cu un cuvânt; roșul stins e și tenta de avertisment (Zona de risc).
 - `--joc-tenta`: tenta luminii din fundal.
 
-Folosește doar variabilele `--joc-*` în jocuri, nu culori scrise direct (excepții: `js/viu.js` la confetti și `jocuri/labirintul/card.js`, care desenează pe canvas și au nevoie de hex; valorile lor sunt copiate din paletă, cu comentariu; plus `#fff` la cursorul-inel din `css/viu.css`, care merge cu `mix-blend-mode: difference` și deci se vede pe orice fundal). Pe prima pagină, `theme-color` din `index.html` e încă hârtia veche (`#E6ECE4`), ca restul blocului temporar, până la pagina nouă. Fiecare pereche text / fundal trece AA, și peste vârful luminilor din fundal: o lumină are cel mult 50% tentă, ca textul secundar să rămână peste 4,5:1 (calculele sunt în `REDESIGN-STARE.md`). Orice text nou se verifică cu `js/teste/contrast.js`, nu din ochi. Informația nu depinde doar de culoare: o stare are și formă, contur, etichetă sau semn. Nu amesteca în `oklch` două culori cu nuanțe diferite; folosește `color-mix(in srgb, …)`.
+Folosește doar variabilele `--joc-*` în jocuri, nu culori scrise direct (excepții: `js/viu.js` la confetti și `jocuri/labirintul/card.js`, care desenează pe canvas și au nevoie de hex; valorile lor sunt copiate din paletă, cu comentariu; plus `#fff` la cursorul-inel din `css/viu.css`, care merge cu `mix-blend-mode: difference` și deci se vede pe orice fundal). Pe prima pagină, `theme-color` din `index.html` e ceața în hex (`#F3F6FA`), pentru că bara browserului nu citește variabile. Pagina principală nu încarcă `tokens-jocuri.css`: are valorile ei (`--acasa-*`) în `css/acasa.css`, copiate din aceeași paletă. Fiecare pereche text / fundal trece AA, și peste vârful luminilor din fundal: o lumină are cel mult 50% tentă, ca textul secundar să rămână peste 4,5:1 (calculele sunt în `REDESIGN-STARE.md`). Orice text nou se verifică cu `js/teste/contrast.js`, nu din ochi. Informația nu depinde doar de culoare: o stare are și formă, contur, etichetă sau semn. Nu amesteca în `oklch` două culori cu nuanțe diferite; folosește `color-mix(in srgb, …)`.
 
 **Fundalul** (`css/fundal.css`): ceața jocului cu lumini moi (gradienți radiali în tenta jocului și în lumina caldă), pe două straturi fixe care plutesc foarte încet (44 și 56 s). Pe telefon luminile sunt pictate direct în fundalul paginii, statice (pentru fps). Cu „reduce motion”, fundalul stă pe loc.
 
@@ -137,14 +140,14 @@ Aspectul rămâne precis, ca gravura de pe bancnote: linii subțiri, doar culori
 **Excepția sticlei** (`css/sticla.css`): luciul sticlei e un gradient radial care urmărește cursorul, iar muchia e o umbră interioară subțire. Sunt chiar efectul de sticlă, nu decor, deci sunt permise doar acolo. Umbră aruncată are doar antetul, foarte slabă. Regula de sticlă are specificitate 0 (`:where`), ca stilurile jocurilor să câștige mereu, iar nuanța ei vine din culoarea textului. Rezervele: fără `backdrop-filter`, sticla devine un fundal deschis 88% cu margine fină (umbră interioară de 1 px); cu `prefers-reduced-transparency`, aproape opacă (96%), fără blur. Fără `backdrop-filter` pe containerele de ecran și pe coșul fix de pe telefon (ar muta elementele fixe).
 
 ### Mișcare
-Jocurile sunt vii: fiecare gest primește răspuns, ecranele intră orchestrat, cifrele se mișcă. Toată mișcarea din jocuri stă în `css/viu.css` și `js/viu.js`. Pagina principală (intro + panouri) își păstrează mișcarea ei din `home.css`, `intro.js` și `panels.js`.
-- Librăriile vin de pe jsDelivr, cu versiunea fixată în adresă: GSAP (cu ScrollTrigger, SplitText, Flip, CustomEase), Lenis, canvas-confetti.
+Jocurile sunt vii: fiecare gest primește răspuns, ecranele intră orchestrat, cifrele se mișcă. Toată mișcarea din jocuri stă în `css/viu.css` și `js/viu.js`. Pagina principală nouă (Promptul 3) își are mișcarea separat: lățirea titlului și a liniilor la hover / focus (`css/acasa.css`), iar din 3B intro-ul cu logo-ul de sticlă 3D (`js/intro-sticla.js`, Three.js + GSAP, doar cât rulează intro-ul; pe pagina asta GSAP are `lagSmoothing(0)`, ca intro-ul să-și țină limita de timp). Caruselul vine în 3C.
+- Librăriile vin de pe jsDelivr, cu versiunea fixată în adresă: GSAP 3.15.1 (cu ScrollTrigger, SplitText, Flip, CustomEase), Lenis, canvas-confetti; pe pagina principală (din 3B) și Three.js 0.187.0, prin harta de import din `index.html` (varianta minificată, ~160 KB comprimat).
 - Easing de bază: `cubic-bezier(0.77, 0, 0.175, 1)` (în GSAP: `equi`). Pentru intrări: `cubic-bezier(0.23, 1, 0.32, 1)` (în GSAP: `iesire`).
 - Lățimea e gestul nostru: titlurile se lățesc (`font-stretch`) când apar.
 - Momentele: cortina de intrare; intrarea ecranelor (titlul pe linii, cu mască, apoi cascadă scurtă, max. 12 elemente); BREAKING și Zona de risc cu ștergere și o bandă de gravură; cifrele din antet se rostogolesc, cu eticheta „+120”; finalurile numără de la 0; confetti o singură dată pe fiecare moment de reușită.
 - Doar cu mouse: Lenis, cursorul-inel, efectul magnetic, parallax-ul fundalului, luminile care plutesc. Pe telefon, scroll nativ și fundal static.
 - Sticla: luciul urmărește cursorul (pe Android, înclinarea telefonului); refracția (filtru SVG) e doar pe antet, doar în Chromium, doar cu mouse. Turtirea la apăsare folosește proprietatea `scale`, nu `transform`, ca să nu se bată cu GSAP.
-- Pagina principală are ecranul de încărcare (`js/intro.js`): logo-ul se umple cu lichid după încărcarea reală, cel mult 3 s, o dată pe sesiune (`?intro` îl pornește mereu), cu plasă de siguranță în `<head>`.
+- Pagina principală: ecranul de încărcare vechi (logo-ul care se umplea cu lichid, `js/intro.js`) e arhivat. Cel nou (din 3B): logo-ul Equi5 din sticlă 3D apare rotindu-se, stă cât se încarcă pagina și zboară în colț. Cel mult 4 s de la începutul încărcării (1,8 s la a doua vizită din sesiune, `sessionStorage`); click, tastă sau scroll îl sar; dacă librăriile nu sosesc la timp (2,25 s), pagina apare fără el. Cât se descarcă Three.js, logo-ul static stă în mijloc (ecranul de încărcare). Fără intro (pagina și logo-ul din colț se văd de la primul cadru): deschisă cu dublu-click (`file://`, browserul blochează modulele), fără WebGL (sau WebGL pe procesor, SwiftShader; plăcile integrate Intel / AMD au intro), cu „reduce motion” (și „Efecte de animație” oprite în Windows), cu „reduce transparency” și în teste (`navigator.webdriver` fără `?viu`). Starea e pe `<html>`: `data-intro` (lung / scurt / gata / renuntat / fara), `data-intro-motiv` (de ce nu e intro), reperele `data-intro-modul` / `-librarii` / `-compilat` / `-pornire` / `-sfarsit` (ms). Intro-ul se vede doar printr-un server (local sau GitHub Pages).
 
 Reguli pentru cod (vin din felul în care sunt scrise jocurile):
 - Pe containerele de ecran (`main`, `.pas-*`, `#ecran-*`, `#rezultat`) animezi doar opacitatea; transform doar pe copiii lor (coșul fix din Familia s-ar muta).

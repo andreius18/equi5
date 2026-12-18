@@ -33,7 +33,7 @@ Site static pe GitHub Pages, deschis dintr-un link. Jucătorul e singur, pe un t
 - Fără cookie-uri, fără date personale.
 - Toate sumele din jocuri sunt inventate pentru joc, în afară de prețurile din The Breadwinner. Cifrele despre elevi vin doar din lista verificată din CLAUDE.md; restul (în `docs/CIFRE-SONDAJ.md`) sunt „de verificat”.
 - Banking nu recomandă nicio investiție; Cripto e o monedă inventată (Zbang Coin), arătată separat, în „Zona de risc”.
-- Decizie deschisă: prima pagină nouă (Promptul 3) încă nu e făcută; cea actuală rămâne până atunci.
+- Prima pagină nouă (Promptul 3, `docs/PROMPT-3.md`) e în lucru: din sesiunea 3A are scheletul accesibil (lista cu cele 3 jocuri, carduri de sticlă); logo-ul 3D și caruselul vin în 3B–3D. Pagina veche e în `_arhiva-prima-pagina/`.
 
 ## Brand Commitments
 - Numele: Equi5. Jocurile: Banking, The Breadwinner, The Maze.

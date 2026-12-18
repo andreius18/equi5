@@ -1,117 +1,148 @@
 <!doctype html>
-<html lang="ro">
+<html lang="ro" data-acasa>
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Equi5 · trei jocuri despre bani</title>
-  <meta name="theme-color" content="#E6ECE4">
+  <meta name="description" content="Trei jocuri scurte despre bani, făcute de echipa Equi5 pentru Banometru: Banking, The Breadwinner și The Maze.">
+  <!-- Ceața din paletă (oklch 0.972 0.006 250), în hex pentru bara browserului -->
+  <meta name="theme-color" content="#F3F6FA">
   <link rel="icon" href="assets/logo/money_1.png">
+  <link rel="preload" href="assets/fonts/nunito-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="css/base.css">
-  <link rel="stylesheet" href="css/home.css">
+  <link rel="stylesheet" href="css/fundal.css">
+  <link rel="stylesheet" href="css/acasa.css">
   <link rel="stylesheet" href="css/sticla.css">
+  <!-- Three.js de pe CDN, versiune fixată. A doua linie trimite importul intern „three.core.js” spre varianta minificată
+       (altfel s-ar încărca peste 1 MB necomprimat). -->
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.min.js",
+        "https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.core.js": "https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.core.min.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/"
+      }
+    }
+  </script>
+  <script src="js/intro-plan.js"></script>
   <script>
-    // Decide înainte de prima afișare dacă rulează intro-ul, ca să nu clipească pagina.
-    // Rulează o dată pe sesiune; cu ?intro în adresă rulează mereu; cu „reduce motion” nu rulează deloc.
-    // În testele automate (navigator.webdriver) nu rulează, ca în jocuri; ?viu îl pornește pentru capturi.
-    // Plasa de siguranță stă aici, nu în intro.js: dacă intro.js nu se încarcă, după 3,2 s pagina apare oricum.
+    // Înainte de prima afișare: marcăm că JavaScript merge (ora din colț apare doar atunci)
+    // și hotărâm dacă pagina are intro (logo-ul din sticlă 3D, js/intro-sticla.js). Vezi js/intro-plan.js.
     (function () {
-      var html = document.documentElement;
-      html.classList.add('js');
-      try {
-        var fortat = /[?&]intro(=|&|$)/.test(location.search);
-        var vazut = sessionStorage.getItem('equi5-intro') === '1';
-        var faraMiscare = matchMedia('(prefers-reduced-motion: reduce)').matches;
-        var test = navigator.webdriver && !/[?&]viu(=|&|$)/.test(location.search);
-        if (!faraMiscare && !test && (fortat || !vazut)) {
-          html.classList.add('cu-intro');
-          setTimeout(function () { html.classList.remove('cu-intro', 'intro-gata'); }, 3200);
-        }
-      } catch (e) { /* fără sessionStorage: sărim peste intro */ }
+      var h = document.documentElement;
+      h.classList.add('js');
+      var gl = IntroPlan.testeazaWebGL();
+      var date = {
+        fisier: location.protocol === 'file:',
+        webgl: gl.webgl,
+        webglSoftware: gl.software,
+        miscareRedusa: matchMedia('(prefers-reduced-motion: reduce)').matches,
+        transparentaRedusa: matchMedia('(prefers-reduced-transparency: reduce)').matches,
+        webdriver: !!navigator.webdriver,
+        viu: /[?&]viu(=|&|$)/.test(location.search),
+        vazut: IntroPlan.vazut()
+      };
+      var mod = IntroPlan.alege(date);
+      h.dataset.intro = mod;
+      // Fără intro: pagina (cu logo-ul din colț) se vede de la prima afișare. Motivul rămâne scris, pentru verificare.
+      if (mod === 'fara') { h.dataset.introMotiv = IntroPlan.motiv(date); return; }
+      h.classList.add('intro');
+      // Librăriile intro-ului pornesc încă de acum, toate în paralel cu restul paginii
+      var CDN = 'https://cdn.jsdelivr.net/npm/';
+      [CDN + 'three@0.187.0/build/three.module.min.js', CDN + 'three@0.187.0/build/three.core.min.js',
+       CDN + 'three@0.187.0/examples/jsm/environments/RoomEnvironment.js'].forEach(function (u) {
+        var l = document.createElement('link'); l.rel = 'modulepreload'; l.href = u; l.crossOrigin = 'anonymous';
+        document.head.appendChild(l);
+      });
+      [CDN + 'gsap@3.15.1/dist/gsap.min.js', CDN + 'gsap@3.15.1/dist/CustomEase.min.js'].forEach(function (u) {
+        var l = document.createElement('link'); l.rel = 'preload'; l.as = 'script'; l.href = u;
+        document.head.appendChild(l);
+      });
+      // Plasă de siguranță: dacă animația n-a pornit până la ultimul moment în care mai încape în limită
+      // (rețea lentă, CDN blocat, eroare), pagina apare fără intro. js/intro-sticla.js face la fel, mai curat.
+      setTimeout(function () {
+        if (h.dataset.introPornire || !h.classList.contains('intro')) return;
+        h.classList.remove('intro', 'intro-iese');
+        h.dataset.intro = 'renuntat';
+        h.dataset.introMotiv = 'prea-tarziu (plasa din head)';
+      }, Math.max(0, IntroPlan.ultimaPornire(mod) - performance.now()));   // socotit de la începutul încărcării
     })();
   </script>
 </head>
 <body class="acasa">
 
-  <header class="antet">
-    <h1 class="marca">
-      <img src="assets/logo/equi5-logo-hartie.png" alt="Equi5" width="1044" height="453">
-    </h1>
+  <!-- Sesiunea 3A: scheletul accesibil al primei pagini noi (docs/PROMPT-3.md).
+       Tot ce e aici e HTML real: merge fără WebGL, fără JavaScript și cu cititoare de ecran.
+       Din 3B / 3C, scena 3D (logo-ul de sticlă și caruselul) se desenează în .scena, deasupra listei,
+       iar lista de mai jos rămâne pentru tastatură și cititoare de ecran (și ca fallback, cu carduri de sticlă). -->
+
+  <header class="colt colt-sus">
+    <a class="marca" href="./" aria-label="Equi5, pagina principală">
+      <img src="assets/logo/equi5-logo-cerneala.png" alt="" width="1044" height="453">
+    </a>
+    <p class="colt-text">
+      <span class="colt-tare">Banometru</span>
+      <span>Echipa Equi5, Pitești</span>
+    </p>
+    <p class="colt-text colt-dreapta">
+      <span>Ora la noi</span>
+      <!-- Ora României; o scrie js/acasa.js (fără JavaScript rămâne ascunsă) -->
+      <time class="ora" data-ora hidden></time>
+    </p>
   </header>
 
-  <nav class="panouri" aria-label="Jocuri">
-    <a class="panou" href="jocuri/bursa/index.html" style="--culoare-joc: var(--bursa)"
-       aria-labelledby="titlu-bursa buton-bursa" aria-describedby="text-bursa">
-      <svg class="emblema" data-forma="bursa" aria-hidden="true" focusable="false"></svg>
-      <div class="continut">
-        <h2 class="titlu" id="titlu-bursa">Banking</h2>
-        <div class="detalii">
-          <div class="detalii-in">
-            <p class="propozitie" id="text-bursa">Ai 1.000 de lei și o piață care nu stă pe loc. Cumperi, vinzi sau aștepți?</p>
-            <span class="buton" id="buton-bursa">Intră pe piață</span>
-          </div>
-        </div>
-      </div>
-    </a>
+  <!-- Scena WebGL. Din 3B: intro-ul (logo-ul din sticlă 3D, js/intro-sticla.js), doar cât rulează; din 3C: caruselul.
+       Doar decor: cititoarele de ecran folosesc lista. -->
+  <div class="scena" aria-hidden="true"></div>
 
-    <a class="panou" href="jocuri/familia/index.html" style="--culoare-joc: var(--familia)"
-       aria-labelledby="titlu-familia buton-familia" aria-describedby="text-familia">
-      <svg class="emblema" data-forma="familia" aria-hidden="true" focusable="false"></svg>
-      <div class="continut">
-        <h2 class="titlu" id="titlu-familia">The Breadwinner</h2>
-        <div class="detalii">
-          <div class="detalii-in">
-            <p class="propozitie" id="text-familia">O lună, 11.700 de lei, patru oameni. Ajung banii până la salariul următor?</p>
-            <span class="buton" id="buton-familia">Preia bugetul</span>
-          </div>
-        </div>
-      </div>
-    </a>
+  <main class="acasa-main" id="jocuri" aria-labelledby="titlu-pagina">
+    <h1 class="titlu-pagina" id="titlu-pagina">Trei jocuri despre bani</h1>
+    <p class="intro-pagina">Scurte, fără cont, pe telefon sau pe calculator. Alege unul.</p>
 
-    <a class="panou" href="jocuri/labirintul/index.html" style="--culoare-joc: var(--labirintul)"
-       aria-labelledby="titlu-labirintul buton-labirintul" aria-describedby="text-labirintul">
-      <svg class="emblema" data-forma="labirintul" aria-hidden="true" focusable="false"></svg>
-      <div class="continut">
-        <h2 class="titlu" id="titlu-labirintul">The Maze</h2>
-        <div class="detalii">
-          <div class="detalii-in">
-            <p class="propozitie" id="text-labirintul">Opt răscruci, patru uși la fiecare. La ieșire afli ce fel de economisitor ești și în cât timp ajungi la ce-ți dorești.</p>
-            <span class="buton" id="buton-labirintul">Intră în labirint</span>
-          </div>
+    <ul class="jocuri">
+      <li class="joc" id="joc-bursa" data-forma="bursa">
+        <div class="joc-poster" aria-hidden="true">
+          <svg class="emblema" data-forma="bursa" focusable="false"></svg>
         </div>
-      </div>
-    </a>
-  </nav>
-
-  <p class="credit">Un proiect Equi5 pentru Banometru</p>
-
-  <!-- Intro: ecranul de încărcare. Doar decor, cititoarele de ecran îl ignoră; pagina e deja dedesubt.
-       Logo-ul se umple cu cerneală pe măsură ce se încarcă fonturile și imaginile (js/intro.js), apoi benzile urcă în panouri. -->
-  <div class="intro" aria-hidden="true">
-    <div class="intro-benzi">
-      <span style="--culoare-joc: var(--bursa)"></span>
-      <span style="--culoare-joc: var(--familia)"></span>
-      <span style="--culoare-joc: var(--labirintul)"></span>
-    </div>
-    <div class="intro-logo">
-      <div class="intro-logo-in">
-        <img class="logo-gol" src="assets/logo/equi5-logo-cerneala.png" alt="" width="1044" height="453">
-        <div class="logo-lichid">
-          <div class="lichid-nivel">
-            <svg class="lichid-unda" viewBox="0 0 400 24" preserveAspectRatio="none" focusable="false">
-              <path d="M0 12 C 50 0, 50 0, 100 12 S 150 24, 200 12 S 250 0, 300 12 S 350 24, 400 12 V24 H0 Z"/>
-            </svg>
-          </div>
+        <div class="joc-text">
+          <h2 class="joc-titlu" id="titlu-bursa">Banking</h2>
+          <p class="joc-despre" id="despre-bursa">12 luni, șase feluri de a-ți ține banii, de la pușculiță la cripto. Afli cât risc îți asumi pentru un câștig.</p>
+          <a class="buton-intra" href="jocuri/bursa/index.html" aria-describedby="despre-bursa">Intră<span class="ascuns-vizual"> în Banking</span></a>
         </div>
-        <img class="logo-lumina" src="assets/logo/equi5-logo-hartie.png" alt="" width="1044" height="453">
-        <img class="logo-hartie" src="assets/logo/equi5-logo-hartie.png" alt="" width="1044" height="453">
-      </div>
-      <p class="intro-procent"><span class="intro-procent-nr">0</span>%</p>
-    </div>
-  </div>
+      </li>
+
+      <li class="joc" id="joc-familia" data-forma="familia">
+        <div class="joc-poster" aria-hidden="true">
+          <svg class="emblema" data-forma="familia" focusable="false"></svg>
+        </div>
+        <div class="joc-text">
+          <h2 class="joc-titlu" id="titlu-familia">The Breadwinner</h2>
+          <p class="joc-despre" id="despre-familia">O familie de patru, 11.700 de lei și o lună de cumpărături, facturi și surprize. Afli cât rămâne deoparte.</p>
+          <a class="buton-intra" href="jocuri/familia/index.html" aria-describedby="despre-familia">Intră<span class="ascuns-vizual"> în The Breadwinner</span></a>
+        </div>
+      </li>
+
+      <li class="joc" id="joc-labirintul" data-forma="labirintul">
+        <div class="joc-poster" aria-hidden="true">
+          <svg class="emblema" data-forma="labirintul" focusable="false"></svg>
+        </div>
+        <div class="joc-text">
+          <h2 class="joc-titlu" id="titlu-labirintul">The Maze</h2>
+          <p class="joc-despre" id="despre-labirintul">Opt răscruci, câte patru uși. Afli ce fel de economisitor ești și în câte săptămâni ajungi la ce-ți dorești.</p>
+          <a class="buton-intra" href="jocuri/labirintul/index.html" aria-describedby="despre-labirintul">Intră<span class="ascuns-vizual"> în The Maze</span></a>
+        </div>
+      </li>
+    </ul>
+  </main>
+
+  <footer class="colt colt-jos">
+    <p class="colt-text">Un proiect Equi5 pentru Banometru</p>
+  </footer>
 
   <script src="js/emblems.js"></script>
-  <script src="js/panels.js"></script>
-  <script src="js/intro.js"></script>
+  <script src="js/acasa.js"></script>
   <script src="js/sticla.js"></script>
+  <script src="js/logo-traseu.js"></script>
+  <script type="module" src="js/intro-sticla.js"></script>
 </body>
 </html>

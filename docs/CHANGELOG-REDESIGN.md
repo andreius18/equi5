@@ -6,6 +6,43 @@ Datele exacte ale etapelor 1–3 nu au fost notate atunci. Pentru ele scrie doar
 
 ---
 
+## 18 decembrie 2026: reparație după 3B, „intro-ul nu apare, ecranul e gol”
+**Cauza:** deschisă cu dublu-click (`file://`), browserul blochează modulul intro-ului, iar pagina rămânea ascunsă 2,3 s. Pe linkul GitHub e încă pagina veche (3A și 3B nu sunt comise). Euristica „fără placă video” nu exclude Intel / AMD integrate (nu era cauza).
+**Ce s-a schimbat**
+- `js/intro-plan.js`: `motiv()` (de ce nu e intro), `testeazaWebGL()`; `file://` = fără intro. `index.html`: `data-intro="fara"` + `data-intro-motiv`; GSAP, CustomEase și RoomEnvironment preîncărcate în paralel.
+- `css/acasa.css`: ecranul de încărcare arată logo-ul static în mijloc, până pornește sticla 3D.
+- `js/intro-sticla.js`: repere de timp (`data-intro-modul` / `-librarii` / `-compilat`); GSAP și CustomEase descărcate deodată.
+
+**Teste:** `node --test` 241 / 241 (+2). `acasa-intro.e2e.js`: 13 verificări (logo-ul din antet vizibil imediat fără intro, ecranul niciodată gol, `file://`). Toate cele 9 e2e trec.
+
+---
+
+## 18 decembrie 2026: sesiunea 3B, logo-ul Equi5 din sticlă 3D și intro-ul
+**Ce s-a schimbat**
+- **Logo-ul 3D** (`js/logo-traseu.js`): literele măsurate pixel cu pixel din `equi5-logo-cerneala.png` (linii de 16 px) și refăcute din linii, arce și colțuri; tuburi de sticlă cu secțiune ovală, punctul lui i ca mărgică, fasciculul de linii fine în spatele sticlei. Ales în locul textului din Nunito Sans: logo-ul nu e scris cu Nunito Sans.
+- **Intro-ul** (`js/intro-sticla.js`, modul ES): Three.js 0.187.0 (`MeshPhysicalMaterial` cu transmission, ior, thickness, dispersion pe calculator) + GSAP 3.15.1 (aceleași fișiere ca jocurile). Logo-ul apare rotindu-se, stă cât se încarcă pagina, zboară în colț; pagina intră (titlul se lățește, cardurile în cascadă). Cel mult 4 s; 1,8 s la a doua vizită din sesiune; click / tastă / scroll îl sar; pe rețea lentă pagina apare fără el, sub 2,5 s.
+- **Alegerea intro-ului** (`js/intro-plan.js`, în `<head>`): fără intro fără WebGL (sau WebGL pe procesor), cu „reduce motion”, cu „reduce transparency” și în teste (fără `?viu`).
+- `index.html`: harta de import (Three.js minificat, cu `three.core.js` trimis spre `three.core.min.js`), planul intro-ului în `<head>`, modulul la final. `css/acasa.css`: secțiunea „Intro”.
+- Telefon: pixelRatio cel mult 1,5, refracția la jumătate de rezoluție, fără dispersie, tuburi cu mai puține fețe.
+- După testul „elev care intră prima oară” (8/10): liniile fine se topesc în ceață când logo-ul se micșorează (făceau o pată gri în colț), iar pagina începe să intre încă din zbor (nu mai rămâne o secundă goală).
+
+**Teste:** `node --test` 239 / 239 (13 noi: `intro-plan.test.js`, `logo-traseu.test.js`). Toate cele 9 e2e trec; nou: `js/teste/acasa-intro.e2e.js` (12 verificări). chrome-devtools la 1440×900, 390×844 și 360×800 (CPU 4×): fără erori, fără scroll orizontal, fără cadre sărite în animație; reduce motion, fără WebGL și Slow 4G verificate. Detectorul Impeccable: nicio semnalare nouă. Capturi și clip: `docs/capturi/3b/`.
+
+---
+
+## 18 decembrie 2026: sesiunea 3A, prima pagină nouă: referința, arhiva, scheletul
+**Ce s-a schimbat**
+- `docs/PROMPT-3.md`: promptul 3, copiat cuvânt cu cuvânt, plus împărțirea pe sesiuni (3A–3D).
+- `docs/PRIMA-PAGINA-REFERINTA.md`: ce am învățat din josesentis.com (mecanismul, nu codul sau imaginile).
+- **Pagina veche arhivată** în `_arhiva-prima-pagina/` (`index.html`, `home.css`, `intro.js`, `panels.js`, cu `CITESTE.md`). Grep: nimic din site nu le mai cere. `emblems.js` a rămas (îl folosesc jocurile).
+- **Scheletul nou** (`index.html`, `css/acasa.css`, `js/acasa.js`): colțurile cu text mic și ora României, titlul, lista reală cu cele 3 jocuri (carduri de sticlă cu poster din linii, propoziție, „Intră”). Merge fără JavaScript, fără WebGL și cu „reduce motion / transparency”.
+- `css/fundal.css`: luminile paginii principale (toate trei tentele + lumina caldă, statice). `css/sticla.css` și `js/sticla.js`: sticla veche de pe panouri (`body.acasa .buton / .credit`) scoasă, cea nouă (`.joc`, `.buton-intra`) adăugată, cu rezervele ei. Culorile vechi nu mai sunt nicăieri pe site.
+- „Înapoi” din jocuri duce (neschimbat) la `../../index.html`, deci acum la scheletul nou.
+
+**Teste:** `node --test` 226 / 226. Toate cele 7 e2e trec. Nou: `js/teste/acasa-schelet.e2e.js` (la 1440, 390 și 360: lista, numele accesibile, Tab + Enter, „Înapoi” din joc, 44 px, contrast AA, fără scroll orizontal, fără erori sau 404; plus fără JS, reduce motion, reduce transparency, fără backdrop-filter): trece. chrome-devtools la 1440×900 și 360×800: fără erori, fără scroll orizontal. Detectorul Impeccable: 0 probleme. Capturi: `docs/capturi/3a/`.
+
+---
+
 ## 18 decembrie 2026: DESIGN.md împrospătat din cod (/impeccable document)
 **Ce s-a schimbat** (doar documentație, codul nu s-a atins)
 - `DESIGN.md`: componentele din redesignul 2 (tentația lunii, „Același an, jucat altfel”, „Pentru ce strângeți?”, Săptămâna tentațiilor, semnele săptămânilor), sticla de pe pagina principală, luciul și straturile de blur, muchia antetului (e jos, nu sus), nivelul tipografic „Headline”, punctele de rupere.

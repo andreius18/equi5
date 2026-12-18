@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="ro">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Equi5 · trei jocuri despre bani</title>
+  <meta name="theme-color" content="#E6ECE4">
+  <link rel="icon" href="assets/logo/money_1.png">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/home.css">
+  <link rel="stylesheet" href="css/sticla.css">
+  <script>
+    // Decide înainte de prima afișare dacă rulează intro-ul, ca să nu clipească pagina.
+    // Rulează o dată pe sesiune; cu ?intro în adresă rulează mereu; cu „reduce motion” nu rulează deloc.
+    // În testele automate (navigator.webdriver) nu rulează, ca în jocuri; ?viu îl pornește pentru capturi.
+    // Plasa de siguranță stă aici, nu în intro.js: dacă intro.js nu se încarcă, după 3,2 s pagina apare oricum.
+    (function () {
+      var html = document.documentElement;
+      html.classList.add('js');
+      try {
+        var fortat = /[?&]intro(=|&|$)/.test(location.search);
+        var vazut = sessionStorage.getItem('equi5-intro') === '1';
+        var faraMiscare = matchMedia('(prefers-reduced-motion: reduce)').matches;
+        var test = navigator.webdriver && !/[?&]viu(=|&|$)/.test(location.search);
+        if (!faraMiscare && !test && (fortat || !vazut)) {
+          html.classList.add('cu-intro');
+          setTimeout(function () { html.classList.remove('cu-intro', 'intro-gata'); }, 3200);
+        }
+      } catch (e) { /* fără sessionStorage: sărim peste intro */ }
+    })();
+  </script>
+</head>
+<body class="acasa">
+
+  <header class="antet">
+    <h1 class="marca">
+      <img src="assets/logo/equi5-logo-hartie.png" alt="Equi5" width="1044" height="453">
+    </h1>
+  </header>
+
+  <nav class="panouri" aria-label="Jocuri">
+    <a class="panou" href="jocuri/bursa/index.html" style="--culoare-joc: var(--bursa)"
+       aria-labelledby="titlu-bursa buton-bursa" aria-describedby="text-bursa">
+      <svg class="emblema" data-forma="bursa" aria-hidden="true" focusable="false"></svg>
+      <div class="continut">
+        <h2 class="titlu" id="titlu-bursa">Banking</h2>
+        <div class="detalii">
+          <div class="detalii-in">
+            <p class="propozitie" id="text-bursa">Ai 1.000 de lei și o piață care nu stă pe loc. Cumperi, vinzi sau aștepți?</p>
+            <span class="buton" id="buton-bursa">Intră pe piață</span>
+          </div>
+        </div>
+      </div>
+    </a>
+
+    <a class="panou" href="jocuri/familia/index.html" style="--culoare-joc: var(--familia)"
+       aria-labelledby="titlu-familia buton-familia" aria-describedby="text-familia">
+      <svg class="emblema" data-forma="familia" aria-hidden="true" focusable="false"></svg>
+      <div class="continut">
+        <h2 class="titlu" id="titlu-familia">The Breadwinner</h2>
+        <div class="detalii">
+          <div class="detalii-in">
+            <p class="propozitie" id="text-familia">O lună, 11.700 de lei, patru oameni. Ajung banii până la salariul următor?</p>
+            <span class="buton" id="buton-familia">Preia bugetul</span>
+          </div>
+        </div>
+      </div>
+    </a>
+
+    <a class="panou" href="jocuri/labirintul/index.html" style="--culoare-joc: var(--labirintul)"
+       aria-labelledby="titlu-labirintul buton-labirintul" aria-describedby="text-labirintul">
+      <svg class="emblema" data-forma="labirintul" aria-hidden="true" focusable="false"></svg>
+      <div class="continut">
+        <h2 class="titlu" id="titlu-labirintul">The Maze</h2>
+        <div class="detalii">
+          <div class="detalii-in">
+            <p class="propozitie" id="text-labirintul">Opt răscruci, patru uși la fiecare. La ieșire afli ce fel de economisitor ești și în cât timp ajungi la ce-ți dorești.</p>
+            <span class="buton" id="buton-labirintul">Intră în labirint</span>
+          </div>
+        </div>
+      </div>
+    </a>
+  </nav>
+
+  <p class="credit">Un proiect Equi5 pentru Banometru</p>
+
+  <!-- Intro: ecranul de încărcare. Doar decor, cititoarele de ecran îl ignoră; pagina e deja dedesubt.
+       Logo-ul se umple cu cerneală pe măsură ce se încarcă fonturile și imaginile (js/intro.js), apoi benzile urcă în panouri. -->
+  <div class="intro" aria-hidden="true">
+    <div class="intro-benzi">
+      <span style="--culoare-joc: var(--bursa)"></span>
+      <span style="--culoare-joc: var(--familia)"></span>
+      <span style="--culoare-joc: var(--labirintul)"></span>
+    </div>
+    <div class="intro-logo">
+      <div class="intro-logo-in">
+        <img class="logo-gol" src="assets/logo/equi5-logo-cerneala.png" alt="" width="1044" height="453">
+        <div class="logo-lichid">
+          <div class="lichid-nivel">
+            <svg class="lichid-unda" viewBox="0 0 400 24" preserveAspectRatio="none" focusable="false">
+              <path d="M0 12 C 50 0, 50 0, 100 12 S 150 24, 200 12 S 250 0, 300 12 S 350 24, 400 12 V24 H0 Z"/>
+            </svg>
+          </div>
+        </div>
+        <img class="logo-lumina" src="assets/logo/equi5-logo-hartie.png" alt="" width="1044" height="453">
+        <img class="logo-hartie" src="assets/logo/equi5-logo-hartie.png" alt="" width="1044" height="453">
+      </div>
+      <p class="intro-procent"><span class="intro-procent-nr">0</span>%</p>
+    </div>
+  </div>
+
+  <script src="js/emblems.js"></script>
+  <script src="js/panels.js"></script>
+  <script src="js/intro.js"></script>
+  <script src="js/sticla.js"></script>
+</body>
+</html>

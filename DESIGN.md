@@ -106,7 +106,7 @@ components:
 
 <!-- Sesiunea 2A (18 decembrie 2026): scris după sistemul NOU („liquid glass”), din codul livrat.
      Exemplele din frontmatter folosesc Banking; Familia și Labirint au aceleași roluri, cu nuanța lor
-     (vezi css/tokens-jocuri.css). Pagina principală NU urmează încă sistemul: o înlocuim în Promptul 3.
+     (vezi css/tokens-jocuri.css). Din sesiunea 3A, și pagina principală urmează sistemul (valorile ei: css/acasa.css).
      Împrospătat pe 18 decembrie 2026 (după redesignul 2), tot din cod: componentele noi (tentații, „Același an,
      jucat altfel”, „Pentru ce strângeți?”), luciul, straturile de blur, muchia antetului și punctele de rupere. -->
 
@@ -162,6 +162,7 @@ Ceață și cerneală, plus o tentă discretă pe joc și o lumină caldă comun
 - **Body** (300, 1rem, 1,5): textul obișnuit; 400 doar local, unde 300 n-ar trece AA.
 - **Important** (700): sume, etichete, butoane.
 - **Label** (700, 0,75rem, spațiere 0,04em): etichetele-pastilă (Știre, FLASH, BREAKING).
+- **Pe pagina principală** (sesiunea 3A), trei trepte proprii: textul din colțuri (0,8125rem, 400 / 700, cifre tabulare, ca ora să nu tremure), propoziția de sub titlu (`clamp(1.0625rem, 1.6vw, 1.25rem)`, 400) și numele jocului din card (900, `clamp(1.5rem, 2.4vw, 1.875rem)`, lățit 112%, 125% la hover / focus). Textul secundar de aici e la 400, nu 300.
 
 ## Layout
 O coloană centrală (Banking până la 54rem), margini `--pad: clamp(1rem, 2.4vw, 2.5rem)`, iar ecranele încep cu `clamp(1.75rem, 4vw, 3rem)` spațiu sus. Textul lung stă sub 60ch, frazele mari sub 34–40rem. Antetul e lipit sus. Responsive de la 360 la 1920 px, fără scroll orizontal.
@@ -183,6 +184,8 @@ Straturile, de la cel mai încețoșat la cel mai clar: antetul (blur + 4 px; cu
 - `0 10px 30px -24px` cerneală 40%: doar sub antet, foarte slabă.
 
 **Regula fără umbre aruncate.** În afară de antet, nimic nu aruncă umbră.
+
+**Sticla 3D (din sesiunea 3B, doar pe pagina principală).** Logo-ul Equi5 din intro e sticlă adevărată, în WebGL (Three.js, `MeshPhysicalMaterial`): transmission 1, ior 1,5, thickness 0,4, roughness 0,02, clearcoat 1, dispersion 2,5 pe calculator (0 pe telefon), o nuanță rece abia vizibilă unde sticla e groasă (`attenuationColor` #7a8fa8, distanța 0,8), ca literele să se vadă pe ceață. Literele sunt tuburi cu secțiune ovală (1,35× mai adânci decât late, raza 9,5 px față de 8 px în PNG) pe traseele măsurate din logo; punctul lui i e o mărgică. Fasciculul de linii fine stă în spatele sticlei, în cerneală amestecată 70% cu ceața, iar sticla îl îndoaie (refracția se vede în cercul lui q și în bara din mijloc a lui E). Reflexiile vin dintr-o cameră neutră (`RoomEnvironment`), fără lumini colorate. Fundalul scenei e aceeași ceață cu cele patru lumini ca pagina, desenată în canvas.
 
 ## Shapes
 Colțuri rotunjite în jocuri: mică 10 px (butoane mici, câmpuri), mijlocie 16 px (carduri, dialoguri), mare 26 px (blocuri mari, antet), pilulă (butoane principale, etichete). The Maze: 6 / 10 / 16 px. Ce atinge marginea ecranului se rotunjește doar pe colțurile libere; BREAKING, pe tot ecranul, rămâne drept.
@@ -213,7 +216,7 @@ O singură sursă: `css/componente.css` (forma, mărimile, stările), încărcat
 - **Semnele săptămânilor (Familia):** pastile de 40×12 px: făcută = plină în accent, acum = deschisă cu contur gros de cerneală, de făcut = doar contur.
 - **Blocurile mari din Banking** (bara spre scop, scopul de pe final): sticlă nuanțată 78%, ca antetul; procentul spre scop e cifra mare a blocului. BREAKING și Zona de risc acoperă ecranul cu sticlă nuanțată 84%, prin care luna se vede încețoșată.
 
-- **Pagina principală (temporar, până la Promptul 3):** panourile rămân pline, cu colțuri drepte; doar butonul și creditul sunt sticlă fumurie (cerneală 20–28%, blur 12 px, fără saturare, ca textul să rămână AA peste culoarea panoului), cu margine albă și luciu slab.
+- **Pagina principală (Promptul 3; în sesiunea 3A, scheletul):** aceeași ceață, dar cu toate cele trei tente plus lumina caldă, fiecare cel mult 50% (`css/fundal.css`, static). Sus, colțurile cu text mic (logo-ul în cerneală, „Banometru”, „Echipa Equi5, Pitești”, ora României), jos creditul. Titlul paginii e Display (900, lățit 125%). Cele 3 jocuri sunt o listă reală (`<ul>`), fiecare un card de sticlă (62% + blur, colț mare, muchie albă) cu un „poster” (până la capturile din 3C: fasciculul de linii al jocului în accentul lui, peste lumina tentei), numele, o propoziție și „Intră” (butonul secundar al jocurilor, pastilă cu contur de cerneală; tot cardul e clicabil, cu un singur link). La hover sau focus, numele jocului se lățește la 125% și „Intră” se umple cu cerneală. Valorile paginii sunt în `css/acasa.css` (`--acasa-*`), copiate din paletă. Din 3B, la intrare: cât se descarcă Three.js, logo-ul static în cerneală stă în mijlocul ceții (ecranul nu e gol nicio clipă); apoi logo-ul Equi5 din sticlă 3D apare rotindu-se peste ceață (1,3 s), liniile fine curg de la E spre q, logo-ul se leagănă ușor cât se încarcă pagina, apoi zboară în colțul de sus și se topește în logo-ul de cerneală; titlul se lățește de la 75% la 125%, cardurile urcă în cascadă (0,08 s între ele). Cel mult 4 s (1,8 s la a doua vizită din sesiune); click, tastă sau scroll îl sar. Fără WebGL, cu „reduce motion” sau „reduce transparency”, sau deschisă din fișier (dublu-click), pagina apare direct, cu logo-ul static în colț. Din 3C, deasupra listei vine caruselul; lista rămâne pentru tastatură, cititoare de ecran și ca fallback.
 
 ## Do's and Don'ts
 ### Do:

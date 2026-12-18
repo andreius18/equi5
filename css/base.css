@@ -21,8 +21,8 @@
 /* ---------- Paleta „liquid glass” (sesiunea 2A): 6 tente, apoi fonturi și greutăți ----------
    Lumea e deschisă: ceață + cerneală. Fiecare joc are o tentă discretă, desaturată, folosită ca lumină
    în fundal (css/fundal.css) și, mai închisă, ca singurul accent de pe ecran. Valorile pe roluri pentru
-   jocuri sunt în css/tokens-jocuri.css. Pagina principală își ține încă culorile vechi în css/home.css,
-   până o înlocuim (Promptul 3). */
+   jocuri sunt în css/tokens-jocuri.css; pentru pagina principală, în css/acasa.css (din sesiunea 3A,
+   culorile vechi nu mai sunt nicăieri pe site; pagina veche e arhivată în _arhiva-prima-pagina/). */
 :root {
   --ceata: oklch(0.972 0.006 250);          /* fundalul luminos */
   --cerneala: #1B2430;                      /* textul, logo-ul */
@@ -38,7 +38,6 @@
   --light: 300;  /* restul textului */
 
   --ease: cubic-bezier(0.77, 0, 0.175, 1);
-  --durata-panou: 0.6s;
 
   color-scheme: light;
 }
@@ -65,8 +64,7 @@ a { color: inherit; }
 
 ::selection { background: var(--cerneala); color: var(--ceata); }
 
-/* Focus vizibil la tastatură: contur de cerneală, cu spațiu față de element
-   (pe panourile colorate ale paginii principale, conturul e deschis: css/home.css) */
+/* Focus vizibil la tastatură: contur de cerneală, cu spațiu față de element */
 :focus-visible {
   outline: 2px solid var(--cerneala);
   outline-offset: 4px;

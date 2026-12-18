@@ -10,7 +10,7 @@
   var STICLA = '.sticla-luciu, html[data-joc] .antet, html[data-joc] .stire, html[data-joc] .tip, html[data-joc] .bara-actiune, ' +
     'html[data-joc] .cos-bara, html[data-joc] .cos-foaie, html[data-joc] .inapoi-dialog, html[data-joc] .breaking-interior, ' +
     'html[data-joc] .usa, html[data-joc] .card-scop, html[data-joc] .rez-colegi, html[data-joc] .scop, html[data-joc] .buton, ' +
-    'html[data-joc] .cos-jos, html[data-joc] .carte, body.acasa .buton, body.acasa .credit';
+    'html[data-joc] .cos-jos, html[data-joc] .carte, body.acasa .joc, body.acasa .buton-intra';
 
   var faraMiscare = mq('(prefers-reduced-motion: reduce)');
   var faraTransparenta = mq('(prefers-reduced-transparency: reduce)');

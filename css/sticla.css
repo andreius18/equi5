@@ -35,7 +35,7 @@
   .usa, .card-scop, .rez-colegi, .scop, .buton, .tentatie-lab, .inapoi, .scop-altceva, .tabel-loc, .carte-start),
 :where(html[data-joc="bursa"]) :is(.carte, .cum-se-joaca),
 :where(html[data-joc="familia"]) :is(.carte, .matei, .bon-mare, .bloc-cont, .cos, .masuratori, .bloc-scop),
-body.acasa :is(.buton, .credit) {
+body.acasa :is(.joc, .buton-intra) {
   --sticla-luciu: radial-gradient(130% 95% at var(--lx, var(--lx-glob, 18%)) var(--ly, var(--ly-glob, -10%)),
     rgb(255 255 255 / var(--sticla-luciu-a)), rgb(255 255 255 / 0) 58%);
 }
@@ -213,29 +213,24 @@ html[data-joc="familia"] .cos-foaie { background-color: color-mix(in srgb, var(-
   }
 }
 
-/* ---------- Pagina principală: pastilele de sticlă de pe panourile colorate ---------- */
-/* Panourile rămân pline (culoarea jocului); butonul și creditul devin sticlă albă peste fasciculul de linii.
-   Colțurile rămân drepte (regula paginii principale). */
-/* Sticlă fumurie, fără saturație: saturația aprindea carminul din spatele butonului și textul scădea sub AA (3:1) */
-body.acasa .buton {
-  background-color: rgb(27 36 48 / 0.2);
+/* ---------- Pagina principală (Promptul 3, sesiunea 3A) ----------
+   Fiecare joc e un card de sticlă deschisă (ca în jocuri), peste ceața cu lumini din css/fundal.css.
+   „Intră” e butonul secundar din jocuri: pastilă de sticlă fumurie, fără blur propriu (stă deja pe card).
+   La hover / focus se umple cu cerneală (css/acasa.css); atunci luciul se stinge, ca textul deschis să rămână AA. */
+body.acasa .joc {
+  background-color: color-mix(in srgb, var(--acasa-suprafata) 62%, transparent);
   background-image: var(--sticla-luciu);
-  --sticla-luciu-a: 0.16;
-  -webkit-backdrop-filter: blur(12px);
-  backdrop-filter: blur(12px);
-  border-color: rgb(255 255 255 / 0.75);
-  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.45);
+  -webkit-backdrop-filter: blur(var(--sticla-blur)) saturate(var(--sticla-sat));
+  backdrop-filter: blur(var(--sticla-blur)) saturate(var(--sticla-sat));
+  box-shadow: inset 0 1px 0 var(--sticla-muchie), inset 0 0 0 1px rgb(255 255 255 / 0.3);
 }
-/* Hover: umplerea din home.css (--acasa-umplere) trebuie să câștige peste sticlă (altfel textul în culoarea panoului dispare) */
-body.acasa .buton:hover { background-color: var(--acasa-umplere); background-image: none; }
-body.acasa .credit {
-  padding: 0.35rem 0.75rem;
-  background-color: rgb(27 36 48 / 0.28);
-  background-image: var(--sticla-luciu);
-  --sticla-luciu-a: 0.18;
-  border: 1px solid rgb(255 255 255 / 0.22);
-  -webkit-backdrop-filter: blur(12px);
-  backdrop-filter: blur(12px);
+body.acasa .buton-intra { background-color: color-mix(in srgb, currentColor 7%, transparent); background-image: var(--sticla-luciu); }
+@media (hover: hover) {
+  body.acasa :is(.joc:hover .buton-intra, .buton-intra:focus-visible) { background-color: var(--acasa-text); background-image: none; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  /* turtirea lichidă la apăsare, ca butoanele din jocuri */
+  body.acasa .buton-intra:active { scale: 1.03 0.94; transition: scale 0.09s ease; }
 }
 
 /* ---------- Refracție (doar Chromium, doar mouse; o pune sticla.js pe <html>) ----------
@@ -268,8 +263,7 @@ html.sticla-refractie[data-joc] .antet {
   html[data-joc="bursa"] .breaking.avertizare { background-color: color-mix(in srgb, var(--joc-scade) 12%, var(--joc-fundal)); }
   :where(html[data-joc="familia"]) :is(.categorie, .cautare, .cos) { background-color: color-mix(in srgb, var(--joc-suprafata) 88%, transparent); box-shadow: inset 0 0 0 1px var(--joc-linie); }
   :where(html[data-joc="familia"]) .bloc-cont { background-color: color-mix(in srgb, var(--joc-scena) 92%, transparent); }
-  body.acasa .buton { background-color: transparent; }
-  body.acasa .credit { background-color: var(--cerneala); }
+  body.acasa .joc { background-color: color-mix(in srgb, var(--acasa-suprafata) 88%, transparent); box-shadow: inset 0 0 0 1px var(--acasa-linie); }
 }
 @media (prefers-reduced-transparency: reduce) {
   :where(html[data-joc]) :is(.stire, .tip, .bara-actiune, .cos-bara, .cos-foaie, .inapoi-dialog, .scop, .rez-colegi,
@@ -295,7 +289,6 @@ html.sticla-refractie[data-joc] .antet {
     -webkit-backdrop-filter: none !important;
     backdrop-filter: none !important;
   }
-  body.acasa .buton { background-color: transparent; }
-  body.acasa .credit { background-color: var(--cerneala); }
+  body.acasa .joc { background-color: color-mix(in srgb, var(--acasa-suprafata) 96%, transparent); box-shadow: inset 0 0 0 1px var(--acasa-linie); }
 }
 /* Fără mișcare: luciul stă pe loc (sticla.js nu mai mută --lx / --ly) */
