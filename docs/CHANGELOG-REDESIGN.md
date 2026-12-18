@@ -6,6 +6,15 @@ Datele exacte ale etapelor 1–3 nu au fost notate atunci. Pentru ele scrie doar
 
 ---
 
+## 18 decembrie 2026: DESIGN.md împrospătat din cod (/impeccable document)
+**Ce s-a schimbat** (doar documentație, codul nu s-a atins)
+- `DESIGN.md`: componentele din redesignul 2 (tentația lunii, „Același an, jucat altfel”, „Pentru ce strângeți?”, Săptămâna tentațiilor, semnele săptămânilor), sticla de pe pagina principală, luciul și straturile de blur, muchia antetului (e jos, nu sus), nivelul tipografic „Headline”, punctele de rupere.
+- `.impeccable/design.json`: regenerat (umbre, sticlă, mișcare, puncte de rupere, 2 componente noi, „Regula graficelor” adăugată în narativ).
+
+**Teste:** `impeccable design-lookup` citește tokenii noi; JSON-ul se parsează.
+
+---
+
 ## 18 decembrie 2026: sesiunea 2E, The Maze în sticlă + verificarea finală a Promptului 2
 **Ce s-a schimbat**
 - **Ușile:** translucide, fără blur propriu (stau în cartea de sticlă). Se deosebesc prin literă (A–D, și pe hartă) și poziție; cea aleasă e plină, celelalte estompate.

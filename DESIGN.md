@@ -28,6 +28,13 @@ typography:
     lineHeight: 0.95
     letterSpacing: "-0.025em"
     fontVariation: "'wdth' 125"
+  headline:
+    fontFamily: "Nunito Sans, system-ui, sans-serif"
+    fontSize: "clamp(1.75rem, 5.5vw, 3rem)"
+    fontWeight: 900
+    lineHeight: 1.08
+    letterSpacing: "-0.015em"
+    fontVariation: "'wdth' 110"
   title:
     fontFamily: "Nunito Sans, system-ui, sans-serif"
     fontSize: "1.375rem"
@@ -66,6 +73,12 @@ components:
     rounded: "{rounded.pilula}"
     padding: "0.7em 1.45em"
     height: "48px"
+  buton-ales:
+    backgroundColor: "{colors.bursa-scena}"
+    textColor: "{colors.text}"
+    rounded: "{rounded.pilula}"
+    padding: "0.7em 1.45em"
+    height: "48px"
   buton-mic:
     backgroundColor: "transparent"
     textColor: "{colors.text}"
@@ -93,7 +106,9 @@ components:
 
 <!-- Sesiunea 2A (18 decembrie 2026): scris după sistemul NOU („liquid glass”), din codul livrat.
      Exemplele din frontmatter folosesc Banking; Familia și Labirint au aceleași roluri, cu nuanța lor
-     (vezi css/tokens-jocuri.css). Pagina principală NU urmează încă sistemul: o înlocuim în Promptul 3. -->
+     (vezi css/tokens-jocuri.css). Pagina principală NU urmează încă sistemul: o înlocuim în Promptul 3.
+     Împrospătat pe 18 decembrie 2026 (după redesignul 2), tot din cod: componentele noi (tentații, „Același an,
+     jucat altfel”, „Pentru ce strângeți?”), luciul, straturile de blur, muchia antetului și punctele de rupere. -->
 
 ## Overview
 **Creative North Star: „Sticlă peste ceață”**
@@ -141,20 +156,30 @@ Ceață și cerneală, plus o tentă discretă pe joc și o lumină caldă comun
 **Font:** Nunito Sans (variabil: greutate 200–1000, lățime 75–125%), local, în `assets/fonts/`. Un singur font pentru tot; ierarhia vine din greutate și lățime.
 
 ### Hierarchy
-- **Display** (900, `clamp(2.25rem, 6.2vw, 4.25rem)`, 0,95, lățime 125%): titlul ecranului; se lățește când apare.
+- **Display** (900, `clamp(2.25rem, 6.2vw, 4.25rem)`, 0,95, lățime 125%): titlul ecranului; se lățește când apare. În The Breadwinner, puțin mai mic (`clamp(2.25rem, 6vw, 4rem)`).
+- **Headline** (900, `clamp(1.75rem, 5.5vw, 3rem)`, 1,08, lățime 110%): textul din BREAKING; titlul de pe final e o treaptă mai jos (`clamp(1.5rem, 3.6vw, 2.25rem)`, lățime 115%). Cifra mare a unui bloc (procentul spre scop) e tot 900, lățită la 120%.
 - **Title** (900, 1,375rem, lățime 112%): titlurile de secțiune.
 - **Body** (300, 1rem, 1,5): textul obișnuit; 400 doar local, unde 300 n-ar trece AA.
 - **Important** (700): sume, etichete, butoane.
 - **Label** (700, 0,75rem, spațiere 0,04em): etichetele-pastilă (Știre, FLASH, BREAKING).
 
 ## Layout
-O coloană centrală (Banking până la 54rem), margini `clamp(1rem, 2.4vw, 2.5rem)`. Antetul e lipit sus. Responsive de la 360 la 1920 px, fără scroll orizontal.
+O coloană centrală (Banking până la 54rem), margini `--pad: clamp(1rem, 2.4vw, 2.5rem)`, iar ecranele încep cu `clamp(1.75rem, 4vw, 3rem)` spațiu sus. Textul lung stă sub 60ch, frazele mari sub 34–40rem. Antetul e lipit sus. Responsive de la 360 la 1920 px, fără scroll orizontal.
+
+Punctele de rupere folosite în jocuri: 400 px (telefon mic), 480 / 500 px (telefon), 700 / 760 px (tabletă, două coloane), 960 px (Familia: coșul devine panou lateral, în loc de bara de jos). „Telefon” pentru sticlă și mișcare nu înseamnă o lățime, ci `pointer: coarse`: blur mai mic, lumini statice, fără Lenis și cursor.
 
 ## Elevation & Depth
-Adâncimea vine din sticlă, nu din umbre: blur 16 px (10 px pe telefon) și saturare 165% (150%). Muchia sticlei e o umbră interioară de 1 px, albă.
+Adâncimea vine din sticlă, nu din umbre: blur 16 px (10 px pe telefon, `pointer: coarse`) și saturare 165% (150%), din variabilele `--sticla-blur` și `--sticla-sat` din `css/sticla.css`. Muchia sticlei e o umbră interioară de 1 px, albă.
+
+Straturile, de la cel mai încețoșat la cel mai clar: antetul (blur + 4 px; cu mouse, în Chromium, și refracția `#sticla-refractie`), cardurile și blocurile mari (blur-ul de bază), dialogul „Ieși din joc?” și BREAKING (14 px peste joc), caseta din BREAKING (10 px), butoanele secundare și totalul coșului (8 px). Ușile din The Maze, rândurile de pe raft, „− număr +” și câmpurile n-au blur propriu: stau deja pe un strat de sticlă.
+
+**Luciul** e un gradient radial alb (`--sticla-luciu`) care urmărește cursorul (`--lx`, `--ly`, din `js/sticla.js`). Puterea lui, `--sticla-luciu-a`: 0,42 pe sticla deschisă, 0,12 pe butonul principal și pe butoanele la hover (ca textul deschis să rămână AA), 0,16–0,18 pe pastilele de pe pagina principală.
 
 **Shadow Vocabulary:**
-- `inset 0 1px 0 rgb(255 255 255 / 0.7)`: muchia luminoasă de sus a sticlei.
+- `inset 0 1px 0 rgb(255 255 255 / 0.7)` (`--sticla-muchie`): muchia luminoasă de sus a sticlei, pe carduri și blocuri.
+- `inset 0 -1px 0 rgb(255 255 255 / 0.6)`: muchia antetului și a căutării din Familia, jos (sus ating marginea ecranului).
+- `inset 0 1px 0 rgb(255 255 255 / 0.4)`: muchia butonului principal.
+- `inset 0 0 0 1.5px` accent: conturul gros al stării „ales” (nu e umbră, e forma stării).
 - `0 10px 30px -24px` cerneală 40%: doar sub antet, foarte slabă.
 
 **Regula fără umbre aruncate.** În afară de antet, nimic nu aruncă umbră.
@@ -171,7 +196,7 @@ O singură sursă: `css/componente.css` (forma, mărimile, stările), încărcat
 - **„Înapoi”** (`.inapoi`): butonul secundar, puțin mai mic, în culoarea antetului. Logo-ul din antet (`.marca`) e link cu țintă de 44 px.
 - **Câmpul de text:** 48 px, colț mic, sticlă deschisă fără blur (stă deja pe un card de sticlă), margine în textul secundar (peste 3:1). La hover și în câmp, marginea devine cerneală. Când e greșit: marginea în roșul stins, de 2,5 px, plus mesajul de eroare. Fontul are cel puțin 16 px (pe iPhone, altfel pagina se mărește). Căutarea din Familia e același câmp, ca pastilă.
 - **Cardul de sticlă** (știri, tipuri de investiții, cărți, tentații, „Cum se joacă” din Banking, tabelul, cartea de start din Familia): colț mijlociu, margine fină, fără umbră; suprafață 68% + blur, cu muchie albă. Nu se pune card în card. La liste lungi, un singur strat de sticlă pe container.
-- **Antetul:** sticlă nuanțată 78%, rotunjită jos; lipită sus în Banking și Familia, pe loc în The Maze. Are „Înapoi”, logo-ul în cerneală, numele jocului și sumele (eticheta mică deasupra, cifra îngroșată). Doar antetul are umbră aruncată, foarte slabă.
+- **Antetul:** sticlă nuanțată 78%, rotunjită jos, cu muchia luminoasă jos; lipită sus în Banking și Familia, pe loc în The Maze. Are „Înapoi”, logo-ul în cerneală, numele jocului și sumele (eticheta mică deasupra, cifra îngroșată). Doar antetul are umbră aruncată, foarte slabă.
 - **Bara de jos** (Familia: bara Listei și bara coșului pe telefon): sticlă, lipită jos, rotunjită doar sus, fără umbră.
 - **Dialogul „Ieși din joc?”:** sticlă 80%, colț mijlociu; dedesubt, jocul se încețoșează. Butonul principal „Ieși”, iar „Rămân” e secundar și primește focusul.
 - **Focus:** contur de cerneală de 2 px, la 3 px de element (la 2 px pe câmpuri și în dialog).
@@ -181,7 +206,14 @@ O singură sursă: `css/componente.css` (forma, mărimile, stările), încărcat
 - **Blocurile mari din Familia** („Câți pui în cont?”, pușculița de pe final): sticlă nuanțată 78%, ca antetul. Pe final, măsurătorile, scopul și bonul sunt carduri de sticlă.
 - **The Maze:** cartea cu întrebarea și cardul cu scopul sunt sticlă (74% + blur), cu rama dublă fină (două linii înăuntru, ca marginea unei bancnote). Ușile sunt translucide (70%), fără blur propriu: stau în carte. Scopurile sunt carduri de sticlă; cel ales are starea „ales” comună. Medalia de pe rezultat e în accent; numele profilului, în cerneală.
 - **Cardul descărcabil (The Maze, `card.js`, PNG 1080×1920):** în canvas nu există `backdrop-filter`, deci „sticla” e desenată: fundal de ceață cu lumini difuze (lavanda și lumina caldă, cel mult 50%), un panou alb 50% rotunjit, luciu în colțul de sus, muchie albă mai puternică sus, contur fin și rama dublă în lavanda închisă. Text: cerneală 11:1, lavanda închisă 5,7:1 pe cel mai închis pixel al panoului (testul `card-png.e2e.js`).
+- **Tentația lunii (Banking, `banking-tentatii.js`):** o carte în lista de știri, cu contur de cerneală de 1,5 px și eticheta plină de cerneală (e o decizie, nu o știre), apoi două butoane secundare. După alegere, rezultatul apare îngroșat sub ele.
+- **„Același an, jucat altfel” (Banking, `banking-fantome.js`):** un singur card de sticlă cu câte un rând pe jucător: numele și suma, dedesubt o pistă de 16 px. Barele celorlalți sunt „goale” (contur de 1,5 px în textul secundar, umplere de cerneală 12%), bara ta e plină în accent, cu „Tu” scris lângă. O linie subțire de cerneală pe pistă marchează scopul. Barele cresc cu `scaleX` doar când mișcarea e pornită (`html.viu-activ`).
+- **„Pentru ce strângeți?” (Familia, `scop-familie.js`):** scopurile sunt butoane secundare mari (52 px, colț mijlociu, text la stânga, prețul îngroșat la dreapta), pe două coloane când e loc; cel ales are starea „ales” comună.
+- **Săptămâna tentațiilor (The Maze, `provocare.js`):** cardul comun, cu chenar în accent, ca o carte de gravură. „Tentația 2 din 3” stă în titlu (se aude la focus), dar arată ca un rând mic, îngroșat, deasupra. Prețul e îngroșat în fraza light. Rezultatul e un titlu 900 în accent.
+- **Semnele săptămânilor (Familia):** pastile de 40×12 px: făcută = plină în accent, acum = deschisă cu contur gros de cerneală, de făcut = doar contur.
 - **Blocurile mari din Banking** (bara spre scop, scopul de pe final): sticlă nuanțată 78%, ca antetul; procentul spre scop e cifra mare a blocului. BREAKING și Zona de risc acoperă ecranul cu sticlă nuanțată 84%, prin care luna se vede încețoșată.
+
+- **Pagina principală (temporar, până la Promptul 3):** panourile rămân pline, cu colțuri drepte; doar butonul și creditul sunt sticlă fumurie (cerneală 20–28%, blur 12 px, fără saturare, ca textul să rămână AA peste culoarea panoului), cu margine albă și luciu slab.
 
 ## Do's and Don'ts
 ### Do:

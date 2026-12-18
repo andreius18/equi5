@@ -634,3 +634,6 @@ Nimic pe jumătate. Promptul 2 (sesiunile 2A–2E) e terminat.
   - fără erori în consolă, fără scroll orizontal, butoanele de tentație au 44 px;
   - capturi în `docs/capturi/runda-inchidere/`.
 - **chrome-devtools:** fps pe raft (390×844, CPU 4×), anunțul unic în DOM, hover-ul pe `.buton-plin`.
+
+## DESIGN.md împrospătat (18 decembrie 2026)
+`DESIGN.md` și `.impeccable/design.json` descriu acum codul de după redesignul 2 (vezi intrarea din `docs/CHANGELOG-REDESIGN.md`). De decis: în `jocuri/bursa/banking.css`, comentariul de la `.carte-tentatie` spune „contur în accent”, dar codul pune cerneală (`--joc-text`). `DESIGN.md` descrie codul (cerneală). Alegeți care rămâne și corectăm celălalt.
