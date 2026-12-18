@@ -46,30 +46,34 @@ Avem multe skilluri de design care se suprapun. Folosește doar cel pe care îl 
 ├── CLAUDE.md
 ├── PRODUCT.md                 ce e Equi5, pentru cine, principiile (pentru Impeccable și pentru noi)
 ├── DESIGN.md                  sistemul vizual „liquid glass”: paleta, sticla, fundalul, fonturile, regulile
-├── index.html                 pagina principală nouă (Promptul 3, docs/PROMPT-3.md); din 3A: scheletul accesibil (colțuri cu text mic, lista reală cu cele 3 jocuri, carduri de sticlă). Locul scenei 3D: <div class="scena">. Din 3B: harta de import pentru Three.js (CDN, versiune fixată) și, în <head>, alegerea intro-ului (js/intro-plan.js)
+├── index.html                 pagina principală nouă (Promptul 3, docs/PROMPT-3.md); din 3A: scheletul accesibil (colțuri cu text mic, lista reală cu cele 3 jocuri, carduri de sticlă). Locul scenei 3D: <div class="scena">. Din 3B: harta de import pentru Three.js (CDN, versiune fixată) și, în <head>, alegerea intro-ului (js/intro-plan.js). Din 3C: <div class="carusel-scena"> (caruselul), numerele „01–03” din listă (.joc-nr), posterele din clipuri, indiciul „Trage, folosește roata sau săgețile”; data-carusel="pornire" în <head> când pagina are intro
 ├── css/
 │   ├── base.css               paleta (6 tente), fonturi, reset
-│   ├── acasa.css              pagina principală: valorile ei (--acasa-*, razele), colțurile, titlul, cardurile jocurilor, „Intră”; din 3B, „Intro” (clasele .intro / .intro-iese / .intro-intrare / .intro-rapid pe <html>)
+│   ├── acasa.css              pagina principală: valorile ei (--acasa-*, razele), colțurile, titlul, cardurile jocurilor, „Intră”; din 3B, „Intro” (clasele .intro / .intro-iese / .intro-intrare / .intro-rapid pe <html>); din 3C, „Carusel” (clasa .carusel pe <html>: pagina nu derulează, panoul de jos cu lista numerotată)
 │   ├── tokens-jocuri.css      paleta pe roluri (--joc-*) și razele de colț ale jocurilor (doar în jocuri)
 │   ├── fundal.css             ceața cu lumini moi: a jocurilor (plutesc) și a paginii principale (statică, toate trei tentele)
 │   ├── componente.css         componentele comune ale jocurilor: butoane, „Înapoi”, câmpuri, carduri, „Ieși din joc?”, antet, bara de jos
-│   ├── sticla.css             sticla „liquid glass” (jocuri + cardurile și „Intră” de pe pagina principală)
+│   ├── sticla.css             sticla „liquid glass” (jocuri + cardurile și „Intră” de pe pagina principală; din 3C, panoul de jos al caruselului și rândul curent nuanțat)
 │   └── viu.css                mișcarea din cele 3 jocuri (cu js/viu.js)
 ├── js/
 │   ├── acasa.js               pagina principală: ora din colț (Europe/Bucharest)
 │   ├── intro-plan.js          (3B) are pagina intro? „lung” / „scurt” (a doua vizită din sesiune) / „fara”, cu motivul (motiv()); calendarul (cel mult 4 s / 1,8 s), ultimul moment de pornire; fără DOM în partea testată
 │   ├── logo-traseu.js         (3B) logo-ul Equi5 ca trasee măsurate din PNG + tuburile 3D și fasciculul de linii, doar numere (fără Three.js)
+│   ├── carusel-plan.js        (3C) socotelile caruselului, fără DOM: 6 ecrane pe cilindru (fiecare joc de două ori), jocul din față, inerția și „snap”-ul (în loc de Lenis), roata, aruncarea la tragere, cadrul camerei
+│   ├── carusel.js             (3C, modul ES) caruselul: ecranele curbate din sticlă (Three.js, shadere proprii: îndoire și aberație după viteză, luciu, tenta ca lumină în spate), clipurile (doar cel din față merge), roata / tragerea / săgețile / lista, oprirea când tab-ul e ascuns; window.equi5Carusel pentru teste
 │   ├── intro-sticla.js        (3B, modul ES) intro-ul: scena Three.js (logo-ul din sticlă), animația GSAP, sărirea, curățenia; la final trimite „equi5:intro-gata”
-│   ├── emblems.js             fasciculele de linii generate în SVG (fundalul jocurilor, posterele de pe pagina principală)
+│   ├── emblems.js             fasciculele de linii generate în SVG (fundalul jocurilor; din 3C nu mai e pe pagina principală)
 │   ├── lei.js                 leiText(): „1 leu”, „19 lei”, „120 de lei” în fraze (Banking + Familia)
 │   ├── sticla.js              luciul sticlei după cursor (sau înclinarea telefonului), refracția doar în Chromium
 │   ├── viu.js                 mișcarea din cele 3 jocuri (GSAP, Lenis, confetti)
-│   └── teste/                 contrast.js (verificatorul de contrast AA, merge și peste sticlă), lei.test.js, inapoi*.js, tinte-44.e2e.js (tot ce se atinge are cel puțin 44 px), acasa-schelet.e2e.js (pagina principală: lista, tastatura, fără JS, fallback-urile), intro-plan.test.js și logo-traseu.test.js (3B), acasa-intro.e2e.js (3B: intro-ul cu ?viu: durata, sărirea, a doua vizită, telefonul, rețea lentă, fără WebGL / reduce motion / reduce transparency / file://; fără intro, logo-ul din antet se vede imediat și ecranul nu e gol nicio clipă; are nevoie de placa video)
+│   └── teste/                 contrast.js (verificatorul de contrast AA, merge și peste sticlă), lei.test.js, inapoi*.js, tinte-44.e2e.js (tot ce se atinge are cel puțin 44 px), acasa-schelet.e2e.js (pagina principală: lista, tastatura, fără JS, fallback-urile), intro-plan.test.js și logo-traseu.test.js (3B), acasa-intro.e2e.js (3B: intro-ul cu ?viu: durata, sărirea, a doua vizită, telefonul, rețea lentă, fără WebGL / reduce motion / reduce transparency / file://; fără intro, logo-ul din antet se vede imediat și ecranul nu e gol nicio clipă; are nevoie de placa video), carusel-plan.test.js (3C), acasa-carusel.e2e.js (3C: clipurile sub 6 MB, roata, săgețile, tragerea, lista, click pe ecrane, Tab, contrast, tab ascuns, telefon, fps, fallback-urile; cu ?viu și placa video)
 ├── assets/
+│   ├── clipuri/               (3C) bursa / familia / labirintul: .webm (VP9), .mp4 (H.264, pentru Safari), .jpg (posterul, și în cardurile de rezervă); 600×480, fără sunet; refăcute cu unelte/clipuri.js
 │   ├── logo/                  equi5-logo-cerneala.png (jocurile și pagina principală), equi5-logo-hartie.png (logo-ul deschis; nefolosit din 3A)
 │   └── fonts/                 doar Nunito Sans (+ licența OFL)
 ├── _arhiva-fonturi/           fonturile vechi (Anybody, Atkinson), nefolosite; păstrate, nu șterse
 ├── _arhiva-prima-pagina/      pagina principală veche (index.html, home.css, intro.js, panels.js), nefolosită din 3A; CITESTE.md spune cum o aduci înapoi
+├── unelte/clipuri.js          (3C) înregistrează clipurile din jocuri (Playwright + Chrome-ul instalat, fără ffmpeg); nu face parte din site
 ├── docs/                      PROMPT-3.md (prima pagină nouă, sesiunile 3A–3D), PRIMA-PAGINA-REFERINTA.md (ce am învățat din referință), REGULI-STICLA.md (regulile sesiunilor 2A–2E), CHANGELOG-REDESIGN.md, CIFRE-SONDAJ.md, AUDIT-ETAPA-*.md, IDEI-*.md, capturi/
 ├── .impeccable/config.json    excepția „liquid glass” pentru detectorul Impeccable (vezi „Reguli de lucru permanente”)
 ├── .impeccable/design.json    DESIGN.md în format pentru uneltele Impeccable (se regenerează odată cu DESIGN.md)
@@ -128,7 +132,7 @@ Toate elementele din jocuri au colțuri rotunjite, din 4 variabile din `tokens-j
 Aspectul rămâne precis, ca gravura de pe bancnote: linii subțiri, doar culorile din paletă, fără umbre decorative. Mișcarea și sticla fac site-ul viu, nu decorul.
 - Carduri identice cu umbră gri (în jocuri cardurile sunt rotunjite, dar plate: margine subțire, fără umbră).
 - O bară colorată pe o singură latură a unui bloc („Ce înveți” e un bloc nuanțat, nu o bordură pe stânga).
-- Etichete MAJUSCULE deasupra titlurilor, „01 / 02 / 03" (jocurile nu sunt o ordine).
+- Etichete MAJUSCULE deasupra titlurilor, „01 / 02 / 03" (jocurile nu sunt o ordine). Singura excepție, decisă de echipă: lista de la caruselul de pe pagina principală (3C) e „01 Banking, 02 The Breadwinner, 03 The Maze”.
 - Săgeți „→" pe butoane, emoji ca iconițe.
 - Fundal crem cu accent teracotă, fundal negru cu verde neon.
 - Gradienți decorativi pe interfață. Gradienții sunt permiși **doar în fundalul din spatele sticlei** (luminile din `css/fundal.css`) și în luciul sticlei (`css/sticla.css`, mai jos). Umplerea de la hover e o singură culoare plină care alunecă, sub luciu.

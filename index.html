@@ -47,6 +47,8 @@
       // Fără intro: pagina (cu logo-ul din colț) se vede de la prima afișare. Motivul rămâne scris, pentru verificare.
       if (mod === 'fara') { h.dataset.introMotiv = IntroPlan.motiv(date); return; }
       h.classList.add('intro');
+      // Caruselul (js/carusel.js) pornește în aceleași condiții ca intro-ul; altfel rămân cardurile de sticlă
+      h.dataset.carusel = 'pornire';
       // Librăriile intro-ului pornesc încă de acum, toate în paralel cu restul paginii
       var CDN = 'https://cdn.jsdelivr.net/npm/';
       [CDN + 'three@0.187.0/build/three.module.min.js', CDN + 'three@0.187.0/build/three.core.min.js',
@@ -73,8 +75,9 @@
 
   <!-- Sesiunea 3A: scheletul accesibil al primei pagini noi (docs/PROMPT-3.md).
        Tot ce e aici e HTML real: merge fără WebGL, fără JavaScript și cu cititoare de ecran.
-       Din 3B / 3C, scena 3D (logo-ul de sticlă și caruselul) se desenează în .scena, deasupra listei,
-       iar lista de mai jos rămâne pentru tastatură și cititoare de ecran (și ca fallback, cu carduri de sticlă). -->
+       Din 3B, intro-ul (logo-ul de sticlă) se desenează în .scena; din 3C, caruselul în .carusel-scena, sub listă.
+       Lista de mai jos rămâne pentru tastatură și cititoare de ecran: în modul carusel e lista numerotată de jos,
+       iar fără carusel (fără WebGL, „reduce motion”) e fallback-ul, cu carduri de sticlă. -->
 
   <header class="colt colt-sus">
     <a class="marca" href="./" aria-label="Equi5, pagina principală">
@@ -91,9 +94,13 @@
     </p>
   </header>
 
-  <!-- Scena WebGL. Din 3B: intro-ul (logo-ul din sticlă 3D, js/intro-sticla.js), doar cât rulează; din 3C: caruselul.
+  <!-- Scena WebGL. Din 3B: intro-ul (logo-ul din sticlă 3D, js/intro-sticla.js), doar cât rulează.
        Doar decor: cititoarele de ecran folosesc lista. -->
   <div class="scena" aria-hidden="true"></div>
+
+  <!-- Din 3C: caruselul cu cele 3 jocuri (js/carusel.js), pe tot ecranul, sub colțuri și sub lista de jos.
+       Tot decor: lista de mai jos e cea pe care o folosesc tastatura și cititoarele de ecran. -->
+  <div class="carusel-scena" aria-hidden="true"></div>
 
   <main class="acasa-main" id="jocuri" aria-labelledby="titlu-pagina">
     <h1 class="titlu-pagina" id="titlu-pagina">Trei jocuri despre bani</h1>
@@ -102,9 +109,10 @@
     <ul class="jocuri">
       <li class="joc" id="joc-bursa" data-forma="bursa">
         <div class="joc-poster" aria-hidden="true">
-          <svg class="emblema" data-forma="bursa" focusable="false"></svg>
+          <img src="assets/clipuri/bursa.jpg" alt="" width="600" height="480" loading="lazy" decoding="async">
         </div>
         <div class="joc-text">
+          <span class="joc-nr" aria-hidden="true">01</span>
           <h2 class="joc-titlu" id="titlu-bursa">Banking</h2>
           <p class="joc-despre" id="despre-bursa">12 luni, șase feluri de a-ți ține banii, de la pușculiță la cripto. Afli cât risc îți asumi pentru un câștig.</p>
           <a class="buton-intra" href="jocuri/bursa/index.html" aria-describedby="despre-bursa">Intră<span class="ascuns-vizual"> în Banking</span></a>
@@ -113,9 +121,10 @@
 
       <li class="joc" id="joc-familia" data-forma="familia">
         <div class="joc-poster" aria-hidden="true">
-          <svg class="emblema" data-forma="familia" focusable="false"></svg>
+          <img src="assets/clipuri/familia.jpg" alt="" width="600" height="480" loading="lazy" decoding="async">
         </div>
         <div class="joc-text">
+          <span class="joc-nr" aria-hidden="true">02</span>
           <h2 class="joc-titlu" id="titlu-familia">The Breadwinner</h2>
           <p class="joc-despre" id="despre-familia">O familie de patru, 11.700 de lei și o lună de cumpărături, facturi și surprize. Afli cât rămâne deoparte.</p>
           <a class="buton-intra" href="jocuri/familia/index.html" aria-describedby="despre-familia">Intră<span class="ascuns-vizual"> în The Breadwinner</span></a>
@@ -124,25 +133,32 @@
 
       <li class="joc" id="joc-labirintul" data-forma="labirintul">
         <div class="joc-poster" aria-hidden="true">
-          <svg class="emblema" data-forma="labirintul" focusable="false"></svg>
+          <img src="assets/clipuri/labirintul.jpg" alt="" width="600" height="480" loading="lazy" decoding="async">
         </div>
         <div class="joc-text">
+          <span class="joc-nr" aria-hidden="true">03</span>
           <h2 class="joc-titlu" id="titlu-labirintul">The Maze</h2>
           <p class="joc-despre" id="despre-labirintul">Opt răscruci, câte patru uși. Afli ce fel de economisitor ești și în câte săptămâni ajungi la ce-ți dorești.</p>
           <a class="buton-intra" href="jocuri/labirintul/index.html" aria-describedby="despre-labirintul">Intră<span class="ascuns-vizual"> în The Maze</span></a>
         </div>
       </li>
     </ul>
+    <!-- Cititoarele de ecran află ce joc a venit în față când caruselul se rotește cu săgețile (js/carusel.js) -->
+    <p class="ascuns-vizual" aria-live="polite" data-carusel-anunt></p>
   </main>
+
+  <!-- Indiciul de sub carusel (doar în modul carusel, css/acasa.css) -->
+  <p class="carusel-indiciu" aria-hidden="true">Trage, folosește roata sau săgețile</p>
 
   <footer class="colt colt-jos">
     <p class="colt-text">Un proiect Equi5 pentru Banometru</p>
   </footer>
 
-  <script src="js/emblems.js"></script>
   <script src="js/acasa.js"></script>
   <script src="js/sticla.js"></script>
   <script src="js/logo-traseu.js"></script>
+  <script src="js/carusel-plan.js"></script>
+  <script type="module" src="js/carusel.js"></script>
   <script type="module" src="js/intro-sticla.js"></script>
 </body>
 </html>

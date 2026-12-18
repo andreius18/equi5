@@ -629,7 +629,42 @@ Notă pentru prima impresie: 8/10. A mers: intro-ul se înțelege și „arată 
 - **„O secundă goală” în timpul zborului:** pagina începea să intre abia la jumătatea zborului. **Reparat:** intră de la un sfert din zbor; logo-ul de cerneală din colț apare abia când ajunge cel de sticlă (`--intro-marca`).
 - Neschimbate (nu țin de 3B; vezi „De decis”): focusul de pe „Intră” e subțire (contur de 2 px, cerneală); pe telefon, în primul ecran se vede doar Banking (caruselul din 3C schimbă asta); numele jocurilor sunt în engleză; nu scrie cât durează un joc; în Banking scrie „Răspunsul rămâne doar pe telefonul tău” și pe calculator.
 
+## Sesiunea 3C: caruselul cu cele 3 jocuri și clipurile (gata, 18 decembrie 2026)
+Etapa 4 din `docs/PROMPT-3.md`. Fără skill de design (n-a fost nevoie; regula „unul pe etapă” e respectată). Documentația Three.js: Context7 (`VideoTexture`, `ShaderMaterial` și culorile). Lenis nu l-am folosit (vezi „Decizii”).
+
+### Clipurile (`assets/clipuri/`, făcute cu `unelte/clipuri.js`)
+- **Mărimea totală: 2,02 MB** pentru toate trei (limita era 6 MB): Banking 441 KB webm + 164 KB mp4 + 28 KB jpg; The Breadwinner 468 + 254 + 34 KB; The Maze 476 + 183 + 23 KB.
+- 600×480 (5:4), fără sunet, ~7 s fiecare, în buclă. webm VP9 (Chrome, Firefox, Android) și mp4 H.264 (Safari / iPhone); posterul jpg e un cadru din mijlocul clipului.
+- Ce se vede: **Banking**: pui 300 de lei în Depozit, apoi trec patru luni (cifrele din antet se schimbă, știri, tentația). **The Breadwinner**: lista, apoi magazinul (Matei strecoară ceva în coș, coșul se umple, raftul derulează). **The Maze**: întrebarea, alegi o ușă, drumul se desenează pe hartă, a doua răscruce.
+- **Cum le-am făcut:** `ffmpeg` nu e instalat, iar cel din Playwright știe doar VP9 (nu citește VP8, nu scrie mp4). Deci: Playwright joacă singur fiecare joc la 720×576 și păstrează cadrele ecranului cu ora lor (CDP screencast; înregistrarea video a Playwright n-are timpul exact al cadrelor, prima încercare a tăiat alături); apoi Chrome-ul instalat le redă pe un canvas și le înregistrează cu MediaRecorder, în webm și mp4. Pentru clipuri noi: `node unelte/clipuri.js` (scenariul fiecărui joc e în `SCENARII`).
+
+### Cum merge caruselul
+- `js/carusel-plan.js` (socotelile, testate) + `js/carusel.js` (scena). 6 ecrane pe un cilindru, camera în mijloc: fiecare joc de două ori, ca cercul să nu rămână gol (întrebarea „mai strâns sau repetat?” din referință).
+- Pornește doar când pagina are intro (`data-carusel="pornire"` în `<head>`); se pregătește în timpul intro-ului (Three.js e deja descărcat de intro, posterele sunt mici) și pune un `Promise` în `window.equi5Resurse`, deci logo-ul pleacă abia când caruselul e gata. Clasa `.carusel` pe `<html>` schimbă așezarea (sub intro, nevăzut). Clipurile pornesc după intro; doar cel din față merge, celelalte nici nu se descarcă până nu ajung în față.
+- **Gesturi:** roata (orizontal sau vertical), tragerea cu mouse-ul sau cu degetul (în orice direcție; spre stânga / în sus = următorul), săgețile, click pe un rând din listă, click pe un ecran din lateral. Click pe ecranul din față sau Enter pe „Intră” deschid jocul (direct; mărirea până umple pagina vine în 3D).
+- **Lista de jos** e chiar lista reală `<ul class="jocuri">`: rândul curent are `aria-current="true"`, propoziția și „Intră”. Pe celelalte, linkul „Intră în …” nu se vede, dar acoperă rândul: Tab pe el aduce jocul în față, iar săgețile din listă mută focusul pe „Intră” al jocului nou. Cine rotește cu săgețile fără focus în listă aude „The Maze, 3 din 3” (`aria-live`).
+- **Tab ascuns:** desenarea și clipul se opresc. **Telefon:** pixelRatio cel mult 1,5.
+- **Fallback-ul** (fără WebGL, „reduce motion”, „reduce transparency”, din fișier, teste): cardurile din 3A, acum cu posterul din clip (în loc de fasciculul de linii), fără numere.
+
+### Decizii (ale mele)
+- **Fără Lenis.** Pagina nu derulează, iar Lenis netezește derularea paginii. Inerția e în `js/carusel-plan.js` (~20 de rânduri, testată): ținta se mută cu fiecare gest, poziția o urmează exponențial, apoi „snap” pe un ecran. O singură librărie nouă pe pagină, nu două care fac același lucru.
+- **Sticla ecranelor e desenată în shader**, nu cu `MeshPhysicalMaterial` (refracția adevărată de pe 6 ecrane cu video ar fi costat prea mult pe telefon). Vezi `DESIGN.md`, „Ecranele caruselului”.
+- **Clipurile 5:4, aceleași pe calculator și pe telefon.** Pe telefon, ecranul are ~330 px: textul din clip e mic, dar mișcarea se vede.
+- **„Reduce transparency” = fără carusel**, ca la intro (ecranele și panoul sunt sticlă).
+- **Textele de pe carusel** stau pe treptele existente din `DESIGN.md` (0,8125rem, 1rem, 1,375rem), după detector.
+- **Lista numerotată:** decizia echipei (excepția din `CLAUDE.md`). Durata jocurilor nu apare. Focusul pe „Intră”: 3 px.
+- Propozițiile „ce afli” nu le-am trecut prin `copy-editing` / `humanizer` (au rămas cele din 3A).
+
+### Verificat
+- `node --test`: **249 / 249** (8 noi, `js/teste/carusel-plan.test.js`). **Toate cele 10 e2e trec**, inclusiv cel nou, `js/teste/acasa-carusel.e2e.js` (17 verificări: clipurile sub 6 MB; roata, săgețile, tragerea, lista, click pe ecrane, Tab și focusul de 3 px; contrast AA peste carusel; tab ascuns; click pe ecranul din față și Enter deschid jocul; 390×844 și 360×800 cu swipe, 44 px, pixelRatio 1,5; fps; fallback-urile). Ca `acasa-intro.e2e.js`, cere placa video.
+- **Fps pe telefon** (390×844, CPU 4×, Playwright cu placa video, carusel rotit de 9 ori în 4 s): **60,3 fps**, p95 16,8 ms, niciun cadru peste 16,8 ms.
+- chrome-devtools (Chrome-ul real): 1440×900 fără erori, caruselul pornește după intro; 390×844 cu CPU 4×, prima vizită: intro complet (gata la 3,4 s), apoi caruselul, pixelRatio 1,5, panoul de jos încape; 360×800 cu „reduce motion” și fără WebGL: fără carusel, fără Three.js descărcat, posterele încărcate, fără erori. Fps-ul nu se poate măsura acolo (fereastra din fundal desenează 1 cadru pe secundă, ca în 2A).
+- Detectorul Impeccable pe fișierele atinse: nicio problemă, doar recomandări (mărimile de text, aduse pe treptele existente; muchia albă a sticlei, care intră în excepție).
+- **Reparat pe drum (test care pica intermitent):** în `acasa-intro.e2e.js`, „rețea lentă” pica 3 din 4 rulări după carusel: când intro-ul renunța singur (nu prin plasa din `<head>`), logo-ul din mijloc dispărea dintr-odată, iar pagina apărea în 0,2 s, deci ~67 ms ecranul era aproape gol. Cursa exista și în 3B, dar caruselul o face mai des. Acum logo-ul din mijloc se stinge cât apare pagina (`html.intro-rapid .scena::before` în `css/acasa.css`): ecran gol 0 ms, 4 / 4 rulări trec.
+- Capturi și clip: `docs/capturi/3c/` (`carusel-1440.webm`: roata și tragerea; `1440-*`, `390-*`, `360-*`, `chrome-*`).
+
 ## Excepții Impeccable
+- **Sesiunea 3C:** nicio excepție nouă. Detectorul n-a semnalat ecranele de sticlă, aberația sau luminile din spatele lor.
 - **Sesiunea 3B:** nicio excepție nouă. Detectorul n-a semnalat logo-ul de sticlă, WebGL-ul sau fundalul scenei.
 - **Sesiunea 3A:** nicio excepție nouă. Detectorul n-a semnalat sticla cardurilor sau luminile paginii principale (0 anti-patterns); recomandările „design-system-color” despre `rgb(255 255 255 / …)` sunt muchia sticlei, deci intră în excepția existentă.
 - **Sticla (liquid glass)** e direcția aleasă, deci semnalările despre sticlă, glassmorphism și gradienții luciului nu se aplică (regula e în `CLAUDE.md`, la „Reguli de lucru permanente”). În `.impeccable/config.json` sunt oprite `radial-spotlight-glow`, `radial-halo`, `dark-glow` și `gpt-thin-border-wide-shadow`, doar pentru `css/sticla.css` și `js/sticla.js`. Impeccable n-are o regulă separată pentru „glassmorphism”; acestea 4 sunt cele care prind luciul și muchia sticlei.
@@ -641,7 +676,20 @@ Notă pentru prima impresie: 8/10. A mers: intro-ul se înțelege și „arată 
 - **Sesiunea 2B:** nicio excepție nouă. Detectorul n-a semnalat sticla din `componente.css` sau de pe cardurile noi; singura lui semnalare (card în card în Familia) era reală și a fost reparată.
 - **Sesiunea 2A:** detectorul n-a semnalat nimic despre sticlă, gradienți sau luminile din fundal (nici în `css/fundal.css`), deci n-a fost nevoie de excepții noi în `.impeccable/config.json`.
 
-## Unde am rămas (sesiunea 3B, 18 decembrie 2026: Promptul 3, etapele 1, 2 și 3 gata; plus reparația de după 3B)
+## Unde am rămas (sesiunea 3C, 18 decembrie 2026: Promptul 3, etapele 1–4 gata)
+
+### Sesiunea 3C
+- **Gata:** etapa 4, caruselul și clipurile (`js/carusel-plan.js`, `js/carusel.js`, `assets/clipuri/`, `unelte/clipuri.js`, „Carusel” în `css/acasa.css`, panoul în `css/sticla.css`), cu teste (`carusel-plan.test.js`, `acasa-carusel.e2e.js`). Pagina merge: jocurile se deschid (click pe ecran, Enter, „Intră”), „Înapoi” revine pe ea, toate testele trec. Detaliile: „Sesiunea 3C”, mai sus. **Clipurile: 2,02 MB în total.**
+- **Început și neterminat:** nimic pe jumătate. „Intră” deschide jocul direct; mărirea ecranului nu e începută.
+- **Următorul pas exact (sesiunea 3D, etapele 5 și 6):** (5) „Intră” / click / Enter: ecranul din față se mărește până umple pagina (în `intra()` din `js/carusel.js`), apoi se deschide jocul; „Înapoi” din jocuri duce la carusel fără intro lung, cu jocul din care vii în față (de exemplu `index.html#banking` sau `sessionStorage`, citit de `js/carusel.js` ca poziție de start), și actualizarea `js/teste/inapoi-ecran.e2e.js`; verificarea fallback-urilor. În Banking, „Răspunsul rămâne doar pe telefonul tău” devine „… pe dispozitivul tău” (doar textul). (6) Performanța: vezi riscul de mai jos (caruselul întârzie pornirea intro-ului cu ~0,3 s pe CPU 4×); prima afișare utilă pe rețea medie; finisarea. La final: sub-agentul „elev care intră prima oară” și raportul final pentru tot Promptul 3.
+- **De decis de echipă (din 3C):**
+  - Uitați-vă la clipuri (`assets/clipuri/*.webm`): sunt momentele bune? Se refac cu `node unelte/clipuri.js` (scenariile sunt la începutul fișierului).
+  - Pe telefon, textul din clipuri e mic (ecranul are ~330 px). Vreți clipuri separate pentru telefon (înguste, înregistrate la 390 px)? Ar adăuga ~1,5 MB.
+  - Fiecare joc apare de două ori pe cerc (6 ecrane). Alternativa: doar 3 ecrane, mai strânse.
+- **Riscuri:**
+  - **A doua vizită pe un telefon lent:** intro-ul scurt (limita 1,8 s) renunță pe CPU 4× și pagina apare direct. Așa era și în 3B (verificat cu caruselul oprit), dar caruselul, care se pregătește în același timp, mută pornirea intro-ului cu ~0,3 s mai târziu (compilarea shaderelor la 941 ms față de 604 ms).
+  - Dacă intro-ul renunță (rețea lentă) și caruselul e gata după, pagina trece de la carduri la carusel sub ochii omului (cu estompare). Nu l-am văzut în probe.
+  - mp4-ul e scris de Chrome (MediaRecorder): merge în Chrome, dar pe un iPhone real nu l-am încercat.
 
 ### Bug raportat după 3B: „intro-ul nu apare, ecran gol, apoi jocurile statice, fără logo”
 **Reprodus** (Playwright pe placa video și chrome-devtools, fără să schimb nimic întâi):
@@ -666,21 +714,20 @@ Notă pentru prima impresie: 8/10. A mers: intro-ul se înțelege și „arată 
 ### Sesiunea 3B
 - **Gata:** etapa 3, logo-ul Equi5 din sticlă 3D și intro-ul (`js/logo-traseu.js`, `js/intro-plan.js`, `js/intro-sticla.js`, secțiunea „Intro” din `css/acasa.css`, harta de import din `index.html`), cu teste (`intro-plan.test.js`, `logo-traseu.test.js`, `acasa-intro.e2e.js`). Pagina merge: jocurile se deschid, „Înapoi” revine pe ea (cu intro-ul scurt), toate testele trec. Detaliile: „Sesiunea 3B”, mai sus.
 - **Început și neterminat:** nimic pe jumătate. Caruselul nu e început. După intro, scena 3D e scoasă de tot; `.scena` e din nou goală și ascunsă.
-- **Următorul pas exact (sesiunea 3C, etapa 4):** caruselul cu cele 3 jocuri. Întâi Context7 pentru Three.js (shader pentru ecranele curbate) și Lenis. Clipurile: Playwright are un ffmpeg propriu (`%LOCALAPPDATA%\ms-playwright\ffmpeg-1013`), `ffmpeg` de sistem nu e instalat. Caruselul pornește la evenimentul `equi5:intro-gata` (vine și când intro-ul e sărit sau n-a rulat deloc: atunci ascultă și `data-intro` = `fara` / `renuntat` / `gata`); resursele lui (posterul primului ecran) le pune în `window.equi5Resurse`, ca logo-ul să plece abia când sunt gata. Harta de import pentru `three` e deja în `index.html`. Hotărâți înainte: lista „01 / 02 / 03” și numele din listă (vezi „De decis”, mai jos).
+- **Următorul pas exact (sesiunea 3C, etapa 4):** caruselul cu cele 3 jocuri. Întâi Context7 pentru Three.js (shader pentru ecranele curbate) și Lenis. Clipurile: Playwright are un ffmpeg propriu (`%LOCALAPPDATA%\ms-playwright\ffmpeg-1013`), `ffmpeg` de sistem nu e instalat. Caruselul pornește la evenimentul `equi5:intro-gata` (vine și când intro-ul e sărit sau n-a rulat deloc: atunci ascultă și `data-intro` = `fara` / `renuntat` / `gata`); resursele lui (posterul primului ecran) le pune în `window.equi5Resurse`, ca logo-ul să plece abia când sunt gata. Harta de import pentru `three` e deja în `index.html`. **Decis de echipă (18 decembrie 2026) pentru 3C:** lista de la carusel e „01 Banking, 02 The Breadwinner, 03 The Maze” (excepția e trecută în `CLAUDE.md`, „Ce NU facem”); pe pagină nu scrie cât durează jocurile; focusul de pe „Intră” e mai gros decât conturul de acum (2 px). **Pentru 3D:** în Banking (`jocuri/bursa/index.html`), „Răspunsul rămâne doar pe telefonul tău” devine „Răspunsul rămâne doar pe dispozitivul tău” (doar textul, logica nu se schimbă).
 - **De decis de echipă (din 3B):**
   - **Logo-ul 3D e refăcut după măsurători**, nu vectorizat automat; fasciculul de linii fine e aproximat. Uitați-vă la `docs/capturi/3b/intro-1440-1800ms.png` și spuneți dacă seamănă destul cu logo-ul.
   - **Tuburile sunt cu ~19% mai groase** decât liniile din logo (ca sticla să se vadă). Se schimbă cu `RAZA` din `js/intro-sticla.js` (8 = exact ca în PNG).
   - La prima vizită, cât se descarcă Three.js, se vede logo-ul static în mijloc (din reparația de după 3B; înainte era doar ceață).
   - Fără intro și când browserul desenează WebGL pe procesor (calculatoare fără placă video), și cu „reduce transparency”.
-  - Din testul elevului: vreți pe pagină cât durează fiecare joc (de exemplu „~5 minute”)? Focusul pe „Intră” mai gros? În Banking, „Răspunsul rămâne doar pe telefonul tău” apare și pe calculator (text din joc, nu l-am schimbat: „pe dispozitivul tău”?).
+  - Din testul elevului (durata jocurilor, focusul pe „Intră”, textul din Banking): **decis**, vezi „Următorul pas exact”, mai sus.
 
 ### Sesiunea 3A
 - **Gata:** etapa 1 (referința, `docs/PRIMA-PAGINA-REFERINTA.md`) și etapa 2 (pagina veche arhivată în `_arhiva-prima-pagina/`, scheletul accesibil în `index.html` + `css/acasa.css` + `js/acasa.js`, testul `js/teste/acasa-schelet.e2e.js`). Pagina merge: jocurile se deschid, „Înapoi” revine pe ea, toate testele trec. Detaliile: „Sesiunea 3A”, mai sus.
 - **Început și neterminat:** nimic pe jumătate. `.scena` e un loc gol, ascuns, pregătit pentru 3B.
 - **Următorul pas exact (sesiunea 3B, etapa 3):** logo-ul Equi5 din sticlă 3D. Întâi Context7 pentru Three.js (versiunea actuală, `MeshPhysicalMaterial`: transmission, ior, thickness, dispersion), apoi: încerci vectorizarea `assets/logo/equi5-logo-cerneala.png` și extrudarea (SVG → `ExtrudeGeometry`); dacă iese prost, refaci „Equi5” din text Nunito Sans (`TextGeometry` / font convertit). Scena în `.scena` (canvas fix, `aria-hidden`), lumina refractată = ceața cu cele trei tente; pornire din `js/acasa.js` (sau un modul nou documentat). Intro ≤ 3–4 s, sărit cu click / tastă / scroll, scurt la a doua vizită în sesiune (`sessionStorage`). Fără WebGL sau cu „reduce motion”: logo static (imaginea de acum). La final: sub-agentul „elev care intră prima oară”.
 - **De decis de echipă (din 3A):**
-  - **Lista numerotată „01 / 02 / 03”** cerută în Promptul 3 (jos în stânga, la carusel) se bate cu regula din `CLAUDE.md`, „Ce NU facem”: „01 / 02 / 03 (jocurile nu sunt o ordine)”. Scheletul nu are numere. Spuneți-ne dacă le vreți în 3C (și atunci schimbăm regula) sau rămâne lista fără numere.
-  - **Numele din listă:** promptul scrie „01 Banking, 02 Familia, 03 Labirintul”, dar pe ecran jocurile se numesc Banking, The Breadwinner, The Maze. Scheletul folosește numele de pe ecran.
+  - **Lista numerotată „01 / 02 / 03” și numele din listă: decis (18 decembrie 2026):** „01 Banking, 02 The Breadwinner, 03 The Maze”, cu excepția trecută în `CLAUDE.md`.
   - **Textele de pe pagină** („Trei jocuri despre bani”, „Scurte, fără cont, pe telefon sau pe calculator. Alege unul.”, cele trei propoziții, „Ora la noi”) sunt noi; verificați-le.
   - `.impeccable/design.json` trebuie regenerat după `DESIGN.md` (`/impeccable document` sau `doctor`).
 
@@ -736,8 +783,8 @@ Nimic pe jumătate. Promptul 2 (sesiunile 2A–2E) e terminat.
 - Două cifre de pe ecran, din The Maze (19 „investiții”, 25 „să economisească”), nu sunt în lista verificată. Vezi `docs/CIFRE-SONDAJ.md`.
 
 ## Teste: ce rulează și ce nu
-- **`node --test`** (din `equi5-site`): **239 trec, 0 pică** (ultima rulare: sesiunea 3B; 13 noi în `intro-plan.test.js` și `logo-traseu.test.js`). Sunt 220 de dinainte plus 6 noi: 3 în `js/teste/lei.test.js` și 3 în `scop-familie.test.js` (limita de 5 ani).
-- **e2e** (din 3B și `js/teste/acasa-intro.e2e.js`, care cere placa video; toate nouă trec după sesiunea 3B) (`jocuri/bursa/teste/sume-campuri.e2e.js`, `js/teste/inapoi-ecran.e2e.js` din 2B `js/teste/tinte-44.e2e.js`, din 2C `jocuri/bursa/teste/grafic-forma.e2e.js` și `jocuri/labirintul/teste/tentatie-focus.e2e.js`, din 2D `jocuri/familia/teste/stari-forma.e2e.js`, din 2E `jocuri/labirintul/teste/card-png.e2e.js`, din 3A `js/teste/acasa-schelet.e2e.js`): **toate opt trec** după sesiunea 3A. Rulare (PowerShell): `$env:PLAYWRIGHT="<cale spre node_modules\playwright>"; node js/teste/inapoi-ecran.e2e.js`.
+- **`node --test`** (din `equi5-site`): **249 trec, 0 pică** (ultima rulare: sesiunea 3C, 8 noi în `carusel-plan.test.js`; înainte, în 3B, 13 noi în `intro-plan.test.js` și `logo-traseu.test.js`). Sunt 220 de dinainte plus 6 noi: 3 în `js/teste/lei.test.js` și 3 în `scop-familie.test.js` (limita de 5 ani).
+- **e2e: zece, toate trec după sesiunea 3C** (nou: `js/teste/acasa-carusel.e2e.js`, cere placa video, ca `acasa-intro.e2e.js`). Lista de dinainte: (din 3B și `js/teste/acasa-intro.e2e.js`, care cere placa video; toate nouă trec după sesiunea 3B) (`jocuri/bursa/teste/sume-campuri.e2e.js`, `js/teste/inapoi-ecran.e2e.js` din 2B `js/teste/tinte-44.e2e.js`, din 2C `jocuri/bursa/teste/grafic-forma.e2e.js` și `jocuri/labirintul/teste/tentatie-focus.e2e.js`, din 2D `jocuri/familia/teste/stari-forma.e2e.js`, din 2E `jocuri/labirintul/teste/card-png.e2e.js`, din 3A `js/teste/acasa-schelet.e2e.js`): **toate opt trec** după sesiunea 3A. Rulare (PowerShell): `$env:PLAYWRIGHT="<cale spre node_modules\playwright>"; node js/teste/inapoi-ecran.e2e.js`.
 - **Playwright, runda de închidere:**
   - la 1440×900, 390×844 și 360×800: pagina principală, Banking (tentația), Familia (raftul) și Labirint (provocarea);
   - fără erori în consolă, fără scroll orizontal, butoanele de tentație au 44 px;

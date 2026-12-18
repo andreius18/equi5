@@ -6,6 +6,26 @@ Datele exacte ale etapelor 1–3 nu au fost notate atunci. Pentru ele scrie doar
 
 ---
 
+## 18 decembrie 2026: sesiunea 3C, caruselul cu cele 3 jocuri și clipurile
+**Ce s-a schimbat**
+- **Clipurile** (`assets/clipuri/`): Banking, The Breadwinner, The Maze, câte ~7 s, 600×480, fără sunet; webm (VP9) + mp4 (H.264) + poster jpg; **2,02 MB în total**. Făcute cu `unelte/clipuri.js` (Playwright joacă jocul, Chrome-ul instalat recodează; ffmpeg nu e instalat).
+- **Caruselul** (`js/carusel.js`, modul ES, Three.js 0.187.0): 6 ecrane curbate din sticlă pe un cilindru (fiecare joc de două ori), clipul jocului pe fiecare, doar cel din față merge; tenta jocului ca lumină în spate; îndoire și aberație cromatică discretă pe margini când se mișcă. Roata, tragerea, swipe-ul, săgețile, lista; click pe ecranul din față sau Enter deschid jocul. Se oprește când tab-ul e ascuns; pixelRatio cel mult 1,5 pe telefon.
+- **Socotelile** (`js/carusel-plan.js`): jocul din față, inerția și „snap”-ul (în loc de Lenis), roata, aruncarea, cadrul camerei.
+- Reparat: pe rețea lentă, când intro-ul renunța singur, ecranul era ~67 ms aproape gol; acum logo-ul din mijloc se stinge cât apare pagina (`css/acasa.css`, „intro-rapid”).
+- `index.html`: `.carusel-scena`, numerele „01–03” din listă, posterele din clipuri (în locul fasciculului de linii; `emblems.js` nu mai e pe pagina principală), indiciul, anunțul pentru cititoare de ecran. `css/acasa.css`: secțiunea „Carusel”; focusul pe „Intră” de 3 px. `css/sticla.css`: panoul de jos și rândul curent.
+
+**Teste:** `node --test` 249 / 249 (8 noi: `carusel-plan.test.js`). Toate cele 10 e2e trec; nou: `js/teste/acasa-carusel.e2e.js` (17 verificări). Fps pe telefon (390×844, CPU 4×, în rotire): 60,3. chrome-devtools la 1440×900, 390×844 (CPU 4×) și 360×800 (reduce motion, fără WebGL): fără erori, fără scroll orizontal. Detectorul Impeccable: nicio problemă nouă. Capturi și clip: `docs/capturi/3c/`.
+
+---
+
+## 18 decembrie 2026: deciziile echipei pentru 3C și 3D
+- 3C: lista de la carusel e „01 Banking, 02 The Breadwinner, 03 The Maze” (excepție nouă în `CLAUDE.md`, „Ce NU facem”); pe pagină nu scrie durata jocurilor; focusul de pe „Intră” devine mai gros.
+- 3D: în Banking, „doar pe telefonul tău” devine „doar pe dispozitivul tău” (doar textul).
+
+Doar documentația (`CLAUDE.md`, `REDESIGN-STARE.md`); codul se schimbă în sesiunile respective. Teste: nu era nimic de rulat.
+
+---
+
 ## 18 decembrie 2026: reparație după 3B, „intro-ul nu apare, ecranul e gol”
 **Cauza:** deschisă cu dublu-click (`file://`), browserul blochează modulul intro-ului, iar pagina rămânea ascunsă 2,3 s. Pe linkul GitHub e încă pagina veche (3A și 3B nu sunt comise). Euristica „fără placă video” nu exclude Intel / AMD integrate (nu era cauza).
 **Ce s-a schimbat**

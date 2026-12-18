@@ -36,6 +36,8 @@ body.acasa {
   overflow-x: clip;
 }
 html[data-acasa] :focus-visible { outline: 2px solid var(--acasa-text); outline-offset: 3px; }
+/* „Intră”: focus mai gros (decis de echipă, 3C), ca să se vadă și peste sticla nuanțată */
+html[data-acasa] .buton-intra:focus-visible { outline-width: 3px; outline-offset: 3px; }
 
 /* ---------- Colțurile: text mic, ca pe marginea unei bancnote ---------- */
 .colt {
@@ -69,6 +71,8 @@ html[data-acasa] :focus-visible { outline: 2px solid var(--acasa-text); outline-
 
 /* ---------- Conținutul ---------- */
 .scena { display: none; }  /* scena WebGL: se arată doar cât rulează intro-ul (mai jos, „Intro”) */
+/* Caruselul, numerele din listă și indiciul există doar în modul carusel (mai jos, „Carusel”) */
+.carusel-scena, .joc-nr, .carusel-indiciu { display: none; }
 
 .acasa-main {
   width: min(100%, 78rem);
@@ -107,26 +111,21 @@ html[data-acasa] :focus-visible { outline: 2px solid var(--acasa-text); outline-
   padding: 0.625rem;
   border-radius: var(--raza-mare);
 }
-/* Posterul: din 3C aici va sta captura din joc. Până atunci, fasciculul de linii al jocului peste lumina lui. */
+/* Posterul: un cadru din clipul jocului (assets/clipuri/, din 3C), peste lumina lui */
 .joc-poster {
   position: relative;
   aspect-ratio: 16 / 10;
   overflow: hidden;
   border-radius: calc(var(--raza-mare) - 0.625rem);  /* concentric cu cardul */
 }
-.joc-poster .emblema {
+.joc-poster img {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
   max-width: none;
-}
-.joc-poster .emblema path {
-  fill: none;
-  stroke: var(--accent);
-  stroke-width: 1;
-  vector-effect: non-scaling-stroke;
-  opacity: 0.55;
+  object-fit: cover;
+  object-position: top center;   /* antetul jocului rămâne în cadru */
 }
 .joc-text {
   display: flex;
@@ -181,12 +180,12 @@ html[data-acasa] :focus-visible { outline: 2px solid var(--acasa-text); outline-
 /* Lățirea: titlul jocului se lățește când îl alegi (hover sau focus) */
 @media (prefers-reduced-motion: no-preference) {
   .joc-titlu { transition: font-stretch 0.5s var(--iesire); }
-  .joc-poster .emblema { transition: transform 0.8s var(--iesire); }
+  .joc-poster img { transition: transform 0.8s var(--iesire); }
   .buton-intra { transition: background-color 0.15s ease, color 0.15s ease, scale 0.12s ease; }
   .joc:hover .joc-titlu,
   .joc:focus-within .joc-titlu { font-stretch: 125%; }
-  .joc:hover .joc-poster .emblema,
-  .joc:focus-within .joc-poster .emblema { transform: scale(1.04); }
+  .joc:hover .joc-poster img,
+  .joc:focus-within .joc-poster img { transform: scale(1.04); }
 }
 
 /* ---------- Telefon ---------- */
@@ -221,8 +220,19 @@ html.intro:not(.intro-iese) .scena::before {
   background: url("../assets/logo/equi5-logo-cerneala.png") center / min(62vw, 820px) auto no-repeat;
   transition: opacity 0.15s linear;
 }
+/* Intro-ul a renunțat (rețea lentă) sau a fost sărit înainte să apară: logo-ul din mijloc se stinge cât apare
+   pagina (0,2 s, „intro-rapid” mai jos), ca ecranul să nu fie gol nicio clipă (până în 3C dispărea dintr-odată) */
+html.intro-rapid .scena { display: block; position: fixed; inset: 0; z-index: 20; pointer-events: none; }
+html.intro-rapid .scena::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: url("../assets/logo/equi5-logo-cerneala.png") center / min(62vw, 820px) auto no-repeat;
+  animation: intro-stinge 0.2s ease both;
+}
+@keyframes intro-stinge { to { opacity: 0; } }
 @media (pointer: coarse), (max-width: 699px) {
-  html.intro:not(.intro-iese) .scena::before { background-size: 84vw auto; }
+  html:is(.intro:not(.intro-iese), .intro-rapid) .scena::before { background-size: 84vw auto; }
 }
 /* Când pornește animația 3D (data-intro-pornire), logo-ul static pleacă mai repede decât apare canvasul (0,3 s),
    ca să nu se vadă două logo-uri suprapuse */
@@ -236,7 +246,7 @@ html.intro[data-intro-pornire] .scena::before { opacity: 0; }
   opacity: 0;   /* apare din ceață (GSAP) */
 }
 /* 0,001, nu 0: browserul pictează conținutul (sticla cardurilor) încă de sub scenă, ca la intrare să nu sară cadre */
-html.intro :is(.marca img, .colt-text, .acasa-main, .colt-jos) { opacity: 0.001; }
+html.intro :is(.marca img, .colt-text, .acasa-main, .colt-jos, .carusel-scena) { opacity: 0.001; }
 
 /* Intrarea paginii, după ce logo-ul a ajuns în colț: logo-ul obișnuit îl înlocuiește pe cel de sticlă,
    titlul se lățește (gestul nostru), apoi cardurile urcă în cascadă scurtă */
@@ -246,10 +256,125 @@ html.intro-intrare :is(.colt-text, .colt-jos) { animation: intro-apare 0.6s var(
 html.intro-intrare .titlu-pagina { animation: intro-latire 1s var(--iesire) both; }
 html.intro-intrare .intro-pagina { animation: intro-urca 0.8s var(--iesire) 0.12s both; }
 html.intro-intrare .joc { animation: intro-urca 0.9s var(--iesire) calc(0.2s + var(--i, 0) * 0.08s) both; }
+html.intro-intrare .carusel-scena { animation: intro-apare 0.9s var(--iesire) both; }
 .joc:nth-child(2) { --i: 1; }
 .joc:nth-child(3) { --i: 2; }
 /* Intro-ul n-a apucat să apară (rețea lentă, sărit devreme): pagina vine imediat, cu o estompare scurtă */
-html.intro-rapid :is(.marca img, .colt-text, .acasa-main, .colt-jos) { animation: intro-apare 0.2s ease both; }
+html.intro-rapid :is(.marca img, .colt-text, .acasa-main, .colt-jos, .carusel-scena) { animation: intro-apare 0.2s ease both; }
 @keyframes intro-apare { from { opacity: 0.001; } }
 @keyframes intro-latire { from { opacity: 0.001; font-stretch: 75%; } }
 @keyframes intro-urca { from { opacity: 0.001; transform: translateY(1.5rem); } }
+
+/* ---------- Carusel (sesiunea 3C, js/carusel.js) ----------
+   Clasa .carusel pe <html> o pune js/carusel.js abia când scena e gata (altfel rămân cardurile de mai sus).
+   Pagina nu mai derulează: roata, degetul și săgețile învârt caruselul. Canvasul stă pe tot ecranul, dedesubt;
+   deasupra: colțul de sus și, jos în stânga, panoul cu titlul și lista numerotată (01 Banking, 02 The Breadwinner,
+   03 The Maze). Rândul curent are propoziția și „Intră”; celelalte, doar numărul și numele.
+   Numerele sunt excepția decisă de echipă la regula „fără 01 / 02 / 03” (CLAUDE.md, „Ce NU facem”).
+   Sticla panoului: css/sticla.css („Pagina principală, caruselul”). */
+html.carusel { overflow: hidden; overscroll-behavior: none; }
+html.carusel body.acasa { height: 100svh; min-height: 0; overflow: hidden; }
+html.carusel .carusel-scena {
+  display: block;
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  touch-action: none;            /* degetul învârte caruselul, nu pagina */
+}
+.carusel-scena canvas { display: block; width: 100%; height: 100%; cursor: grab; }
+.carusel-scena canvas.peste-ecran { cursor: pointer; }
+html.carusel-trage .carusel-scena canvas { cursor: grabbing; }
+/* Colțurile și panoul stau deasupra canvasului; doar ce se apasă prinde clicul (restul trece spre carusel) */
+html.carusel :is(.colt-sus, .colt-jos, .acasa-main) { position: fixed; z-index: 2; pointer-events: none; }
+html.carusel :is(.marca, .acasa-main) { pointer-events: auto; }
+html.carusel .colt-sus { inset: 0 0 auto; }
+html.carusel .colt-jos { inset: auto 0 0 auto; }
+
+html.carusel .acasa-main {
+  left: var(--pad);
+  bottom: max(var(--pad), env(safe-area-inset-bottom));
+  width: min(25rem, 100% - 2 * var(--pad));
+  margin: 0;
+  padding: 1.1rem 0.75rem 0.75rem;
+  border-radius: var(--raza-mare);
+}
+html.carusel .titlu-pagina { font-size: 1.375rem; max-width: none; padding-inline: 0.5rem; }
+html.carusel .intro-pagina { margin: 0.35rem 0 0; padding-inline: 0.5rem; font-size: 0.8125rem; }
+html.carusel .jocuri { display: block; margin: 0.9rem 0 0; }
+html.carusel .joc {
+  display: flex;
+  flex-direction: row;
+  padding: 0;
+  border-radius: var(--raza-mijlocie);
+}
+html.carusel .joc > .joc-text { min-height: 44px; }   /* și rândurile strânse sunt ținte de atins */
+html.carusel .joc + .joc { margin-top: 0.25rem; }
+html.carusel .joc-poster { display: none; }
+html.carusel .joc-text {
+  display: grid;
+  grid-template-columns: 2.25rem 1fr;
+  align-items: center;
+  gap: 0.35rem 0.5rem;
+  padding: 0.6rem 0.75rem;
+}
+html.carusel .joc-nr {
+  display: block;
+  justify-self: start;
+  padding: 0.1rem 0.45rem;
+  border-radius: var(--raza-pilula);
+  font-size: 0.8125rem;
+  font-weight: var(--bold);
+  font-variant-numeric: tabular-nums;
+  color: var(--acasa-text-2);
+}
+html.carusel .joc-titlu { font-size: 1rem; font-stretch: 100%; letter-spacing: 0; }
+html.carusel .joc-despre { grid-column: 2; font-size: 1rem; }
+html.carusel .joc-text > .buton-intra { grid-column: 2; justify-self: start; margin-top: 0.2rem; min-height: 44px; }
+/* Rândurile care nu sunt în față: doar numărul și numele. Linkul lor rămâne (Tab, cititoare de ecran):
+   nu se vede, dar se întinde peste rând (::after), iar focusul lui se vede pe tot rândul. */
+html.carusel .joc:not(.curent) .joc-despre { display: none; }
+html.carusel .joc:not(.curent) .buton-intra {
+  position: static;
+  width: 0;
+  height: 0;
+  min-height: 0;
+  padding: 0;
+  margin: 0;
+  border: 0;
+  font-size: 0;
+  overflow: visible;
+}
+html.carusel .joc .buton-intra::after { border-radius: var(--raza-mijlocie); }
+html.carusel .joc:not(.curent) .buton-intra:focus-visible { outline: none; }
+html.carusel .joc:not(.curent):has(.buton-intra:focus-visible) { outline: 3px solid var(--acasa-text); outline-offset: 2px; }
+/* Forma rândului curent: numărul devine o pastilă plină (nu se schimbă doar culoarea) */
+html.carusel .joc.curent .joc-nr { background: var(--acasa-text); color: var(--ceata); }
+@media (hover: hover) {
+  html.carusel .joc:not(.curent):hover { background-color: color-mix(in srgb, var(--tenta) 18%, transparent); }
+}
+/* Lista e o roată mică: rândul curent iese puțin spre dreapta, ca ecranul din față pe cilindru */
+html.carusel .joc.curent { transform: translateX(0.5rem); }
+@media (prefers-reduced-motion: no-preference) {
+  html.carusel .joc { transition: transform 0.45s var(--iesire), background-color 0.2s ease; }
+}
+html.carusel .carusel-indiciu {
+  display: block;
+  position: fixed;
+  right: var(--pad);
+  bottom: calc(max(var(--pad), env(safe-area-inset-bottom)) + 2rem);
+  margin: 0;
+  font-size: 0.8125rem;
+  color: var(--acasa-text-2);
+  pointer-events: none;
+}
+
+/* Telefon: panoul de jos ocupă toată lățimea; creditul de jos pleacă (echipa e scrisă și sus, în colț) */
+@media (max-width: 699px) {
+  html.carusel .acasa-main { right: var(--pad); width: auto; padding-top: 0.9rem; }
+  html.carusel .intro-pagina { display: none; }
+  html.carusel .jocuri { margin-top: 0.6rem; }
+  html.carusel .joc-text { padding-block: 0.45rem; }
+  html.carusel .joc.curent { transform: none; }
+  html.carusel .colt-jos { display: none; }
+  html.carusel .carusel-indiciu { right: auto; left: 50%; bottom: auto; top: 56svh; translate: -50% 0; white-space: nowrap; }
+}
