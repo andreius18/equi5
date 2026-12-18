@@ -5,6 +5,7 @@ var BankingFinal = (function () {
   var node = typeof module !== 'undefined';
   var M = node ? require('./banking-motor.js') : BankingMotor;
   var Z = node ? require('./zona-risc.js') : ZonaRisc;
+  var Fa = node ? require('./banking-fantome.js') : BankingFantome; // se încarcă înaintea acestui fișier
   var D = M.DATE;
   var lei = M.leiText;
 
@@ -21,13 +22,13 @@ var BankingFinal = (function () {
     if (!p) return null;
     if (p.procent === null) return 'Suma pentru ' + p.scop.pentru + ' e încă de stabilit.';
     return p.atins ? 'Ai strâns pentru ' + p.scop.pentru + '!'
-      : 'Îți mai lipsesc ' + Math.ceil(p.lipsesc).toLocaleString('de-DE') + ' de lei pentru ' + p.scop.pentru + '.';
+      : 'Îți mai lipsesc ' + lei(Math.ceil(p.lipsesc)) + ' pentru ' + p.scop.pentru + '.';
   }
 
-  // 2. Tu față de Pușculiță: dacă țineai totul în Pușculiță = start + buzunar − surprize
+  // 2. Tu față de Pușculiță. Cifra „totul în Pușculiță” vine de la fantoma Pușculiță (banking-fantome.js),
+  // care trece prin același an cu motorul jocului: start + toți banii de buzunar − surprizele.
   function comparatiePusculita(s) {
-    var surprize = s.surprize.reduce(function (a, x) { return a + (typeof x.suma === 'number' ? x.suma : 0); }, 0);
-    var doarPusculita = D.bani.start + s.buzunarPrimit - surprize;
+    var doarPusculita = Fa.total('pusculita');
     var tu = M.total(s);
     return { tu: tu, doarPusculita: doarPusculita,
       text: 'Tu: ' + lei(tu) + ' · Dacă țineai totul în Pușculiță: ' + lei(doarPusculita) + '.' };

@@ -18,13 +18,18 @@
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
 
-/* ---------- Culori, fonturi și greutăți (schimbă-le aici, se schimbă peste tot) ---------- */
+/* ---------- Paleta „liquid glass” (sesiunea 2A): 6 tente, apoi fonturi și greutăți ----------
+   Lumea e deschisă: ceață + cerneală. Fiecare joc are o tentă discretă, desaturată, folosită ca lumină
+   în fundal (css/fundal.css) și, mai închisă, ca singurul accent de pe ecran. Valorile pe roluri pentru
+   jocuri sunt în css/tokens-jocuri.css. Pagina principală își ține încă culorile vechi în css/home.css,
+   până o înlocuim (Promptul 3). */
 :root {
-  --hartie: #E6ECE4;     /* fundal intro, text pe panouri */
-  --cerneala: #1B2430;   /* text principal, logo */
-  --bursa: #23466E;      /* Albastru 100 */
-  --familia: #A8325E;    /* Carmin 10 */
-  --labirintul: #5B3F8C; /* Violet 5 */
+  --ceata: oklch(0.972 0.006 250);          /* fundalul luminos */
+  --cerneala: #1B2430;                      /* textul, logo-ul */
+  --tenta-bursa: oklch(0.80 0.055 245);     /* albastru-ceață: lumina din Banking */
+  --tenta-familia: oklch(0.80 0.055 12);    /* trandafir prăfuit: lumina din The Breadwinner */
+  --tenta-labirint: oklch(0.80 0.055 295);  /* lavandă: lumina din The Maze */
+  --tenta-calda: oklch(0.92 0.045 80);      /* lumina caldă, comună, amestecată cu tenta jocului */
 
   --font-titlu: "Nunito Sans", system-ui, sans-serif;
   --font-text: "Nunito Sans", system-ui, sans-serif;
@@ -51,18 +56,19 @@ body {
   font-size: 1rem;
   line-height: 1.5;
   color: var(--cerneala);
-  background: var(--hartie);
+  background: var(--ceata);
   -webkit-font-smoothing: antialiased;
 }
 h1, h2, p { margin: 0; }
 img, svg { display: block; max-width: 100%; }
 a { color: inherit; }
 
-::selection { background: var(--cerneala); color: var(--hartie); }
+::selection { background: var(--cerneala); color: var(--ceata); }
 
-/* Focus vizibil la tastatură: contur Hârtie, cu spațiu față de element */
+/* Focus vizibil la tastatură: contur de cerneală, cu spațiu față de element
+   (pe panourile colorate ale paginii principale, conturul e deschis: css/home.css) */
 :focus-visible {
-  outline: 2px solid var(--hartie);
+  outline: 2px solid var(--cerneala);
   outline-offset: 4px;
 }
 
@@ -74,97 +80,4 @@ a { color: inherit; }
   white-space: nowrap;
 }
 
-/* ---------- Paginile jocurilor (în lucru) ---------- */
-.pagina-joc {
-  min-height: 100vh;
-  min-height: 100dvh;
-  display: flex;
-  flex-direction: column;
-  justify-content: flex-end;
-  padding: clamp(1.5rem, 5vw, 4rem);
-  background: var(--culoare-joc);
-  color: var(--hartie);
-}
-.pagina-joc main {
-  display: flex;
-  flex-direction: column;
-  gap: 1rem;
-}
-.joc-bursa { --culoare-joc: var(--bursa); }
-.joc-familia { --culoare-joc: var(--familia); }
-.joc-labirintul { --culoare-joc: var(--labirintul); }
-
-.pagina-joc h1 {
-  font-family: var(--font-titlu);
-  font-weight: var(--bold-titlu);
-  font-stretch: 125%;
-  font-size: clamp(2.5rem, 9vw, 6rem);
-  line-height: 0.95;
-  letter-spacing: -0.02em;
-}
-.pagina-joc p { max-width: 40ch; font-size: clamp(1.05rem, 2vw, 1.25rem); }
-.pagina-joc .stare { opacity: 0.85; }
-.pagina-joc a {
-  align-self: flex-start;
-  margin-top: 1.5rem;
-  text-underline-offset: 0.25em;
-  text-decoration-thickness: 1.5px;
-}
-
-/* ---------- Butonul „Înapoi” din antetul jocurilor (js/inapoi.js) ---------- */
-/* Culoarea vine din antet (currentColor): Hârtie pe Banking și Familia, Cerneală pe Labirint */
-body.banking { --culoare-joc: var(--bursa); }
-body.familia { --culoare-joc: var(--familia); }
-body.labirint { --culoare-joc: var(--labirintul); }
-
-.inapoi {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  flex: none;
-  min-height: 44px;
-  min-width: 44px;
-  padding: 0 0.95rem;
-  font-family: var(--font-text);
-  font-size: 0.9375rem;
-  font-weight: var(--bold);
-  line-height: 1;
-  color: inherit;
-  background: transparent;
-  border: 1.5px solid currentColor;
-  text-decoration: none;
-  cursor: pointer;
-  transition: background-color 0.2s var(--ease);
-}
-@media (hover: hover) {
-  .inapoi:hover { background: color-mix(in srgb, currentColor 16%, transparent); }
-}
-.inapoi:active { background: color-mix(in srgb, currentColor 24%, transparent); }
-
-/* Logo-ul din antetul jocurilor e link spre pagina principală (js/inapoi.js). Arată la fel ca înainte;
-   conturul de focus are culoarea textului din antet, ca să se vadă și pe Labirint (fundal Hârtie). */
-a.marca { cursor: pointer; text-decoration: none; }
-a.marca:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
-
-/* Confirmarea „Ieși din joc?”: <dialog> nativ, deasupra oricărui ecran (și peste BREAKING) */
-.inapoi-dialog {
-  width: min(22rem, calc(100vw - 2rem));
-  padding: 1.5rem;
-  margin: auto;
-  color: var(--cerneala);
-  background: var(--hartie);
-  border: 2px solid var(--culoare-joc, var(--cerneala));
-  font-family: var(--font-text);
-}
-.inapoi-dialog::backdrop { background: color-mix(in srgb, var(--cerneala) 55%, transparent); }
-.inapoi-titlu {
-  font-family: var(--font-titlu);
-  font-weight: var(--bold-titlu);
-  font-stretch: 110%;
-  font-size: 1.375rem;
-  line-height: 1.15;
-  margin-bottom: 0.35rem;
-}
-.inapoi-butoane { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 1.25rem; }
-.inapoi-butoane .buton { flex: 1 1 7rem; min-height: 44px; }
-.inapoi-dialog :focus-visible { outline: 2px solid var(--cerneala); outline-offset: 2px; }
+/* Butonul „Înapoi”, logo-ul-link din antet și confirmarea „Ieși din joc?” sunt doar în jocuri: css/componente.css */

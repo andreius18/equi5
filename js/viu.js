@@ -10,6 +10,7 @@
   // Testele automate rulează fără animații; ?viu în adresă le pornește (pentru capturi)
   var cuViu = /[?&]viu(=|&|$)/.test(location.search);
   if (navigator.webdriver && !cuViu) { html.classList.remove('viu-start'); return; }
+  html.classList.add('viu-activ'); // mișcarea e pornită (în css/viu.css, unele animații CSS pornesc doar cu ea)
 
   var gsap = window.gsap;
   gsap.registerPlugin(window.ScrollTrigger, window.SplitText, window.Flip, window.CustomEase);
@@ -619,10 +620,11 @@
 
     // ---------- 10. Momente de reușită ----------
     var CULORI = {
-      // culoarea jocului, accentul, cerneala și hârtia din tokens-jocuri.css (în hex, pentru canvas)
-      bursa: ['#23466E', '#F8C73E', '#132334', '#EAF1FA'],
-      familia: ['#A8325E', '#FAB373', '#311920', '#F8EDEF'],
-      labirintul: ['#5B3F8C', '#E1D9F6', '#211C2E', '#B5A2E0']
+      // paleta 2A, în hex pentru canvas (canvas-confetti nu citește oklch): accentul jocului, tenta lui,
+      // cerneala și lumina caldă (css/base.css + css/tokens-jocuri.css). Dacă schimbi paleta, schimbă și aici.
+      bursa: ['#24577E', '#A1C2DF', '#162330', '#F5E2C4'],
+      familia: ['#7A3D46', '#DFB0B4', '#162330', '#F5E2C4'],
+      labirintul: ['#56487C', '#C0B7DE', '#162330', '#F5E2C4']
     }[joc];
     var tragere = null;
     function confetti() {

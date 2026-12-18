@@ -4,12 +4,15 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>The Maze · Equi5</title>
-  <meta name="theme-color" content="#E6ECE4">
+  <meta name="theme-color" content="#F5F3F9">
   <link rel="icon" href="../../assets/logo/money_1.png">
   <link rel="stylesheet" href="../../css/base.css">
   <link rel="stylesheet" href="../../css/tokens-jocuri.css">
+  <link rel="stylesheet" href="../../css/fundal.css">
+  <link rel="stylesheet" href="../../css/componente.css">
   <link rel="stylesheet" href="labirint.css">
   <link rel="stylesheet" href="../../css/viu.css">
+  <link rel="stylesheet" href="../../css/sticla.css">
   <!-- Cortina de intrare: o pornim înainte de primul desen, ca să nu se vadă pagina o clipă (js/viu.js o preia) -->
   <script>(function (h) { if (matchMedia('(prefers-reduced-motion: reduce)').matches || (navigator.webdriver && !/[?&]viu(=|&|$)/.test(location.search))) return; h.classList.add('viu-start'); })(document.documentElement);</script>
 </head>
@@ -91,6 +94,13 @@
       <p class="card-lipsa" id="card-lipsa" aria-live="polite"></p>
     </section>
 
+    <!-- Săptămâna tentațiilor (provocare.js): 3 tentații, apoi cu câte săptămâni s-a mutat scopul de pe card -->
+    <section class="rez-sectiune provocare" id="provocare" aria-labelledby="titlu-provocare">
+      <h2 id="titlu-provocare">Săptămâna tentațiilor</h2>
+      <p class="provocare-intro">Scopul e pe card. Acum vine o săptămână obișnuită, cu trei tentații. Vezi ce face fiecare cu scopul tău.</p>
+      <div id="provocare-corp"></div>
+    </section>
+
     <section class="rez-sectiune">
       <h2>Când îți vine să cumperi din impuls</h2>
       <p class="rez-sfat" id="rez-sfat"></p>
@@ -121,6 +131,7 @@
   <script src="date.js"></script>
   <script src="labirint.js"></script>
   <script src="card.js"></script>
+  <script src="provocare.js"></script>
   <script src="joc.js"></script>
 
   <!-- Mișcarea: librăriile de pe CDN (versiuni fixate), apoi fasciculul și viu.js -->
@@ -133,5 +144,6 @@
   <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.4/dist/confetti.browser.js"></script>
   <script src="../../js/emblems.js"></script>
   <script src="../../js/viu.js"></script>
+  <script src="../../js/sticla.js"></script>
 </body>
 </html>

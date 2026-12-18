@@ -4,12 +4,15 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>The Breadwinner · Equi5</title>
-  <meta name="theme-color" content="#A8325E">
+  <meta name="theme-color" content="#FAF2F3">
   <link rel="icon" href="../../assets/logo/money_1.png">
   <link rel="stylesheet" href="../../css/base.css">
   <link rel="stylesheet" href="../../css/tokens-jocuri.css">
+  <link rel="stylesheet" href="../../css/fundal.css">
+  <link rel="stylesheet" href="../../css/componente.css">
   <link rel="stylesheet" href="familia.css">
   <link rel="stylesheet" href="../../css/viu.css">
+  <link rel="stylesheet" href="../../css/sticla.css">
   <!-- Cortina de intrare: o pornim înainte de primul desen, ca să nu se vadă pagina o clipă (js/viu.js o preia) -->
   <script>(function (h) { if (matchMedia('(prefers-reduced-motion: reduce)').matches || (navigator.webdriver && !/[?&]viu(=|&|$)/.test(location.search))) return; h.classList.add('viu-start'); })(document.documentElement);</script>
 </head>
@@ -22,7 +25,7 @@
     <!-- „Înapoi”: casa → rafturi → listă (js/cos.js); de pe listă și din lună, „Ieși din joc?” (js/inapoi.js) -->
     <a class="inapoi" href="../../index.html" data-inapoi>Înapoi</a>
     <!-- Logo-ul: pagina principală; js/inapoi.js întreabă întâi „Ieși din joc?” dacă ai progres -->
-    <a class="marca" href="../../index.html" data-acasa aria-label="Equi5, pagina principală"><img src="../../assets/logo/equi5-logo-hartie.png" alt="Equi5" width="1044" height="453"></a>
+    <a class="marca" href="../../index.html" data-acasa aria-label="Equi5, pagina principală"><img src="../../assets/logo/equi5-logo-cerneala.png" alt="Equi5" width="1044" height="453"></a>
     <p class="nume-joc">The Breadwinner</p>
     <ol class="pasi" aria-label="Pașii">
       <li data-pas="lista">Lista</li>
@@ -265,6 +268,14 @@
     </section>
 
     <div id="final-detalii" hidden>
+      <!-- Pentru ce strângeți? (js/scop-familie.js): scopul familiei și impulsul pus pe un an -->
+      <section class="bloc bloc-scop" id="bloc-scop" aria-labelledby="titlu-scop">
+        <h2 class="titlu-bloc" id="titlu-scop">Pentru ce strângeți?</h2>
+        <p class="scop-intro">Alege un scop al familiei și vezi în câte luni ajungeți, dacă fiecare lună ar fi ca asta.</p>
+        <div class="scopuri-familie" id="scopuri-familie" role="group" aria-label="Scopul familiei"></div>
+        <p class="masura-rezultat" id="scop-rezultat"></p>
+        <p class="scop-impuls" id="scop-impuls"></p>
+      </section>
       <dl class="bon bon-mare" id="bon-luna"></dl>
       <h2 class="titlu-bloc">Ce s-a întâmplat la tine</h2>
       <ul class="fapte" id="fapte-luna"></ul>
@@ -279,10 +290,12 @@
   <div class="ascuns-vizual" id="anunt" aria-live="polite"></div>
 
   <script src="../../js/inapoi.js"></script>
+  <script src="../../js/lei.js"></script>
   <script src="js/date.js"></script>
   <script src="js/logica.js"></script>
   <script src="js/varietate.js"></script>
   <script src="js/cos.js"></script>
+  <script src="js/scop-familie.js"></script>
   <script src="js/luna.js"></script>
 
   <!-- Mișcarea: librăriile de pe CDN (versiuni fixate), apoi fasciculul și viu.js -->
@@ -295,5 +308,6 @@
   <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.4/dist/confetti.browser.js"></script>
   <script src="../../js/emblems.js"></script>
   <script src="../../js/viu.js"></script>
+  <script src="../../js/sticla.js"></script>
 </body>
 </html>

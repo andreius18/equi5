@@ -1,0 +1,83 @@
+/* fundal.css: fundalul comun al celor 3 jocuri (sesiunea 2A). Se încarcă după tokens-jocuri.css.
+   Un fundal luminos (ceața jocului) cu lumini moi, neclare, care plutesc foarte încet și se văd prin sticlă.
+   Fără poze, fără zgomot: doar gradienți radiali în tenta jocului (--joc-tenta) și lumina caldă (--tenta-calda).
+
+   Cum e făcut:
+   - două straturi fixe, sub tot conținutul: html::before (lumini mici) și body::before (lumini mari);
+   - fiecare lumină e cel mult 50% tentă peste ceață: la intensitatea asta, textul secundar, accentul și urcă / scade
+     rămân peste 4,5:1 chiar și puse direct pe fundal, unde se suprapun trei lumini (calculul e în REDESIGN-STARE.md);
+   - straturile se mișcă doar cu transform (deplasare, rotire, mărire), deci nu se redesenează;
+   - fasciculul de linii din logo (.fundal-viu, desenat de js/emblems.js) stă deasupra luminilor.
+
+   Mișcarea: ~40–55 s pe un drum dus-întors. Cu „reduce motion”: fundal static.
+   Pe telefon (degetul ca pointer) fundalul e static: fiecare cadru în care se mișcă fundalul obligă
+   toată sticla de deasupra să se reîncețoșeze (vezi REDESIGN-STARE.md, fps măsurat în sesiunea 2A). */
+
+html[data-joc] { background: var(--joc-fundal); }
+/* Corpul paginii e transparent, ca luminile (care stau sub el) să se vadă. :where nu e nevoie: html[data-joc] body
+   bate body.banking / body.familia / body.labirint (Familia rescrie clasele lui body, regula asta nu depinde de ele). */
+html[data-joc] body { background: transparent; }
+
+html[data-joc]::before,
+html[data-joc] body::before {
+  content: "";
+  position: fixed;
+  inset: -18vmax;          /* mai mare decât ecranul: când stratul se mișcă, marginea nu se vede */
+  pointer-events: none;
+  background-repeat: no-repeat;
+}
+
+/* Stratul 1: lumini mai mici, tenta jocului + lumina caldă */
+html[data-joc]::before {
+  z-index: -3;
+  background-image:
+    radial-gradient(38vmax 30vmax at 22% 26%, color-mix(in srgb, var(--joc-tenta) 50%, transparent), transparent 70%),
+    radial-gradient(30vmax 26vmax at 80% 18%, color-mix(in srgb, var(--tenta-calda) 55%, transparent), transparent 70%),
+    radial-gradient(34vmax 28vmax at 70% 82%, color-mix(in srgb, var(--joc-tenta) 38%, transparent), transparent 70%);
+  animation: fundal-deriva-a 44s ease-in-out infinite alternate;
+}
+
+/* Stratul 2: două lumini mari, foarte slabe, care merg în altă direcție (dă senzația de adâncime) */
+html[data-joc] body::before {
+  z-index: -2;
+  background-image:
+    radial-gradient(52vmax 40vmax at 12% 88%, color-mix(in srgb, var(--tenta-calda) 40%, transparent), transparent 70%),
+    radial-gradient(48vmax 42vmax at 92% 52%, color-mix(in srgb, var(--joc-tenta) 30%, transparent), transparent 70%);
+  animation: fundal-deriva-b 56s ease-in-out infinite alternate;
+}
+
+@keyframes fundal-deriva-a {
+  from { transform: translate3d(-3%, -2%, 0) rotate(0deg) scale(1); }
+  to   { transform: translate3d(4%, 3%, 0) rotate(5deg) scale(1.08); }
+}
+@keyframes fundal-deriva-b {
+  from { transform: translate3d(3%, 2%, 0) rotate(0deg) scale(1.05); }
+  to   { transform: translate3d(-4%, -3%, 0) rotate(-4deg) scale(1); }
+}
+
+/* „Reduce motion”: fundalul stă pe loc (luminile rămân, doar nu se mișcă) */
+@media (prefers-reduced-motion: reduce) {
+  html[data-joc]::before,
+  html[data-joc] body::before { animation: none; }
+}
+/* Telefon: fără straturi fixe și fără mișcare. Luminile sunt pictate direct în fundalul paginii, o dată pe
+   fiecare înălțime de ecran, și se derulează odată cu ea. Straturile fixe, chiar și statice, costau pe raftul
+   din Familia (390×844, CPU 4×) cam 1,5 fps în medie, iar raftul e deja la limita de 50 (REDESIGN-STARE.md). */
+@media (pointer: coarse) {
+  html[data-joc]::before,
+  html[data-joc] body::before { content: none; }
+  html[data-joc] {
+    background-color: var(--joc-fundal);
+    background-image:
+      radial-gradient(60vmax 46vmax at 10% 16%, color-mix(in srgb, var(--joc-tenta) 50%, transparent), transparent 70%),
+      radial-gradient(46vmax 40vmax at 92% 8%, color-mix(in srgb, var(--tenta-calda) 55%, transparent), transparent 70%),
+      radial-gradient(56vmax 46vmax at 85% 88%, color-mix(in srgb, var(--joc-tenta) 38%, transparent), transparent 70%),
+      radial-gradient(56vmax 44vmax at 5% 95%, color-mix(in srgb, var(--tenta-calda) 40%, transparent), transparent 70%);
+    background-size: 100% 100lvh;
+    background-repeat: repeat-y;
+  }
+}
+
+/* Pe Labirint luminile sunt puțin mai slabe, ca să nu se încurce cu harta */
+html[data-joc="labirintul"]::before,
+html[data-joc="labirintul"] body::before { opacity: 0.8; }

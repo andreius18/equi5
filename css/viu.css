@@ -1,24 +1,24 @@
 /* viu.css: stratul de mișcare comun pentru cele 3 jocuri (merge cu js/viu.js).
    Se încarcă după CSS-ul jocului. Nu schimbă aspectul de bază, doar adaugă ce trebuie pentru animații. */
 
-/* ---------- Culoarea jocului (vine din data-joc de pe <html>) ---------- */
-html[data-joc="bursa"] { --viu-culoare: var(--bursa); --viu-fundal: 0.12; }
-html[data-joc="familia"] { --viu-culoare: var(--familia); --viu-fundal: 0.12; }
-html[data-joc="labirintul"] { --viu-culoare: var(--labirintul); --viu-fundal: 0.045; } /* mai slab, să nu se încurce cu harta */
+/* ---------- Culoarea jocului (vine din tokens-jocuri.css, după data-joc de pe <html>) ----------
+   --viu-culoare: accentul (liniile din fundal, eticheta „+120”); cortina e sticla nuanțată a scenei, cu text de cerneală. */
+html[data-joc] { --viu-culoare: var(--joc-accent); --viu-cortina: var(--joc-scena); --viu-pe-cortina: var(--joc-text); --viu-fundal: 0.12; }
+html[data-joc="labirintul"] { --viu-fundal: 0.06; } /* mai slab, să nu se încurce cu harta */
 
 :root {
   --viu-iesire: cubic-bezier(0.23, 1, 0.32, 1); /* ease-out puternic, pentru intrări */
 }
 
 /* ---------- Cortina de intrare ----------
-   Până se încarcă viu.js, un pseudo-element de culoarea jocului acoperă pagina (clasa viu-start vine
+   Până se încarcă viu.js, un pseudo-element în tenta jocului acoperă pagina (clasa viu-start vine
    din scriptul mic din <head>). Dacă librăriile nu se încarcă, cortina de rezervă dispare singură după 2,5 s. */
 html.viu-start::after {
   content: "";
   position: fixed;
   inset: 0;
   z-index: 9998;
-  background: var(--viu-culoare);
+  background: var(--viu-cortina);
   pointer-events: none;
   animation: viu-rezerva 0.3s ease 2.5s forwards;
 }
@@ -31,8 +31,8 @@ html.viu-start::after {
   display: grid;
   place-items: center;
   padding: 1.5rem;
-  background: var(--viu-culoare);
-  color: var(--hartie);
+  background: var(--viu-cortina);
+  color: var(--viu-pe-cortina);
   pointer-events: none;
   /* elipsa e mai mare decât ecranul; când se strânge spre sus, marginea de jos rămâne curbată */
   clip-path: ellipse(150% 150% at 50% 0%);
@@ -58,7 +58,7 @@ html.viu-start::after {
   width: calc(100% + 48px);
   height: calc(100% + 48px);
   max-width: none;
-  z-index: -1;            /* sub conținut, peste fundalul Hârtie al paginii */
+  z-index: -1;            /* sub conținut, peste luminile din fundal (css/fundal.css) */
   pointer-events: none;
   fill: none;
   stroke: var(--viu-culoare);
@@ -93,7 +93,7 @@ html.viu-start::after {
   pointer-events: none;
   visibility: hidden;
 }
-.viu-gravura svg { width: 100%; height: 100%; fill: none; stroke: var(--hartie); stroke-width: 0.5; opacity: 0.35; }
+.viu-gravura svg { width: 100%; height: 100%; fill: none; stroke: var(--viu-culoare); stroke-width: 0.5; opacity: 0.35; }
 
 /* ---------- Cifre vii ---------- */
 /* Cifra reală rămâne în pagină (o citesc testele și cititoarele de ecran), doar nu se vede cât rulează copia */
@@ -120,7 +120,7 @@ html.viu-start::after {
   font-weight: var(--bold);
   font-size: 0.8125rem;
   font-variant-numeric: tabular-nums;
-  color: var(--hartie);
+  color: var(--joc-pe-accent);
   background: var(--viu-culoare);
   border-radius: var(--raza-pilula, 0);
 }
@@ -142,18 +142,23 @@ html[data-joc] { --viu-umplere: var(--joc-text); --viu-plin: var(--joc-accent); 
 html[data-joc] .buton-plin { --viu-umplere: var(--joc-hover); }
 @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
   .buton:not(:disabled):not([aria-pressed="true"]) {
-    /* o singură culoare plină, nu un gradient: doar lățimea ei se schimbă */
-    background-image: linear-gradient(var(--viu-umplere), var(--viu-umplere));
+    /* o singură culoare plină, nu un gradient: doar lățimea ei se schimbă.
+       Primul strat e luciul sticlei (css/sticla.css); al doilea, umplerea care alunecă. */
+    background-image: var(--sticla-luciu, linear-gradient(transparent, transparent)), linear-gradient(var(--viu-umplere), var(--viu-umplere));
     background-repeat: no-repeat;
-    background-position: left center;
-    background-size: 0% 100%;
-    transition: background-size 0.4s var(--viu-iesire), color 0.15s ease 0.05s, border-color 0.15s ease;
+    background-position: 0 0, left center;
+    background-size: 100% 100%, 0% 100%;
+    /* aceeași ordine de proprietăți ca în css/sticla.css (turtirea la apăsare schimbă doar duratele) */
+    transition-property: background-size, color, border-color, scale, background-color, transform;
+    transition-timing-function: var(--viu-iesire), ease, ease, var(--sticla-arc, ease), ease, var(--viu-iesire);
+    transition-duration: 0.4s, 0.15s, 0.15s, 0.45s, 0.15s, 0.16s;
+    transition-delay: 0s, 0.05s, 0s, 0s, 0s, 0s;
   }
-  .buton:hover:not(:disabled):not([aria-pressed="true"]) { background-size: 100% 100%; }
+  .buton:hover:not(:disabled):not([aria-pressed="true"]) { background-size: 100% 100%, 100% 100%; }
   /* culoarea de fundal rămâne cea de dinainte; doar umplerea alunecă peste ea */
   .buton:not(.buton-plin):hover:not(:disabled):not([aria-pressed="true"]) { background-color: transparent; }
   .buton.buton-plin:hover:not(:disabled) { background-color: var(--viu-plin); }
-  /* În BREAKING fundalul e chiar culoarea de umplere: acolo butonul rămâne cu hover-ul lui (din CSS-ul jocului) */
+  /* În BREAKING butonul nu are umplerea care alunecă: se umple direct (hover-ul din css/componente.css) */
   .breaking .buton:not(:disabled) { background-image: none; }
 }
 
@@ -172,11 +177,9 @@ html.lenis, :where(html.lenis) body { height: auto; }
   height: 2px;
   z-index: 80;
   pointer-events: none;
-  background: var(--hartie);
+  background: var(--viu-culoare); /* accentul, pe sticla deschisă a antetului */
   transform-origin: 0 50%;
 }
-/* Pe Labirint antetul e Hârtie, deci bara e în violet */
-html[data-joc="labirintul"] .viu-progres { background: var(--labirintul); }
 
 /* Antetul se strânge ușor după primii 80 px de scroll: logo-ul și numele jocului se micșorează */
 .antet .marca, .antet .nume-joc, .antet .zona-nume {
@@ -193,7 +196,7 @@ html.viu-strans .antet .zona-nume { scale: 0.86; }
   top: 0; left: 0;
   z-index: 9000;
   pointer-events: none;
-  mix-blend-mode: difference;   /* se vede și pe Hârtie, și pe culorile jocurilor */
+  mix-blend-mode: difference;   /* se vede pe orice fundal, deschis sau închis */
   opacity: 0;
   transition: opacity 0.2s ease, scale 0.25s var(--viu-iesire);
 }
@@ -226,3 +229,10 @@ html.viu-cursor-pe.viu-cursor-text .viu-cursor-bara { opacity: 1; }
 @media (prefers-reduced-motion: reduce) {
   html.viu-start::after, .cortina-viu { display: none; }
 }
+
+/* ---------- Banking: barele „Același an, jucat altfel” cresc pe rând ----------
+   Doar cu mișcarea pornită (clasa viu-activ vine din js/viu.js), deci nu în testele automate. */
+@media (prefers-reduced-motion: no-preference) {
+  html.viu-activ .fantoma-bara { animation: fantoma-creste 1s var(--viu-iesire) both; animation-delay: calc(0.3s + var(--k, 0) * 0.12s); }
+}
+@keyframes fantoma-creste { from { transform: scaleX(0); } }

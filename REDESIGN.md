@@ -1,6 +1,6 @@
 # Redesign „viu”: specificația
 
-Textul de mai jos e promptul inițial al echipei Equi5, copiat cuvânt cu cuvânt. Singurul adaos e secțiunea „Versiunile fixate”, de la final, marcată ca atare. Ce s-a făcut și ce urmează e în `REDESIGN-STARE.md`.
+Textul de mai jos e promptul inițial al echipei Equi5, copiat cuvânt cu cuvânt. Adaosurile sunt secțiunea „Versiunile fixate”, de la final, marcată ca atare, și nota de la sfârșitul acestui paragraf. Ce s-a făcut și ce urmează e în `REDESIGN-STARE.md`. Notă (decembrie 2026): pasul 0 de mai jos cerea branch-ul `redesign-viu`; acum lucrul se face pe `banking-v2`.
 
 ---
 

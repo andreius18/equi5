@@ -5,6 +5,8 @@
   var D = DATE_FAMILIA;
   var $ = function (id) { return document.getElementById(id); };
   var anunt = $('anunt');
+  // În fraze: „120 de lei” (js/lei.js, comun cu Banking). Cos.bani() rămâne pentru prețuri și etichete.
+  var leiFraza = Lei.leiText;
 
   // Textele butoanelor pentru variantele din noiembrie (din CONTINUT.md). În date.js sunt doar id-uri.
   var VARIANTE = {
@@ -90,8 +92,8 @@
         colt += '<li><span>' + mare(numeRezerva(c.rezerva)) + ', ' + c.zile + ' zile</span><span>' + Cos.bani(c.cost) +
           (sup ? ' <small>(la supermarket: ' + Cos.bani(sup.cost) + ')</small>' : '') + '</span></li>';
       });
-      colt += '</ul><p class="colt-total">Dat la magazinul de lângă casă săptămâna asta: ' + Cos.bani(totalColt) +
-        (totalSuper ? ', cu ' + Cos.bani(totalColt - totalSuper) + ' mai mult decât la supermarket' : '') + '.</p>';
+      colt += '</ul><p class="colt-total">Dat la magazinul de lângă casă săptămâna asta: ' + leiFraza(totalColt) +
+        (totalSuper ? ', cu ' + leiFraza(totalColt - totalSuper) + ' mai mult decât la supermarket' : '') + '.</p>';
     }
     // ce s-a golit și nu se găsește la colț
     faraColt.forEach(function (id) {
@@ -202,7 +204,7 @@
     $('suma-eroare').textContent = '';
     $('suma-scrisa').setAttribute('aria-invalid', 'false');
     $('cont-ramas').innerHTML = areBani
-      ? 'Acum ai <b>' + Cos.bani(t.liberi) + '</b> liberi.'
+      ? 'Acum ai <b>' + leiFraza(t.liberi) + '</b> liberi.'
       : 'Nu ai bani liberi de pus în cont săptămâna asta.';
     $('cont-nota').textContent = lipsuri.fixeFaraSuma.length || lipsuri.produseFaraPret.length || lipsuri.situatiiFaraCost.length
       ? 'Atenție: unele sume sunt încă lipsă, așa că suma de mai sus nu e cea reală.'
@@ -226,9 +228,9 @@
   function mutaInCont(sumaLei) {
     var r = Familia.puneInCont(stare(), sumaLei);
     // după mutare, blocul arată ce a rămas liber (altfel rămânea suma de dinainte)
-    $('cont-ramas').innerHTML = 'Acum ai <b>' + Cos.bani(Familia.totaluri(stare()).liberi) + '</b> liberi.';
+    $('cont-ramas').innerHTML = 'Acum ai <b>' + leiFraza(Familia.totaluri(stare()).liberi) + '</b> liberi.';
     gataCont(r.mutat
-      ? 'Ai pus ' + Cos.bani(r.mutat) + ' în cont. În cont ai acum ' + Cos.bani(r.cont) + '.'
+      ? 'Ai pus ' + leiFraza(r.mutat) + ' în cont. În cont ai acum ' + leiFraza(r.cont) + '.'
       : 'Săptămâna asta n-ai pus nimic în cont.');
   }
 
@@ -253,6 +255,7 @@
   }
   function pornesteMasuratori() {
     raspunsRegret = {};
+    scopAles = null;
     $('estimare-form').hidden = false;
     $('estimare-rezultat').hidden = true;
     $('masuratori-rest').hidden = true;
@@ -262,7 +265,7 @@
   }
   function arataEstimarea(crezut) {
     var e = Familia.indicatorEstimare(crezut, cheltuitLuna());
-    $('estimare-rezultat').innerHTML = 'Ai crezut <b>' + Cos.bani(e.crezut) + '</b>. Ai cheltuit <b>' + Cos.bani(e.real) + '</b>. ' +
+    $('estimare-rezultat').innerHTML = 'Ai crezut <b>' + leiFraza(e.crezut) + '</b>. Ai cheltuit <b>' + leiFraza(e.real) + '</b>. ' +
       'Diferența e ' + e.procent + '%, deci e ' + e.marime + '. <span class="nota-mica">(Sub ' + Familia.PRAG_ESTIMARE +
       '% o numim „mică”.)</span>';
     $('estimare-form').hidden = true;
@@ -273,9 +276,9 @@
     var p = Familia.indicatorPlan(stare());
     $('plan-rezultat').textContent = p.procent === null
       ? 'N-ai cumpărat nimic din magazin luna asta.'
-      : 'Din ' + Cos.bani(p.peLista + p.inAfara) + ' dați în magazin, ' + p.procent + '% au fost pe produse de pe listă.';
+      : 'Din ' + leiFraza(p.peLista + p.inAfara) + ' dați în magazin, ' + p.procent + '% au fost pe produse de pe listă.';
     deseneazaRegret();
-    anunt.textContent = 'Ai cheltuit ' + Cos.bani(e.real) + '. Diferența față de ce ai crezut e ' + e.procent + '%.';
+    anunt.textContent = 'Ai cheltuit ' + leiFraza(e.real) + '. Diferența față de ce ai crezut e ' + e.procent + '%.';
   }
   // „1 cumpărătură”, „3 cumpărături”, „20 de cumpărături”
   function cumparaturi(n) { return n === 1 ? '1 cumpărătură' : n + ((n > 0 && n % 100 === 0) || n % 100 >= 20 ? ' de cumpărături' : ' cumpărături'); }
@@ -300,12 +303,31 @@
     $('regret').innerHTML = html;
   }
 
+  // ---------- Pentru ce strângeți? (js/scop-familie.js) ----------
+  // Calculele sunt toate în ScopFamilie; aici doar se desenează. Se redesenează la pușculiță și la regret.
+  var scopAles = null;
+  function deseneazaScopul() {
+    var S = ScopFamilie;
+    $('scopuri-familie').innerHTML = S.SCOPURI.map(function (x) {
+      return '<button type="button" class="buton buton-linie scop-familie" data-scop-familie="' + x.id + '" aria-pressed="' + (scopAles === x.id) + '">' +
+        '<span>' + x.nume + '</span> <b>' + Cos.bani(x.suma) + '</b></button>';
+    }).join('');
+    var p = scopAles ? S.plan(stare(), scopAles, raspunsRegret) : null;
+    $('scop-rezultat').textContent = p ? p.text : '';
+    $('scop-rezultat').hidden = !p;
+    var i = S.impuls(stare(), raspunsRegret);
+    $('scop-impuls').innerHTML = i.luna > 0
+      ? 'Luna asta ai dat <b>' + S.leiText(i.luna) + '</b> pe lucruri din afara listei. Douăsprezece luni ca asta fac <b>' + S.leiText(i.an) + '</b>.' +
+        (i.regretat > 0 ? ' Din ele, ai regreta <b>' + S.leiText(i.regretat) + '</b> pe lună.' : '')
+      : 'Luna asta n-ai luat nimic din afara listei.';
+  }
+
   // „Cât pui deoparte în pușculiță?”: între 0 și banii rămași. Ce trece de bani e dezactivat sau refuzat.
   function ramasi() { return Math.max(0, Familia.totaluri(stare()).liberi); }
   function pornestePusculita() {
     var max = ramasi();
     $('pusculita-ramas').innerHTML = max > 0
-      ? 'Ți-au rămas <b>' + Cos.bani(max) + '</b>. Cât pui deoparte, din ei?'
+      ? 'Ți-au rămas <b>' + leiFraza(max) + '</b>. Cât pui deoparte, din ei?'
       : 'Nu ți-au rămas bani de pus deoparte luna asta.';
     document.querySelectorAll('[data-pusculita]').forEach(function (b) {
       var v = b.dataset.pusculita;
@@ -321,10 +343,10 @@
   function punePusculita(sumaLei) {
     var r = Familia.punePusculita(stare(), sumaLei);
     if (!r.ok) return r;
-    var text = 'Ai pus ' + Cos.bani(r.pus) + ' deoparte.';
+    var text = 'Ai pus ' + leiFraza(r.pus) + ' deoparte.';
     // după alegere, întrebarea dispare; rămâne doar cât ai avut
     var t = Familia.totaluri(stare());
-    $('pusculita-ramas').innerHTML = 'Ți-au rămas <b>' + Cos.bani(Math.max(0, t.liberi + t.pusInPusculita)) + '</b> la sfârșitul lunii.';
+    $('pusculita-ramas').innerHTML = 'Ți-au rămas <b>' + leiFraza(Math.max(0, t.liberi + t.pusInPusculita)) + '</b> la sfârșitul lunii.';
     $('pusculita-alegere').hidden = true;
     $('pusculita-ales').hidden = false;
     $('pusculita-ales').textContent = text;
@@ -371,24 +393,25 @@
     var f = [];
     // cât ai avut la sfârșit, înainte să alegi pușculița (pușculița nu mai plătește nimic în timpul lunii)
     var avut = liberiSfarsit + t.pusInPusculita;
-    f.push(avut < 0 ? 'Ai terminat luna pe minus: ' + Cos.bani(-avut) + '.' : 'Ai ajuns la sfârșitul lunii cu ' + Cos.bani(avut) + '.');
-    f.push(t.pusInCont ? 'Ai pus în cont, în total: ' + Cos.bani(t.pusInCont) + '.' : 'N-ai pus nimic în cont luna asta.');
+    f.push(avut < 0 ? 'Ai terminat luna pe minus: ' + leiFraza(-avut) + '.' : 'Ai ajuns la sfârșitul lunii cu ' + leiFraza(avut) + '.');
+    f.push(t.pusInCont ? 'Ai pus în cont, în total: ' + leiFraza(t.pusInCont) + '.' : 'N-ai pus nimic în cont luna asta.');
     var dinCont = t.dinCont.reduce(function (a, x) { return a + x.suma; }, 0);
-    if (dinCont) f.push('Din contul de economii ai scos ' + Cos.bani(dinCont) + '.');
-    if (lun.extraColt > 0) f.push('Din nevoi, ' + Cos.bani(lun.extraColt) + ' în plus pentru că ai cumpărat de la magazinul de lângă casă.');
+    if (dinCont) f.push('Din contul de economii ai scos ' + leiFraza(dinCont) + '.');
+    if (lun.extraColt > 0) f.push('Din nevoi, ' + leiFraza(lun.extraColt) + ' în plus pentru că ai cumpărat de la magazinul de lângă casă.');
     if (lun.amanate) f.push('Ai amânat ' + (lun.amanate === 1 ? '1 lucru' : lun.amanate + ' lucruri') + '. Ai mai cumpărat ' + lun.amanateCumparate + '.');
     var m = Cos.matei();
     f.push('Matei a pus în coș: ' + Cos.nume(m.id) + '. ' + (m.scos ? 'L-ai scos.' : 'A rămas acolo.'));
     // Ce rămâne de plătit în decembrie: rata a doua la gaz, abonamentele păstrate.
     var urm = Familia.lunaViitoare(s);
     if (urm.total > 0) {
-      f.push('În ' + D.luni[1] + ' ai deja de plătit ' + Cos.bani(urm.total) + ': ' + urm.randuri.map(function (r) {
-        return Cos.bani(r.suma) + ' ' + (DATORII[r.id] || 'pentru o plată amânată');
+      f.push('În ' + D.luni[1] + ' ai deja de plătit ' + leiFraza(urm.total) + ': ' + urm.randuri.map(function (r) {
+        return leiFraza(r.suma) + ' ' + (DATORII[r.id] || 'pentru o plată amânată');
       }).join('; ') + '.');
     } else {
       f.push('În ' + D.luni[1] + ' nu ai nimic de plătit în plus din luna asta.');
     }
     $('fapte-luna').innerHTML = f.map(function (x) { return '<li>' + x + '</li>'; }).join('');
+    deseneazaScopul(); // economiile s-au putut schimba (pușculița)
     $('final-lipsuri').textContent = lipsaFixe || lipsaAlte
       ? 'Unele prețuri și sume sunt încă lipsă (le completăm înainte de predare), așa că cifrele de mai sus nu sunt încă cele reale.'
       : '';
@@ -419,8 +442,8 @@
       p.hidden = false;
       p.textContent = idV === 'amana' ? 'Amânat: revine săptămâna viitoare.'
         : r.parte === null ? 'Nu ai cheltuit nimic.'
-        : r.parte === 'venit' ? 'Ai primit ' + (r.costLipsa ? 'o sumă încă lipsă' : Cos.bani(r.cost)) + '.'
-        : (r.costLipsa ? 'Sumă încă lipsă' : Cos.bani(r.cost)) + ', la ' + PARTI[r.parte] + '.';
+        : r.parte === 'venit' ? 'Ai primit ' + (r.costLipsa ? 'o sumă încă lipsă' : leiFraza(r.cost)) + '.'
+        : (r.costLipsa ? 'Sumă încă lipsă' : leiFraza(r.cost)) + ', la ' + PARTI[r.parte] + '.';
       anunt.textContent = p.textContent;
       actualizeazaBara();
       return;
@@ -476,6 +499,17 @@
       if (inapoi) inapoi.focus();
       var rr = $('regret-rezultat');
       if (rr) anunt.textContent = rr.textContent;
+      deseneazaScopul();
+      return;
+    }
+
+    // scopul familiei: un singur buton apăsat; focusul rămâne pe el după redesenare
+    if (b.dataset.scopFamilie) {
+      scopAles = b.dataset.scopFamilie;
+      deseneazaScopul();
+      var ales = document.querySelector('[data-scop-familie="' + scopAles + '"]');
+      if (ales) ales.focus();
+      anunt.textContent = $('scop-rezultat').textContent;
       return;
     }
 
@@ -504,7 +538,7 @@
     var err = '';
     if (n === null) err = 'Scrie o sumă, de exemplu 500.';
     else if (isNaN(n) || n < 0) err = 'Suma trebuie să fie un număr de cel puțin 0, de exemplu 500 sau 250,50.';
-    else if (n > max) err = 'Ți-au rămas doar ' + Cos.bani(max) + '. Scrie o sumă mai mică sau apasă „Tot”.';
+    else if (n > max) err = 'Ți-au rămas doar ' + leiFraza(max) + '. Scrie o sumă mai mică sau apasă „Tot”.';
     $('pusculita-eroare').textContent = err;
     $('pusculita-suma').setAttribute('aria-invalid', err ? 'true' : 'false');
     if (!err) punePusculita(n);
@@ -517,7 +551,7 @@
     var err = '';
     if (n === null) err = 'Scrie o sumă, de exemplu 500.';
     else if (isNaN(n) || n < 0) err = 'Suma trebuie să fie un număr, de exemplu 500 sau 250,50.';
-    else if (n > max) err = 'Ai doar ' + Cos.bani(max) + ' liberi. Scrie o sumă mai mică sau apasă „Tot”.';
+    else if (n > max) err = 'Ai doar ' + leiFraza(max) + ' liberi. Scrie o sumă mai mică sau apasă „Tot”.';
     $('suma-eroare').textContent = err;
     $('suma-scrisa').setAttribute('aria-invalid', err ? 'true' : 'false');
     if (!err) mutaInCont(n);

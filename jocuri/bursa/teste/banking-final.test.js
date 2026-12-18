@@ -4,6 +4,7 @@ const test = require('node:test');
 const assert = require('node:assert/strict');
 const M = require('../banking-motor.js');
 const F = require('../banking-final.js');
+const Lei = require('../../../js/lei.js');
 const D = M.DATE;
 
 // Joacă tot anul. `plan(s)` rulează la fiecare lună, după știri și surpriză (deciziile jucătorului).
@@ -82,8 +83,9 @@ test('surprizele: lunile 4, 8 și 11, plătite din Pușculiță când ajung bani
   assert.deepEqual(s.surprize.map((x) => [x.luna, x.suma]), [[4, 200], [8, 100], [11, 250]]);
   s.surprize.forEach((x) => {
     assert.equal(x.doarPusculita, true);
-    assert.equal(x.textPlata, 'Am luat ' + x.suma + ' lei din Pușculiță.');
+    assert.equal(x.textPlata, 'Am luat ' + Lei.leiText(x.suma) + ' din Pușculiță.'); // „200 de lei” (js/lei.js)
   });
+  assert.ok(s.surprize.some((x) => x.textPlata === 'Am luat 200 de lei din Pușculiță.'), 'textul scris direct, nu doar prin Lei'); // ecranul spart, luna 4
 });
 
 test('surpriza fără bani în Pușculiță: întâi Depozitul, apoi Titlurile (ordinea stabilită)', () => {
@@ -94,7 +96,7 @@ test('surpriza fără bani în Pușculiță: întâi Depozitul, apoi Titlurile (
   const ev = M.lunaUrmatoare(s); // luna 4: ecranul spart, 200 de lei
   assert.deepEqual(ev.surpriza.din.map((p) => p.grupa), ['depozit', 'titluri']);
   assert.ok(Math.abs(ev.surpriza.din[0].lei - 50.2) < 0.01, 'tot Depozitul, cu dobânda lui');
-  assert.match(ev.surpriza.textPlata, /^Am luat 50 lei din Depozit și 150 lei din Titluri de stat/);
+  assert.match(ev.surpriza.textPlata, /^Am luat 50 de lei din Depozit și 150 de lei din Titluri de stat/);
   assert.equal(s.buget.pusculita, 100); // a rămas doar buzunarul lunii
 });
 
@@ -104,13 +106,13 @@ test('cine are Pușculița goală în luna 8 vinde pe minus ca să plătească s
   assert.equal(l8.doarPusculita, false);
   assert.ok(l8.din.some((p) => p.grupa === 'actiuni' && p.procent < 0));
   assert.match(l8.textPlata, /din Acțiuni \(pe minus \d+%\)/);
-  assert.match(F.ceSaIntamplat(s)[0], /^În luna 8 n-aveai destui bani în Pușculiță\. Am vândut 100 lei din Acțiuni, pe minus \d+%\.$/);
+  assert.match(F.ceSaIntamplat(s)[0], /^În luna 8 n-aveai destui bani în Pușculiță\. Am vândut 100 de lei din Acțiuni, pe minus \d+%\.$/);
 });
 
-test('tu față de Pușculiță: „Tu: … · Dacă țineai totul în Pușculiță: 1.650 lei.”', () => {
+test('tu față de Pușculiță: „Tu: … · Dacă țineai totul în Pușculiță: 1.650 de lei.”', () => {
   const c = F.comparatiePusculita(joc(sigur));
   assert.equal(c.doarPusculita, 1650);
-  assert.match(c.text, /^Tu: 1\.7\d\d lei · Dacă țineai totul în Pușculiță: 1\.650 lei\.$/);
+  assert.match(c.text, /^Tu: 1\.7\d\d (de )?lei · Dacă țineai totul în Pușculiță: 1\.650 de lei\.$/);
 });
 
 test('tabelul de final: 12 rânduri (Depozit, Titluri, 5 domenii, Aur, 4 monede), fără marcaj și fără „cel mai bun”', () => {
@@ -134,7 +136,7 @@ test('ce s-a întâmplat la tine: cel mult 3 rânduri, cu cifrele jucătorului',
   planuri.forEach((p) => assert.ok(F.ceSaIntamplat(joc(p)).length <= 3));
   assert.deepEqual(F.ceSaIntamplat(joc(null)), ['Ai plătit toate surprizele din Pușculiță.', 'Mare parte din bani au stat în Pușculiță tot anul.']);
   const zona = F.ceSaIntamplat(joc(planuri[3]));
-  assert.ok(zona.some((x) => /^Ai intrat în Zona de risc cu 300 lei \(în Zbang Coin și Krawel\)\. Au ajuns la \d+ lei\.$/.test(x)));
+  assert.ok(zona.some((x) => /^Ai intrat în Zona de risc cu 300 de lei \(în Zbang Coin și Krawel\)\. Au ajuns la \d+ (de )?lei\.$/.test(x)));
   assert.ok(zona.some((x) => /^Ai ieșit din Zbang Coin în luna 10\. Cine a rămas până la final a pierdut \d+%\.$/.test(x)));
 });
 

@@ -243,12 +243,14 @@ function calculeazaProfiluri(coduri) {
     $('rez-colegi').textContent = p.colegii;
     $('rez-sfat').textContent = p.sfat;
 
-    // Harta drumului: cele 8 uși, colorate după profil
+    // Harta drumului: cele 8 uși, cu litera ușii și a profilului
     var bara = $('bara-drum');
     bara.innerHTML = '';
     raspunsuri.forEach(function (c, k) {
       var s = document.createElement('li');
       s.style.setProperty('--culoare-profil', PROFILURI[c].culoare);
+      // plăcuțele profilului tău sunt pline (labirint.css, .principal): se deosebesc prin umplere, nu prin culoare
+      if (c === profil.cod) s.className = 'principal';
       s.innerHTML = '<span class="bara-usa">' + 'ABCD'[usiAlese[k]] + '</span><span class="bara-profil">' + c + '</span>' +
         '<span class="ascuns-vizual">Răscrucea ' + (k + 1) + ': ușa ' + 'ABCD'[usiAlese[k]] + ', ' + PROFILURI[c].nume + '</span>';
       bara.appendChild(s);
@@ -265,6 +267,7 @@ function calculeazaProfiluri(coduri) {
       $('scopuri-2').innerHTML = optiuniScop(PROFILURI[alDoilea.cod].scopuri, 'b');
     } else $('al-doilea').hidden = true;
     if (!revenire) {
+      provocareNoua();
       $('scop-liber').value = '';
       $('cost').value = '';
       $('pe-saptamana').value = '30';
@@ -275,6 +278,7 @@ function calculeazaProfiluri(coduri) {
     $('scop-da').disabled = $('scop-nu').disabled = !!numarat.scop;
     $('scop-multumim').hidden = !numarat.scop;
     actualizeazaCardul();
+    deseneazaProvocarea();
 
     anunta('Ai ieșit din labirint ca ' + p.nume + '.');
     setTimeout(function () { $('rez-nume').focus({ preventScroll: true }); }, 50);
@@ -300,7 +304,8 @@ function calculeazaProfiluri(coduri) {
     if (!(cost > 0)) lipsa.push('scrie cât costă (un număr mai mare ca 0)');
     if (!(sapt > 0)) lipsa.push('scrie cât pui deoparte pe săptămână (un număr mai mare ca 0)');
     if (lipsa.length) return { lipsa: lipsa };
-    var saptamani = Math.max(1, Math.ceil(cost / sapt));
+    // Aceeași funcție ca în „Săptămâna tentațiilor”, ca cifrele să coincidă (socotește în bani, fără erori de virgulă)
+    var saptamani = Provocare.saptamani(cost, sapt);
     var data = new Date();
     data.setDate(data.getDate() + saptamani * 7);
     return {
@@ -329,9 +334,53 @@ function calculeazaProfiluri(coduri) {
     $('card-progres-text').textContent = '0 din ' + suma(d.cost);
   }
 
+  // ---------- Săptămâna tentațiilor (provocare.js) ----------
+  // Calculele sunt în Provocare; aici doar se desenează. Se redesenează și când schimbi cifrele de pe card.
+  var prov = null;
+  function provocareNoua() {
+    var seed;
+    try { seed = window.crypto.getRandomValues(new Uint32Array(1))[0]; } catch (e) { seed = Math.floor(Math.random() * 4294967296); }
+    prov = Provocare.creeaza(seed);
+  }
+  function deseneazaProvocarea() {
+    if (!prov) provocareNoua();
+    var corp = $('provocare-corp'), d = dateCard();
+    if (d.lipsa) {
+      corp.innerHTML = '<p class="provocare-asteapta">Completează întâi cardul de mai sus: scopul, cât costă și cât pui pe săptămână.</p>';
+      return;
+    }
+    var t = Provocare.curenta(prov);
+    if (t) {
+      // Numărul („Tentația 2 din 3”) stă în titlu: titlul primește focusul după fiecare alegere,
+      // deci cititorul de ecran aude și numărul, nu doar tentația. Vizual, numărul rămâne pe rândul lui, deasupra.
+      corp.innerHTML = '<article class="tentatie-lab" aria-labelledby="tentatie-lab-titlu">' +
+        '<h3 id="tentatie-lab-titlu" tabindex="-1"><span class="tentatie-lab-nr">Tentația ' + t.numar + ' din ' + t.din + '</span><span class="ascuns-vizual">, </span>' +
+        t.text + ', <b>' + suma(t.pret) + '</b></h3>' +
+        '<div class="tentatie-lab-butoane"><button type="button" class="buton" data-prov="ia">O iau</button>' +
+        '<button type="button" class="buton" data-prov="refuz">Trec peste</button></div></article>';
+      return;
+    }
+    var r = Provocare.rezultat(prov, d.cost, d.sapt);
+    corp.innerHTML = '<p class="provocare-rezultat" id="provocare-rezultat" tabindex="-1">' + r.text + '</p>' +
+      (r.textZece ? '<p class="provocare-zece">' + r.textZece + '</p>' : '') +
+      '<div class="actiuni"><button type="button" class="buton" data-prov="iar">Încearcă alte tentații</button></div>';
+  }
+  $('provocare-corp').addEventListener('click', function (e) {
+    var b = e.target.closest('[data-prov]');
+    if (!b) return;
+    if (b.dataset.prov === 'iar') provocareNoua();
+    else Provocare.decide(prov, b.dataset.prov);
+    deseneazaProvocarea();
+    // focusul trece la următoarea tentație sau la rezultat, ca la tastatură să nu se piardă
+    var tinta = $('tentatie-lab-titlu') || $('provocare-rezultat');
+    // Un singur anunț: focusul pe text îl citește deja, deci fără anunta() (s-ar auzi de două ori)
+    if (tinta) tinta.focus({ preventScroll: true });
+  });
+
   ['scop-liber', 'cost', 'pe-saptamana'].forEach(function (id) { $(id).addEventListener('input', actualizeazaCardul); });
+  ['scop-liber', 'cost', 'pe-saptamana'].forEach(function (id) { $(id).addEventListener('input', deseneazaProvocarea); });
   $('rezultat').addEventListener('change', function (e) {
-    if (e.target.name === 'scop') { $('scop-liber').value = ''; actualizeazaCardul(); }
+    if (e.target.name === 'scop') { $('scop-liber').value = ''; actualizeazaCardul(); deseneazaProvocarea(); }
   });
   $('scop-liber').addEventListener('input', function () {
     if (this.value.trim()) Array.prototype.forEach.call(document.querySelectorAll('input[name="scop"]'), function (r) { r.checked = false; });

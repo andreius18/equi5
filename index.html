@@ -8,9 +8,12 @@
   <link rel="icon" href="assets/logo/money_1.png">
   <link rel="stylesheet" href="css/base.css">
   <link rel="stylesheet" href="css/home.css">
+  <link rel="stylesheet" href="css/sticla.css">
   <script>
     // Decide înainte de prima afișare dacă rulează intro-ul, ca să nu clipească pagina.
     // Rulează o dată pe sesiune; cu ?intro în adresă rulează mereu; cu „reduce motion” nu rulează deloc.
+    // În testele automate (navigator.webdriver) nu rulează, ca în jocuri; ?viu îl pornește pentru capturi.
+    // Plasa de siguranță stă aici, nu în intro.js: dacă intro.js nu se încarcă, după 3,2 s pagina apare oricum.
     (function () {
       var html = document.documentElement;
       html.classList.add('js');
@@ -18,7 +21,11 @@
         var fortat = /[?&]intro(=|&|$)/.test(location.search);
         var vazut = sessionStorage.getItem('equi5-intro') === '1';
         var faraMiscare = matchMedia('(prefers-reduced-motion: reduce)').matches;
-        if (!faraMiscare && (fortat || !vazut)) html.classList.add('cu-intro');
+        var test = navigator.webdriver && !/[?&]viu(=|&|$)/.test(location.search);
+        if (!faraMiscare && !test && (fortat || !vazut)) {
+          html.classList.add('cu-intro');
+          setTimeout(function () { html.classList.remove('cu-intro', 'intro-gata'); }, 3200);
+        }
       } catch (e) { /* fără sessionStorage: sărim peste intro */ }
     })();
   </script>
@@ -77,7 +84,8 @@
 
   <p class="credit">Un proiect Equi5 pentru Banometru</p>
 
-  <!-- Intro: doar decor, cititoarele de ecran îl ignoră -->
+  <!-- Intro: ecranul de încărcare. Doar decor, cititoarele de ecran îl ignoră; pagina e deja dedesubt.
+       Logo-ul se umple cu cerneală pe măsură ce se încarcă fonturile și imaginile (js/intro.js), apoi benzile urcă în panouri. -->
   <div class="intro" aria-hidden="true">
     <div class="intro-benzi">
       <span style="--culoare-joc: var(--bursa)"></span>
@@ -86,15 +94,24 @@
     </div>
     <div class="intro-logo">
       <div class="intro-logo-in">
-        <img class="logo-cerneala" src="assets/logo/equi5-logo-cerneala.png" alt="" width="1044" height="453">
+        <img class="logo-gol" src="assets/logo/equi5-logo-cerneala.png" alt="" width="1044" height="453">
+        <div class="logo-lichid">
+          <div class="lichid-nivel">
+            <svg class="lichid-unda" viewBox="0 0 400 24" preserveAspectRatio="none" focusable="false">
+              <path d="M0 12 C 50 0, 50 0, 100 12 S 150 24, 200 12 S 250 0, 300 12 S 350 24, 400 12 V24 H0 Z"/>
+            </svg>
+          </div>
+        </div>
         <img class="logo-lumina" src="assets/logo/equi5-logo-hartie.png" alt="" width="1044" height="453">
         <img class="logo-hartie" src="assets/logo/equi5-logo-hartie.png" alt="" width="1044" height="453">
       </div>
+      <p class="intro-procent"><span class="intro-procent-nr">0</span>%</p>
     </div>
   </div>
 
   <script src="js/emblems.js"></script>
   <script src="js/panels.js"></script>
   <script src="js/intro.js"></script>
+  <script src="js/sticla.js"></script>
 </body>
 </html>

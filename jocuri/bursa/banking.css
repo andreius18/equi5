@@ -1,6 +1,11 @@
-/* banking.css: aspectul jocului Banking (faza de design, direcția „Scenă”).
+/* banking.css: aspectul jocului Banking.
    Culorile și razele vin din ../../css/tokens-jocuri.css (--joc-*, --raza-*); fonturile din base.css.
-   Albastrul 100 e scena (antetul, blocul scopului, BREAKING), galbenul de pe 50 de lei e acțiunea. */
+   Componentele comune (butoane, câmpuri, carduri, antet, dialog) vin din ../../css/componente.css; sticla din ../../css/sticla.css.
+   Sesiunea 2C: Banking în sticlă. Reguli pe care le ține fișierul ăsta:
+   - un singur accent colorat pe ecran: Totalul din antet (suma care contează), butonul principal și, pe final, bara ta;
+     iconițele, etichetele știrilor și bara spre scop sunt în cerneală;
+   - graficele stau într-un singur strat de sticlă (cardul tipului); graficul și barele dinăuntru sunt fără sticlă;
+   - seriile se deosebesc prin formă și etichetă: linie plină / întreruptă / punctată, cerc gol, bară plină / cu contur. */
 
 body.banking {
   --pad: clamp(1rem, 2.4vw, 2.5rem);
@@ -17,11 +22,10 @@ body.banking {
   background: var(--joc-fundal);
   color: var(--joc-text);
   font-variant-numeric: tabular-nums;
-  caret-color: var(--joc-scena);
-  accent-color: var(--joc-scena);
+  caret-color: var(--joc-accent);
+  accent-color: var(--joc-accent);
 }
-body.banking :focus-visible { outline: 2px solid var(--joc-text); outline-offset: 3px; }
-body.banking .antet :focus-visible, body.banking .breaking :focus-visible, body.banking .scop-bara :focus-visible { outline-color: var(--joc-pe-scena); }
+/* Focusul, butoanele, câmpurile, cardurile, antetul și „Ieși din joc?” vin din ../../css/componente.css */
 /* Pagina nu se derulează sub BREAKING. Blocarea stă pe <html>, nu pe <body>: cu overflow pe amândouă
    (Lenis oprit pune și el pe <html>), body devenea container de scroll și antetul sticky ieșea din ecran */
 html:has(> body.cu-breaking) { overflow: hidden; }
@@ -35,21 +39,9 @@ h1 {
 }
 h2 { font-family: var(--font-titlu); font-weight: var(--bold-titlu); font-stretch: 112%; font-size: 1.375rem; line-height: 1.1; margin-top: 2rem; margin-bottom: 0.85rem; }
 
-/* ---------- Antetul: scena albastră, rotunjită doar jos (sus atinge marginea ecranului) ---------- */
-.antet {
-  position: sticky; top: 0; z-index: 20;
-  display: flex; align-items: center; gap: 1rem;
-  min-height: 4rem; padding: 0.6rem var(--pad);
-  background: var(--joc-scena); color: var(--joc-pe-scena);
-  border-radius: 0 0 var(--raza-mare) var(--raza-mare);
-}
-.marca { display: block; flex: none; }
+/* ---------- Antetul (forma comună e în componente.css; aici doar ce e al Banking-ului) ---------- */
 .marca img { height: 22px; width: auto; }
-.nume-joc { font-family: var(--font-titlu); font-weight: var(--bold-titlu); font-stretch: 125%; font-size: 1.25rem; }
-.sume-antet { display: flex; gap: 1.5rem; margin: 0 0 0 auto; text-align: right; }
-.sume-antet dt { font-size: 0.75rem; color: var(--joc-pe-scena-2); }
-.sume-antet dd { margin: 0; font-weight: var(--bold); font-size: 1.25rem; line-height: 1.15; white-space: nowrap; }
-/* Totalul e cifra care contează: în galben, pe albastru (contrast 6:1) */
+/* Totalul e cifra care contează: în accent, pe sticla antetului (contrast peste 5:1) */
 .sume-antet #antet-total { color: var(--joc-accent); }
 @media (max-width: 499px) {
   /* pe telefon: „Înapoi” și logo-ul sus, sumele pe rândul lor */
@@ -66,53 +58,32 @@ h2 { font-family: var(--font-titlu); font-weight: var(--bold-titlu); font-stretc
 .ecran > h1 { margin-bottom: 1.25rem; }
 .ecran > p { margin-bottom: 0.75rem; max-width: 40rem; }
 .nota { font-size: 0.875rem; color: var(--estompat); }
-/* „Ce înveți”: un bloc galben deschis, nu o bară pe margine */
+/* „Ce înveți”: un bloc nuanțat deschis, nu o bară pe margine */
 .scopul-jocului {
   margin: 1.25rem 0 0; padding: 0.9rem 1.1rem; max-width: 40rem;
   background: var(--joc-accent-deschis);
   border-radius: var(--raza-mijlocie);
 }
-.cum-se-joaca {
-  margin: 1rem 0 1.5rem; padding: 1.1rem 1.25rem; max-width: 40rem;
-  background: var(--joc-suprafata); border: 1px solid var(--linie); border-radius: var(--raza-mijlocie);
-}
+.cum-se-joaca { margin: 1rem 0 1.5rem; max-width: 40rem; }
 .cum-se-joaca h2 { margin: 0 0 0.5rem; font-size: 1.125rem; }
 .cum-se-joaca ol { margin: 0; padding-left: 1.2rem; display: grid; gap: 0.35rem; }
 .intrebare { font-weight: var(--bold-titlu); font-size: clamp(1.125rem, 2.2vw, 1.375rem); line-height: 1.35; max-width: 34rem; }
 
-/* ---------- Butoane ---------- */
-.buton {
-  display: inline-flex; align-items: center; justify-content: center;
-  min-height: 48px; padding: 0.7em 1.45em;
-  font: inherit; font-weight: var(--bold); text-align: left;
-  color: var(--joc-text); background: transparent;
-  border: 1.5px solid var(--joc-text); border-radius: var(--raza-pilula);
-  cursor: pointer;
-  transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease, transform 0.16s var(--viu-iesire, ease);
-}
-/* Butonul principal: galbenul de pe 50 de lei, cu contur de cerneală (galbenul singur nu se vede destul pe hârtie) */
-.buton-plin { background: var(--joc-accent); border-color: var(--joc-contur); color: var(--joc-pe-accent); }
-.buton-linie { border-color: var(--joc-text-2); border-width: 1px; }
-.buton-mic { min-height: 40px; padding: 0.4em 0.95em; font-size: 0.875rem; border-radius: var(--raza-mica); }
+/* ---------- Butoane (forma și stările sunt în componente.css) ---------- */
 @media (hover: hover) {
-  .buton:hover:not(:disabled) { background-color: var(--joc-text); border-color: var(--joc-text); color: var(--joc-fundal); }
-  .buton-plin:hover:not(:disabled) { background-color: var(--joc-hover); border-color: var(--joc-hover); color: var(--joc-pe-hover); }
-  /* pe BREAKING și pe Zona de risc fundalul e deja închis: butonul se umple cu hârtie */
-  .breaking .buton:hover:not(:disabled) { background-color: var(--joc-pe-scena); border-color: var(--joc-pe-scena); color: var(--joc-text); }
   .scop:hover { background: var(--joc-scena); border-color: var(--joc-scena); color: var(--joc-pe-scena); }
   .scop:hover .scop-suma { color: var(--joc-accent); }
 }
-.buton:active:not(:disabled) { transform: scale(0.97); }
-.buton:disabled { opacity: 0.5; cursor: default; }
-.buton[aria-pressed="true"] { background: var(--joc-scena); border-color: var(--joc-scena); color: var(--joc-pe-scena); opacity: 1; }
 
 /* Răspunsurile la întrebare: plăci late, nu pastile */
 .raspunsuri { display: grid; gap: 0.6rem; margin: 1.25rem 0; max-width: 34rem; }
 .raspunsuri .buton {
-  justify-content: flex-start; min-height: 60px; padding: 0.85rem 1.25rem;
-  background-color: var(--joc-suprafata); border: 1px solid var(--linie); border-radius: var(--raza-mijlocie);
+  justify-content: flex-start; min-height: 60px; padding: 0.85rem 1.25rem; text-align: left;
+  border: 1px solid var(--linie); border-radius: var(--raza-mijlocie);
   font-size: 1.0625rem;
 }
+.raspunsuri .buton:not([aria-pressed="true"]) { background-color: color-mix(in srgb, var(--joc-suprafata) 72%, transparent); }
+.raspunsuri .buton[aria-pressed="true"] { border-color: var(--joc-accent); }
 
 /* ---------- Scopurile ---------- */
 .scopuri { margin: 1.25rem 0 0.5rem; }
@@ -123,7 +94,7 @@ h2 { font-family: var(--font-titlu); font-weight: var(--bold-titlu); font-stretc
   display: flex; flex-direction: column; gap: 0.2rem; align-items: flex-start;
   min-height: 64px; padding: 0.8rem 0.95rem;
   font: inherit; text-align: left; color: inherit;
-  background: var(--joc-suprafata); border: 1px solid var(--linie); border-radius: var(--raza-mijlocie);
+  border: 1px solid var(--linie); border-radius: var(--raza-mijlocie); /* sticla vine din sticla.css */
   cursor: pointer;
   transition: background-color 0.18s ease, color 0.18s ease, border-color 0.18s ease, transform 0.16s var(--viu-iesire, ease);
 }
@@ -131,67 +102,51 @@ h2 { font-family: var(--font-titlu); font-weight: var(--bold-titlu); font-stretc
 .scop-nume { font-weight: var(--bold); font-size: 1rem; }
 .scop-suma { font-size: 0.875rem; color: var(--joc-text-2); transition: color 0.18s ease; }
 .scop-altceva-buton { border-style: dashed; border-color: var(--joc-text-2); }
-.scop-altceva {
-  display: grid; gap: 0.45rem; max-width: 24rem; margin: 0.85rem 0; padding: 1.1rem;
-  background: var(--joc-suprafata); border: 1px solid var(--linie); border-radius: var(--raza-mijlocie);
-}
+.scop-altceva { display: grid; gap: 0.45rem; max-width: 24rem; margin: 0.85rem 0; }
 .scop-altceva[hidden] { display: none; }
 .scop-altceva label { font-weight: var(--bold); font-size: 0.9375rem; }
-.scop-altceva input {
-  min-height: 44px; padding: 0.4em 0.75em; font: inherit; color: inherit;
-  background: var(--joc-fundal); border: 1px solid var(--joc-text-2); border-radius: var(--raza-mica);
-}
 .scop-altceva .buton { justify-self: start; margin-top: 0.3rem; }
 .nota-scop { margin: 0.85rem 0 0; }
 
 /* ---------- Știri și cărți ---------- */
 .stiri, .carti { display: grid; gap: 0.65rem; margin-bottom: 1.1rem; }
-.stire, .carte {
-  padding: 0.95rem 1.15rem; border: 1px solid var(--linie); border-radius: var(--raza-mijlocie);
-  background: var(--joc-suprafata);
-}
 /* Eticheta (Știre / FLASH / BREAKING / Surpriză) e o pastilă */
 .stire .eticheta, .carte .eticheta {
   display: inline-block; margin-bottom: 0.4rem; padding: 0.15rem 0.65rem;
   font-size: 0.75rem; font-weight: var(--bold); letter-spacing: 0.04em;
   background: var(--joc-nuanta); color: var(--joc-text); border-radius: var(--raza-pilula);
 }
-.breaking .eticheta { font-size: 0.75rem; font-weight: var(--bold); letter-spacing: 0.04em; margin-bottom: 0.2rem; }
-.stire.nivel-flash { border: 1.5px solid var(--joc-scena); }
-.stire.nivel-flash .eticheta { background: var(--joc-scena); color: var(--joc-pe-scena); }
-.stire.nivel-breaking { border: 1.5px solid var(--joc-contur); }
-.stire.nivel-breaking .eticheta { background: var(--joc-accent); color: var(--joc-pe-accent); box-shadow: inset 0 0 0 1px var(--joc-contur); }
+/* Pe tot ecranul, eticheta are aceeași formă ca în listă: BREAKING = pastilă plină de cerneală, Zona de risc = pastila de avertisment */
+.breaking .eticheta { justify-self: start; margin-bottom: 0.2rem; padding: 0.2rem 0.75rem; font-size: 0.8125rem; font-weight: var(--bold); letter-spacing: 0.04em; background: var(--joc-text); color: var(--joc-fundal); border-radius: var(--raza-pilula); }
+.avertizare .eticheta { background: var(--joc-scade); color: var(--joc-pe-scade); }
+/* Nivelurile se deosebesc prin contur și etichetă, nu prin culoare: Știre (margine fină), FLASH (contur de cerneală,
+   etichetă cu contur), BREAKING (contur de cerneală, etichetă plină) */
+.stire.nivel-flash { border: 1.5px solid var(--joc-text); }
+.stire.nivel-flash .eticheta { background: transparent; box-shadow: inset 0 0 0 1.5px var(--joc-text); }
+.stire.nivel-breaking { border: 1.5px solid var(--joc-text); }
+.stire.nivel-breaking .eticheta { background: var(--joc-text); color: var(--joc-fundal); }
 .carte { background: var(--nuanta); border-color: transparent; }
-.carte-surpriza { background: var(--joc-suprafata); border: 1.5px solid var(--joc-text); }
+.carte-surpriza { border: 1.5px solid var(--joc-text); }
 .carte-surpriza .eticheta { background: var(--joc-text); color: var(--joc-fundal); }
 
-/* ---------- Bara spre scop: blocul mare, pe scena albastră ---------- */
-.scop-bara {
-  margin: 0.5rem 0 0.25rem; padding: 1.15rem 1.35rem 1.3rem;
-  background: var(--joc-scena); color: var(--joc-pe-scena); border-radius: var(--raza-mare);
-}
-.scop-bara p { font-weight: var(--bold); font-size: clamp(1rem, 2vw, 1.1875rem); margin-bottom: 0.7rem; }
-.bara { height: 14px; padding: 3px; background: color-mix(in oklch, var(--joc-pe-scena) 18%, var(--joc-scena)); border-radius: var(--raza-pilula); }
-.bara span { display: block; height: 100%; width: 0; background: var(--joc-accent); border-radius: var(--raza-pilula); transition: width 0.3s var(--ease); }
+/* ---------- Bara spre scop: blocul mare, pe sticla nuanțată ---------- */
+/* Sticla nuanțată vine din sticla.css. Rândul de sus: scopul în stânga, procentul mare în dreapta. */
+.scop-bara { margin: 0.5rem 0 0.25rem; padding: 1.15rem 1.35rem 1.3rem; color: var(--joc-pe-scena); border-radius: var(--raza-mare); }
+.scop-bara p { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0.25rem 1rem; margin-bottom: 0.7rem; font-weight: var(--bold); font-size: clamp(1rem, 2vw, 1.1875rem); }
+.scop-procent { font-family: var(--font-titlu); font-weight: var(--bold-titlu); font-stretch: 120%; font-size: clamp(1.75rem, 4vw, 2.25rem); line-height: 1; letter-spacing: -0.015em; }
+/* Pista e o linie fină de cerneală; umplerea e cerneală plină (accentul rămâne pentru Total și butonul principal) */
+.bara { height: 12px; padding: 2px; border: 1px solid color-mix(in srgb, var(--joc-text) 45%, transparent); border-radius: var(--raza-pilula); }
+.bara span { display: block; height: 100%; width: 0; background: var(--joc-text); border-radius: var(--raza-pilula); transition: width 0.3s var(--ease); }
 
 /* ---------- Tipurile de investiții ---------- */
 .tipuri { display: grid; gap: 0.75rem; }
-.tip {
-  padding: 1.1rem 1.25rem; background: var(--joc-suprafata);
-  border: 1px solid var(--linie); border-radius: var(--raza-mijlocie);
-}
 .tip-cap { display: flex; align-items: center; gap: 0.6rem; }
 .tip h3 { font-family: var(--font-titlu); font-weight: var(--bold-titlu); font-stretch: 112%; font-size: 1.25rem; }
-/* Iconița stă într-un cerc a cărui culoare se încălzește de la sigur spre riscant (Pușculiță → Cripto) */
-.tip { --treapta: oklch(0.90 0.035 253); }
-#tip-depozit { --treapta: oklch(0.89 0.05 230); }
-#tip-titluri { --treapta: oklch(0.89 0.06 195); }
-#tip-actiuni { --treapta: oklch(0.89 0.08 150); }
-#tip-aur { --treapta: oklch(0.89 0.11 95); }
-#tip-cripto { --treapta: oklch(0.87 0.09 45); }
+/* Iconița stă într-un cerc nuanțat, la fel pentru toate tipurile. (Până în 2C cercul își schimba culoarea de la sigur
+   spre riscant, în 6 culori: era informație doar prin culoare. Riscul se citește din propoziția tipului și, pe final, din tabel.) */
 .tip .tip-cap > .iconita, .tip .tip-cap .rand-grafic .iconita {
   box-sizing: content-box; width: 22px; height: 22px; padding: 7px;
-  background: var(--treapta); border-radius: 50%; stroke: var(--joc-text);
+  background: var(--joc-nuanta); border-radius: 50%; stroke: var(--joc-text);
 }
 
 /* ---------- Graficele (doar interfață) ---------- */
@@ -211,32 +166,38 @@ h2 { font-family: var(--font-titlu); font-weight: var(--bold-titlu); font-stretc
 .rand-grafic[aria-expanded="true"] .rand-grafic-indiciu { background: var(--joc-scena); color: var(--joc-pe-scena); border-color: var(--joc-scena); }
 .firma-nume .rand-grafic { font-weight: var(--light); }
 
-.grafic { margin: 0.7rem 0 0.5rem; padding: 0.9rem; background: var(--joc-fundal); border: 1px solid var(--linie-fina); border-radius: var(--raza-mijlocie); }
+/* Graficul stă în cardul tipului (singurul strat de sticlă): fără fundal și fără chenar propriu, doar o linie deasupra */
+.grafic { margin: 0.85rem 0 0.5rem; padding: 0.9rem 0 0.25rem; border-top: 1px solid var(--linie-fina); }
 .grafic-explicatie { margin: 0 0 0.6rem; }
 .grafic-intervale { display: flex; flex-wrap: wrap; gap: 0.4rem; }
 .grafic-luni { display: flex; flex-wrap: wrap; gap: 0.75rem; margin: 0.6rem 0; font-size: 0.875rem; }
-.grafic-luni select {
-  min-height: 40px; min-width: 3.5rem; margin-left: 0.25rem; padding: 0 0.5rem;
-  font: inherit; color: inherit; background: var(--joc-suprafata); border: 1px solid var(--joc-text-2); border-radius: var(--raza-mica);
-}
-.grafic-zona { position: relative; width: 100%; max-width: 40rem; aspect-ratio: 320 / 150; touch-action: pan-y; cursor: crosshair; }
+/* Lista lunilor e câmpul comun (componente.css, cu săgeata nativă); aici doar lățimea */
+.grafic-luni select { min-width: 4.75rem; margin-left: 0.35rem; }
+/* Cel mult 28rem: textul din SVG (12 unități) crește odată cu graficul; la 40rem ajungea la ~24 px. Acum ~17 px pe calculator, 12 pe telefon */
+.grafic-zona { position: relative; width: 100%; max-width: 28rem; aspect-ratio: 320 / 150; touch-action: pan-y; cursor: crosshair; }
 .grafic-svg { width: 100%; height: 100%; overflow: visible; }
-/* verde peste start, roșu sub start (doar pentru linie; semnul + / − e și în text) */
+/* verde peste start, roșu și întrerupt sub start (forma, nu doar culoarea; semnul + / − e și în text) */
 .grafic-linie { fill: none; stroke-width: 2.5; stroke-linejoin: round; stroke-linecap: round; vector-effect: non-scaling-stroke; }
 .grafic-linie.urca { stroke: var(--urca); }
-.grafic-linie.scade { stroke: var(--scade); }
-.grafic-start { stroke: var(--joc-text); stroke-width: 1; stroke-dasharray: 4 4; opacity: 0.55; vector-effect: non-scaling-stroke; }
+.grafic-linie.scade { stroke: var(--scade); stroke-dasharray: 8 5; }
+/* Startul: puncte rotunde (nu liniuțe), ca să nu semene cu linia care scade */
+.grafic-start { stroke: var(--joc-text-2); stroke-width: 2; stroke-dasharray: 0.1 4.5; stroke-linecap: round; vector-effect: non-scaling-stroke; }
 .grafic-eticheta { font-size: 12px; fill: var(--estompat); font-family: var(--font-text); }
-.grafic-pus { fill: var(--joc-accent); stroke: var(--joc-text); stroke-width: 1.5; vector-effect: non-scaling-stroke; }
+/* Luna în care ai pus bani: cerc gol (forma), nu o pată de culoare */
+.grafic-pus { fill: var(--joc-suprafata); stroke: var(--joc-text); stroke-width: 1.75; vector-effect: non-scaling-stroke; }
 .grafic-cursor { fill: var(--joc-text); }
 .grafic-info { font-weight: var(--bold); font-size: 0.9375rem; margin-top: 0.4rem; }
 .grafic-schimbare { font-size: 0.9375rem; font-weight: var(--bold); margin-top: 0.2rem; }
-.grafic-schimbare .nota { font-weight: var(--light); display: block; }
+/* Legenda: aceleași forme ca pe grafic, mici, fiecare cu textul ei */
+.grafic-legenda { display: flex; flex-wrap: wrap; gap: 0.35rem 1.1rem; margin: 0.5rem 0 0; padding: 0; list-style: none; font-size: 0.875rem; color: var(--joc-text-2); }
+.grafic-legenda li { display: flex; align-items: center; gap: 0.45rem; }
+.legenda-mostra { width: 28px; height: 12px; flex: none; overflow: visible; }
 .grafic-schimbare.urca { color: var(--urca); }
 .grafic-schimbare.scade { color: var(--scade); }
-.iconita { width: 22px; height: 22px; flex: none; fill: none; stroke: var(--joc-scena); stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }
+.iconita { width: 22px; height: 22px; flex: none; fill: none; stroke: var(--joc-text); stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }
 .tip-propozitie { color: var(--estompat); font-size: 0.9375rem; margin: 0.35rem 0 0.5rem; }
 /* Suma din fiecare tip: cifra mare, „lei” e în aceeași frază (textul vine din joc) */
+.tip-bani > span:first-child { color: var(--joc-text-2); }
 .tip-bani b { font-family: var(--font-titlu); font-weight: var(--bold-titlu); font-stretch: 115%; font-size: 1.5rem; letter-spacing: -0.01em; }
 .schimbare {
   display: inline-block; margin-left: 0.25rem; padding: 0.1rem 0.55rem;
@@ -244,11 +205,8 @@ h2 { font-family: var(--font-titlu); font-weight: var(--bold-titlu); font-stretc
   background: var(--joc-nuanta); border-radius: var(--raza-pilula);
 }
 .controale { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; margin-top: 0.75rem; }
-.controale input {
-  width: 8rem; min-height: 40px; padding: 0.4em 0.75em;
-  font: inherit; color: inherit; background: var(--joc-fundal); border: 1px solid var(--joc-text-2); border-radius: var(--raza-mica);
-}
-.controale input[aria-invalid="true"] { border-color: var(--joc-scade); border-width: 2px; }
+/* Câmpul de sumă stă pe același rând cu „Pune / Scoate”: aceeași înălțime (44 px) */
+.controale input { width: 8rem; min-height: 44px; padding: 0.4em 0.75em; }
 .eroare { flex-basis: 100%; font-size: 0.875rem; font-weight: var(--bold); min-height: 0; }
 .eroare:empty { display: none; }
 
@@ -270,7 +228,6 @@ h2 { font-family: var(--font-titlu); font-weight: var(--bold-titlu); font-stretc
 .firma-nume { display: flex; align-items: center; gap: 0.4rem; }
 .avertizare-text { font-size: clamp(1.125rem, 3vw, 1.5rem); font-weight: var(--bold); line-height: 1.35; }
 .avertizare-butoane { display: flex; flex-wrap: wrap; gap: 0.75rem; }
-.avertizare .buton-linie { color: var(--joc-pe-scena); border-color: var(--joc-pe-scena); }
 
 .mai-departe { display: flex; justify-content: flex-end; margin-top: 1.25rem; }
 
@@ -278,11 +235,11 @@ h2 { font-family: var(--font-titlu); font-weight: var(--bold-titlu); font-stretc
 .breaking {
   position: fixed; inset: 0; z-index: 50;
   display: grid; place-items: center; padding: var(--pad);
-  background: var(--joc-scena); color: var(--joc-pe-scena);
+  color: var(--joc-pe-scena); /* fundalul (sticla nuanțată pe tot ecranul) e în sticla.css */
 }
 .breaking[hidden] { display: none; }
-/* Zona de risc: același dialog, dar pe cerneală, ca să se deosebească de știri */
-.avertizare { background: var(--joc-text); }
+/* Zona de risc: același dialog, dar pe o tentă de avertisment (roșul stins), ca să se deosebească de știri */
+/* (tenta e în sticla.css, împreună cu sticla BREAKING-ului) */
 /* Antetul (cu butonul „Înapoi”) rămâne deasupra BREAKING-ului și a avertizării; textul începe sub el */
 body.cu-breaking .antet { z-index: 60; }
 .breaking { padding-top: calc(var(--pad) + 4.25rem); }
@@ -296,12 +253,12 @@ body.cu-breaking .antet { z-index: 60; }
   font-family: var(--font-titlu); font-weight: var(--bold-titlu); font-stretch: 115%;
   font-size: clamp(1.5rem, 3.6vw, 2.25rem); line-height: 1.1;
   margin: 0.5rem 0 0.75rem; padding: 1.25rem 1.4rem;
-  background: var(--joc-scena); color: var(--joc-pe-scena); border-radius: var(--raza-mare);
+  color: var(--joc-pe-scena); border-radius: var(--raza-mare); /* sticla nuanțată: sticla.css */
 }
 /* Cifrele tale lângă Pușculiță: mari, ca rezultatul să se vadă dintr-o privire (viu.js le numără de la 0) */
 #final-comparatie { font-size: clamp(1.125rem, 2.4vw, 1.5rem); font-weight: var(--bold); line-height: 1.35; max-width: 40rem; }
 /* Tabelul stă într-un panou rotunjit; scroll-ul orizontal rămâne înăuntru, iar padding-ul ferește colțurile */
-.tabel-loc { overflow-x: auto; padding: 0.35rem 0.6rem; background: var(--joc-suprafata); border: 1px solid var(--linie); border-radius: var(--raza-mijlocie); }
+.tabel-loc { overflow-x: auto; padding: 0.35rem 0.6rem; }
 table { border-collapse: collapse; width: 100%; font-size: 0.9375rem; }
 th, td { padding: 0.55rem 0.6rem; border-bottom: 1px solid var(--linie-fina); text-align: left; vertical-align: top; }
 tbody tr:last-child th, tbody tr:last-child td { border-bottom: 0; }
@@ -315,6 +272,56 @@ td { white-space: nowrap; }
 .subsol p { max-width: 54rem; margin: 0 auto; }
 
 @media (prefers-reduced-motion: reduce) {
-  .buton, .scop, .bara span, .rand-grafic-indiciu, .scop-suma { transition: none; }
-  .buton:active:not(:disabled), .scop:active { transform: none; }
+  .scop, .bara span, .rand-grafic-indiciu, .scop-suma { transition: none; }
+  .scop:active { transform: none; }
 }
+
+/* ---------- Redesign 2: tentația lunii (banking-tentatii.js) ---------- */
+/* O carte cu contur în accent (ca BREAKING în listă), cu eticheta pe accent: e o decizie, nu o știre */
+.carte-tentatie { border: 1.5px solid var(--joc-text); }
+.carte-tentatie .eticheta { background: var(--joc-text); color: var(--joc-fundal); }
+.tentatie-scop { margin-top: 0.45rem; font-weight: var(--bold); color: var(--joc-text-2); }
+.tentatie-lipsa { margin-top: 0.45rem; font-size: 0.9375rem; color: var(--joc-text-2); }
+.tentatie-butoane { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.75rem; }
+.tentatie-rezultat { margin-top: 0.45rem; font-weight: var(--bold); }
+.tentatie-rezultat:focus { outline: none; }
+
+/* ---------- Redesign 2: „Același an, jucat altfel” (banking-fantome.js) ---------- */
+/* Fiecare rând: numele și suma, dedesubt o pistă cu bara. Bara se desenează cu scaleX (lățimea vine din JS, ca --l),
+   iar linia subțire de pe pistă e scopul (--scop, pe aceeași scară). */
+/* Lista e un singur card de sticlă (sticla.css); barele dinăuntru sunt fără sticlă */
+.fantome { list-style: none; margin: 1rem 0 0.5rem; padding: 1.1rem 1.25rem; display: grid; gap: 0.85rem; max-width: 40rem; border: 1px solid var(--joc-linie); border-radius: var(--raza-mijlocie); }
+.fantoma { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0.3rem 1rem; align-items: baseline; }
+.fantoma-nume { font-weight: var(--bold); }
+.fantoma-suma { font-weight: var(--bold); white-space: nowrap; }
+.fantoma-pista {
+  grid-column: 1 / -1; position: relative; height: 16px; overflow: hidden;
+  border-radius: var(--raza-pilula);
+}
+/* Fantomele: bară cu contur de cerneală și umplere slabă (forma „goală”) */
+.fantoma-bara {
+  position: absolute; inset: 0;
+  background: color-mix(in srgb, var(--joc-text) 12%, transparent);
+  box-shadow: inset 0 0 0 1.5px var(--joc-text-2);
+  border-radius: var(--raza-pilula);
+  transform-origin: 0 50%;
+  transform: scaleX(var(--l, 0));
+}
+/* Tu: bara plină, în accent (suma ta e cifra care contează pe final), plus „Tu” scris în dreptul ei */
+.fantoma-tu .fantoma-bara { background: var(--joc-accent); box-shadow: none; }
+.fantoma-tu .fantoma-nume, .fantoma-tu .fantoma-suma { color: var(--joc-accent); }
+.fantome.cu-scop .fantoma-pista::after {
+  content: ""; position: absolute; top: 0; bottom: 0; width: 2px;
+  left: clamp(0px, calc(var(--scop) * 100% - 1px), calc(100% - 4px)); /* la capătul pistei rămâne vizibilă */
+  background: var(--joc-text);
+}
+/* Creșterea barelor e în css/viu.css (pornește doar cu mișcarea activă) */
+
+/* Tentațiile de pe final: un rând pe lună, cu ce ai hotărât */
+.tentatii-final { list-style: none; margin: 0.75rem 0 0; padding: 0; max-width: 40rem; }
+.tentatii-final li {
+  display: flex; justify-content: space-between; align-items: baseline; gap: 1rem;
+  padding: 0.55rem 0; border-bottom: 1px solid var(--linie-fina, var(--joc-linie));
+}
+.tentatii-final b { flex: none; font-weight: var(--bold); white-space: nowrap; }
+.tentatii-final .lasata b { color: var(--joc-text-2); }

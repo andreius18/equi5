@@ -1,5 +1,19 @@
 /* home.css: pagina principală (intro + cele 3 panouri). */
 
+/* ---------- Culorile vechi ale paginii principale (temporar) ----------
+   Din sesiunea 2A, jocurile și base.css folosesc paleta nouă (ceață, cerneală, tente). Pagina principală
+   nu se redesenează acum (o înlocuim în Promptul 3), deci culorile ei vechi stau doar aici, pe body.acasa,
+   și nu ajung în jocuri. Când vine pagina nouă, blocul ăsta se șterge. */
+body.acasa {
+  --hartie: #E6ECE4;     /* text pe panouri */
+  --bursa: #23466E;      /* panoul Banking */
+  --familia: #A8325E;    /* panoul The Breadwinner */
+  --labirintul: #5B3F8C; /* panoul The Maze */
+  --acasa-umplere: var(--hartie); /* umplerea butonului la hover, citită de css/sticla.css */
+}
+body.acasa :focus-visible { outline-color: var(--hartie); }
+body.acasa ::selection { color: var(--hartie); }
+
 /* ---------- Pagina: exact un ecran, fără scroll ---------- */
 html, body.acasa { height: 100%; }
 body.acasa {
@@ -162,6 +176,8 @@ body.acasa {
   .panou:first-child .emblema { margin-top: calc(var(--loc-logo) - 1rem); }
   .panou:last-child .continut { margin-bottom: calc(var(--loc-credit) - 1rem); }
   .titlu { font-size: min(4rem, 13cqi, 36cqb); }
+  /* „The Breadwinner” lățit la 125% nu încăpea pe telefon (se tăia la „Breadwin”): ca pe ecranul lat, e mai mic */
+  #titlu-familia { font-size: min(4rem, 7.8cqi, 36cqb); }
   .propozitie { padding-top: 0.625rem; }
   .buton { margin-top: 0.875rem; }
   /* Pe telefon emblema ocupă exact spațiul liber de deasupra textului, deci nu-l atinge niciodată */
@@ -175,7 +191,11 @@ body.acasa {
   }
 }
 
-/* ---------- Intro ---------- */
+/* ---------- Intro: ecranul de încărcare (max. 3 s, o dată pe sesiune) ----------
+   Faza 1, „umplerea”: logo-ul gol (cerneală slabă) se umple cu cerneală, ca un pahar. Nivelul îl mută js/intro.js
+   după cât s-a încărcat de fapt (fonturi, imagini); valul de deasupra se mișcă singur.
+   Faza 2, „deschiderea” (clasa intro-gata pe <html>): un luciu de sticlă trece peste logo, logo-ul zboară în colț
+   și se face Hârtie, iar cele 3 benzi urcă exact în locul panourilor. */
 .intro { display: none; }
 
 .cu-intro .intro {
@@ -204,24 +224,23 @@ body.acasa {
 .intro-benzi span {
   flex: 1 1 0;
   background: var(--culoare-joc);
-  transform: translateY(100vh);
-  animation: banda-urca 0.6s var(--ease) 2.2s both;
+  transform: translateY(100%);
 }
-.intro-benzi span:nth-child(2) { animation-delay: 2.29s; }
-.intro-benzi span:nth-child(3) { animation-delay: 2.38s; }
-
+.intro-gata .intro-benzi span { animation: banda-urca 0.6s var(--ease) both; }
+.intro-gata .intro-benzi span:nth-child(2) { animation-delay: 0.08s; }
+.intro-gata .intro-benzi span:nth-child(3) { animation-delay: 0.16s; }
 @keyframes banda-urca {
-  from { transform: translateY(100vh); }
+  from { transform: translateY(100%); }
   to { transform: translateY(0); }
 }
 
-/* Logo-ul: .intro-logo zboară în colț, .intro-logo-in apare din neclar */
+/* Logo-ul: .intro-logo zboară în colț (--dx, --dy, --s le calculează intro.js) */
 .intro-logo {
   position: relative;
   width: min(60vw, 520px);
   transform-origin: 0 0;
-  animation: logo-zboara 0.75s var(--ease) 2.2s both;
 }
+.intro-gata .intro-logo { animation: logo-zboara 0.75s var(--ease) 0.05s both; }
 @keyframes logo-zboara {
   from { transform: none; }
   to { transform: translate(var(--dx, 0px), var(--dy, 0px)) scale(var(--s, 0.1)); }
@@ -230,13 +249,12 @@ body.acasa {
 .intro-logo-in {
   position: relative;
   aspect-ratio: 1044 / 453;
-  animation: logo-apare 1.3s cubic-bezier(0.16, 1, 0.3, 1) 0.3s both;
+  animation: logo-apare 0.5s cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 @keyframes logo-apare {
-  from { opacity: 0; filter: blur(14px); transform: scale(1.03); }
-  to { opacity: 1; filter: blur(0); transform: scale(1); }
+  from { opacity: 0; transform: scale(1.03); }
+  to { opacity: 1; transform: scale(1); }
 }
-
 .intro-logo-in img {
   position: absolute;
   inset: 0;
@@ -244,9 +262,46 @@ body.acasa {
   height: 100%;
 }
 
-/* Banda de lumină: varianta Hârtie a logo-ului, văzută doar printr-o fâșie care trece de la stânga la dreapta */
+/* Logo-ul gol: conturul literelor și al fasciculului, abia vizibil, ca un pahar de sticlă gol */
+.logo-gol { opacity: 0.16; }
+
+/* Lichidul: un strat de cerneală tăiat exact după forma logo-ului (mască din PNG-ul cu fundal transparent) */
+.logo-lichid {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  -webkit-mask: url("../assets/logo/equi5-logo-cerneala.png") center / 100% 100% no-repeat;
+  mask: url("../assets/logo/equi5-logo-cerneala.png") center / 100% 100% no-repeat;
+}
+/* Nivelul: pornește sub logo; intro.js îl ridică cu translateY (doar transform: ieftin pe telefon) */
+.lichid-nivel {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 115%;
+  background: linear-gradient(var(--cerneala), var(--cerneala)) 0 14px / 100% 100% no-repeat;
+  transform: translateY(100%);
+  will-change: transform;
+}
+/* Valul de deasupra: de două ori mai lat și alunecă la nesfârșit, deci nu se vede unde se reia */
+.lichid-unda {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 200%;
+  height: 16px;
+  max-width: none;
+  fill: var(--cerneala);
+  animation: unda 1.1s linear infinite;
+}
+@keyframes unda { to { transform: translateX(-50%); } }
+/* Când s-a umplut, valul se liniștește */
+.intro-gata .lichid-unda { animation-play-state: paused; }
+
+/* Luciul de sticlă: varianta Hârtie a logo-ului, văzută doar printr-o fâșie care trece o dată, când e plin */
 .logo-lumina {
-  opacity: 0.75;
+  opacity: 0;
   -webkit-mask-image: linear-gradient(100deg, transparent 38%, #000 50%, transparent 62%);
   mask-image: linear-gradient(100deg, transparent 38%, #000 50%, transparent 62%);
   -webkit-mask-size: 300% 100%;
@@ -255,25 +310,79 @@ body.acasa {
   mask-repeat: no-repeat;
   -webkit-mask-position: 100% 0;
   mask-position: 100% 0;
-  animation: lumina-trece 0.9s cubic-bezier(0.45, 0, 0.55, 1) 0.75s both;
 }
+.intro-gata .logo-lumina { opacity: 0.8; animation: lumina-trece 0.6s cubic-bezier(0.45, 0, 0.55, 1) both; }
 @keyframes lumina-trece {
   from { -webkit-mask-position: 100% 0; mask-position: 100% 0; }
   to { -webkit-mask-position: 0% 0; mask-position: 0% 0; }
 }
 
-/* Când benzile urcă, logo-ul trece din Cerneală în Hârtie */
-.logo-hartie {
-  opacity: 0;
-  animation: apare 0.35s ease 2.3s both;
-}
-.logo-cerneala { animation: dispare 0.35s ease 2.3s both; }
+/* Când benzile urcă, logo-ul trece din Cerneală în Hartie */
+.logo-hartie { opacity: 0; }
+.intro-gata .logo-hartie { animation: apare 0.3s ease 0.12s both; }
+.intro-gata .logo-lichid,
+.intro-gata .logo-gol { animation: dispare 0.3s ease 0.12s both; }
 @keyframes apare { from { opacity: 0; } to { opacity: 1; } }
 @keyframes dispare { from { opacity: 1; } to { opacity: 0; } }
 
+/* Procentul de sub logo: cifrele se lățesc odată cu umplerea (lățimea e gestul nostru); intro.js pune lățimea în trepte */
+.intro-procent {
+  position: absolute;
+  left: 0;
+  top: calc(100% + 1.25rem);
+  font-size: 0.875rem;
+  font-weight: var(--bold);
+  font-stretch: 75%;
+  letter-spacing: 0.02em;
+  color: var(--cerneala);
+  opacity: 0.7;
+}
+.intro-gata .intro-procent { opacity: 0; transition: opacity 0.15s ease; }
+
 @media (max-width: 760px) {
   .intro-benzi { flex-direction: column; }
+  .intro-benzi span { transform: translateY(100vh); }
+  @keyframes banda-urca-tel { from { transform: translateY(100vh); } to { transform: translateY(0); } }
+  .intro-gata .intro-benzi span { animation-name: banda-urca-tel; }
 }
+
+/* ---------- Deschiderea panourilor: fasciculul de linii se desenează (după intro sau la prima afișare) ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  html.linii-gata.linii-desen .panou .emblema path {
+    stroke-dasharray: 1;
+    animation: linie-curge 1.3s var(--ease) both;
+    animation-delay: calc(var(--i, 0) * 14ms + var(--panou-intarziere, 0ms));
+  }
+  html.linii-desen .panou:nth-child(2) { --panou-intarziere: 90ms; }
+  html.linii-desen .panou:nth-child(3) { --panou-intarziere: 180ms; }
+  /* panoul pe care intri: liniile curg din nou de la jumătate, mai repede.
+     Doar cu .linii-gata (pusă de panels.js după ce dă fiecărei linii pathLength=1), altfel liniuța ar avea 1 px. */
+  html.linii-gata .panou.is-active .emblema path {
+    stroke-dasharray: 1;
+    animation: linie-reia 0.9s var(--ease) both;
+    animation-delay: calc(var(--i, 0) * 8ms);
+  }
+}
+@keyframes linie-curge {
+  from { stroke-dashoffset: 1; }
+  to { stroke-dashoffset: 0; }
+}
+@keyframes linie-reia {
+  from { stroke-dashoffset: 0.55; }
+  to { stroke-dashoffset: 0; }
+}
+
+/* ---------- Trecerea spre joc: panoul ales acoperă ecranul în culoarea lui (apoi cortina din joc continuă) ---------- */
+.trecere-joc {
+  position: fixed;
+  inset: 0;
+  z-index: 30;
+  background: var(--culoare-joc);
+  pointer-events: none;
+  clip-path: inset(var(--sus, 0px) var(--dreapta, 0px) var(--jos, 0px) var(--stanga, 0px));
+  transition: clip-path 0.42s var(--ease);
+}
+.trecere-joc.plin { clip-path: inset(0 0 0 0); }
 
 /* ---------- Fără mișcare, pentru cine a cerut asta în sistem ---------- */
 @media (prefers-reduced-motion: reduce) {

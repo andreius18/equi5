@@ -1,7 +1,8 @@
 // date.js: toate textele jocului, copiate exact din CONTINUT.md.
 // Dacă schimbați ceva în CONTINUT.md, schimbați și aici (sau cereți-i lui Claude Code să o facă).
 
-// Profilurile. „culoare” e culoarea medaliei; textul Hârtie are contrast AA pe toate.
+// Profilurile. „culoare” era culoarea medaliei; din sesiunea 2E nu se mai folosește pe ecran și nici pe card
+// (medalia și harta drumului sunt în accentul jocului; profilul se recunoaște după literă și nume). Le păstrăm aici.
 var PROFILURI = {
   E: {
     nume: 'Exploratorul',

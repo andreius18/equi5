@@ -4,12 +4,15 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Banking · Equi5</title>
-  <meta name="theme-color" content="#23466E">
+  <meta name="theme-color" content="#F0F5FA">
   <link rel="icon" href="../../assets/logo/money_1.png">
   <link rel="stylesheet" href="../../css/base.css">
   <link rel="stylesheet" href="../../css/tokens-jocuri.css">
+  <link rel="stylesheet" href="../../css/fundal.css">
+  <link rel="stylesheet" href="../../css/componente.css">
   <link rel="stylesheet" href="banking.css">
   <link rel="stylesheet" href="../../css/viu.css">
+  <link rel="stylesheet" href="../../css/sticla.css">
   <!-- Cortina de intrare: o pornim înainte de primul desen, ca să nu se vadă pagina o clipă (js/viu.js o preia) -->
   <script>(function (h) { if (matchMedia('(prefers-reduced-motion: reduce)').matches || (navigator.webdriver && !/[?&]viu(=|&|$)/.test(location.search))) return; h.classList.add('viu-start'); })(document.documentElement);</script>
 </head>
@@ -22,7 +25,7 @@
     <!-- „Înapoi”: ecranul anterior din joc (js/inapoi.js + banking-ui.js); de pe primul ecran, pagina principală -->
     <a class="inapoi" href="../../index.html" data-inapoi>Înapoi</a>
     <!-- Logo-ul: pagina principală; js/inapoi.js întreabă întâi „Ieși din joc?” dacă ai progres -->
-    <a class="marca" href="../../index.html" data-acasa aria-label="Equi5, pagina principală"><img src="../../assets/logo/equi5-logo-hartie.png" alt="Equi5" width="1044" height="453"></a>
+    <a class="marca" href="../../index.html" data-acasa aria-label="Equi5, pagina principală"><img src="../../assets/logo/equi5-logo-cerneala.png" alt="Equi5" width="1044" height="453"></a>
     <p class="nume-joc">Banking</p>
     <dl class="sume-antet">
       <div><dt>Luna</dt><dd id="antet-luna">–</dd></div>
@@ -66,6 +69,8 @@
     <h1 id="titlu-luna" tabindex="-1">Luna 1</h1>
     <div class="stiri" id="stiri" aria-live="polite"></div>
     <div class="carti" id="carti"></div>
+    <!-- Tentația lunii (banking-tentatii.js): în 4 luni din 12. Separat de #carti, ca să se poată redesena fără cascadă. -->
+    <div class="carti" id="tentatie"></div>
 
     <div class="scop-bara" id="scop-bara">
       <p id="scop-text"></p>
@@ -89,6 +94,13 @@
     <h1 tabindex="-1" id="titlu-final">Anul <span class="fara-rupere">s-a</span> terminat</h1>
     <p class="final-scop" id="final-scop"></p>
     <p id="final-comparatie"></p>
+    <!-- Același an, jucat altfel (banking-fantome.js): tu și 3 jucători-fantomă, pe aceeași scară -->
+    <section aria-labelledby="titlu-fantome" id="sectiune-fantome">
+      <h2 id="titlu-fantome">Același an, jucat altfel</h2>
+      <p id="fantome-text"></p>
+      <ul class="fantome" id="final-fantome"></ul>
+      <p class="nota" id="fantome-scop"></p>
+    </section>
     <section aria-labelledby="titlu-tabel">
       <h2 id="titlu-tabel">Cum s-a purtat fiecare tip</h2>
       <div class="tabel-loc" id="final-tabel"></div>
@@ -96,6 +108,11 @@
     <section aria-labelledby="titlu-la-tine" id="sectiune-la-tine">
       <h2 id="titlu-la-tine">Ce s-a întâmplat la tine</h2>
       <ul class="la-tine" id="final-la-tine"></ul>
+    </section>
+    <section aria-labelledby="titlu-tentatii" id="sectiune-tentatii">
+      <h2 id="titlu-tentatii">Tentațiile tale</h2>
+      <p id="tentatii-text"></p>
+      <ul class="tentatii-final" id="final-tentatii"></ul>
     </section>
     <section aria-labelledby="titlu-intrebare-final">
       <h2 id="titlu-intrebare-final">Încă o dată</h2>
@@ -132,10 +149,13 @@
   <div class="ascuns-vizual" id="anunt" aria-live="polite"></div>
 
   <script src="../../js/inapoi.js"></script>
+  <script src="../../js/lei.js"></script>
   <script src="zona-risc-date.js"></script>
   <script src="zona-risc.js"></script>
   <script src="banking-date.js"></script>
   <script src="banking-motor.js"></script>
+  <script src="banking-fantome.js"></script>
+  <script src="banking-tentatii.js"></script>
   <script src="banking-final.js"></script>
   <script src="banking-grafic.js"></script>
   <script src="banking-ui.js"></script>
@@ -151,5 +171,6 @@
   <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.4/dist/confetti.browser.js"></script>
   <script src="../../js/emblems.js"></script>
   <script src="../../js/viu.js"></script>
+  <script src="../../js/sticla.js"></script>
 </body>
 </html>

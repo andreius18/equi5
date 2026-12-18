@@ -14,6 +14,7 @@ var BankingMotor = (function () {
   var node = typeof module !== 'undefined';
   var D = node ? require('./banking-date.js') : BANKING_DATE;
   var Z = node ? require('./zona-risc.js') : ZonaRisc;
+  var L = node ? require('../../js/lei.js') : Lei; // „de lei” în fraze (js/lei.js, comun cu Familia)
   var DZ = node ? require('./zona-risc-date.js')
     : { PARAMETRI_CRIPTO: PARAMETRI_CRIPTO, STIRI_CRIPTO: STIRI_CRIPTO, SCENARIU_CRIPTO: SCENARIU_CRIPTO };
 
@@ -178,6 +179,17 @@ var BankingMotor = (function () {
     return { ok: true, valoare: valoare(s, id), cost: cost, lei: lei };
   }
 
+  // Bani cheltuiți (tentațiile din banking-tentatii.js): ies din joc, doar din Pușculiță, niciodată pe minus.
+  // E singurul loc prin care banii pleacă de tot din joc la alegerea jucătorului (surprizele au funcția lor).
+  function cheltuie(s, lei, motiv) {
+    if (s.terminat) return { ok: false, motiv: 'terminat' };
+    if (!(lei > 0) || !isFinite(lei)) return { ok: false, motiv: 'suma' };
+    if (lei > s.buget.pusculita + 1e-9) return { ok: false, motiv: 'bani' };
+    s.buget.pusculita = r2(s.buget.pusculita - lei);
+    s.jurnal.push({ luna: s.luna, fel: 'cheltuiala', tinta: motiv, lei: lei });
+    return { ok: true, lei: lei };
+  }
+
   function intraZonaRisc(s) { return Z.intra(s.zona); }
 
   // Toate țintele în care ai bani acum, cu valoarea lor
@@ -284,10 +296,10 @@ var BankingMotor = (function () {
   }
 
   function leiText(n) {
-    return Math.round(n).toLocaleString('de-DE') + ' lei';
+    return L.leiText(Math.round(n)); // pe ecran sumele sunt rotunjite la leu
   }
   function procentText(p) { return p > 0 ? 'pe plus ' + p + '%' : 'pe minus ' + Math.abs(p) + '%'; }
-  // „Am luat 150 lei din Pușculiță și 100 lei din Acțiuni (pe minus 18%).”
+  // „Am luat 150 de lei din Pușculiță și 100 de lei din Acțiuni (pe minus 18%).”
   function textPlata(plata) {
     if (!plata.din.length) return 'Suma e încă de stabilit.';
     var bucati = plata.din.map(function (p) {
@@ -384,6 +396,7 @@ var BankingMotor = (function () {
     factor: factor,
     pune: pune,
     scoate: scoate,
+    cheltuie: cheltuie,
     valoare: valoare,
     peTipuri: peTipuri,
     total: total,

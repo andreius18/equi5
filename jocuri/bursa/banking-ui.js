@@ -2,6 +2,7 @@
 // toate calculele sunt în banking-motor.js și banking-final.js. Zona de risc are fișierul ei (banking-zona-ui.js).
 (function () {
   var M = BankingMotor, F = BankingFinal, D = M.DATE;
+  var T = BankingTentatii, Fa = BankingFantome; // tentațiile lunii și fantomele de pe final (redesign 2)
   var $ = function (id) { return document.getElementById(id); };
   var s = null;           // starea jocului
   var ultima = null;      // ce s-a întâmplat la începutul lunii curente (știri, cărți, surpriză, schimbări)
@@ -13,6 +14,8 @@
 
   // ---------- Formatare ----------
   function lei(n) { return Math.round(n).toLocaleString('de-DE') + ' lei'; }
+  // În fraze: „120 de lei” (js/lei.js). lei() rămâne pentru cifrele singure: antet, etichete, tabele.
+  function leiFraza(n) { return Lei.leiText(Math.round(n)); }
   function procent(p) {
     if (p === null || p === undefined) return '';
     var r = Math.round(p * 10) / 10;
@@ -81,8 +84,14 @@
     };
   }
 
+  // Seed-ul tentațiilor: la întâmplare la fiecare joc (testele motorului folosesc seed-uri fixe)
+  function seedNou() {
+    try { return window.crypto.getRandomValues(new Uint32Array(1))[0]; } catch (e) { return Math.floor(Math.random() * 4294967296); }
+  }
+
   function start() {
     s = M.creeaza();
+    T.pregateste(s, seedNou());
     ultima = s.inceput;
     istoric = [];                                  // joc nou: nimic de dat înapoi
     numarare = M.numaratoare(stocare(), CHEIE);    // joc nou: se poate număra din nou
@@ -168,16 +177,54 @@
     var sp = ultima.surpriza;
     if (sp) {
       h += '<article class="carte carte-surpriza"><p class="eticheta">Surpriză</p><p><b>' + esc(sp.text) + '</b> ' +
-        (typeof sp.suma === 'number' ? lei(sp.suma) + '.' : '') + '</p><p>' + esc(sp.textPlata) + '</p></article>';
+        (typeof sp.suma === 'number' ? leiFraza(sp.suma) + '.' : '') + '</p><p>' + esc(sp.textPlata) + '</p></article>';
     }
     $('carti').innerHTML = h;
+  }
+
+  // ---------- Tentația lunii (banking-tentatii.js) ----------
+  // Cartea are două butoane; după alegere arată ce s-a întâmplat. Calculele sunt toate în banking-tentatii.js.
+  function deseneazaTentatia() {
+    var t = T.aLunii(s);
+    if (!t) { $('tentatie').innerHTML = ''; return; }
+    var h = '<article class="carte carte-tentatie"><p class="eticheta">Tentație</p>' +
+      '<p><b>' + esc(t.text) + '</b> ' + T.leiText(t.pret) + '.</p>';
+    if (t.decizie === 'ia') {
+      h += '<p class="tentatie-rezultat" id="tentatie-rezultat" tabindex="-1">Ai luat-o. ' + T.leiText(t.pret) + ' au ieșit din Pușculiță.</p>';
+    } else if (t.decizie === 'refuz') {
+      h += '<p class="tentatie-rezultat" id="tentatie-rezultat" tabindex="-1">Ai trecut peste. Cei ' + T.leiText(t.pret) + ' rămân ai tăi.</p>';
+    } else {
+      var e = T.textEfect(T.efectScop(s)), p = T.poate(s);
+      if (e) h += '<p class="tentatie-scop">' + e + '</p>';
+      if (!p.ok && p.motiv === 'bani') {
+        h += '<p class="tentatie-lipsa">În Pușculiță ai doar ' + T.leiText(Math.floor(s.buget.pusculita)) + '. Ca s-o iei, ar trebui să scoți întâi ' +
+          T.leiText(p.lipsesc) + ' dintr-o investiție.</p>';
+      }
+      h += '<div class="tentatie-butoane">' +
+        '<button type="button" class="buton buton-mic" data-act="tentatie" data-alegere="ia"' + (p.ok ? '' : ' disabled') + '>O iau</button>' +
+        '<button type="button" class="buton buton-mic" data-act="tentatie" data-alegere="refuz">Trec peste</button></div>';
+    }
+    $('tentatie').innerHTML = h + '</article>';
+  }
+  function alegeTentatia(alegere) {
+    var r = T.decide(s, alegere);
+    if (!r.ok) return;
+    deseneazaTentatia();
+    deseneazaScop();
+    deseneazaTipuri(); // Pușculița s-a schimbat; sumele scrise în câmpuri rămân
+    antet();
+    var rez = $('tentatie-rezultat');
+    // Un singur anunț: focusul pe rezultat îl citește deja (fără anunta(), altfel s-ar auzi de două ori)
+    if (rez) rez.focus();
   }
 
   function deseneazaScop() {
     var p = M.progresScop(s);
     if (!p) { $('scop-bara').hidden = true; return; }
     $('scop-bara').hidden = false;
-    $('scop-text').textContent = p.procent === null ? 'Spre scop: ?' : 'Spre scop (' + p.scop.nume + '): ' + p.procent + '%';
+    // Același text ca înainte (viu.js îl citește după „%”), dar procentul are elementul lui, ca să fie cifra mare a blocului
+    $('scop-text').innerHTML = p.procent === null ? 'Spre scop: <b class="scop-procent">?</b>'
+      : '<span>Spre scop (' + esc(p.scop.nume) + '):</span> <b class="scop-procent">' + p.procent + '%</b>';
     $('scop-umplut').style.width = (p.procent || 0) + '%';
   }
 
@@ -242,11 +289,25 @@
       buton('tot', 0, 'Tot') + buton('ultimele', 3, 'Ultimele 3 luni') + buton('ultimele', 6, 'Ultimele 6 luni') + '</div>' +
       '<div class="grafic-luni">' + lista('de', 'de la luna', de) + lista('la', 'la luna', la) + '</div>' +
       '<div class="grafic-zona" tabindex="0" role="img" data-puncte=\'' + JSON.stringify(d.puncte) + '\' ' +
-      'aria-label="' + esc(nume) + ': 100 de lei puși când a apărut au ajuns la ' + lei(ultimaB.valoare) + ' în luna ' + ultimaB.luna +
+      'aria-label="' + esc(nume) + ': 100 de lei puși când a apărut au ajuns la ' + leiFraza(ultimaB.valoare) + ' în luna ' + ultimaB.luna +
       '. Folosește săgețile ca să vezi fiecare lună.">' + d.svg + '</div>' +
       '<p class="grafic-info" aria-live="polite">Atinge graficul ca să vezi luna și valoarea.</p>' +
-      '<p class="grafic-schimbare ' + ch.directie + '">' + procent(ch.procent) + ' de la luna ' + primaB.luna + ' la luna ' + ultimaB.luna +
-      ' <span class="nota">(linia punctată = valoarea de start, cerc = luna în care ai pus bani)</span></p></div>';
+      '<p class="grafic-schimbare ' + ch.directie + '">' + procent(ch.procent) + ' de la luna ' + primaB.luna + ' la luna ' + ultimaB.luna + '</p>' +
+      legendaGrafic(ch.directie, d.svg.indexOf('grafic-pus') > -1) + '</div>';
+  }
+
+  // Legenda de sub grafic: aceleași forme ca pe grafic (nu doar culoarea), desenate mic, cu text.
+  // Linia de start e punctată, linia care urcă e plină, cea care scade e întreruptă, lunile în care ai pus bani sunt cercuri goale.
+  function legendaGrafic(directie, cuBaniPusi) {
+    var mostra = function (forma) { return '<svg class="legenda-mostra" viewBox="0 0 28 12" aria-hidden="true" focusable="false">' + forma + '</svg>'; };
+    var rand = function (forma, text) { return '<li>' + mostra(forma) + '<span>' + text + '</span></li>'; };
+    return '<ul class="grafic-legenda">' +
+      rand('<line class="grafic-start" x1="2" x2="26" y1="6" y2="6"/>', 'Start: 100 de lei') +
+      (directie === 'scade'
+        ? rand('<line class="grafic-linie scade" x1="2" x2="26" y1="6" y2="6"/>', 'Linia întreruptă: sub start')
+        : rand('<line class="grafic-linie urca" x1="2" x2="26" y1="6" y2="6"/>', 'Linia plină: peste start')) +
+      (cuBaniPusi ? rand('<circle class="grafic-pus" cx="14" cy="6" r="4"/>', 'Luna în care ai pus bani') : '') +
+      '</ul>';
   }
 
   // Atingere / mouse / săgeți: arată luna și valoarea cea mai apropiată
@@ -278,8 +339,14 @@
     if (!animeaza) return;
     animeaza = false;
     if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    document.querySelectorAll('.grafic-linie').forEach(function (l) {
+    // doar liniile din grafice (nu și mostrele din legendă)
+    document.querySelectorAll('.grafic-zona .grafic-linie').forEach(function (l) {
       var len = l.getTotalLength();
+      // La final, stilul scris aici se șterge: altfel linia care scade (întreruptă, din CSS) rămânea plină
+      l.addEventListener('transitionend', function curata() {
+        l.removeEventListener('transitionend', curata);
+        l.style.transition = l.style.strokeDasharray = l.style.strokeDashoffset = '';
+      });
       l.style.transition = 'none';
       l.style.strokeDasharray = len;
       l.style.strokeDashoffset = len;
@@ -363,6 +430,7 @@
     $('titlu-luna').textContent = 'Luna ' + s.luna + (s.luna === D.luni ? ', ultima' : '');
     deseneazaStiri();
     deseneazaCarti();
+    deseneazaTentatia();
     deseneazaScop();
     deseneazaTipuri('*'); // lună nouă (sau „Înapoi”): câmpurile de sumă pornesc goale, ca până acum
     $('luna-urmatoare').textContent = s.luna === D.luni ? 'Vezi finalul' : 'Luna următoare';
@@ -398,10 +466,11 @@
       camp.setAttribute('aria-invalid', 'true');
       return;
     }
-    anunta((pune ? 'Ai pus ' : 'Ai scos ') + lei(r.lei) + '. În Pușculiță: ' + lei(s.buget.pusculita) + '.');
+    anunta((pune ? 'Ai pus ' : 'Ai scos ') + leiFraza(r.lei) + '. În Pușculiță: ' + leiFraza(s.buget.pusculita) + '.');
     redeseneazaPastrandFocus(act, id);
   }
   function redeseneazaPastrandFocus(act, id) {
+    deseneazaTentatia(); // Pușculița s-a schimbat: poate acum îți ajung banii pentru tentație (sau nu)
     deseneazaScop();
     deseneazaTipuri(id); // doar câmpul cardului cu mutarea reușită rămâne gol
     antet();
@@ -432,6 +501,8 @@
       }).join('') + '</tbody></table>';
     $('final-la-tine').innerHTML = e.laTine.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('');
     $('sectiune-la-tine').hidden = !e.laTine.length;
+    deseneazaFantomele();
+    deseneazaTentatiileFinal();
     $('intrebare-final').textContent = e.intrebare;
     $('multumim').hidden = true;
     var marcheaza = function (id) {
@@ -452,6 +523,32 @@
     if (deja) { M.raspundeMasurare(s, 'final', deja); marcheaza(deja); }
     arata('ecran-final');
     $('titlu-final').focus();
+  }
+
+  // Același an, jucat altfel: barele (lățimea vine din banking-fantome.js; în CSS doar se desenează)
+  function deseneazaFantomele() {
+    var g = Fa.grafic(s);
+    $('fantome-text').textContent = g.text;
+    var ul = $('final-fantome');
+    ul.style.setProperty('--scop', g.scop ? g.scop.pozitie : -1);
+    ul.classList.toggle('cu-scop', !!g.scop);
+    ul.innerHTML = g.bare.map(function (b, k) {
+      return '<li class="fantoma fantoma-' + b.id + '" style="--l:' + b.latime.toFixed(4) + ';--k:' + k + '">' +
+        '<span class="fantoma-nume">' + esc(b.nume) + '</span><span class="fantoma-suma">' + lei(b.total) + '</span>' +
+        '<span class="fantoma-pista" aria-hidden="true"><span class="fantoma-bara"></span></span></li>';
+    }).join('');
+    $('fantome-scop').textContent = g.scop ? 'Linia subțire de pe bare e scopul tău: ' + g.scop.nume + ', ' + T.leiText(g.scop.suma) + '.' : '';
+    $('fantome-scop').hidden = !g.scop;
+  }
+  function deseneazaTentatiileFinal() {
+    var r = T.rezumat(s);
+    $('sectiune-tentatii').hidden = !(r.luate.length + r.lasate.length);
+    $('tentatii-text').textContent = r.text;
+    $('final-tentatii').innerHTML = r.luate.concat(r.lasate).sort(function (a, b) { return a.luna - b.luna; }).map(function (x) {
+      var luat = r.luate.indexOf(x) >= 0;
+      return '<li class="' + (luat ? 'luata' : 'lasata') + '"><span>Luna ' + x.luna + ': ' + esc(x.text) + '</span> <b>' +
+        (luat ? 'luată, ' + T.leiText(x.pret) : 'lăsată') + '</b></li>';
+    }).join('');
   }
 
   // ---------- Clicuri ----------
@@ -476,6 +573,7 @@
       if (nou) nou.focus();
       return;
     }
+    if (b.dataset.act === 'tentatie') return alegeTentatia(b.dataset.alegere);
     if (b.id === 'luna-urmatoare') return lunaUrmatoare();
     if (b.id === 'breaking-ok') return inchideBreaking();
     if (b.id === 'din-nou') { deschis = { actiuni: false }; grafice = {}; return start(); }

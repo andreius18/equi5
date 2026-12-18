@@ -3,7 +3,7 @@
 Specificația e în `REDESIGN.md`. Aici e ce s-a făcut, ce s-a hotărât pe drum și ce urmează.
 
 ## Pe scurt
-Branch: `redesign-viu`. Fazele 1–3 din specificație sunt gata, fiecare cu commitul ei:
+Branch: lucrul curent e pe `banking-v2` (la faza 1–3 s-a lucrat pe `redesign-viu`, apoi s-a revenit pe `banking-v2`). Fazele 1–3 din specificație sunt gata, fiecare cu commitul ei:
 - `aa800c2` faza 1: cortina, intrarea ecranelor, fundalul cu linii;
 - `16b5492` faza 2: BREAKING, cifre vii, cascade, butoane;
 - `f996e9f` faza 3: scroll, cursor, confetti, CLAUDE.md.
@@ -20,7 +20,7 @@ Restul a rămas neatins: pagina principală, logica jocurilor, fișierele de int
 - **Culoarea jocului.** Pentru fiecare joc stabilește culoarea și cât de tare se văd liniile din fundal (`--viu-fundal`: 0.12 la Banking și Familia, 0.045 la Labirint). Ca liniile să se vadă mai tare sau mai slab, schimbi numărul de acolo.
 - **Cortina.** Mărimea numelui jocului și forma curbată. Mai e o cortină de rezervă (`html.viu-start::after`) care dispare singură după 2,5 s dacă librăriile nu se încarcă.
 - **Fundalul viu.** Grosimea și poziția liniilor.
-- **BREAKING și Zona de risc.** Eticheta trece pe Anybody, ca să se poată lăți. Tot aici e stilul benzii de gravură.
+- **BREAKING și Zona de risc.** Eticheta trece pe Anybody, ca să se poată lăți. Tot aici e stilul benzii de gravură. (Istoric: acum tot site-ul e pe Nunito Sans, care are axa de lățime; Anybody stă în `_arhiva-fonturi/`.)
 - **Cifre vii.** Odometrul (cifrele care se rostogolesc) și eticheta „+120”, pe culoarea jocului.
 - **Butoane.** Ecoul de la apăsare, efectul magnetic (prin `translate`) și umplerea care alunecă la hover. Umplerea apare doar cu mouse și fără „fără mișcare”.
 - **Scroll.** Regulile Lenis, bara de progres de 2 px și antetul care se strânge (logo-ul și numele jocului se micșorează la 86%).
@@ -49,7 +49,7 @@ Toate duratele sunt scrise ca `duration: 0.55` (în secunde). Dacă ceva pare pr
 - **Ecranele apar prin `opacity`, nu prin `autoAlpha`.** `autoAlpha` ascunde cu `visibility`, iar jocurile pun focusul pe titlu chiar în momentul acela, așa că focusul de la tastatură s-ar fi pierdut. Arată la fel.
 - **Cartea din Labirint se întoarce cu `rotateX`, nu cu Flip.** Cartea își înlocuiește tot conținutul, deci n-are ce „urmări” Flip. Pluginul Flip e încărcat și înregistrat, dar nefolosit; poate fi scos din cele 3 `index.html` dacă nu-l vreți pentru faza de design.
 - **Literele din cortină se lățesc în trepte de 5%, nu continuu.** Lățirea continuă recalcula fontul la fiecare cadru și cobora cortina Familiei la 42 fps pe telefonul încetinit. În trepte face 55 fps și arată la fel.
-- **Eticheta BREAKING / FLASH e scrisă cu Anybody.** Atkinson nu are axa de lățime, deci altfel n-ar fi avut ce să se lățească. Schimbarea e făcută doar în `viu.css`.
+- **Eticheta BREAKING / FLASH e scrisă cu Anybody.** Atkinson nu are axa de lățime, deci altfel n-ar fi avut ce să se lățească. Schimbarea e făcută doar în `viu.css`. (Istoric: din decembrie 2026 eticheta e pe Nunito Sans.)
 - **Rostogolirea și numărătoarea sunt doar pentru acțiunile omului.** Prima afișare a sumelor („–” → „1 din 12”) nu se animă. Confetti la Banking apare doar când bara *urcă* la 100%, nu dacă scopul e atins de la început.
 - **Ecoul de la apăsare apare doar la mouse sau deget,** nu la tastatură (o acțiune de la tastatură nu primește animație).
 - **Hover-ul din BREAKING își păstrează stilul lui.** Acolo butonul e pe dos (Hârtie pe albastru), iar umplerea ar fi ascuns textul cât alunecă.
@@ -89,7 +89,7 @@ Commituri, în ordine:
 - `3e1f512` Banking, `3cf4d22` The Breadwinner, `aa706d4` The Maze, apoi corectura de contrast pentru The Breadwinner;
 - plus două commituri mici în `.gitignore` (`.claude/settings.json`, `.playwright-mcp/`).
 
-### Paleta aleasă
+### Paleta aleasă (istoric: înlocuită în sesiunea 2A, vezi „Sesiunea 2A” mai jos)
 Pagina principală nu s-a schimbat. Jocurile au paleta în `css/tokens-jocuri.css` (variabilele `--joc-*`). Ancora fiecărui joc e culoarea lui de pe pagina principală.
 
 | Rol | Banking („Scenă”) | The Breadwinner („Scenă”) | The Maze („Gravură”) |
@@ -153,3 +153,484 @@ Razele de colț: `--raza-mica` 10 px, `--raza-mijlocie` 16 px, `--raza-mare` 26 
 - **Fps** nu s-a remăsurat după faza de design. S-au schimbat doar culori, colțuri și mărimi, nu animațiile, deci cifrele din tabelul de mai sus ar trebui să rămână valabile.
 - **Cardul descărcat din Labirint** (`card.js`) e desenat cu culorile vechi: hârtie, cerneală, violet. E fișier de logică, deci a rămas neatins.
 - **`paleta.html`** (cele 3 direcții) e în rădăcină și nu e în git. Se poate șterge sau păstra pentru documentație.
+
+---
+
+# Redesign 2: liquid glass, ecran de încărcare, mecanici noi
+
+Cererea echipei (decembrie 2026): jocurile și pagina principală devin mai complexe, mai vii și mai frumoase, cu sticlă „liquid glass” peste identitatea actuală. Lucrul se face pe etape. Nimic nu se commit-uiește: verifică echipa.
+
+## Skill-uri alese
+- Proces: superpowers (planuri, TDD pentru logică, sub-agent separat care verifică, verificare înainte de „gata”).
+- Design: doar `impeccable` (cel din `.claude/skills`), la toate etapele, ca să nu se amestece stilurile. Scriptul lui de context nu există în proiect, deci contextul de design vine din CLAUDE.md și din acest fișier.
+- Mișcare: GSAP, cu documentația verificată prin Context7. Texte: `humanizer`.
+
+## Etapa 1: sistemul comun de sticlă (gata)
+Fișiere noi:
+- `css/sticla.css`: sticla pe antet, carduri, cărți și știri, butoane, bara de jos, coș, dialoguri, caseta din BREAKING; pe pagina principală, pe buton și pe credit. Reglajele (blur, saturație, cât de tare e luciul) sunt sus, în `:root`.
+- `js/sticla.js`: luciul (reflexia) urmărește cursorul; pe Android, înclinarea telefonului; pune filtrul SVG de refracție doar în Chromium, cu mouse.
+- `js/teste/contrast.js`: verificatorul de contrast AA. Ascunde textul, face o captură doar cu fundalul și compară fiecare text cu pixelii reali de sub el, deci merge și peste sticlă.
+
+Modificări: `css/viu.css` (umplerea de la hover are acum două straturi: luciul și culoarea care alunecă; turtirea la apăsare are aceleași proprietăți de tranziție ca în sticla.css), `jocuri/familia/familia.css` (eticheta „pe listă” are fundal deschis), legăturile din cele 4 `index.html`.
+
+Decizii:
+- **Antetul închis e 90% culoare (Banking) și 94% (Familia), nu mai translucid.** Cu mai puțin, etichetele mici din antet scădeau sub 4,5:1 când pe sub antet trecea conținut deschis. Etichetele „Luna / Pușculiță / Total” din antet sunt acum în `--joc-pe-scena` (mai deschis), tot din cauza contrastului. Sticla se vede totuși: titlul care trece pe sub antet apare încețoșat.
+- **Caseta din BREAKING e sticlă fumurie (întunecă puțin), nu albă.** Albul translucid ducea eticheta BREAKING la 3:1.
+- **Nu e nevoie de greutatea 400 nicăieri:** textul light (300) trece AA peste toate suprafețele de sticlă măsurate.
+- **Fără `backdrop-filter` pe containerele de ecran și pe `.cos` de pe telefon:** ar fi mutat elementele fixe (ca `transform`).
+- **CLAUDE.md interzice gradienții și umbrele decorative.** Luciul de pe sticlă e un gradient radial, iar muchia e o umbră interioară. Le-am păstrat pentru că sunt chiar efectul cerut (reflexia sticlei), nu decor. Umbre aruncate are doar antetul, foarte slabă.
+- **Refracția (feDisplacementMap) e doar pe antet, doar în Chromium cu mouse.** Pe telefon ar costa prea mult.
+
+Verificat (Playwright, 1440×900 și 390×844, cu `?viu`): contrast AA pe primele ecrane, luna, BREAKING, finalul Banking, magazinul și coșul din Familia, ușile și rezultatul din Labirint. Fără scroll orizontal, fără erori în consolă. „Fără mișcare” emulat: se vede tot. Testele: 173 cu `node --test` și ambele e2e trec.
+Fps pe telefon (CPU 4×): scroll în Banking 60, luna următoare 59, ușa din Labirint 60. **Raftul din Familia, la scroll: 49–51, la fel cu și fără sticlă**, deci nu vine de la sticlă. E la limită și dinainte (risc rămas).
+
+Capturi: `docs/capturi/etapa-1/`.
+
+## Neconcordanță de date
+Rezolvat (18 decembrie 2026): echipa a verificat CSV-ul final. Sunt **73 de răspunsuri valide**, iar cifrele bune sunt în `CLAUDE.md`, la „Date din formularul nostru”. Cifrele care nu sunt în listă: `docs/CIFRE-SONDAJ.md`.
+
+## Inspirație
+`docs/INSPIRATIE-ANIMATII.md` (josesentis.com și eugenetkv.com, cu capturi în `docs/capturi/inspiratie/`), făcut de un sub-agent.
+
+## Etapa 2: ecranul de încărcare și pagina principală (gata)
+- **Intro-ul** (`js/intro.js`, `css/home.css`, markup în `index.html`). Logo-ul Equi5 se umple cu „lichid” de jos în sus: o mască cu chiar PNG-ul logo-ului și un val SVG. Apoi trece o lumină peste el, cele 3 benzi urcă în culorile jocurilor și logo-ul zboară în colț. Totul durează cel mult 3 s. Rulează o dată pe sesiune (`?intro` îl pornește mereu), se sare cu click, tap sau orice tastă și nu rulează cu „fără mișcare” sau în testele automate (fără `?viu`).
+- **Procentul chiar urmărește încărcarea.** Scriptul numără 3 feluri de „sarcini”: fonturile Nunito Sans (900, 700, 300, cu ș și ț), decodarea imaginilor logo-ului și evenimentul `load` al paginii. Nivelul lichidului urmărește câte sarcini s-au terminat, dar crește lin și nu mai repede de 0,9 s. Dacă ceva întârzie, după 1,9 s de la deschidere se umple oricum, ca animația să încapă în 3 s.
+- **Plasa de siguranță:** scriptul mic din `<head>` scoate intro-ul după 3,2 s chiar dacă `intro.js` nu se încarcă. Intro-ul nu poate bloca site-ul.
+- **Liniile emblemelor se desenează** după intro și se reiau la panoul extins (`js/panels.js`, `pathLength`).
+- **Trecerea spre joc:** la click pe „Intră în joc”, culoarea panoului crește peste tot ecranul (clip-path), apoi se deschide jocul. Fără mișcare, cu Ctrl/Cmd+click sau în teste se deschide direct.
+- **Butoanele de pe panouri** sunt sticlă fumurie, fără saturație. Cu saturație, carminul din spate se aprindea și textul scădea la 3:1.
+- **Reparat din vechi:** pe telefon, titlul „The Breadwinner” era tăiat.
+
+Verificat: intro ~2,1 s la ambele mărimi, 57,6 fps pe telefon cu CPU 4×, contrast AA, tastatura (primul Tab sare intro-ul și extinde panoul), fără mișcare. Capturi: `docs/capturi/etapa-2/`.
+
+### Reparat după recenzia etapelor 1–2 (sub-agent separat)
+- Pe telefon, un tap ca să sari intro-ul deschidea și jocul de dedesubt. Acum click-ul acelui tap e oprit.
+- Sticla butoanelor (55% alb) bătea stilurile jocurilor: pe carmin („Nimic / Jumătate / Tot”) și în Zona de risc textul deschis era pe fond deschis, iar la hover cu „fără mișcare” textul dispărea. Acum regula de sticlă are specificitate 0 (`:where`), deci stilurile jocurilor câștigă mereu. Nuanța sticlei vine din culoarea textului (`currentColor` 7%), deci merge pe orice fond.
+- Turtirea la apăsare folosește proprietatea `scale`, nu `transform`, ca să nu se bată cu GSAP (care mută butoanele la intrare).
+- Intro: plasa de siguranță e armată prima; timpii se socotesc de la deschiderea paginii; viteza umplerii nu mai depinde de frecvența ecranului (60/120 Hz); logo-ul nu mai zboară greșit dacă imaginea din colț nu e încă desenată.
+- Un al doilea click în timpul trecerii spre joc nu mai pornește alt joc. Luciul de sub cursor se stinge când cursorul iese din fereastră.
+
+## Etapa 3: mecanici noi în jocuri (gata)
+Ideile, cu ce învață jucătorul și de ce le-am ales: `docs/IDEI-bursa.md`, `docs/IDEI-familia.md`, `docs/IDEI-labirintul.md`. Toate sumele noi sunt inventate pentru joc. Nu am adăugat statistici.
+
+### Banking
+- **Tentațiile lunii** (`banking-tentatii.js`). În 4 luni din 12 (trase cu seed, la întâmplare la fiecare joc) apare o tentație cu preț: o iei sau treci peste. Banii ies doar din Pușculiță, prin noua funcție `BankingMotor.cheltuie()`, singurul loc prin care banii pleacă din joc la alegerea ta. Cartea arată cât te îndepărtează de scop (procentul înainte și după). Dacă n-ai bani în Pușculiță, „O iau” e dezactivat și scrie cât ar trebui să scoți dintr-o investiție.
+- **„Același an, jucat altfel”** (`banking-fantome.js`). Pe final apar bare pentru tine și pentru 3 jucători-fantomă care au trecut prin exact același an, cu motorul real: totul în Pușculiță, totul în Depozit, totul în acțiuni. Linia scopului e pe aceeași scară. Nicio fantomă nu e „cea mai bună”.
+- **„Tentațiile tale”** pe final: ce ai luat și ce ai lăsat, plus cât ar fi ajuns banii în Depozit.
+- „Înapoi” merge singur: tentațiile stau în starea jocului, care se copiază deja.
+- Teste: 20 în `teste/banking-tentatii.test.js`, printre care invariantul pe tot anul (total final = total fără tentații − prețurile luate, pe 4 seed-uri × 3 strategii) și „fantoma Pușculiță = cifra de pe final”.
+
+### The Breadwinner
+- **„Pentru ce strângeți?”** (`js/scop-familie.js`), pe final. Alegi un scop al familiei (mare, laptop, bicicletă, urgențe) și vezi în câte luni ajungeți dacă fiecare lună ar fi ca asta. Dedesubt vezi cât ai dat în afara listei, cât ar face asta într-un an, și cât mai repede ați ajunge fără cumpărăturile pe care ai spus că le-ai regreta (legat de măsurătoarea 3). Doar citește starea, nu schimbă bani. 10 teste.
+
+### The Maze
+- **„Săptămâna tentațiilor”** (`provocare.js`), sub card. Vin 3 tentații pe rând. La final vezi cu câte săptămâni s-a mutat scopul tău și în câte ai ajunge cu încă 10 lei pe săptămână. Folosește cifrele scrise de jucător și se recalculează când le schimbi. 9 teste.
+
+Verificat cu Playwright (1440×900 și 390×844, `?viu`): jocurile jucate cap-coadă cu mecanicile noi. Contrast AA, fără scroll orizontal, fără erori în consolă, focusul trece la rezultat după fiecare alegere. Testele: 212 cu `node --test` și ambele e2e trec. Capturi: `docs/capturi/etapa-3-bursa/`, `etapa-3-familia/`, `etapa-3-labirint/`.
+
+## Runda de închidere (18 decembrie 2026, seara)
+Nu s-a schimbat designul și nu s-au adăugat mecanici. Logica banilor n-a fost atinsă: în `banking-motor.js` am schimbat doar `leiText` (text), încărcarea lui `js/lei.js` și un comentariu, iar `familia/js/logica.js` e neatins. Jurnalul: `docs/CHANGELOG-REDESIGN.md`.
+
+### Ce s-a rezolvat
+1. **Sondajul: 73 peste tot.** Toate aparițiile foloseau deja 73, deci în jocuri n-a fost nimic de schimbat. `CLAUDE.md` are acum lista verificată de echipă. Cifrele care nu sunt în listă (19 „investiții”, 25 „să economisească”, 36% „buget”, 64 „de la părinți”, plus folosirea lui 36 din 73 la estimare) sunt în `docs/CIFRE-SONDAJ.md`, cu statusul „de verificat”. Două dintre ele apar pe ecran, în The Maze.
+2. **„12000 de luni” în Familia.** `luniText(n)` scrie „mai mult de 5 ani” peste 60 de luni (`LIMITA_LUNI`). `plan().luni` păstrează cifra exactă. Teste pentru economii 0, 1 leu, 50 de lei și 1.000 de lei, pentru limita 60/61 și pentru fraza „Fără cumpărăturile…”, care nu se mai repetă.
+3. **44 px pe butoanele de tentație.** Regula nouă e `.tentatie-butoane .buton { min-height: 44px; }` în `banking.css`. Celelalte `buton-mic` (Pune / Scoate) au rămas atunci la 40 px, pentru că cererea a fost doar despre tentații. (Rezolvat în sesiunea 2B: toate au 44 px, regula separată pentru tentații s-a scos.) Măsurat: 40 px înainte, 44 px după, la 360, 390 și 1440 px, fără scroll orizontal.
+4. **Anunțul dublu.** Cauza: focus pe textul rezultatului + același text în `#anunt` (aria-live). Am scos `anunta()` în `banking-ui.js` (`alegeTentatia`) și în `labirintul/joc.js` (provocarea). Familia nu avea problema: focusul rămâne pe butonul scopului, deci rezultatul vine doar din anunț. Verificat în DOM: după alegere, focusul e pe `#tentatie-rezultat`, `#tentatie-lab-titlu` sau `#provocare-rezultat`, iar `#anunt` rămâne gol.
+5. **„de lei” peste tot în fraze.** E un fișier nou, `js/lei.js` (`Lei.leiText`), cu 3 teste în `js/teste/lei.test.js`. Îl folosesc:
+   - `banking-motor.js` (`leiText`, textul plății surprizelor), `banking-final.js` (toate frazele, plus „Îți mai lipsesc…”, care acum scrie corect și „15 lei”);
+   - `banking-tentatii.js` și `scop-familie.js` (au trecut pe funcția comună);
+   - `banking-ui.js` (`leiFraza`: surpriza, anunțul „Ai pus…”, descrierea graficului);
+   - `familia/js/luna.js` (`leiFraza`: toate frazele cu sume).
+
+   Cifrele singure (antet, prețuri pe raft, butoanele „500 lei”, tabele, chip-urile scopurilor) au rămas „120 lei”: unele sunt citite de teste și nu sunt fraze. 5 aserțiuni din `banking-final.test.js` au trecut pe „de lei”.
+6. **Raftul din Familia.** Am încercat, pe rând (390×844, CPU 4×, `?viu`, scroll de sus până jos în 3 s, măsurat cu rAF și raportat ca fps la 60 Hz):
+   - **Baza:** trecerea „rece” (prima, imediat după ce intri în magazin) a dat 55,3 și 55,9 fps, cu 29–39 de cadre peste 20 ms. Trecerile următoare: ~60 fps.
+   - **`content-visibility: auto`** pe `#raft-magazin .categorie` (`contain-intrinsic-size: auto 440px`): 59,9, 59,6 și 59,6 fps, cu 2–7 cadre lente. **Păstrat.**
+   - **Mai puține elemente cu backdrop-filter pe raft și `will-change`:** n-au mai avut ce urca, scroll-ul era deja la plafonul de 60. Nu le-am păstrat, deci n-am scos sticlă de nicăieri.
+   - **Diferența față de vechiul 48–51:** măsurătoarea veche s-a făcut cu Playwright, iar asta cu chrome-devtools, pe ecranul real (180 Hz). Cifrele nu se compară 1:1. Comparația de mai sus (baza / cu schimbarea) e făcută în aceleași condiții.
+7. **Fonturile vechi** (`anybody-*`, `atkinson-next-*`) sunt mutate în `_arhiva-fonturi/`, după ce grep-ul a arătat că nimic nu le mai folosește.
+8. **Ramura:** `REDESIGN-STARE.md` și `REDESIGN.md` spun acum `banking-v2`.
+
+## Sesiunea 2A: fundalul și paleta „liquid glass” (gata, 18 decembrie 2026)
+Regulile tuturor sesiunilor 2A–2E sunt în `docs/REGULI-STICLA.md`. Skill de design folosit în sesiune: doar `impeccable` (pentru `PRODUCT.md` și `DESIGN.md`).
+
+### Paleta 2A: valorile și de ce
+6 tente, în `css/base.css`:
+| Tentă | Valoare | Hex aproximativ | De ce |
+|---|---|---|---|
+| Ceață | `oklch(0.972 0.006 250)` | `#F2F5F9` | fundal luminos, foarte puțin rece, ca textul de cerneală să aibă 14,5:1 |
+| Cerneală | `#1B2430` | `#1B2430` | rămâne: e culoarea logo-ului și a textului |
+| Albastru-ceață (Banking) | `oklch(0.80 0.055 245)` | `#A1C2DF` | albastrul vechi, dar desaturat și deschis: doar tentă de lumină |
+| Trandafir prăfuit (The Breadwinner) | `oklch(0.80 0.055 12)` | `#DFB0B4` | carminul vechi, stins |
+| Lavandă (The Maze) | `oklch(0.80 0.055 295)` | `#C0B7DE` | violetul vechi, stins |
+| Lumina caldă | `oklch(0.92 0.045 80)` | `#F5E2C4` | a doua lumină, comună; fără ea fundalul arăta rece și plat |
+
+Toate trei tentele de joc au aceeași luminozitate și aceeași saturație (L 0,80, C 0,055): doar nuanța diferă, deci niciun joc nu „strigă” mai tare.
+
+Pe roluri (`css/tokens-jocuri.css`), cu nuanța fiecărui joc (245 / 12 / 295):
+| Rol | Valoare | Hex Banking | Folosit pentru |
+|---|---|---|---|
+| `--joc-fundal` | `oklch(0.968 0.008 h)` | `#F0F5FA` | ceața paginii |
+| `--joc-suprafata` | `oklch(0.99 0.004 h)` | `#FAFCFE` | baza sticlei (68–80%) |
+| `--joc-nuanta` | `oklch(0.935 0.018 h)` | `#E0EBF5` | piste de bare, etichete |
+| `--joc-scena` | `oklch(0.925 0.022 h)` | `#DBE8F4` | sticla nuanțată: antet, BREAKING, blocuri mari |
+| `--joc-text` | `oklch(0.25 0.03 250)` | `#162330` | cerneala (aceeași în toate jocurile) |
+| `--joc-text-2` | `oklch(0.45 0.035 h)` | `#455868` | text secundar |
+| `--joc-accent` | `oklch(0.44 0.085 h)` | `#24577E` | singurul accent: butonul principal, sume, bare, iconițe |
+| `--joc-pe-accent` | `oklch(0.985 0.004 h)` | `#F8FAFD` | textul de pe accent |
+| `--joc-urca` / `--joc-scade` | `oklch(0.43 0.08 160)` / `oklch(0.46 0.13 28)` | `#1F5D40` / `#93342C` | stări, mereu cu + / − sau cuvânt |
+
+Contrast calculat (script Node, OKLCH → sRGB, WCAG), cel mai slab caz din cele 3 jocuri:
+- cerneală pe ceață 14,5:1; text secundar pe ceață 6,75:1, pe scenă 5,95:1;
+- accent pe ceață 7,03:1, pe scenă 6,19:1; text deschis pe accent 7,38:1;
+- urcă / scade pe scenă 6,18 / 6,05:1; cerneală pe tenta de avertisment (Zona de risc) 12:1;
+- **peste vârful luminilor** (tentă 50% peste ceață): text secundar 5,11:1. De aceea o lumină nu trece de 50% tentă: la 65%, accentul de atunci cobora la 4,43:1.
+- **cazul extrem, trei lumini de tentă suprapuse** (găsit de recenzie): accent 4,69:1, urcă 4,62:1, scade 4,52:1, text secundar 4,50:1. Pentru asta accentul a coborât de la L 0,47 la 0,44, urcă de la 0,48 la 0,43, scade de la 0,50 la 0,46.
+- **luciul de pe butonul principal:** la 22% (cât era) textul deschis cobora la 3,9:1 în punctul cel mai luminos; acum e 12% (peste 5,4:1).
+
+Măsurat apoi în pagină cu `js/teste/contrast.js` (pixelii reali de sub text): vezi „Verificat” mai jos.
+
+### Fundalul comun (`css/fundal.css`, nou)
+- Două straturi fixe sub tot conținutul: `html::before` (3 lumini mai mici) și `body::before` (2 lumini mari, slabe). Fiecare lumină e un gradient radial: tenta jocului sau lumina caldă, cel mult 50%, care se stinge spre margini. Fără `filter: blur` (costă mult; gradienții sunt deja moi), fără poze.
+- Mișcarea: straturile plutesc în sensuri opuse (deplasare, rotire 4–5°, mărire 5–8%), în 44 și 56 de secunde, dus-întors. Doar `transform`.
+- `body` devine transparent în jocuri (`html[data-joc] body`), ca luminile să se vadă; fundalul e pus pe `html`.
+- Fasciculul de linii din logo (`.fundal-viu`) rămâne deasupra luminilor, în accentul jocului.
+- **Telefon (`pointer: coarse`):** fără straturi fixe și fără mișcare. Luminile sunt pictate direct în fundalul lui `html`, repetate o dată pe înălțimea ecranului. Motivul e în „Fps” mai jos.
+- **„Reduce motion”:** fundal static. **„Reduce transparency”:** fundalul rămâne, sticla devine aproape opacă.
+
+### Sticla (`css/sticla.css`, actualizat)
+- Antetul e aceeași sticlă deschisă în toate cele 3 jocuri (`--joc-scena` 78% + blur), cu text de cerneală. Înainte, Banking și Familia aveau antet închis (90–94% culoare).
+- Caseta din BREAKING e sticlă deschisă (suprafață 55%), nu fumurie.
+- Butonul principal: luciul coborât la 12% (contrast, vezi mai sus).
+- S-a scos regula care stingea luciul pe suprafețele închise (nu mai există suprafețe închise).
+- **Rezerve noi:** fără `backdrop-filter`, sticla devine fundal deschis 88% cu margine fină (umbră interioară de 1 px, ca dimensiunile să nu se schimbe); cu `prefers-reduced-transparency`, 96% și fără blur. Înainte, ambele treceau pe culori opace.
+- Dialogul „Ieși din joc?”: umbra de sub el e cerneala jocului 30%.
+- Pe pagina principală, hover-ul butonului citește `--acasa-umplere` (definit în `home.css`), nu `--hartie`.
+
+### Unde erau culorile vechi (și cu ce le-am înlocuit)
+Căutare: `#23466E`, `#A8325E`, `#5B3F8C`, `#E6ECE4`, galbenul și caisa, `--bursa`, `--familia`, `--labirintul`, `--hartie`, `--culoare-joc`.
+| Fișier | Ce era | Acum |
+|---|---|---|
+| `css/base.css` | cele 4 culori în `:root`; `body`, `::selection`, focusul, dialogul „Ieși din joc?” pe `--hartie`; `--culoare-joc` pe `body.banking/familia/labirint`; blocul nefolosit `.pagina-joc` | paleta nouă (6 tente); ceață și cerneală; `.pagina-joc` scos (niciun HTML nu-l folosea) |
+| `css/tokens-jocuri.css` | `--joc-scena` = `#23466E` / `#A8325E`; accentele galben și caisă; `--joc-hover` și accentul Labirint = `#5B3F8C` | rescris: aceleași nume de roluri, valori noi (tabelul de mai sus) |
+| `css/viu.css` | `--viu-culoare` = `--bursa/--familia/--labirintul`; cortina, eticheta „+120”, banda de gravură și bara de progres pe `--hartie`; bara pe `--labirintul` | `--viu-culoare` = accentul; cortina = sticla nuanțată cu text de cerneală (`--viu-cortina`, `--viu-pe-cortina`) |
+| `css/sticla.css` | antete pe scena închisă; `--hartie` și `--cerneala` în rezerve și pe pagina principală | vezi „Sticla” |
+| `jocuri/bursa/banking.css` | doar prin tokenuri; plus 9 locuri unde scena închisă era folosită ca text, iconiță, linie, sau unde textul deschis stătea pe fond închis | iconițe, cursor, FLASH, „ales” pe accent; hover-ul din BREAKING cu text deschis; Zona de risc pe tenta de avertisment (înainte, cerneală plină); barele-fantomă gri-albastre |
+| `jocuri/familia/familia.css` | `--familia` (3 locuri: bara de acoperire, segmentele, pulsul) și `--hartie` (1); `--joc-scena` folosit ca text, linie, contur sau bară în 39 de declarații | toate pe `--joc-accent`; textul deschis de pe cerneală pe `--joc-fundal` (4 reguli); săptămâna „acum” are contur gros de cerneală (înainte, doar altă culoare decât „făcută”) |
+| `jocuri/labirintul/labirint.css` | `--labirintul` (4 locuri: liniile hărții, rama dublă, cardul profilului) | `--joc-accent` |
+| `js/viu.js` | confetti în hex vechi (`CULORI`) | hex din paleta nouă (accent, tentă, cerneală, lumina caldă) |
+| `js/emblems.js` | nicio culoare (desenează doar forma; culoarea vine din CSS) | neschimbat |
+| `jocuri/labirintul/card.js` | `HARTIE`, `VIOLET` | `CEATA` `#F5F3F9`, `LAVANDA` `#56487C` (cerneala rămâne) |
+| `jocuri/*/index.html` | `theme-color` `#23466E` / `#A8325E` / `#E6ECE4`; logo-ul „hârtie” în Banking și Familia | `theme-color` = ceața jocului; logo-ul în cerneală; `css/fundal.css` legat după `tokens-jocuri.css` |
+| `css/home.css`, `index.html` | prima pagină | **neschimbată ca aspect.** Culorile vechi s-au mutat din `base.css` într-un bloc temporar din `home.css`, pe `body.acasa` (singurul loc unde mai apar). Verificat: panourile, focusul și hover-ul au exact culorile de dinainte. |
+| graficele din Banking | culorile vin din tokenuri (`--urca`, `--scade`, accentul) | linia de sub start e acum și întreruptă (`stroke-dasharray`), nu doar roșie; semnul + / − rămâne în text |
+
+### Recenzia paletei (sub-agent separat, care n-a văzut munca)
+- **Culori vechi:** zero în jocuri. Singurele rămase sunt pe prima pagină (blocul temporar din `css/home.css` și `--culoare-joc` în `js/panels.js:57`, JS-ul paginii principale). **Variabile rupte:** niciuna.
+- **Contrast, calculat independent:** totul trece pe sticlă, pe antet, pe BREAKING, pe avertizare și pe butonul principal. A găsit două puncte la limită: urcă / scade puse direct pe vârful unei lumini (4,37–4,45:1) și accentul acolo unde se suprapun trei lumini (4,12–4,25:1). Acum nu stau acolo, dar am reparat oricum: valorile noi trec și în cazul extrem (vezi „Paleta 2A”).
+- **În browser,** `contrast.js` pe ecranele de start, la 1440 și 390, cu scroll la 0, 400 și 1200: 0 probleme.
+- **Alte observații:**
+  - pe grafic, urcă și scade aveau aceeași luminozitate, deci se deosebeau doar prin roșu / verde. **Reparat:** linia de sub start e întreruptă;
+  - cele 8 culori ale profilurilor din The Maze (`jocuri/labirintul/date.js`) sunt saturate; nu sunt culori vechi, dar țin de 2E;
+  - `--joc-linie` are 1,7:1 pe fundal: merge pentru linii decorative, nu pentru marginea unui câmp (acolo trebuie 3:1). De urmărit în 2C–2E; câmpurile actuale au marginea în `--joc-text-2`.
+
+### Logo
+Din `assets/logo/`, varianta **în cerneală** (`equi5-logo-cerneala.png`) se vede pe fundalul deschis. Acum o folosesc toate cele 3 jocuri (Labirint o folosea deja). N-a fost nevoie de un logo nou. Varianta „hârtie” rămâne doar pe pagina principală.
+
+### Fps (390×844, CPU 4×, Playwright cu GPU pornit)
+Playwright fără GPU calculează sticla pe procesor și dădea cifre false (29 fps pe calculator, cu fundalul în mișcare). Chrome-ul real prin chrome-devtools n-a mers: fereastra lui reda 1 cadru pe secundă, probabil minimizată. Deci am măsurat cu Playwright, cu GPU-ul pornit.
+| Moment | fps |
+|---|---|
+| Calculator 1440×900, fundalul în mișcare (CPU 1× și 4×) | 60 / 60 |
+| Banking, scroll pe luna 1 | 58,5–60 |
+| The Maze, ușa aleasă + cartea următoare | 59–60 |
+| Raftul din Familia, scroll: 2 straturi fixe statice | 49,8 (min 45,3) |
+| Raftul din Familia, scroll: luminile pictate în `html` (păstrat) | **50,4** (min 49,4) |
+| Raftul din Familia, scroll: fără fundal deloc | 51,3–52,4 |
+
+Pe raft, diferențele sunt la nivelul zgomotului (6 măsurători la fiecare). Raftul era la limită și înainte (48–51 cu Playwright, în etapa 1). **Nu am scos sticlă de nicăieri.** Pentru telefon, am renunțat doar la straturile fixe și la mișcarea fundalului.
+
+### Verificat
+- `node --test`: 226 / 226. Ambele e2e (`inapoi-ecran`, `sume-campuri`) trec.
+- Contrast AA cu `js/teste/contrast.js`, la 1440×900, 390×844 și 360×800, pe 11 ecrane: Banking (luna, BREAKING, Zona de risc, finalul), Familia (lista, magazinul cu coșul, luna cu „Câți pui în cont”, finalul cu scopul), Labirint (startul, ușile, rezultatul cu provocarea). Toate 33 de capturi trec, fără erori în consolă și fără scroll orizontal. Am verificat și că detectorul prinde o greșeală pusă intenționat (text gri pe fundal: 1,8:1, semnalat).
+- „Reduce transparency” (emulat prin CDP): antetul și sticla la 96%, fără blur; contrastul trece.
+- „Reduce motion”: fundalul static (`animation: none` pe ambele straturi); contrastul trece.
+- Fără `backdrop-filter` (simulat: blocul `@supports not` forțat, blur oprit): sticla 88% cu margine fină; contrastul trece.
+- Detectorul Impeccable pe fișiere și pe cele 3 pagini servite: 0 probleme. Doar avertismente vechi (`bounce-easing`; în Labirint, un cuvânt singur pe ultimul rând).
+- Capturi: `docs/capturi/2a/` (câte una per mărime, plus BREAKING, luna din Familia, rezultatul din Labirint și pagina principală neschimbată).
+
+## Sesiunea 2B: componentele comune din sticlă (gata, 18 decembrie 2026)
+Skill de design folosit: doar `impeccable` (fluxul „extract”: adunat ce se repeta într-o singură sursă).
+
+### Unde stă fiecare componentă
+| Componentă | Forma și stările | Suprafața (sticla) |
+|---|---|---|
+| Focus | `css/componente.css` (1) | – |
+| Butoane: `.buton`, `.buton-plin`, `.buton-linie`, `.buton-mic` | `css/componente.css` (2) | `css/sticla.css` (nuanța din `currentColor`, luciul) + `css/viu.css` (umplerea care alunecă) |
+| „Înapoi” (`.inapoi`) și logo-ul (`.marca`) | `css/componente.css` (3) | `css/sticla.css` |
+| Câmpuri de text | `css/componente.css` (4) | în componente.css: sticlă fără blur (82%) |
+| Carduri | `css/componente.css` (5) | `css/sticla.css` (aceeași listă de clase) |
+| „Ieși din joc?” | `css/componente.css` (6) | `css/sticla.css` |
+| Antet | `css/componente.css` (7) | `css/sticla.css` |
+| Bara de jos | `css/componente.css` (8) | `css/sticla.css` |
+
+`componente.css` se încarcă după `fundal.css` și înaintea CSS-ului jocului. Specificitatea e mică (o clasă sau `:where`), deci jocul își poate schimba așezarea (lățimea câmpului, padding-ul unui card mare, antetul de pe loc din The Maze), dar nu mai are voie să redefinească componenta.
+
+### Ce s-a scos (duplicate)
+- `banking.css`, `familia.css`, `labirint.css`: `.buton` și variantele lui, hover / apăsat / dezactivat / ales, focusul, antetul (forma, `.marca`, `.nume-joc`, `.sume-antet`), stilul câmpurilor, forma cardurilor, umbrele barei de jos (oricum le acoperea sticla), regulile pentru „Câți pui în cont” și Zona de risc care repetau culorile normale (din 2A, `--joc-pe-scena` e chiar cerneala).
+- `base.css`: „Înapoi”, logo-ul-link și dialogul (prima pagină nu le folosește).
+- `tokens-jocuri.css`: colțurile pentru „Înapoi” și dialog.
+
+### Decizii
+- **Starea „ales” e aceeași în toate jocurile:** sticla nuanțată (`--joc-scena`) și un contur gros în accent. În Familia, „Joc fără timer”, regretele și scopul ales se umpleau cu cerneală, adică arătau exact ca hover-ul. Acum se deosebesc de hover și se recunosc după contur, nu doar după culoare.
+- **Dezactivat: 50% și cursorul „interzis”** (The Maze avea 45%, Banking și Familia aveau cursorul normal).
+- **Câmpurile au marginea în textul secundar,** nu în accent (Familia) sau în `--joc-linie` (1,7:1, prea slabă). Așa trec de 3:1, iar accentul rămâne pentru butonul principal. Când e greșit: roșul stins, de 2,5 px; mesajul de lângă câmp spune ce e greșit.
+- **Câmpurile nu au blur,** doar fundal translucid de 82%: stau deja pe carduri de sticlă, iar blur peste blur costă fără să se vadă.
+- **Câmpul de sumă din Banking are 44 px,** nu 48 ca restul câmpurilor, ca să stea pe același rând cu „Pune / Scoate”.
+- **„Înapoi” se umple cu cerneală la hover,** ca butonul secundar (înainte era o nuanță de 16%).
+- **Bara de jos nu are umbră aruncată.** Umbra din CSS-ul Familiei era oricum acoperită de muchia sticlei, deci n-a dispărut nimic de pe ecran; regula rămâne „umbră aruncată doar pe antet”.
+- **Luciul pe hover: 12%** (era 42%). Pe hover, butonul secundar e umplut cu cerneală; luciul stă chiar sub cursor și cobora textul deschis la 3,9–4,0:1. Asta exista și înainte de 2B, dar ținea de starea „hover” a butoanelor.
+- **„Cum se joacă” e card doar în Banking.** În Familia stă în cartea de start; detectorul Impeccable a prins card în card după prima variantă, și am reparat.
+- **Ce n-a intrat în componente** (sunt ale unui singur joc și țin de 2C–2E): `.scop` și graficele din Banking; `.varianta`, „− număr +”, `.cos-comutator` din Familia; `.usa` și `.scop` din The Maze. „− număr +” a primit totuși 44 px.
+- **Textul n-a fost atins.** Sumele singure (antet, prețuri, butoane) rămân „120 lei”; „de” rămâne doar în fraze, prin `js/lei.js`.
+
+### 44 px
+Testul nou `js/teste/tinte-44.e2e.js` măsoară tot ce se atinge (butoane, câmpuri, linkuri, `<summary>`, etichetele cu bifă) pe 86 de ecrane din cele 3 jocuri, la 1440, 390 și 360. La început a picat, cu 1.222 de ținte sub 44 px:
+| Ce | Înainte | Acum |
+|---|---|---|
+| `.buton-mic` (Pune, Scoate, Pune tot, Vezi firmele, Intră în Zona de risc, Joc fără timer, Amână, Lasă-l…) | 40 px | 44 px |
+| câmpurile de sumă din Banking | 40 px | 44 px |
+| „− număr +” din coș (`.pas-cant-mic`) | 40 px | 44 px |
+| cifra din „− număr +” | 40 px lățime | 44 px |
+| titlurile categoriilor de pe Listă (Casa, Facturi…) | 37 px | 44 px |
+| logo-ul din antet (link) | 20–24 px | 44 px (imaginea are aceeași mărime) |
+Acum trece: 3.481 de ținte, toate cel puțin 44 × 44 px.
+
+### Verificat
+- `node --test`: 226 / 226. `inapoi-ecran.e2e.js`, `sume-campuri.e2e.js` și `tinte-44.e2e.js` trec.
+- Script Playwright (în scratchpad, nu în proiect), pe 26 de ecrane × 3 mărimi (1440×900, 390×844, 360×800): Banking (întrebarea, luna, câmpul greșit, BREAKING, tentația, Zona de risc, finalul, „Ieși din joc?”), Familia (lista, starea „ales”, magazinul cu căutarea, foaia coșului, „Câți pui în cont”, cărțile, finalul), The Maze (start, ușile, cardul). Plus hover (cu mouse) și focus de la tastatură pe butonul secundar, butonul principal și un câmp.
+  - contrast AA cu `js/teste/contrast.js`: 0 probleme;
+  - focus vizibil peste tot: contur continuu de 2 px;
+  - fără scroll orizontal, fără erori în consolă;
+  - „reduce transparency” (emulat prin CDP): 0 probleme;
+  - fără `backdrop-filter`, cu blocul real de rezervă din `sticla.css`: 0 probleme;
+  - cu mișcarea pornită (`?viu`): o singură semnalare, confetti peste eticheta „Cât pui deoparte” din The Maze (falsă, se vede în captură).
+- Fps pe telefon (390×844, CPU 4×, Playwright cu GPU, scroll de sus până jos în 3 s, 3 probe), cu sticla nouă / fără ea: lista din Familia 58,8–60,1 / 59,6–60,4; startul din Banking 60,1–60,2 / 60,2–60,3; luna 1 din Banking 60,2–60,3 / 60,1–60,2. **N-am scos sticlă de nicăieri.**
+- Detectorul Impeccable: pe fișiere, 0 probleme (doar notițe vechi despre mărimile de font din jocuri, pentru 2C–2E); pe cele 3 pagini servite, 0 probleme.
+- grep pentru culorile vechi în fișierele atinse: 0.
+- Prima pagină: arată la fel, fără erori, fără scroll orizontal (`docs/capturi/2b/2b-acasa-neschimbata-*.png`).
+- Capturi: `docs/capturi/2b/`, câte una per mărime pentru luna din Banking, „Ieși din joc?”, lista și magazinul din Familia, ușile și cardul din The Maze, plus BREAKING, tentația, câmpul greșit, starea „ales”, coșul și „Câți pui în cont”.
+
+## Sesiunea 2C: Banking în sticlă (gata, 18 decembrie 2026)
+Banking folosește componentele din 2B; în `banking.css` au rămas doar așezarea și ce ține numai de joc.
+
+### Ce s-a schimbat
+- **Un singur accent pe ecran:** Totalul din antet (suma care contează) și butonul principal. Pe final, bara ta din „Același an, jucat altfel”. Iconițele, etichetele FLASH / BREAKING / Tentație, bara spre scop și cercurile de pe grafic au trecut în cerneală.
+- **Iconițele tipurilor:** cercul din spate are aceeași nuanță la toate (`--joc-nuanta`). Înainte avea 6 culori, de la sigur la riscant, adică informație doar prin culoare; riscul se citește din textul fiecărui tip și din tabelul de pe final.
+- **Graficele** (`blocGrafic()` în `banking-ui.js`):
+  - un singur strat de sticlă: graficul nu mai are cutia lui, stă direct în cardul tipului, sub o linie fină;
+  - seriile se deosebesc prin formă: linia care urcă e plină, cea care scade e întreruptă (8 / 5), startul e punctat cu puncte rotunde, luna în care ai pus bani e un cerc gol;
+  - legendă desenată sub grafic (funcția nouă `legendaGrafic()`), cu aceleași forme mici și text; a înlocuit nota din paranteză;
+  - reparat: după animația de la „Luna următoare”, linia care scade rămânea plină (JS-ul lăsa `stroke-dasharray` scris pe ea). Acum stilul se șterge la finalul animației;
+  - graficul are cel mult 28rem lățime: textul din SVG crește cu graficul și ajungea la ~24 px pe calculator;
+  - lista lunilor e câmpul comun (48 px, săgeata nativă). Înainte avea 40 px.
+- **Bara spre scop:** sticlă nuanțată (ca antetul), procentul e acum cifra mare din dreapta (`.scop-procent`), bara e o linie fină de cerneală. `#scop-text` rămâne (îl citește `js/viu.js` pentru confetti).
+- **Știrile:** nivelurile se deosebesc prin contur și etichetă: Știre (margine fină), FLASH (contur de cerneală, etichetă cu contur), BREAKING (contur, etichetă plină de cerneală).
+- **BREAKING și Zona de risc, pe tot ecranul:** sticlă nuanțată 84% cu blur, prin care se vede luna încețoșată; eticheta e o pastilă (plină de cerneală la BREAKING, roșul stins la Zona de risc).
+- **Finalul:** scopul în sticlă nuanțată; „Același an, jucat altfel” e un singur card de sticlă, cu barele plate: a ta plină, în accent, fantomele cu contur.
+- **Întrebările** de la început și de la final: sticlă (72%) în loc de alb opac.
+- **P3 din audit (The Maze):** „Tentația 2 din 3” e acum în titlul care primește focusul, deci cititorul de ecran îl spune. Arată la fel ca înainte (rând mic deasupra titlului).
+
+### Sticla adăugată (în `css/sticla.css`, secțiunea „Banking”)
+`.scop-bara`, `.final-scop`, `.fantome` și fundalul `.breaking`, cu rezervele lor (fără `backdrop-filter`: 88–92%; „reduce transparency”: opac).
+
+### Teste noi
+- `jocuri/bursa/teste/grafic-forma.e2e.js`: joacă 12 luni, deschide graficele și verifică linia plină / întreruptă / punctată și legenda. A picat întâi (fără legendă), acum trece.
+- `jocuri/labirintul/teste/tentatie-focus.e2e.js`: după „O iau”, focusul e pe titlul care conține „Tentația 2 din 3”. A picat întâi, acum trece.
+- `js/teste/tinte-44.e2e.js` deschide acum și graficul și firmele; a picat pe lista lunilor (40 px), acum trece.
+
+### Verificat
+- `node --test`: 226 / 226. Toate cele 5 e2e trec (`tinte-44`: 5.236 de ținte pe 92 de ecrane).
+- Tot jocul, de la întrebare la final, la 1440×900, 390×844 și 360×800 (97 de verificări pe mod): scopul greșit, luna 1, câmpul greșit, graficele cu cursorul pe ele, firmele, tentația, Zona de risc, avertizarea, monedele, BREAKING, finalul, fantomele, tabelul, răspunsul de pe final, „Ieși din joc?”. Contrast AA (`contrast.js`), focus, scroll orizontal, consolă: 0 probleme. La fel cu „reduce transparency”, fără `backdrop-filter` și cu mișcarea pornită (singura semnalare: confetti peste titlul din The Maze, falsă, ca în 2B).
+- Fps pe telefon (390×844, CPU 4×, 3 probe), cu sticla nouă / fără ea: scroll în luna 4 cu grafic 60,1–60,2 / 60,2–60,3; scroll pe final 58,8–60,4 / 60,1–60,3; apariția BREAKING 59,1–59,2 / 58,6–59,2. **N-am scos sticlă de nicăieri.**
+- Detectorul Impeccable: 0 probleme pe fișiere și pe paginile Banking și The Maze. Grep pentru culorile vechi: 0.
+- Capturi: `docs/capturi/2c/` (Banking pe toate ecranele de mai sus + tentația din The Maze, câte una per mărime).
+
+## Sesiunea 2D: The Breadwinner în sticlă (gata, 18 decembrie 2026)
+Skill de design folosit: doar `impeccable` (fluxul „polish”). Logica jocului și textele n-au fost atinse; nicio clasă sau ID citit de teste nu s-a schimbat.
+
+### Ce s-a schimbat
+- **Raftul: un singur strat de sticlă pe container.** Containerul e categoria (`.categorie`, pe Listă, în magazin și la casă): card de sticlă 70% + blur, cu titlul și rândurile dinăuntru plate. Am ales categoria, nu tot raftul, pentru că:
+  - categoriile din afara ecranului nu se desenează (`content-visibility: auto` din Promptul 1, păstrat neatins), deci pe ecran sunt cel mult 2–3 straturi de blur;
+  - un singur card cât tot raftul ar fi avut mii de pixeli înălțime, cu blur calculat pe tot ce se vede.
+- **Căutarea** (lipită sub antet) e sticlă deschisă, rotunjită jos. Înainte era o bandă opacă.
+- **„− număr +”**: translucid (82%), fără blur, cu margine în textul secundar (peste 3:1). Butonul dezactivat e la 50%, ca restul.
+- **Coșul:**
+  - pe calculator, un singur panou de sticlă (72%);
+  - pe telefon, `.cos` rămâne fără sticlă (e fix, regula din `sticla.css`), iar sticla stă pe bară și pe foaie (84%, mai deasă, pentru că acoperă tot raftul);
+  - totalul de jos (`.cos-jos`) e o placă deasă (90%) cu blur mic (8 px). Înainte, rândurile care treceau pe sub el se citeau prin el.
+- **Stările se disting prin formă** (testul nou, mai jos):
+  - **produsul ales:** rândul nuanțat are și contur (umbră interioară, deci nu se mișcă nimic la primul „+”), iar cifra e îngroșată, în accent;
+  - **varianta aleasă din cărți:** starea „ales” comună (sticla nuanțată, contur gros în accent); celelalte se estompează și rămân subțiri;
+  - **pașii din antet:** pasul curent e plin de cerneală și îngroșat. Înainte era plin de accent, adică al doilea accent pe ecran, lângă butonul principal;
+  - **cămara:** „ajunge” n-are chenar, „se termină” are chenar întrerupt, „gol” are chenar plin de 2 px în roșul stins (tenta de avertisment) și cuvântul colorat. Cuvintele erau și înainte; culoarea „gol” era o umplere opacă;
+  - **ceasul magazinului la 30 de secunde:** chenar de 2 px (era 1 px, doar altă culoare).
+- **„Câți pui în cont?” și pușculița:** sticla nuanțată (78% + blur), ca antetul. Înainte, umplere opacă.
+- **Finalul:** măsurătorile, scopul („Pentru ce strângeți?”) și bonul sunt carduri de sticlă; „Ce s-a întâmplat la tine” rămâne listă simplă (card în card, sau prea multe carduri la rând, ar fi greșit).
+- **Mesajul lui Matei:** card de sticlă, cu conturul gros în accent.
+- **Variantele din cărți și comutatorul coșului:** translucide (70%), fără blur propriu (stau deja pe sticlă).
+- **Reparat:** în bon, suma nu se mai rupe pe două rânduri („5.754 / lei”, la 390 px pe final).
+
+### Sticla adăugată (în `css/sticla.css`, secțiunea „The Breadwinner (sesiunea 2D)”)
+`.categorie`, `.cautare`, `.cos` (doar pe calculator), `.cos-foaie` (84%), `.cos-jos` (placă cu blur mic), `.bloc-cont` (nuanțată); în lista cardurilor comune: `.matei`, `.bon-mare`, `.masuratori`, `.bloc-scop`. Toate au rezervele lor (fără `backdrop-filter`: 88–92%; „reduce transparency”: 96% sau opac). `.cos-jos` a ieșit din lista sticlei comune: e folosit doar în Familia și are regula lui.
+
+### Fps (390×844, CPU 4×, Playwright cu GPU, scroll de sus până jos în 3 s, 3 probe)
+| Moment | Înainte de 2D | Cu sticla din 2D | Cu 2D, dar fără blur pe categorii și căutare |
+|---|---|---|---|
+| Raftul, prima trecere | 60 / 60 / 60 | 60 / 60 / 60 | 60 / 60 / 60 |
+| Lista cu 20 de produse | 60 / 52,2* / 60 | 60 / 60 / 58,7* | 60 / 60 / 60 |
+| Luna, săptămâna 1 | 60 / 60 / 60 | 60 / 60 / 60 | – |
+| Foaia coșului, plină (40 de produse), scroll în foaie | – | 60 / 60 / 60 | – |
+\* o singură sacadare într-o probă (o dată și înainte de 2D), la nivelul zgomotului. **N-am scos sticlă de nicăieri.** `content-visibility` de pe categorii (Promptul 1) a rămas neatins.
+
+### Teste noi
+`jocuri/familia/teste/stari-forma.e2e.js`: la 1440 și 390, joacă până în cămară și verifică forma fiecărei stări (produs ales, pas curent, varianta aleasă, cele 3 stări din cămară, cu cuvântul lor): 28 de verificări. **L-am scris după schimbarea de CSS, nu înainte.** Ca dovadă că prinde o greșeală: cu `$env:STRICA="1"` scoate contururile și pică.
+
+### Verificat
+- `node --test`: 226 / 226. Toate cele 6 e2e trec (`tinte-44`: 5.260 de ținte pe 92 de ecrane).
+- Tot jocul, la 1440×900, 390×844 și 360×800 (56 de ecrane pe mod): lista, lista cu produse, magazinul, magazinul derulat cu coșul plin, foaia coșului, casa, plata, cele 4 săptămâni (înainte și după cărți), finalul înainte și după răspunsuri, „Ieși din joc?”. Contrast AA (`contrast.js`, la 4 poziții de scroll pe ecranele lungi), fără scroll orizontal, fără erori în consolă: 0 probleme. La fel cu „reduce motion”: 0.
+- **Semnalări false, verificate:**
+  - „reduce transparency” și fără `backdrop-filter`, la 360 și 390: 2 texte cu 4,0:1, exact când un rând intră sub antet. „Fundalul” măsurat e `--joc-linie`, marginea de 1 px a antetului, care taie primul pixel al rândului. Textul e pe jumătate sub antet (riscul era deja la „Riscuri”);
+  - cu mișcarea pornită (`?viu`): semnalări doar în prima secundă a unui ecran (cifrele din antet în rostogolire, titlul care intră). Repetat după 1,5 s: 0;
+  - în primele rulări, butoane fără text și contrast mic pe butoane: erau tranziții prinse la jumătate de scriptul meu (verificarea de contrast ascunde textul și îl pune la loc; butoanele au tranziție de culoare). Cu tranzițiile oprite doar în script: 0.
+- Capturile din Playwright cu GPU pornit nu desenează textul de pe butoanele cu blur. De aceea, capturile și contrastul se fac fără GPU, iar fps-ul cu GPU.
+- Detectorul Impeccable: 0 probleme pe `familia.css`, `sticla.css`, `index.html` și pe pagina servită (doar notițele vechi despre culori nedocumentate). Grep pentru culorile vechi: 0.
+- Capturi: `docs/capturi/2d/` (26: lista, magazinul, casa, plata, săptămâna 2 cu cămara, săptămâna 4 cu cărțile, finalul, „Ieși din joc?”, la 1440, 390 și 360; foaia coșului la 390 și 360).
+
+## Sesiunea 2E: The Maze în sticlă (gata, 18 decembrie 2026)
+Skill de design folosit: doar `impeccable` (fluxul „polish”). Logica jocului n-a fost atinsă; în `joc.js` s-a adăugat doar clasa `.principal` pe harta drumului (afișare).
+
+### Ce s-a schimbat
+- **Ușile** stau în cartea de sticlă și nu mai au blur propriu: sunt translucide (70%), cu margine în textul secundar amestecat cu linia (un singur strat de sticlă pe container). Se deosebesc prin literă (A–D, aceeași și pe hartă, lângă deschiderea din perete) și prin poziție (grila 2 × 2 pe calculator, lista de sus în jos pe telefon). Ușa aleasă e plină în accent, celelalte se estompează.
+- **Progresul din antet:** răscrucea de acum e plină în accent ȘI de două ori mai lată; cele făcute sunt pline de cerneală, cele care urmează doar contur. Înainte, „făcută” și „acum” erau amândouă pastile pline, diferite doar prin culoare.
+- **Cele 8 culori ale profilurilor** (verde, albastru, ocru, roșu… din `date.js`) nu se mai folosesc pe ecran și nici pe card. Erau saturate și în afara paletei, iar harta drumului avea 8 plăcuțe pline colorate:
+  - harta drumului: plăcuțele profilului tău sunt pline în accent, restul sunt translucide, cu contur; toate au litera ușii și a profilului;
+  - medalia: inelele și discul în accent; numele profilului în cerneală (un singur accent sus);
+  - scopul ales: starea „ales” comună (sticla nuanțată, contur gros în accent), bulina radio în accent;
+  - cardul cu scopul: sticla comună, fără nuanța profilului.
+- **Cartea, cardul cu scopul și scopurile** erau deja sticlă (din sticla.css); s-au scos fundalurile opace din `labirint.css`, care erau oricum acoperite.
+
+### Cardul descărcabil (`card.js`, PNG 1080×1920)
+- **Reparat: logo-ul lipsea din PNG.** `descarca()` citea `r[4]` dintr-o listă cu 4 elemente (0–3), deci logo-ul era mereu `undefined`. Acum `r[3]`. Testul nou a picat întâi pe asta (0 pixeli de logo), apoi a trecut.
+- **Sticla desenată** (în canvas nu există `backdrop-filter`):
+  - fundal de ceață cu 3 lumini difuze (lavanda și lumina caldă, cel mult 50%);
+  - un panou alb 50%, rotunjit, prin care luminile se văd;
+  - luciu în colțul de sus, muchie albă mai puternică sus, contur fin;
+  - rama dublă în lavanda închisă (ca pe ecran).
+- Medalia și numele profilului în lavanda închisă, restul în cerneală. Contrast pe cel mai închis pixel al panoului: cerneală 11,2:1, lavanda 5,7:1.
+- **Verificat pe PNG-ul salvat** (descărcat prin butonul „Descarcă cardul” și citit înapoi pixel cu pixel), nu pe ecran: `jocuri/labirintul/teste/card-png.e2e.js`. Capturi: `docs/capturi/2e/2e-labirint-card-descarcat-*.png`.
+
+### Sticla schimbată (în `css/sticla.css`)
+- `.usa` a ieșit din lista sticlei cu blur și din rezerve (ușile sunt translucide, în `labirint.css`).
+- Scopul bifat: sticla nuanțată (`--joc-scena` 88%), nu nuanța profilului.
+
+### Fps (390×844, CPU 4×, Playwright cu GPU, 3 probe)
+| Moment | fps |
+|---|---|
+| Alegi o ușă: jetonul merge pe hartă, vine cartea următoare (3 s) | 58,0* / 60 / 60 |
+| Scroll pe rezultat, de sus până jos | 60 / 60 / 60 |
+\* o singură sacadare la prima ușă dintr-o probă. **N-am scos sticlă; ușile au pierdut blur-ul propriu** (stau într-o carte de sticlă, deci nu se vedea).
+
+### Teste noi
+`jocuri/labirintul/teste/card-png.e2e.js`: joacă până la rezultat, descarcă cardul și verifică PNG-ul (1080×1920, logo, lumini în fundal, panou mai deschis decât fundalul, muchie luminoasă, contrastul celor 2 culori de text pe panou).
+
+### Verificat
+- `node --test`: 226 / 226. Toate cele 7 e2e trec.
+- The Maze la 1440, 390 și 360 (start, ușile la răscrucea 1 și 5, ușa aleasă, rezultatul, rezultatul completat, „Ieși din joc?”): contrast AA, fără scroll orizontal, fără erori. La fel cu „reduce motion” și „reduce transparency”.
+- **Semnalări false, verificate:**
+  - fără `backdrop-filter` și cu mișcarea pornită: texte aproape în întregime deasupra ferestrei (se vedea o fâșie de 2–5 px), unde unealta măsoară marginea ecranului;
+  - cu mișcarea pornită: bara de progres de 2 px din `viu.css`, fixă sus, în accent. Unealta n-o vede ca strat care acoperă (nu primește click-uri). Cu bara ascunsă doar în script: 0;
+  - imediat după alegerea unei uși: scriptul prindea schimbarea cărții (replica → întrebarea). Verificat pe replică stabilă: 0.
+- Detectorul Impeccable: 0 probleme pe fișiere și pe pagina servită. Grep culori vechi în fișierele atinse: 0.
+- Capturi: `docs/capturi/2e/` (21).
+
+## Verificarea finală a Promptului 2 (sub-agent separat, 18 decembrie 2026)
+Un sub-agent care n-a văzut munca a trecut prin tot site-ul cu scripturile lui. N-a modificat nimic. Verdicte:
+1. **Culori vechi: trece.** Apar doar pe prima pagină (`css/home.css`, atributele `style` ale panourilor din `index.html`, `js/panels.js:57`, `theme-color` din `index.html:7`), adică în excepția documentată. În CSS-ul jocurilor, doar `--joc-*`. A găsit nedocumentat `#fff` la cursorul-inel din `viu.css` (decorativ, cu `mix-blend-mode`); acum e trecut în CLAUDE.md, ca și `theme-color`.
+2. **Contrast AA: trece.** Banking și Familia: 0 semnalări la cele 3 mărimi. The Maze: o semnalare, verificată de el ca falsă (text aproape tot deasupra ferestrei). Limită: interiorul Zonei de risc nu l-a prins scriptul lui (a fost verificat în 2C).
+3. **Informația nu depinde doar de culoare: trece.** Graficele, știrile, stările din Familia, ușile, progresul și harta drumului au formă sau etichetă.
+4. **Logica neatinsă: trece.** 226 / 226 și toate cele 7 e2e. În `git diff`, schimbările de logică sunt toate cele documentate la „Etapa 3”, „Decizii luate în etapa 3” și „Runda de închidere”.
+5. **Prima pagină: trece.** Fără erori, fără scroll orizontal, panourile se deschid (hover, tap, tastatură), linkurile merg, ecranul de încărcare se termină în ~2 s.
+
+Mărunțișuri rămase (nu blochează): cod mort `--culoare-profil` în `joc.js`; o sumă cu zecimale pe finalul Familiei, mai veche (vezi „De decis”).
+
+## Excepții Impeccable
+- **Sticla (liquid glass)** e direcția aleasă, deci semnalările despre sticlă, glassmorphism și gradienții luciului nu se aplică (regula e în `CLAUDE.md`, la „Reguli de lucru permanente”). În `.impeccable/config.json` sunt oprite `radial-spotlight-glow`, `radial-halo`, `dark-glow` și `gpt-thin-border-wide-shadow`, doar pentru `css/sticla.css` și `js/sticla.js`. Impeccable n-are o regulă separată pentru „glassmorphism”; acestea 4 sunt cele care prind luciul și muchia sticlei.
+- **`bounce-easing` în `sticla.css`** (revenirea elastică a butoanelor): e doar o recomandare și e în audit ca P3. N-am schimbat-o în runda asta, nu era în listă.
+- **Contrast mic la hover pe `.buton-plin`** (Banking, Familia): semnalare falsă în etapa 3 (atunci textul era cerneală pe caisă). Din sesiunea 2A butonul e accentul închis cu text deschis, iar detectorul nu l-a mai semnalat.
+- **Sesiunea 2E:** nicio excepție nouă (ușile au pierdut blur-ul propriu din motiv de structură, nu din cauza unei semnalări).
+- **Sesiunea 2D:** nicio excepție nouă. Detectorul n-a semnalat sticla nouă din Familia (categoriile, coșul, blocurile nuanțate).
+- **Sesiunea 2C:** nicio excepție nouă. Gradienții din fișierele atinse sunt doar luciul sticlei (`sticla.css`).
+- **Sesiunea 2B:** nicio excepție nouă. Detectorul n-a semnalat sticla din `componente.css` sau de pe cardurile noi; singura lui semnalare (card în card în Familia) era reală și a fost reparată.
+- **Sesiunea 2A:** detectorul n-a semnalat nimic despre sticlă, gradienți sau luminile din fundal (nici în `css/fundal.css`), deci n-a fost nevoie de excepții noi în `.impeccable/config.json`.
+
+## Unde am rămas (sesiunea 2E, 18 decembrie 2026: Promptul 2 e gata)
+
+### Gata
+- Etapele 1, 2, 3, runda de închidere și sesiunea 2A (vezi mai sus).
+- **Sesiunea 2E, toată:** The Maze în sticlă (vezi „Sesiunea 2E”): ușile translucide în cartea de sticlă, progresul și harta drumului prin formă, cele 8 culori saturate scoase de pe ecran, cardul descărcabil cu sticlă desenată în canvas și cu logo-ul reparat (test nou: `jocuri/labirintul/teste/card-png.e2e.js`). Plus verificarea finală pe tot site-ul, făcută de un sub-agent separat (vezi „Verificarea finală a Promptului 2”).
+- **Sesiunea 2D, toată:** The Breadwinner în sticlă (vezi „Sesiunea 2D”): raftul cu un singur strat de sticlă pe fiecare categorie, coșul, căutarea, cărțile, „Câți pui în cont?”, finalul; stările se deosebesc prin formă (test nou: `jocuri/familia/teste/stari-forma.e2e.js`); fps-ul de pe raft a rămas 60. Documentația: `DESIGN.md` („Regula formei”, Components), `CLAUDE.md` (structura), `docs/CHANGELOG-REDESIGN.md`.
+- **Sesiunea 2C, toată:** Banking în sticlă (vezi „Sesiunea 2C”): un singur accent, graficele cu forme și legendă, blocurile mari în sticlă nuanțată, P3 din The Maze. Documentația: `DESIGN.md` („Regula graficelor”, Components), `CLAUDE.md` (structura), `docs/CHANGELOG-REDESIGN.md`, `docs/AUDIT-ETAPA-3.md` (P3 marcat rezolvat).
+- **Sesiunea 2B, toată:** componentele comune într-o singură sursă (`css/componente.css`, legat în cele 3 jocuri), duplicatele scoase din cele 3 CSS-uri ale jocurilor, din `base.css` și din `tokens-jocuri.css`. Stările (hover, focus, apăsat, ales, dezactivat) sunt aceleași în toate jocurile; tot ce se atinge are cel puțin 44 px (test nou: `js/teste/tinte-44.e2e.js`). Documentația: `DESIGN.md` (Components), `CLAUDE.md` (structura + „Componente”), `docs/CHANGELOG-REDESIGN.md`.
+
+### Început și neterminat
+Nimic pe jumătate. Promptul 2 (sesiunile 2A–2E) e terminat.
+
+### Ce urmează
+**Prima pagină nouă (Promptul 3):** intro cu logo-ul Equi5 din sticlă 3D și un carusel cu cele 3 jocuri. Atunci se șterg blocul temporar cu culorile vechi din `css/home.css`, `--culoare-joc` din `js/panels.js`, culorile din atributele `style` ale panourilor din `index.html` și `theme-color` `#E6ECE4` din `index.html`. Până atunci, prima pagină rămâne cum e (verificat în 2E: nestricată).
+
+### De decis de echipă
+- **Starea „ales” din Familia s-a schimbat:** era umplută cu cerneală, acum e sticla nuanțată cu contur gros în accent, ca în Banking (vezi „Sesiunea 2B”, „Decizii”). Dacă vreți altfel, se schimbă într-un singur loc (`componente.css`, secțiunea 2).
+- `.impeccable/design.json` trebuie regenerat după `DESIGN.md` (`/impeccable doctor`); nu l-am regenerat eu.
+- Blocul temporar din `css/home.css` (culorile vechi ale primei pagini), până la Promptul 3.
+- Fundalul pe telefon e static (luminile se văd, dar nu se mișcă). Pe calculator se mișcă.
+- Cifrele „de verificat” din `docs/CIFRE-SONDAJ.md` (două apar pe ecran, în The Maze).
+- **Iconițele din Banking au acum aceeași nuanță** (înainte, 6 culori de la sigur la riscant). Dacă vreți scara înapoi, trebuie să aibă și altceva decât culoarea (de exemplu un cuvânt: „sigur”, „riscant”).
+- **Bara spre scop e în cerneală**, nu în accent (accentul a rămas pentru Total și butonul principal). Pe final, bara ta e în accent.
+- Mărunțiș P3: revenirea elastică a butoanelor din `sticla.css`.
+- **Familia, sesiunea 2D:** pasul curent din antet e acum plin de cerneală (era plin de accent, al doilea accent pe ecran); „gol” din cămară e pe roșul stins, cu chenar (era o umplere nuanțată). Bani liberi din antet rămân în accent pe calculator. Dacă vreți altfel, totul e în `familia.css`.
+- **The Maze, sesiunea 2E:** cele 8 culori ale profilurilor nu se mai văd (nici pe card). Profilul se recunoaște după literă și nume; medalia e în lavanda închisă. Câmpurile `culoare` din `date.js` și `--culoare-profil` din `joc.js` au rămas, nefolosite: le puteți șterge sau le pot pune înapoi pe ecran (dar ar fi 8 culori pe un ecran, în afara paletei).
+- **Suma cu zecimale din finalul Familiei** („Din nevoi, 508,64 lei în plus…”): era așa și înainte (`Cos.bani` arată zecimalele). Celelalte sume din fraze sunt întregi. Dacă vreți rotunjit, e o schimbare de text în `luna.js`.
+- **Fps doar în Playwright:** pe un telefon real, o probă de mână pe raft și pe foaia coșului tot ajută.
+- Dacă vreți „de lei” și pe cifrele singure (antet, prețuri, butoanele „500 lei”). Acum rămân „120 lei”, cum s-a cerut.
+
+## Decizii luate în etapa 3
+- **Tentațiile se plătesc doar din Pușculiță** (Banking). Banii investiți nu sunt „la îndemână” pentru un impuls. Dacă nu ajung, butonul e dezactivat și jocul spune cât ar trebui scos dintr-o investiție.
+- **Ce nu ai hotărât contează ca „lăsat”** (Banking). Dacă treci la luna următoare fără să alegi, tentația a trecut.
+- **Fantomele folosesc chiar motorul jocului**, nu calcule separate. Dacă se schimbă motorul, se schimbă odată cu el. Nu iau tentații și nu intră în Zona de risc. Nicio fantomă nu e numită „cea mai bună”.
+- **În Familia, scopul e pe final, nu la început.** Așa nu se schimbă nimic din luna deja reglată (~2.000 de lei pușculiță pentru jucătorul atent). Economiile = cont + pușculiță; banii liberi rămași nu se socotesc.
+- **În Labirint, provocarea folosește cifrele jucătorului** și aceeași regulă ca pe card (rotunjit în sus, cel puțin 1 săptămână). „Încearcă alte tentații” trage altele.
+- **Sumele de bani în text:** frazele noi din toate cele 3 jocuri au „de” după regula din limbă („160 de lei”, „110 lei”, „1 leu”). Prețurile de pe butoane și etichete și textele vechi rămân cum erau („60 lei”). (Schimbat în runda de închidere: acum și textele vechi din Banking și Familia au „de”, prin `js/lei.js`; doar cifrele singure rămân „60 lei”.)
+- **„Totul în Pușculiță” vine de la fantomă**, nu dintr-o formulă separată. Testul o compară cu un calcul făcut de mână.
+- **Când scopul din Banking rămâne atins** chiar dacă iei tentația, cartea spune asta, în loc de „100% → 100%”.
+- **Tentațiile sunt trase la întâmplare la fiecare joc** (seed din `crypto`), iar testele folosesc seed-uri fixe.
+- **Prețurile tentațiilor și ale scopurilor sunt inventate**, rotunde.
+
+## Riscuri rămase
+- **Raftul din Familia pe telefon:** în 2A era ~50 fps; după `content-visibility` (Promptul 1) și după 2D, 60 fps (390×844, CPU 4×, Playwright cu GPU), cu un card de sticlă pe fiecare categorie. Pe un telefon real, merită o probă de mână.
+- **Fps măsurat doar în Playwright** (cu GPU): Chrome-ul real prin chrome-devtools reda 1 cadru pe secundă (fereastra era probabil minimizată), deci n-a putut fi folosit pentru fps în sesiunea 2A.
+- **Fără `backdrop-filter`:** rezerva e verificată prin simulare (bloc forțat), nu într-un browser vechi real.
+- Raftul din Familia: prima trecere de scroll e acum ~59,6 fps (390×844, CPU 4×), după ce s-a pus `content-visibility`. Pe un telefon slab real merită o probă de mână.
+- `content-visibility` pe categorii: în browserele vechi (Safari sub 18) regula e ignorată și totul merge ca înainte, doar fără câștigul de viteză.
+- Refracția SVG există doar în Chromium. În Safari și Firefox antetul e sticlă simplă, fără deformare.
+- Contrastul l-am verificat cu `js/teste/contrast.js`. Unele semnalări au fost false: confetti peste text, tranziții de hover în desfășurare, text pe jumătate sub antetul lipicios. Detectorul impeccable semnalează contrast mic la hover pe `.buton-plin`. E fals, verificat din nou în runda de închidere (vezi „Excepții Impeccable”). Un ochi uman pe ecranele noi tot ajută.
+- Două cifre de pe ecran, din The Maze (19 „investiții”, 25 „să economisească”), nu sunt în lista verificată. Vezi `docs/CIFRE-SONDAJ.md`.
+
+## Teste: ce rulează și ce nu
+- **`node --test`** (din `equi5-site`): **226 trec, 0 pică** (ultima rulare: sesiunea 2E). Sunt 220 de dinainte plus 6 noi: 3 în `js/teste/lei.test.js` și 3 în `scop-familie.test.js` (limita de 5 ani).
+- **e2e** (`jocuri/bursa/teste/sume-campuri.e2e.js`, `js/teste/inapoi-ecran.e2e.js` din 2B `js/teste/tinte-44.e2e.js`, din 2C `jocuri/bursa/teste/grafic-forma.e2e.js` și `jocuri/labirintul/teste/tentatie-focus.e2e.js`, din 2D `jocuri/familia/teste/stari-forma.e2e.js`, din 2E `jocuri/labirintul/teste/card-png.e2e.js`): **toate șapte trec** după sesiunea 2E. Rulare (PowerShell): `$env:PLAYWRIGHT="<cale spre node_modules\playwright>"; node js/teste/inapoi-ecran.e2e.js`.
+- **Playwright, runda de închidere:**
+  - la 1440×900, 390×844 și 360×800: pagina principală, Banking (tentația), Familia (raftul) și Labirint (provocarea);
+  - fără erori în consolă, fără scroll orizontal, butoanele de tentație au 44 px;
+  - capturi în `docs/capturi/runda-inchidere/`.
+- **chrome-devtools:** fps pe raft (390×844, CPU 4×), anunțul unic în DOM, hover-ul pe `.buton-plin`.

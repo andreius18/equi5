@@ -1,0 +1,301 @@
+/* sticla.css: stratul „liquid glass”, comun pentru pagina principală și cele 3 jocuri (merge cu js/sticla.js).
+   Se încarcă ultimul, după CSS-ul jocului și viu.css. Nu schimbă structura, doar suprafețele de deasupra:
+   antet, carduri, butoane, dialoguri, coșul, bara de jos, cărțile de știri. Din sesiunea 2A, sticla e deschisă,
+   cu tenta jocului, peste fundalul cu lumini moi din css/fundal.css; textul e cerneală.
+
+   Cum arată sticla:
+   - fundal translucid + backdrop-filter (blur + saturate): se vede, încețoșat, ce trece pe dedesubt
+     (luminile și fasciculul de linii din fundal, conținutul care alunecă sub antet);
+   - o margine fină luminoasă (inset, sus) — nu o umbră decorativă, ci muchia sticlei;
+   - o reflexie (luciul) care urmărește cursorul sau înclinarea telefonului (variabilele --lx / --ly, puse de sticla.js);
+   - butoanele se turtesc ușor la apăsare, ca un lichid.
+
+   REGULĂ: backdrop-filter face din element „părinte” pentru tot ce e position: fixed înăuntrul lui (ca transform).
+   De aceea nu-l punem pe containerele de ecran (main, .pas-*, #rezultat) și nici pe .cos de pe telefon.
+
+   Siguranță (jos, la „Rezerve”): fără backdrop-filter, sticla devine deschisă și semitransparentă, cu margine fină;
+   cu „reduce transparency” cerut în sistem, aproape opacă. Cu „reduce motion” nu se mișcă nici luciul. */
+
+/* ---------- Reglaje (schimbă-le aici, se schimbă peste tot) ---------- */
+:root {
+  --sticla-blur: 16px;        /* cât de încețoșat se vede ce e dedesubt */
+  --sticla-sat: 165%;         /* culorile de dedesubt, puțin mai vii prin sticlă */
+  --sticla-luciu-a: 0.42;     /* cât de puternică e reflexia (0 = deloc) */
+  --sticla-muchie: rgb(255 255 255 / 0.7); /* muchia luminoasă de sus */
+  --sticla-arc: cubic-bezier(0.34, 1.56, 0.64, 1); /* revenirea „elastică” a butoanelor */
+}
+/* Pe telefon blur-ul costă mult la fiecare cadru de scroll: îl micșorăm */
+@media (pointer: coarse) { :root { --sticla-blur: 10px; --sticla-sat: 150%; } }
+
+/* ---------- Luciul: o pată de lumină care urmărește cursorul (sau înclinarea telefonului) ----------
+   --lx / --ly: poziția pe elementul de sub cursor (sticla.js). Altfel, --lx-glob / --ly-glob de pe <html>
+   (înclinarea telefonului). Altfel, colțul din stânga sus, ca lumina dintr-o fereastră. */
+.sticla-luciu,
+:where(html[data-joc]) :is(.antet, .stire, .tip, .bara-actiune, .cos-bara, .cos-foaie, .inapoi-dialog, .breaking-interior,
+  .usa, .card-scop, .rez-colegi, .scop, .buton, .tentatie-lab, .inapoi, .scop-altceva, .tabel-loc, .carte-start),
+:where(html[data-joc="bursa"]) :is(.carte, .cum-se-joaca),
+:where(html[data-joc="familia"]) :is(.carte, .matei, .bon-mare, .bloc-cont, .cos, .masuratori, .bloc-scop),
+body.acasa :is(.buton, .credit) {
+  --sticla-luciu: radial-gradient(130% 95% at var(--lx, var(--lx-glob, 18%)) var(--ly, var(--ly-glob, -10%)),
+    rgb(255 255 255 / var(--sticla-luciu-a)), rgb(255 255 255 / 0) 58%);
+}
+
+/* ---------- Sticla deschisă: carduri, cărți, bara de jos, dialoguri ----------
+   Lista de carduri e aceeași ca în css/componente.css (5. Cardurile): acolo e forma, aici suprafața. */
+:where(html[data-joc]) :is(.stire, .tip, .bara-actiune, .cos-bara, .cos-foaie, .inapoi-dialog, .rez-colegi, .scop,
+  .tentatie-lab, .scop-altceva, .tabel-loc, .carte-start),
+:where(html[data-joc="bursa"]) :is(.carte, .cum-se-joaca),
+:where(html[data-joc="familia"]) :is(.carte, .matei, .bon-mare, .masuratori, .bloc-scop) {
+  background-color: color-mix(in srgb, var(--joc-suprafata) 68%, transparent);
+  background-image: var(--sticla-luciu);
+  -webkit-backdrop-filter: blur(var(--sticla-blur)) saturate(var(--sticla-sat));
+  backdrop-filter: blur(var(--sticla-blur)) saturate(var(--sticla-sat));
+  box-shadow: inset 0 1px 0 var(--sticla-muchie), inset 0 0 0 1px rgb(255 255 255 / 0.22);
+}
+/* Cărțile cu nuanță păstrează nuanța lor, doar translucidă */
+:where(html[data-joc="bursa"]) .carte:not(.carte-surpriza):not(.carte-tentatie) { background-color: color-mix(in srgb, var(--joc-nuanta) 72%, transparent); }
+:where(html[data-joc]) .rez-colegi { background-color: color-mix(in srgb, var(--joc-nuanta) 74%, transparent); }
+/* Ușa aleasă rămâne plină (e alegerea ta, nu un strat de sticlă). Ușile nu au blur propriu: stau în cartea de sticlă (2E).
+   Scopul bifat: sticla nuanțată, ca starea „ales” comună (conturul gros e în labirint.css). */
+html[data-joc] .usa.aleasa { background-color: var(--joc-accent); }
+html[data-joc] .scop:has(input:checked) { background-color: color-mix(in srgb, var(--joc-scena) 88%, transparent); }
+html[data-joc="bursa"] .scop[aria-pressed="true"] { background-color: var(--joc-scena); }
+/* Dialogul „Ieși din joc?”: dedesubt, jocul se încețoșează */
+html[data-joc] .inapoi-dialog { background-color: color-mix(in srgb, var(--joc-suprafata) 80%, transparent); }
+html[data-joc] .inapoi-dialog::backdrop {
+  background: color-mix(in srgb, var(--joc-text) 30%, transparent);
+  -webkit-backdrop-filter: blur(6px) saturate(140%);
+  backdrop-filter: blur(6px) saturate(140%);
+}
+
+/* Cartea din The Maze: rama dublă e făcută cu ::before / ::after, deci sticla stă doar pe fundal */
+:where(html[data-joc="labirintul"]) :is(.carte, .card-scop) {
+  background-color: color-mix(in srgb, var(--joc-suprafata) 74%, transparent);
+  background-image: var(--sticla-luciu, none);
+  -webkit-backdrop-filter: blur(var(--sticla-blur)) saturate(var(--sticla-sat));
+  backdrop-filter: blur(var(--sticla-blur)) saturate(var(--sticla-sat));
+  box-shadow: inset 0 1px 0 var(--sticla-muchie);
+}
+:where(html[data-joc="labirintul"]) :is(.carte, .card-scop) {
+  --sticla-luciu: radial-gradient(130% 95% at var(--lx, var(--lx-glob, 18%)) var(--ly, var(--ly-glob, -10%)),
+    rgb(255 255 255 / var(--sticla-luciu-a)), rgb(255 255 255 / 0) 58%);
+}
+
+/* ---------- Antetul: sticlă deschisă cu tenta jocului (la fel în toate cele 3 jocuri) ----------
+   Textul e cerneală. Prin antet se văd, încețoșate, luminile din fundal și conținutul care alunecă dedesubt.
+   78% opacitate: textul trece AA și când pe sub antet trece cel mai închis conținut (verificat cu js/teste/contrast.js). */
+html[data-joc] .antet {
+  background-color: color-mix(in srgb, var(--joc-scena) 78%, transparent);
+  background-image: var(--sticla-luciu);
+  -webkit-backdrop-filter: blur(calc(var(--sticla-blur) + 4px)) saturate(var(--sticla-sat));
+  backdrop-filter: blur(calc(var(--sticla-blur) + 4px)) saturate(var(--sticla-sat));
+  box-shadow: inset 0 -1px 0 rgb(255 255 255 / 0.6), 0 10px 30px -24px color-mix(in srgb, var(--joc-text) 40%, transparent);
+}
+
+/* ---------- Banking (sesiunea 2C) ---------- */
+/* Blocurile mari (bara spre scop, scopul de pe final): sticla nuanțată a scenei, ca antetul */
+:where(html[data-joc="bursa"]) :is(.scop-bara, .final-scop) {
+  background-color: color-mix(in srgb, var(--joc-scena) 78%, transparent);
+  background-image: var(--sticla-luciu);
+  -webkit-backdrop-filter: blur(var(--sticla-blur)) saturate(var(--sticla-sat));
+  backdrop-filter: blur(var(--sticla-blur)) saturate(var(--sticla-sat));
+  box-shadow: inset 0 1px 0 var(--sticla-muchie), inset 0 0 0 1px rgb(255 255 255 / 0.22);
+}
+:where(html[data-joc="bursa"]) :is(.scop-bara, .final-scop) {
+  --sticla-luciu: radial-gradient(130% 95% at var(--lx, var(--lx-glob, 18%)) var(--ly, var(--ly-glob, -10%)),
+    rgb(255 255 255 / var(--sticla-luciu-a)), rgb(255 255 255 / 0) 58%);
+}
+/* „Același an, jucat altfel”: un singur strat de sticlă pe toată lista; barele dinăuntru sunt plate */
+:where(html[data-joc="bursa"]) .fantome {
+  background-color: color-mix(in srgb, var(--joc-suprafata) 68%, transparent);
+  -webkit-backdrop-filter: blur(var(--sticla-blur)) saturate(var(--sticla-sat));
+  backdrop-filter: blur(var(--sticla-blur)) saturate(var(--sticla-sat));
+  box-shadow: inset 0 1px 0 var(--sticla-muchie), inset 0 0 0 1px rgb(255 255 255 / 0.22);
+}
+/* BREAKING și Zona de risc, pe tot ecranul: sticla nuanțată (sau tenta de avertisment), prin care luna se vede încețoșată.
+   E singurul element fix cu blur pe ecran în momentul ăla (luna de dedesubt nu se mișcă). */
+html[data-joc="bursa"] .breaking {
+  background-color: color-mix(in srgb, var(--joc-scena) 84%, transparent);
+  -webkit-backdrop-filter: blur(14px) saturate(140%);
+  backdrop-filter: blur(14px) saturate(140%);
+}
+html[data-joc="bursa"] .breaking.avertizare { background-color: color-mix(in srgb, color-mix(in srgb, var(--joc-scade) 12%, var(--joc-fundal)) 88%, transparent); }
+
+/* BREAKING / Zona de risc: caseta din mijloc e sticlă deschisă, cu text de cerneală */
+html[data-joc="bursa"] .breaking-interior {
+  padding: clamp(1.35rem, 4vw, 2.5rem);
+  background-color: color-mix(in srgb, var(--joc-suprafata) 55%, transparent);
+  background-image: var(--sticla-luciu);
+  border: 1px solid rgb(255 255 255 / 0.6);
+  border-radius: var(--raza-mare);
+  box-shadow: inset 0 1px 0 var(--sticla-muchie);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+}
+
+/* ---------- The Breadwinner (sesiunea 2D) ---------- */
+/* Raftul: fiecare categorie e UN singur strat de sticlă, rândurile dinăuntru sunt plate (fără blur pe rând).
+   Categoriile din afara ecranului nu se desenează deloc (content-visibility în familia.css), deci blur-ul se
+   calculează doar pentru cele 1–2 categorii de pe ecran. */
+:where(html[data-joc="familia"]) .categorie {
+  background-color: color-mix(in srgb, var(--joc-suprafata) 70%, transparent);
+  -webkit-backdrop-filter: blur(var(--sticla-blur)) saturate(var(--sticla-sat));
+  backdrop-filter: blur(var(--sticla-blur)) saturate(var(--sticla-sat));
+  box-shadow: inset 0 1px 0 var(--sticla-muchie), inset 0 0 0 1px rgb(255 255 255 / 0.22);
+}
+/* Căutarea, lipită sub antet: sticlă deschisă, ca rândurile care trec pe sub ea să se vadă doar încețoșat */
+html[data-joc="familia"] .cautare {
+  background-color: color-mix(in srgb, var(--joc-fundal) 82%, transparent);
+  -webkit-backdrop-filter: blur(var(--sticla-blur)) saturate(var(--sticla-sat));
+  backdrop-filter: blur(var(--sticla-blur)) saturate(var(--sticla-sat));
+  box-shadow: inset 0 -1px 0 rgb(255 255 255 / 0.6);
+}
+/* Coșul de pe calculator: un singur panou de sticlă (pe telefon .cos e fix, deci acolo sticla stă pe bară și pe foaie) */
+@media (min-width: 960px) {
+  html[data-joc="familia"] .cos {
+    background-color: color-mix(in srgb, var(--joc-suprafata) 72%, transparent);
+    background-image: var(--sticla-luciu);
+    -webkit-backdrop-filter: blur(var(--sticla-blur)) saturate(var(--sticla-sat));
+    backdrop-filter: blur(var(--sticla-blur)) saturate(var(--sticla-sat));
+    box-shadow: inset 0 1px 0 var(--sticla-muchie), inset 0 0 0 1px rgb(255 255 255 / 0.22);
+  }
+}
+/* Totalul de jos din coș: placă deasă cu blur mic. Blur-ul vede doar rândurile coșului care trec pe sub ea. */
+html[data-joc="familia"] .cos-jos {
+  background-color: color-mix(in srgb, var(--joc-suprafata) 90%, transparent);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+}
+/* Foaia coșului pe telefon acoperă tot raftul și are mult text: sticlă mai deasă */
+html[data-joc="familia"] .cos-foaie { background-color: color-mix(in srgb, var(--joc-suprafata) 84%, transparent); }
+/* „Câți pui în cont?” și pușculița de pe final: sticla nuanțată a scenei, ca antetul */
+:where(html[data-joc="familia"]) .bloc-cont {
+  background-color: color-mix(in srgb, var(--joc-scena) 78%, transparent);
+  background-image: var(--sticla-luciu);
+  -webkit-backdrop-filter: blur(var(--sticla-blur)) saturate(var(--sticla-sat));
+  backdrop-filter: blur(var(--sticla-blur)) saturate(var(--sticla-sat));
+  box-shadow: inset 0 1px 0 var(--sticla-muchie), inset 0 0 0 1px rgb(255 255 255 / 0.22);
+}
+
+/* ---------- Butoanele ---------- */
+/* Butonul obișnuit (contur): pastilă de sticlă. Nuanța vine din culoarea textului (currentColor), nu din alb:
+   pe hârtie e o sticlă ușor fumurie, pe suprafețele închise (BREAKING, Zona de risc, „Câți pui în cont”) una ușor
+   luminoasă, iar textul rămâne AA peste ambele. :where() ține specificitatea mică, ca hover-ul și stările jocurilor
+   (fundal plin, aria-pressed) să câștige mereu. Butonul principal (accentul) rămâne plin, cu luciu. */
+:where(html[data-joc]) .buton:where(:not(.buton-plin):not([aria-pressed="true"]):not(:disabled)) {
+  background-color: color-mix(in srgb, currentColor 7%, transparent);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+}
+:where(html[data-joc]) .buton:where(:not(:hover)) { background-image: var(--sticla-luciu); }
+/* „Înapoi” e tot un buton secundar: aceeași nuanță, fără blur (stă deja pe antetul de sticlă).
+   Luciul se stinge la hover, ca textul deschis de pe cerneală să rămână AA. */
+:where(html[data-joc]) .inapoi:where(:not(:hover)) { background-color: color-mix(in srgb, currentColor 7%, transparent); background-image: var(--sticla-luciu); }
+/* Butonul principal e accentul închis: luciul e slab (12%), ca textul deschis să rămână peste 4,5:1 și în vârful luciului */
+:where(html[data-joc]) .buton-plin { --sticla-luciu-a: 0.12; box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.4); }
+/* La hover, butonul secundar se umple cu cerneală și textul devine deschis. Luciul de 42% (care stă chiar sub cursor)
+   cobora textul la 3,9:1; la 12%, ca pe butonul principal, rămâne peste 4,5:1 (măsurat în sesiunea 2B). */
+:where(html[data-joc]) .buton:hover { --sticla-luciu-a: 0.12; }
+
+/* Turtirea lichidă la apăsare: se lățește și se lasă puțin, apoi revine elastic.
+   Pe proprietatea „scale”, nu pe transform: transform rămâne liber pentru GSAP (viu.js mută butoanele la intrare)
+   și pentru :active din CSS-ul jocului; magnetul e pe „translate”. Cele trei se compun. */
+@media (prefers-reduced-motion: no-preference) {
+  /* aceeași ordine de proprietăți ca în viu.css (hover-ul cu umplere) */
+  :where(html[data-joc]) :is(.buton, .usa, .scop) {
+    transition-property: background-size, color, border-color, scale, background-color, transform;
+    transition-timing-function: var(--viu-iesire, ease), ease, ease, var(--sticla-arc), ease, var(--viu-iesire, ease);
+    transition-duration: 0.4s, 0.15s, 0.15s, 0.45s, 0.15s, 0.16s;
+  }
+  :where(html[data-joc]) :is(.buton, .usa, .scop):active:not(:disabled) {
+    scale: 1.03 0.94;
+    transition-duration: 0.4s, 0.15s, 0.15s, 0.09s, 0.15s, 0.16s;
+  }
+}
+
+/* ---------- Pagina principală: pastilele de sticlă de pe panourile colorate ---------- */
+/* Panourile rămân pline (culoarea jocului); butonul și creditul devin sticlă albă peste fasciculul de linii.
+   Colțurile rămân drepte (regula paginii principale). */
+/* Sticlă fumurie, fără saturație: saturația aprindea carminul din spatele butonului și textul scădea sub AA (3:1) */
+body.acasa .buton {
+  background-color: rgb(27 36 48 / 0.2);
+  background-image: var(--sticla-luciu);
+  --sticla-luciu-a: 0.16;
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  border-color: rgb(255 255 255 / 0.75);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.45);
+}
+/* Hover: umplerea din home.css (--acasa-umplere) trebuie să câștige peste sticlă (altfel textul în culoarea panoului dispare) */
+body.acasa .buton:hover { background-color: var(--acasa-umplere); background-image: none; }
+body.acasa .credit {
+  padding: 0.35rem 0.75rem;
+  background-color: rgb(27 36 48 / 0.28);
+  background-image: var(--sticla-luciu);
+  --sticla-luciu-a: 0.18;
+  border: 1px solid rgb(255 255 255 / 0.22);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+}
+
+/* ---------- Refracție (doar Chromium, doar mouse; o pune sticla.js pe <html>) ----------
+   Filtrul SVG #sticla-refractie (feTurbulence + feDisplacementMap) îndoaie ușor ce se vede prin antet,
+   ca printr-o sticlă groasă. Doar pe antet: e un singur strat, deci costul e mic. */
+html.sticla-refractie[data-joc] .antet {
+  -webkit-backdrop-filter: url(#sticla-refractie) blur(calc(var(--sticla-blur) + 2px)) saturate(var(--sticla-sat));
+  backdrop-filter: url(#sticla-refractie) blur(calc(var(--sticla-blur) + 2px)) saturate(var(--sticla-sat));
+}
+
+/* ---------- Rezerve ----------
+   1. Browser fără backdrop-filter: sticla devine un fundal deschis semitransparent (88%), cu o margine fină
+      (umbră interioară de 1 px, ca să nu se schimbe dimensiunile). Luminile din fundal se mai văd puțin.
+   2. „Reduce transparency” cerut în sistem: sticla devine aproape opacă (96%) și fără blur. */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  :where(html[data-joc]) :is(.stire, .tip, .bara-actiune, .cos-bara, .cos-foaie, .inapoi-dialog, .scop, .rez-colegi,
+    .tentatie-lab, .scop-altceva, .tabel-loc, .carte-start),
+  :where(html[data-joc="bursa"]) :is(.carte, .cum-se-joaca),
+  :where(html[data-joc="familia"]) :is(.carte, .matei, .bon-mare, .masuratori, .bloc-scop),
+  :where(html[data-joc="labirintul"]) :is(.carte, .card-scop),
+  html[data-joc] .antet {
+    background-color: color-mix(in srgb, var(--joc-suprafata) 88%, transparent);
+    box-shadow: inset 0 0 0 1px var(--joc-linie);
+  }
+  :where(html[data-joc]) .buton:where(:not(.buton-plin):not([aria-pressed="true"]):not(:disabled)) { background-color: color-mix(in srgb, var(--joc-suprafata) 70%, transparent); }
+  html[data-joc="bursa"] .breaking-interior { background-color: color-mix(in srgb, var(--joc-suprafata) 88%, transparent); }
+  :where(html[data-joc="bursa"]) .fantome { background-color: color-mix(in srgb, var(--joc-suprafata) 88%, transparent); box-shadow: inset 0 0 0 1px var(--joc-linie); }
+  :where(html[data-joc="bursa"]) :is(.scop-bara, .final-scop) { background-color: color-mix(in srgb, var(--joc-scena) 92%, transparent); }
+  html[data-joc="bursa"] .breaking { background-color: var(--joc-scena); }
+  html[data-joc="bursa"] .breaking.avertizare { background-color: color-mix(in srgb, var(--joc-scade) 12%, var(--joc-fundal)); }
+  :where(html[data-joc="familia"]) :is(.categorie, .cautare, .cos) { background-color: color-mix(in srgb, var(--joc-suprafata) 88%, transparent); box-shadow: inset 0 0 0 1px var(--joc-linie); }
+  :where(html[data-joc="familia"]) .bloc-cont { background-color: color-mix(in srgb, var(--joc-scena) 92%, transparent); }
+  body.acasa .buton { background-color: transparent; }
+  body.acasa .credit { background-color: var(--cerneala); }
+}
+@media (prefers-reduced-transparency: reduce) {
+  :where(html[data-joc]) :is(.stire, .tip, .bara-actiune, .cos-bara, .cos-foaie, .inapoi-dialog, .scop, .rez-colegi,
+    .tentatie-lab, .scop-altceva, .tabel-loc, .carte-start),
+  :where(html[data-joc="bursa"]) :is(.carte, .cum-se-joaca),
+  :where(html[data-joc="familia"]) :is(.carte, .matei, .bon-mare, .masuratori, .bloc-scop),
+  :where(html[data-joc="labirintul"]) :is(.carte, .card-scop),
+  html[data-joc] .antet,
+  html[data-joc="bursa"] .breaking-interior {
+    background-color: color-mix(in srgb, var(--joc-suprafata) 96%, transparent);
+    box-shadow: inset 0 0 0 1px var(--joc-linie);
+  }
+  :where(html[data-joc]) .buton:where(:not(.buton-plin):not([aria-pressed="true"]):not(:disabled)) { background-color: var(--joc-suprafata); }
+  html[data-joc] .usa.aleasa { background-color: var(--joc-accent); }
+  :where(html[data-joc="bursa"]) .fantome { background-color: color-mix(in srgb, var(--joc-suprafata) 96%, transparent); box-shadow: inset 0 0 0 1px var(--joc-linie); }
+  :where(html[data-joc="bursa"]) :is(.scop-bara, .final-scop) { background-color: var(--joc-scena); }
+  html[data-joc="bursa"] .breaking { background-color: var(--joc-scena); }
+  html[data-joc="bursa"] .breaking.avertizare { background-color: color-mix(in srgb, var(--joc-scade) 12%, var(--joc-fundal)); }
+  :where(html[data-joc="familia"]) :is(.categorie, .cautare, .cos) { background-color: color-mix(in srgb, var(--joc-suprafata) 96%, transparent); }
+  :where(html[data-joc="familia"]) .bloc-cont { background-color: var(--joc-scena); }
+  html[data-joc="familia"] .cos-jos { background-color: var(--joc-suprafata); }
+  html[data-joc] *, body.acasa * {
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+  }
+  body.acasa .buton { background-color: transparent; }
+  body.acasa .credit { background-color: var(--cerneala); }
+}
+/* Fără mișcare: luciul stă pe loc (sticla.js nu mai mută --lx / --ly) */

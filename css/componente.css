@@ -1,0 +1,207 @@
+/* componente.css: componentele comune ale celor 3 jocuri (sesiunea 2B). O singură sursă pentru fiecare.
+   Se încarcă după fundal.css și ÎNAINTEA CSS-ului jocului: jocul poate schimba așezarea (lățimi, margini),
+   dar forma și stările vin de aici. Sticla (fundalul translucid, blur-ul, muchia, luciul) e separat,
+   în css/sticla.css, care se încarcă ultimul. Aici: forma, mărimile, culorile textului și stările.
+
+   Ce e aici, în ordine:
+   1. Focusul de la tastatură
+   2. Butoanele: .buton (secundar, cu contur), .buton-plin (principal, accentul), .buton-linie (mai discret),
+      .buton-mic (mai mic, tot de 44 px); stările: hover, focus, apăsat, ales (aria-pressed), dezactivat
+   3. „Înapoi” (.inapoi) și logo-ul din antet (.marca)
+   4. Câmpurile de text
+   5. Cardurile
+   6. Confirmarea „Ieși din joc?” (.inapoi-dialog, construit de js/inapoi.js)
+   7. Antetul (.antet, .nume-joc, .sume-antet)
+   8. Bara de jos (.bara-actiune, .cos-bara)
+
+   Specificitatea e mică (o clasă, sau :where), ca regulile jocurilor, încărcate după, să câștige mereu.
+   Tot ce se atinge are cel puțin 44 px (testul e js/teste/tinte-44.e2e.js). */
+
+/* ---------- 1. Focusul ---------- */
+/* Contur de cerneală, cu spațiu față de element. Se vede pe sticlă, pe accent și pe fundal. */
+html[data-joc] :focus-visible { outline: 2px solid var(--joc-text); outline-offset: 3px; }
+/* Pe sticla nuanțată (antet, BREAKING, blocurile mari) conturul e în culoarea textului de acolo */
+html[data-joc] :is(.antet, .breaking, .scop-bara, .bloc-cont) :focus-visible { outline-color: var(--joc-pe-scena); }
+
+/* ---------- 2. Butoanele ---------- */
+/* Secundarul: pastilă cu contur de cerneală. Sticla (nuanța din currentColor + luciul) vine din sticla.css. */
+.buton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: 0.7em 1.45em;
+  font: inherit;
+  font-weight: var(--bold);
+  text-align: center;
+  text-decoration: none;
+  color: var(--joc-text);
+  background: transparent;
+  border: 1.5px solid var(--joc-text);
+  border-radius: var(--raza-pilula);
+  cursor: pointer;
+  touch-action: manipulation; /* fără zoom la dublu-tap pe telefon */
+  transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease, transform 0.16s var(--viu-iesire, ease);
+}
+/* Principalul: accentul jocului, cu text deschis. Cel mult unul pe ecran. */
+.buton-plin { background: var(--joc-accent); border-color: var(--joc-contur); color: var(--joc-pe-accent); }
+/* Mai discret: contur subțire, în textul secundar (Rămân, Pune tot, Vezi firmele) */
+.buton-linie { border-color: var(--joc-text-2); border-width: 1px; }
+/* Mic: pentru rânduri dese (Pune / Scoate). Tot 44 px, ca să se poată atinge cu degetul. */
+.buton-mic { min-height: 44px; padding: 0.4em 0.95em; font-size: 0.875rem; border-radius: var(--raza-mica); }
+
+/* Hover (doar cu mouse): se umple cu cerneală, textul devine deschis. Cu mișcarea pornită,
+   umplerea alunecă de la stânga (css/viu.css); fără ea, se schimbă direct. */
+@media (hover: hover) {
+  .buton:hover:not(:disabled):not([aria-pressed="true"]) { background-color: var(--joc-text); border-color: var(--joc-text); color: var(--joc-fundal); }
+  .buton-plin:hover:not(:disabled) { background-color: var(--joc-hover); border-color: var(--joc-hover); color: var(--joc-pe-hover); }
+}
+/* Apăsat: se strânge puțin (sticla.css adaugă turtirea, pe proprietatea „scale”) */
+.buton:active:not(:disabled) { transform: scale(0.97); }
+/* Ales (aria-pressed="true"): sticla nuanțată și un contur gros în accent. Se deosebește prin contur, nu doar prin culoare. */
+.buton[aria-pressed="true"] {
+  background: var(--joc-scena);
+  border-color: var(--joc-accent);
+  box-shadow: inset 0 0 0 1.5px var(--joc-accent);
+  color: var(--joc-pe-scena);
+}
+/* Dezactivat: estompat și fără reacție. Un buton ales rămâne la culoarea lui, chiar dacă nu se mai poate schimba. */
+.buton:disabled { opacity: 0.5; cursor: not-allowed; }
+.buton[aria-pressed="true"]:disabled { opacity: 1; cursor: default; }
+
+@media (prefers-reduced-motion: reduce) {
+  .buton { transition: none; }
+  .buton:active:not(:disabled) { transform: none; }
+}
+
+/* ---------- 3. „Înapoi” și logo-ul din antet (js/inapoi.js) ---------- */
+/* „Înapoi” e un link, dar arată ca butonul secundar, puțin mai mic. Culoarea vine din antet (currentColor). */
+.inapoi {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  min-height: 44px;
+  min-width: 44px;
+  padding: 0 0.95rem;
+  font-family: var(--font-text);
+  font-size: 0.9375rem;
+  font-weight: var(--bold);
+  line-height: 1;
+  color: inherit;
+  background: transparent;
+  border: 1.5px solid currentColor;
+  border-radius: var(--raza-pilula);
+  text-decoration: none;
+  cursor: pointer;
+  touch-action: manipulation;
+  transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+@media (hover: hover) {
+  .inapoi:hover { background-color: var(--joc-text); border-color: var(--joc-text); color: var(--joc-fundal); }
+}
+.inapoi:active { background-color: color-mix(in srgb, currentColor 24%, transparent); }
+@media (prefers-reduced-motion: reduce) { .inapoi { transition: none; } }
+
+/* Logo-ul e link spre pagina principală. Imaginea rămâne mică (înălțimea ei e în CSS-ul jocului),
+   dar ținta de atingere are 44 px înălțime. */
+.marca { display: flex; align-items: center; flex: none; min-height: 44px; cursor: pointer; text-decoration: none; }
+.marca:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+
+/* ---------- 4. Câmpurile de text ---------- */
+/* Toate câmpurile, în afară de cifra din „− număr +” (Familia, .cant), care e parte din grup.
+   :where() = specificitate 0: lățimea, padding-ul și rotunjirea specială rămân în CSS-ul jocului.
+   Marginea e textul secundar (peste 3:1 pe orice fundal), nu --joc-linie (1,7:1, prea slabă pentru un câmp).
+   Fundalul e sticlă deschisă fără blur: câmpurile stau deja pe carduri de sticlă. */
+:where(html[data-joc] :is(input:not([type="checkbox"]):not([type="radio"]):not(.cant), textarea, select)) {
+  min-height: 48px;
+  padding: 0.5rem 0.85rem;
+  font: inherit;
+  font-size: max(16px, 1em); /* sub 16 px, iPhone-ul mărește pagina când intri în câmp */
+  color: var(--joc-text);
+  background-color: color-mix(in srgb, var(--joc-suprafata) 82%, transparent);
+  border: 1.5px solid var(--joc-text-2);
+  border-radius: var(--raza-mica);
+  -webkit-appearance: none;
+  appearance: none;
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+:where(html[data-joc] :is(input, textarea)::placeholder) { color: var(--joc-text-2); opacity: 1; }
+@media (hover: hover) {
+  :where(html[data-joc] :is(input:not([type="checkbox"]):not([type="radio"]):not(.cant), textarea, select):hover:not(:disabled)) { border-color: var(--joc-text); }
+}
+/* În câmp: marginea devine cerneală, fundalul aproape opac, iar conturul de focus stă aproape */
+:where(html[data-joc] :is(input:not([type="checkbox"]):not([type="radio"]):not(.cant), textarea, select):focus-visible) {
+  border-color: var(--joc-text);
+  background-color: var(--joc-suprafata);
+  outline-offset: 2px;
+}
+/* <select> își păstrează săgeata nativă (cu appearance: none ar dispărea și n-ar mai arăta că e o listă) */
+:where(html[data-joc] select) { -webkit-appearance: menulist; appearance: auto; padding-right: 0.5rem; }
+/* Greșit: marginea în roșul stins, mai groasă. Mesajul de eroare de lângă câmp spune ce e greșit (nu doar culoarea). */
+:where(html[data-joc] [aria-invalid="true"]) { border-color: var(--joc-scade); border-width: 2.5px; }
+:where(html[data-joc] :is(input, textarea, select):disabled) { opacity: 0.5; cursor: not-allowed; }
+@media (prefers-reduced-motion: reduce) {
+  :where(html[data-joc] :is(input, textarea, select)) { transition: none; }
+}
+
+/* ---------- 5. Cardurile ---------- */
+/* Rotunjite și plate: margine fină, fără umbră. Sticla (fundalul translucid, muchia) vine din sticla.css,
+   pe aceeași listă de clase. Jocul poate schimba padding-ul sau rotunjirea (ex. .carte-start, blocul mare).
+   „Cum se joacă” e card doar în Banking: în Familia stă deja în cartea de start, iar card în card e greșit. */
+:where(html[data-joc]) :is(.stire, .tip, .scop-altceva, .tabel-loc, .tentatie-lab, .carte-start),
+:where(html[data-joc="bursa"]) .cum-se-joaca,
+:where(html[data-joc="bursa"], html[data-joc="familia"]) .carte {
+  padding: 1.1rem 1.25rem;
+  border: 1px solid var(--joc-linie);
+  border-radius: var(--raza-mijlocie);
+}
+
+/* ---------- 6. Confirmarea „Ieși din joc?” (<dialog> nativ, deasupra oricărui ecran, și peste BREAKING) ---------- */
+html[data-joc] .inapoi-dialog {
+  width: min(22rem, calc(100vw - 2rem));
+  padding: 1.5rem;
+  margin: auto;
+  font-family: var(--font-text);
+  color: var(--joc-text);
+  border: 1px solid var(--joc-linie);
+  border-radius: var(--raza-mijlocie);
+}
+.inapoi-titlu {
+  font-family: var(--font-titlu);
+  font-weight: var(--bold-titlu);
+  font-stretch: 110%;
+  font-size: 1.375rem;
+  line-height: 1.15;
+  margin-bottom: 0.35rem;
+}
+.inapoi-butoane { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 1.25rem; }
+.inapoi-butoane .buton { flex: 1 1 7rem; }
+html[data-joc] .inapoi-dialog :focus-visible { outline-offset: 2px; }
+
+/* ---------- 7. Antetul ---------- */
+/* Lipit sus (atinge marginea de sus: se rotunjește doar jos). The Maze îl lasă pe loc (labirint.css). */
+:where(html[data-joc]) .antet {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  min-height: 4rem;
+  padding: 0.6rem var(--pad);
+  color: var(--joc-pe-scena);
+  border-radius: 0 0 var(--raza-mare) var(--raza-mare);
+}
+.nume-joc { font-family: var(--font-titlu); font-weight: var(--bold-titlu); font-stretch: 125%; font-size: 1.25rem; white-space: nowrap; }
+/* Sumele din antet (Banking, Familia): eticheta mică deasupra, cifra îngroșată dedesubt */
+.sume-antet { display: flex; gap: 1.5rem; margin: 0 0 0 auto; text-align: right; }
+.sume-antet dt { font-size: 0.75rem; color: var(--joc-pe-scena-2); }
+.sume-antet dd { margin: 0; font-weight: var(--bold); font-size: 1.25rem; line-height: 1.15; white-space: nowrap; }
+
+/* ---------- 8. Bara de jos ---------- */
+/* Lipită de marginea de jos: doar colțurile de sus se rotunjesc. Pe iPhone, ține loc pentru bara sistemului.
+   Fără umbră aruncată (o are doar antetul); se desprinde de conținut prin sticlă (sticla.css). */
+:where(html[data-joc]) :is(.bara-actiune, .cos-bara) {
+  border-radius: var(--raza-mare) var(--raza-mare) 0 0;
+}
