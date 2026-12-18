@@ -40,26 +40,45 @@
         transparentaRedusa: matchMedia('(prefers-reduced-transparency: reduce)').matches,
         webdriver: !!navigator.webdriver,
         viu: /[?&]viu(=|&|$)/.test(location.search),
-        vazut: IntroPlan.vazut()
+        vazut: IntroPlan.vazut(),
+        revenire: IntroPlan.revenire()   // din ce joc vii („Înapoi”), sau null
       };
+      if (date.revenire) h.dataset.revenire = date.revenire;
       var mod = IntroPlan.alege(date);
       h.dataset.intro = mod;
       // Fără intro: pagina (cu logo-ul din colț) se vede de la prima afișare. Motivul rămâne scris, pentru verificare.
+      // La revenire, js/acasa.js aduce cardul jocului din care vii în ecran.
       if (mod === 'fara') { h.dataset.introMotiv = IntroPlan.motiv(date); return; }
+      var CDN = 'https://cdn.jsdelivr.net/npm/';
+      var preincarca = function (u, script) {
+        var l = document.createElement('link'); l.href = u;
+        if (script) { l.rel = 'preload'; l.as = 'script'; } else { l.rel = 'modulepreload'; l.crossOrigin = 'anonymous'; }
+        document.head.appendChild(l);
+      };
+      // Revenirea din joc (3D): fără logo; pagina stă sub cortina jocului (css/acasa.css, „revenire-tenta”) până e gata
+      // caruselul, care face trecerea inversă. Plasa: dacă nu vine în 2,6 s, cortina se stinge și rămân cardurile.
+      if (mod === 'revenire') {
+        IntroPlan.marcheazaVazut();
+        h.dataset.carusel = 'pornire';
+        h.classList.add('revenire-tenta');
+        preincarca(CDN + 'three@0.187.0/build/three.module.min.js');
+        preincarca(CDN + 'three@0.187.0/build/three.core.min.js');
+        preincarca(CDN + 'gsap@3.15.1/dist/gsap.min.js', true);
+        setTimeout(function () {
+          if (!h.classList.contains('revenire-tenta')) return;
+          h.classList.remove('revenire-tenta');
+          h.classList.add('revenire-stinge');
+          h.dataset.introMotiv = 'revenire-prea-tarziu (plasa din head)';
+        }, 2600);
+        return;
+      }
       h.classList.add('intro');
       // Caruselul (js/carusel.js) pornește în aceleași condiții ca intro-ul; altfel rămân cardurile de sticlă
       h.dataset.carusel = 'pornire';
       // Librăriile intro-ului pornesc încă de acum, toate în paralel cu restul paginii
-      var CDN = 'https://cdn.jsdelivr.net/npm/';
       [CDN + 'three@0.187.0/build/three.module.min.js', CDN + 'three@0.187.0/build/three.core.min.js',
-       CDN + 'three@0.187.0/examples/jsm/environments/RoomEnvironment.js'].forEach(function (u) {
-        var l = document.createElement('link'); l.rel = 'modulepreload'; l.href = u; l.crossOrigin = 'anonymous';
-        document.head.appendChild(l);
-      });
-      [CDN + 'gsap@3.15.1/dist/gsap.min.js', CDN + 'gsap@3.15.1/dist/CustomEase.min.js'].forEach(function (u) {
-        var l = document.createElement('link'); l.rel = 'preload'; l.as = 'script'; l.href = u;
-        document.head.appendChild(l);
-      });
+       CDN + 'three@0.187.0/examples/jsm/environments/RoomEnvironment.js'].forEach(function (u) { preincarca(u); });
+      [CDN + 'gsap@3.15.1/dist/gsap.min.js', CDN + 'gsap@3.15.1/dist/CustomEase.min.js'].forEach(function (u) { preincarca(u, true); });
       // Plasă de siguranță: dacă animația n-a pornit până la ultimul moment în care mai încape în limită
       // (rețea lentă, CDN blocat, eroare), pagina apare fără intro. js/intro-sticla.js face la fel, mai curat.
       setTimeout(function () {
@@ -114,8 +133,11 @@
         <div class="joc-text">
           <span class="joc-nr" aria-hidden="true">01</span>
           <h2 class="joc-titlu" id="titlu-bursa">Banking</h2>
-          <p class="joc-despre" id="despre-bursa">12 luni, șase feluri de a-ți ține banii, de la pușculiță la cripto. Afli cât risc îți asumi pentru un câștig.</p>
-          <a class="buton-intra" href="jocuri/bursa/index.html" aria-describedby="despre-bursa">Intră<span class="ascuns-vizual"> în Banking</span></a>
+          <!-- Propoziția și „Intră”: în carusel apar lin doar pe rândul curent (css/acasa.css, „.joc-detalii”) -->
+          <div class="joc-detalii"><div class="joc-detalii-in">
+            <p class="joc-despre" id="despre-bursa">12 luni, șase feluri de a-ți ține banii, de la pușculiță la cripto. Afli cât risc îți asumi pentru un câștig.</p>
+            <a class="buton-intra" href="jocuri/bursa/index.html" aria-describedby="despre-bursa">Intră<svg class="intra-sageata" aria-hidden="true" focusable="false" viewBox="0 0 16 16" width="16" height="16"><path d="M2.5 8h10M9 4.5 12.5 8 9 11.5"/></svg><span class="ascuns-vizual"> în Banking</span></a>
+          </div></div>
         </div>
       </li>
 
@@ -126,8 +148,11 @@
         <div class="joc-text">
           <span class="joc-nr" aria-hidden="true">02</span>
           <h2 class="joc-titlu" id="titlu-familia">The Breadwinner</h2>
-          <p class="joc-despre" id="despre-familia">O familie de patru, 11.700 de lei și o lună de cumpărături, facturi și surprize. Afli cât rămâne deoparte.</p>
-          <a class="buton-intra" href="jocuri/familia/index.html" aria-describedby="despre-familia">Intră<span class="ascuns-vizual"> în The Breadwinner</span></a>
+          <!-- Propoziția și „Intră”: în carusel apar lin doar pe rândul curent (css/acasa.css, „.joc-detalii”) -->
+          <div class="joc-detalii"><div class="joc-detalii-in">
+            <p class="joc-despre" id="despre-familia">O familie de patru, 11.700 de lei și o lună de cumpărături, facturi și surprize. Afli cât rămâne deoparte.</p>
+            <a class="buton-intra" href="jocuri/familia/index.html" aria-describedby="despre-familia">Intră<svg class="intra-sageata" aria-hidden="true" focusable="false" viewBox="0 0 16 16" width="16" height="16"><path d="M2.5 8h10M9 4.5 12.5 8 9 11.5"/></svg><span class="ascuns-vizual"> în The Breadwinner</span></a>
+          </div></div>
         </div>
       </li>
 
@@ -138,8 +163,11 @@
         <div class="joc-text">
           <span class="joc-nr" aria-hidden="true">03</span>
           <h2 class="joc-titlu" id="titlu-labirintul">The Maze</h2>
-          <p class="joc-despre" id="despre-labirintul">Opt răscruci, câte patru uși. Afli ce fel de economisitor ești și în câte săptămâni ajungi la ce-ți dorești.</p>
-          <a class="buton-intra" href="jocuri/labirintul/index.html" aria-describedby="despre-labirintul">Intră<span class="ascuns-vizual"> în The Maze</span></a>
+          <!-- Propoziția și „Intră”: în carusel apar lin doar pe rândul curent (css/acasa.css, „.joc-detalii”) -->
+          <div class="joc-detalii"><div class="joc-detalii-in">
+            <p class="joc-despre" id="despre-labirintul">Opt răscruci, câte patru uși. Afli ce fel de economisitor ești și în câte săptămâni ajungi la ce-ți dorești.</p>
+            <a class="buton-intra" href="jocuri/labirintul/index.html" aria-describedby="despre-labirintul">Intră<svg class="intra-sageata" aria-hidden="true" focusable="false" viewBox="0 0 16 16" width="16" height="16"><path d="M2.5 8h10M9 4.5 12.5 8 9 11.5"/></svg><span class="ascuns-vizual"> în The Maze</span></a>
+          </div></div>
         </div>
       </li>
     </ul>
@@ -148,7 +176,7 @@
   </main>
 
   <!-- Indiciul de sub carusel (doar în modul carusel, css/acasa.css) -->
-  <p class="carusel-indiciu" aria-hidden="true">Trage, folosește roata sau săgețile</p>
+  <p class="carusel-indiciu" aria-hidden="true"><span class="indiciu-mouse">Trage, folosește roata sau săgețile</span><span class="indiciu-deget">Trage cu degetul sau atinge un joc din listă</span></p>
 
   <footer class="colt colt-jos">
     <p class="colt-text">Un proiect Equi5 pentru Banometru</p>

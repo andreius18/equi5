@@ -41,14 +41,14 @@ test('calendar: dacă scena e gata repede, intrarea are durata întreagă', () =
   assert.equal(c.asteptareMax, 4000 - P.REZERVA - 400 - 1000 - 1300);
 });
 
-test('ultimaPornire: după ea calendarul renunță, înainte nu (2,25 s la prima vizită, 0,6 s la a doua)', () => {
+test('ultimaPornire: după ea calendarul renunță, înainte nu (2,25 s la prima vizită, 0,75 s la a doua, din 3D)', () => {
   ['lung', 'scurt'].forEach((mod) => {
     const u = P.ultimaPornire(mod);
     assert.equal(P.calendar(mod, u).renunta, false, mod);
     assert.equal(P.calendar(mod, u + 1).renunta, true, mod);
   });
   assert.equal(P.ultimaPornire('lung'), 2250);
-  assert.equal(P.ultimaPornire('scurt'), 600);
+  assert.equal(P.ultimaPornire('scurt'), 750);
   // pagina utilă sub 2,5 s chiar pe o rețea lentă (cerința din docs/PROMPT-3.md)
   assert.ok(P.ultimaPornire('lung') < 2500);
 });
@@ -97,4 +97,19 @@ test('motiv: spune de ce nu e intro (se scrie în data-intro-motiv), null când 
   // alege urmează motivul: fără intro oricând există un motiv
   assert.equal(P.alege({ ...baza, fisier: true }), 'fara');
   assert.equal(P.alege({ ...baza, fisier: true, vazut: true }), 'fara');
+});
+
+test('alege: la revenirea dintr-un joc („Înapoi”), fără intro, direct caruselul (3D); motivele de „fără” rămân mai tari', () => {
+  assert.equal(P.alege({ ...baza, revenire: true }), 'revenire');
+  assert.equal(P.alege({ ...baza, revenire: true, vazut: true }), 'revenire');
+  assert.equal(P.alege({ ...baza, revenire: true, miscareRedusa: true }), 'fara');
+  assert.equal(P.alege({ ...baza, revenire: true, webgl: false }), 'fara');
+  assert.equal(P.alege({ ...baza, revenire: true, webdriver: true }), 'fara');
+  assert.equal(P.calendar('revenire', 0).renunta, true, 'revenirea n-are calendar de intro');
+});
+
+test('scurt: pe un telefon lent (scena gata la ~700 ms) intro-ul scurt încă pornește (3D; în 3C renunța)', () => {
+  assert.ok(P.ultimaPornire('scurt') >= 740, 'ultima pornire: ' + P.ultimaPornire('scurt'));
+  assert.equal(P.calendar('scurt', 700).renunta, false);
+  assert.ok(P.DURATE.scurt.iesire >= 500, 'zborul logo-ului în colț nu devine o săritură');
 });

@@ -6,6 +6,7 @@
 // Pe fiecare joc: un traseu înainte 2–3 pași, înapoi pas cu pas până pe primul ecran, apoi acasă.
 // Plus: numărătoarea anonimă din localStorage nu crește a doua oară când te întorci și răspunzi iar.
 // Logo-ul Equi5 (linkul [data-acasa]): pe primul ecran direct acasă; în joc „Ieși din joc?” → Rămân / Ieși.
+// La fiecare ieșire cu „Înapoi” (3D): pagina principală știe din ce joc vii (data-revenire) și cardul lui e în ecran.
 const http = require('node:http');
 const fs = require('node:fs');
 const path = require('node:path');
@@ -72,10 +73,30 @@ async function pasInapoi(page, joc, latime, eticheta) {
   assert.equal(page.url(), url, `${joc}: „Înapoi” spre ${eticheta} rămâne în joc`);
   traseu.push(`${latime} ${joc}: Înapoi → ${eticheta}`);
 }
+// Revenirea (3D): pagina principală știe din ce joc vii (sessionStorage, citit și șters în <head>) și îl aduce în față.
+// Aici, fără placă video, sunt cardurile: cardul jocului e în ecran. Caruselul și trecerea inversă: acasa-carusel.e2e.js.
+async function verificaRevenire(page, forma, joc) {
+  await page.waitForLoadState('load');
+  const r = await page.evaluate(() => {
+    const h = document.documentElement;
+    const c = document.getElementById('joc-' + h.dataset.revenire);
+    const b = c && c.getBoundingClientRect();
+    return { revenire: h.dataset.revenire, intro: h.dataset.intro, inEcran: !!b && b.top < innerHeight && b.bottom > 0,
+      ramas: sessionStorage.getItem('equi5-revenire') };
+  });
+  assert.equal(r.revenire, forma, `${joc}: pagina principală știe din ce joc vii`);
+  assert.equal(r.intro, 'fara', `${joc}: fără intro la revenire (aici fără placă video)`);
+  assert.ok(r.inEcran, `${joc}: cardul jocului din care vii e în ecran`);
+  assert.equal(r.ramas, null, `${joc}: cheia se șterge după citire (o reîncărcare arată pagina obișnuită)`);
+}
+const formaJoc = (page) => page.evaluate(() => document.documentElement.dataset.joc);
+
 async function iesiDirect(page, baza, joc, latime) {
+  const forma = await formaJoc(page);
   await page.click('a.inapoi');
   await page.waitForURL(baza + '/index.html');
   assert.equal(new URL(page.url()).search, '');
+  await verificaRevenire(page, forma, joc);
   if (joc) traseu.push(`${latime} ${joc}: Înapoi → acasă (fără confirmare)`);
 }
 async function iesiCuConfirmare(page, baza, joc, latime) {
@@ -87,10 +108,12 @@ async function iesiCuConfirmare(page, baza, joc, latime) {
   await page.click('[data-inapoi-raman]');
   assert.equal(await dialogDeschis(page), false, '„Rămân” închide confirmarea');
   assert.match(page.url(), /jocuri/);
+  const forma = await formaJoc(page);
   await page.click('a.inapoi');
   await page.click('[data-inapoi-iesi]');
   await page.waitForURL(baza + '/index.html');
   assert.equal(new URL(page.url()).search, '', 'fără parametri');
+  await verificaRevenire(page, forma, joc);
   traseu.push(`${latime} ${joc}: Înapoi → „Ieși din joc?” → acasă`);
 }
 

@@ -11,7 +11,10 @@
 //  - tab ascuns: desenarea și clipul se opresc, apoi pornesc la loc;
 //  - 390×844 și 360×800 (telefon): pixelRatio cel mult 1,5, panoul de jos încape, ținte de 44 px, tragerea cu degetul;
 //  - fps pe telefon (390×844, procesor încetinit de 4 ori), cât caruselul se rotește: peste 50;
-//  - „reduce motion” și fără ?viu: fără carusel, cardurile cu posterul din clip.
+//  - trecerea în joc (3D): Enter → trecerea lichidă (1,2–1,8 s) → jocul; un click în timpul ei sare direct în joc;
+//    revenirea din joc (sessionStorage „equi5-revenire”): fără intro, jocul din care vii în față, trecerea inversă;
+//    fps pe telefon și în timpul trecerii;
+//  - „reduce motion” și fără ?viu: fără carusel, cardurile cu posterul din clip; „Intră” cu trecerea simplă (voalul).
 const http = require('node:http');
 const fs = require('node:fs');
 const path = require('node:path');
@@ -103,6 +106,18 @@ let URL_;
       await p.screenshot({ path: path.join(POZE, '1440-banking.png') });
       pas('1440: pornește după intro, lista 01 Banking / 02 The Breadwinner / 03 The Maze, Banking în față, doar clipul lui merge');
 
+      // Clipul din față ajunge pe ecran la fiecare cadru al lui (3D): ~30 de cadre noi pe secundă, iar textura
+      // se actualizează la fiecare (requestVideoFrameCallback), nu mai rar
+      {
+        const a = (await stare(p)).clipuri[0];
+        await p.waitForTimeout(2000);
+        const b = (await stare(p)).clipuri[0];
+        const cadre = b.cadreVideo - a.cadreVideo, act = b.actualizari - a.actualizari;
+        assert.ok(cadre >= 50, `clipul din față: doar ${cadre} cadre în 2 s`);
+        assert.ok(act >= cadre - 1, `textura: ${act} actualizări pentru ${cadre} cadre`);
+        pas(`clipul din față: ${cadre} cadre noi în 2 s, textura actualizată la fiecare (${act})`);
+      }
+
       // Roata
       await p.mouse.move(720, 420);
       for (let i = 0; i < 3; i++) { await p.mouse.wheel(0, 160); await p.waitForTimeout(30); }
@@ -143,6 +158,9 @@ let URL_;
       await p.evaluate(() => document.activeElement && document.activeElement.blur());
       await p.focus('.joc[data-forma="bursa"] .buton-intra');
       await p.keyboard.press('Tab');
+      // cât se deschide rândul, focusul nu derulează cutia propoziției (altfel textul urcă peste titlu; găsit în 3D)
+      const derulat = await p.evaluate(() => new Promise((ok) => { let m = 0, n = 0; (function f() { document.querySelectorAll('.joc-detalii-in').forEach((d) => { m = Math.max(m, d.scrollTop); }); if (++n < 30) requestAnimationFrame(f); else ok(m); })(); }));
+      assert.equal(derulat, 0, 'cutia propoziției s-a derulat cu ' + derulat + ' px la focus');
       await asteaptaCurent(p, 'familia');
       st = await stare(p);
       assert.equal(st.focus, 'familia');
@@ -152,7 +170,7 @@ let URL_;
       await asteaptaCurent(p, 'labirintul');
       assert.equal((await stare(p)).focus, 'labirintul', 'focusul merge pe „Intră” al jocului din față');
       await p.screenshot({ path: path.join(POZE, '1440-focus-maze.png') });
-      pas('Tab pe „Intră în The Breadwinner” îl aduce în față; săgeata mută și focusul; focusul are 3 px');
+      pas('Tab pe „Intră în The Breadwinner” îl aduce în față, fără ca propoziția să urce peste titlu; săgeata mută și focusul; focusul are 3 px');
 
       // Contrast și erori
       await p.waitForTimeout(400);
@@ -195,6 +213,58 @@ let URL_;
       await ctx.close();
     }
 
+    // ---------- 1b. Trecerea în joc și revenirea (3D) ----------
+    {
+      const { ctx, p } = await deschide(browser, { viewport: { width: 1440, height: 900 } }, erori);
+      await p.waitForFunction(() => !!window.gsap, null, { timeout: 5000 });
+      // Enter: trecerea lichidă, apoi jocul, în 1,2–1,8 s (plus încărcarea paginii)
+      const t0 = Date.now();
+      await p.keyboard.press('Enter');
+      assert.equal(await p.evaluate(() => document.documentElement.dataset.caruselTrecere), 'lichida');
+      await p.waitForFunction(() => window.equi5Carusel.stare().trecere.umple > 0.99, null, { timeout: 3000 });
+      const laPlin = Date.now() - t0;
+      await p.waitForURL(/jocuri\/bursa\/index\.html/, { timeout: 5000 });
+      const durata = Date.now() - t0;
+      assert.ok(durata >= 1200 && durata <= 2100, `trecerea durează ${durata} ms (ținta 1,2–1,8 s + navigarea)`);
+      assert.ok(laPlin > 500 && laPlin < durata, `ecranul umple pagina la ${laPlin} ms`);
+      pas(`Enter: trecerea lichidă (ecranul umple pagina la ${laPlin} ms), apoi Banking la ${durata} ms`);
+
+      // Un click în timpul trecerii sare direct în joc
+      await p.goto(URL_ + 'index.html?viu');
+      await p.waitForFunction(() => document.documentElement.classList.contains('carusel') && window.gsap
+        && !document.documentElement.dataset.caruselTrecere, null, { timeout: 8000 });
+      const t1 = Date.now();
+      await p.keyboard.press('Enter');
+      await p.waitForTimeout(150);
+      await Promise.all([p.waitForURL(/jocuri\//, { timeout: 3000 }), p.mouse.click(200, 200)]);
+      const sarit = Date.now() - t1;
+      assert.ok(sarit < 900, `sărit: jocul s-a deschis la ${sarit} ms`);
+      pas(`click în timpul trecerii: sare direct în joc (${sarit} ms)`);
+
+      // Revenirea din joc: „Înapoi” lasă jocul în sessionStorage; pagina principală pornește pe el, fără intro,
+      // sub cortina jocului, apoi trecerea inversă
+      await p.evaluate(() => { sessionStorage.setItem('equi5-revenire', 'labirintul'); sessionStorage.setItem('equi5-revenire-focus', '1'); });
+      await p.goto(URL_ + 'index.html?viu');
+      const prima = await p.evaluate(() => ({ intro: document.documentElement.dataset.intro, rev: document.documentElement.dataset.revenire,
+        voal: getComputedStyle(document.body, '::after').backgroundColor }));
+      assert.equal(prima.intro, 'revenire');
+      assert.equal(prima.rev, 'labirintul');
+      await p.waitForFunction(() => document.documentElement.dataset.carusel === 'activ', null, { timeout: 8000 });
+      let st = await stare(p);
+      assert.equal(st.curent, 'labirintul', 'jocul din care vii e în față');
+      assert.equal(st.randCurent, 2, '03 The Maze e rândul curent');
+      await p.waitForFunction(() => !document.documentElement.dataset.caruselTrecere, null, { timeout: 4000 });
+      st = await stare(p);
+      assert.deepEqual([st.trecere.umple, st.trecere.lichid, st.trecere.depart], [0, 0, 0], 'trecerea inversă s-a terminat');
+      assert.equal(await p.evaluate(() => document.documentElement.classList.contains('revenire-tenta') || document.documentElement.classList.contains('intro')), false);
+      assert.equal(await p.evaluate(() => sessionStorage.getItem('equi5-revenire')), null, 'cheia s-a șters');
+      // ieșit cu tastatura: focusul e pe „Intră în The Maze”, nu pe începutul paginii
+      assert.equal(await p.evaluate(() => document.activeElement.closest('.joc')?.dataset.forma || document.activeElement.tagName), 'labirintul');
+      await p.screenshot({ path: path.join(POZE, '1440-revenire.png') });
+      pas(`revenirea din The Maze: fără intro, sub cortina jocului (${prima.voal}), apoi trecerea inversă; The Maze în față, focusul pe „Intră” (ieșit cu tastatura)`);
+      await ctx.close();
+    }
+
     // ---------- 2. Telefon: 390×844 și 360×800 ----------
     for (const [w, h] of [[390, 844], [360, 800]]) {
       const { ctx, p } = await deschide(browser, { viewport: { width: w, height: h }, deviceScaleFactor: 3, isMobile: true, hasTouch: true }, erori);
@@ -218,6 +288,15 @@ let URL_;
       await asteaptaCurent(p, 'familia');
       await p.screenshot({ path: path.join(POZE, `${w}-familia.png`) });
       pas(`${w}×${h}: pixelRatio ${pr}, panoul de jos încape, ținte de 44 px, swipe-ul aduce următorul joc`);
+      // Tap pe un rând din listă (găsit de testul „elevului” din 3D): îl aduce în față, fără să deschidă jocul
+      const url0 = p.url();
+      const cutie = await p.locator('.joc[data-forma="labirintul"] .joc-titlu').boundingBox();
+      await p.touchscreen.tap(cutie.x + 30, cutie.y + cutie.height / 2);   // ca degetul: pe rând (linkul îl acoperă)
+      await asteaptaCurent(p, 'labirintul');
+      await p.waitForTimeout(600);
+      assert.equal(p.url(), url0, 'tap-ul pe rând nu deschide jocul');
+      assert.equal(await p.evaluate(() => document.documentElement.dataset.caruselTrecere || ''), '');
+      pas(`${w}×${h}: tap pe „03 The Maze” din listă îl aduce în față, fără să deschidă jocul`);
       await ctx.close();
     }
 
@@ -240,6 +319,26 @@ let URL_;
       console.log(`    fps ${fps.toFixed(1)}, p95 ${p95.toFixed(1)} ms, cel mai lung ${d[d.length - 1].toFixed(1)} ms`);
       assert.ok(fps > 50, 'fps pe telefon: ' + fps.toFixed(1));
       pas(`fps pe telefon, CPU 4×, în rotire: ${fps.toFixed(1)}`);
+
+      // Fps în timpul trecerii în joc (pagina jocului e ținută 3 s, ca trecerea să se termine aici)
+      await p.route(/jocuri\//, async (r) => { if (r.request().resourceType() === 'document') await new Promise((ok) => setTimeout(ok, 3000)); r.continue(); });
+      const tr = new Promise((ok) => p.on('console', (m) => { if (m.text().startsWith('TRECERE ')) ok(JSON.parse(m.text().slice(8))); }));
+      await p.evaluate(() => {
+        const t = [];
+        (function f(x) {
+          const q = window.equi5Carusel.stare().trecere;
+          if (q.depart > 0 || q.umple > 0) t.push(x);
+          if (q.lichid >= 1) { console.log('TRECERE ' + JSON.stringify({ t, fel: document.documentElement.dataset.caruselTrecere })); return; }
+          requestAnimationFrame(f);
+        })(performance.now());
+      });
+      await p.keyboard.press('Enter');
+      const { t: tt, fel: felT } = await tr;
+      const dt = tt.slice(1).map((x, i) => x - tt[i]);
+      const fpsT = dt.length / ((tt[tt.length - 1] - tt[0]) / 1000);
+      console.log(`    trecerea (${felT}): fps ${fpsT.toFixed(1)}, cel mai lung ${Math.max(...dt).toFixed(1)} ms`);
+      assert.ok(fpsT > 50, 'fps în trecere pe telefon: ' + fpsT.toFixed(1));
+      pas(`fps pe telefon, CPU 4×, în trecerea ${felT}: ${fpsT.toFixed(1)}`);
       await ctx.close();
     }
 
@@ -261,6 +360,11 @@ let URL_;
       assert.deepEqual(r.postere, [600, 600, 600], 'posterele din clipuri');
       assert.deepEqual(r.numere, ['none', 'none', 'none'], 'numerele doar în carusel');
       pas(`${nume}: fără carusel, cardurile au posterul din clip, fără numere`);
+      // „Intră” fără carusel: trecerea simplă (cortina jocului apare în 0,25 s), apoi jocul
+      const voal = p.waitForSelector('.carusel-voal', { state: 'attached', timeout: 1000 });
+      await Promise.all([p.waitForURL(/jocuri\/familia\/index\.html/), p.click('.joc[data-forma="familia"] .buton-intra')]);
+      assert.ok(await voal.then(() => true, () => false), 'voalul trecerii simple');
+      pas(`${nume}: „Intră” cu trecerea simplă (estompare în tenta jocului), apoi jocul`);
       await ctx.close();
     }
 

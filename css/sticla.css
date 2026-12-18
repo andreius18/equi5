@@ -233,22 +233,32 @@ body.acasa .buton-intra { background-color: color-mix(in srgb, currentColor 7%, 
   body.acasa .buton-intra:active { scale: 1.03 0.94; transition: scale 0.09s ease; }
 }
 
-/* ---------- Pagina principală, caruselul (sesiunea 3C, js/carusel.js) ----------
-   Panoul de jos (titlul și lista numerotată) e un singur strat de sticlă peste canvas. Rândurile din el nu mai au
-   sticlă proprie: un blur peste alt blur ar costa pe telefon. Rândul curent e sticlă nuanțată cu tenta jocului,
-   cu contur gros (forma, nu doar culoarea). */
+/* ---------- Pagina principală, caruselul (sesiunea 3C, js/carusel.js; refăcut în 3D) ----------
+   Panoul de jos (titlul și lista numerotată) e un singur strat de sticlă, discret, peste canvas. Rândurile din el
+   n-au sticlă proprie și nici cutie: jocul curent se vede prin text și prin indicatorul din css/acasa.css.
+   „Intră →” e o pastilă mică de sticlă albă (fără blur propriu: stă deja pe panou). */
 html.carusel body.acasa .acasa-main {
-  background-color: color-mix(in srgb, var(--acasa-suprafata) 74%, transparent);
+  background-color: color-mix(in srgb, var(--acasa-suprafata) 80%, transparent);
   background-image: var(--sticla-luciu);
-  -webkit-backdrop-filter: blur(calc(var(--sticla-blur) + 4px)) saturate(var(--sticla-sat));
-  backdrop-filter: blur(calc(var(--sticla-blur) + 4px)) saturate(var(--sticla-sat));
-  box-shadow: inset 0 1px 0 var(--sticla-muchie), inset 0 0 0 1px rgb(255 255 255 / 0.35);
+  -webkit-backdrop-filter: blur(calc(var(--sticla-blur) + 12px)) saturate(var(--sticla-sat));
+  backdrop-filter: blur(calc(var(--sticla-blur) + 12px)) saturate(var(--sticla-sat));
+  box-shadow: inset 0 1px 0 var(--sticla-muchie), inset 0 0 0 1px rgb(255 255 255 / 0.3);
 }
 html.carusel body.acasa .joc { background: none; -webkit-backdrop-filter: none; backdrop-filter: none; box-shadow: none; }
-html.carusel body.acasa .joc.curent {
-  background-color: color-mix(in srgb, var(--tenta) 34%, var(--acasa-suprafata));
+html.carusel body.acasa .joc.curent .buton-intra {
+  color: var(--acasa-text);
+  background-color: rgb(255 255 255 / 0.55);
   background-image: var(--sticla-luciu);
-  box-shadow: inset 0 0 0 2px var(--acasa-text);
+  box-shadow: inset 0 1px 0 var(--sticla-muchie), inset 0 0 0 1px color-mix(in srgb, var(--acasa-text) 22%, transparent);
+}
+@media (hover: hover) {
+  /* la hover / focus, sticla se nuanțează cu tenta jocului și conturul se întărește (nu se mai umple cu cerneală) */
+  html.carusel body.acasa .joc.curent :is(.buton-intra:hover, .buton-intra:focus-visible),
+  html.carusel body.acasa .joc.curent:hover .buton-intra {
+    color: var(--acasa-text);
+    background-color: color-mix(in srgb, var(--tenta) 45%, rgb(255 255 255 / 0.7));
+    box-shadow: inset 0 1px 0 var(--sticla-muchie), inset 0 0 0 1px var(--acasa-text);
+  }
 }
 
 /* ---------- Refracție (doar Chromium, doar mouse; o pune sticla.js pe <html>) ----------
@@ -283,6 +293,7 @@ html.sticla-refractie[data-joc] .antet {
   :where(html[data-joc="familia"]) .bloc-cont { background-color: color-mix(in srgb, var(--joc-scena) 92%, transparent); }
   body.acasa .joc { background-color: color-mix(in srgb, var(--acasa-suprafata) 88%, transparent); box-shadow: inset 0 0 0 1px var(--acasa-linie); }
   html.carusel body.acasa .acasa-main { background-color: color-mix(in srgb, var(--acasa-suprafata) 90%, transparent); box-shadow: inset 0 0 0 1px var(--acasa-linie); }
+  html.carusel body.acasa .joc.curent .buton-intra { background-color: var(--acasa-suprafata); }
 }
 @media (prefers-reduced-transparency: reduce) {
   :where(html[data-joc]) :is(.stire, .tip, .bara-actiune, .cos-bara, .cos-foaie, .inapoi-dialog, .scop, .rez-colegi,

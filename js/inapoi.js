@@ -28,7 +28,16 @@
         if (optiuni && optiuni.inapoiPas) joc.inapoiPas = optiuni.inapoiPas;
       },
       // separat, ca testele să o poată înlocui
-      navigheaza: function (adresa) { win.location.href = adresa; },
+      // Cu mișcarea pornită (js/viu.js pune „viu-activ”), cortina jocului coboară întâi (css/viu.css, „viu-iese”),
+      // ca pagina principală să înceapă din aceeași culoare (3D)
+      navigheaza: function (adresa) {
+        var h = doc.documentElement;
+        var miscare = h && h.classList && h.classList.contains('viu-activ') &&
+          !(win.matchMedia && win.matchMedia('(prefers-reduced-motion: reduce)').matches);
+        if (!miscare) { win.location.href = adresa; return; }
+        h.classList.add('viu-iese');
+        win.setTimeout(function () { win.location.href = adresa; }, 220);
+      },
       iesi: iesi,
       cere: cere,
       acasa: acasa,
@@ -43,10 +52,23 @@
       return h.split(/[?#]/)[0];
     }
 
+    // Ieșirea s-a făcut cu tastatura? (un click din Enter / Space are detail 0) Atunci pagina principală
+    // pune focusul pe „Intră” al jocului, ca omul să nu o ia de la capăt cu Tab (3D, testul „elevului”)
+    var cuTastatura = false;
+
     function iesi() {
       if (dialog && dialog.open) dialog.close();
       try { joc.laIesire(); } catch (e) { /* ieșim oricum */ }
       iesit = true;
+      // Pagina principală deschide caruselul direct pe jocul ăsta, cu trecerea inversă (3D, js/intro-plan.js „revenire”)
+      try {
+        var forma = doc.documentElement && doc.documentElement.getAttribute('data-joc');
+        if (forma && win.sessionStorage) {
+          win.sessionStorage.setItem('equi5-revenire', forma);
+          if (cuTastatura) win.sessionStorage.setItem('equi5-revenire-focus', '1');
+          else win.sessionStorage.removeItem('equi5-revenire-focus');
+        }
+      } catch (e) { /* mod privat: pagina principală pornește obișnuit */ }
       api.navigheaza(adresaAcasa());
     }
 
@@ -59,6 +81,7 @@
       dialog.setAttribute('aria-describedby', 'inapoi-text');
       dialog.addEventListener('click', function (e) {
         if (e.target.closest('[data-inapoi-iesi]')) {
+          cuTastatura = e.detail === 0;
           var f = laDa;
           laDa = null;
           if (dialog.open) dialog.close();
@@ -110,11 +133,13 @@
       if (!a) return;
       if (e.ctrlKey || e.metaKey || e.shiftKey || e.button > 0) return; // tab nou: browserul se ocupă
       e.preventDefault();
+      cuTastatura = e.detail === 0;
       if (a.hasAttribute('data-acasa')) acasa(); else cere();
     });
 
     // Dacă browserul readuce jocul din cache după ce am ieșit (back pe telefon), îl pornim de la zero
     win.addEventListener('pageshow', function (e) {
+      if (doc.documentElement && doc.documentElement.classList) doc.documentElement.classList.remove('viu-iese');
       if (e.persisted && iesit) { iesit = false; win.location.reload(); }
     });
 

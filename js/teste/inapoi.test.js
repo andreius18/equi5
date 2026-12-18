@@ -29,6 +29,7 @@ function pagina(href) {
   };
   const link = { getAttribute: () => href };
   const doc = {
+    documentElement: { getAttribute: (k) => (k === 'data-joc' ? 'bursa' : null) },
     body: { appendChild() {} },
     createElement: () => dialog,
     querySelector: (sel) => (sel === '[data-inapoi]' ? link : null),
@@ -299,4 +300,30 @@ test('logo: măsurătorile din localStorage rămân după ieșire', () => {
   p.apasaIesi();
   assert.equal(JSON.stringify(ls.date), inainte);
   delete globalThis.localStorage;
+});
+
+test('3D: la ieșire, jocul rămâne în sessionStorage, ca pagina principală să pornească pe el', () => {
+  const p = pagina('../../index.html');
+  p.win.sessionStorage = stocare();
+  p.api.porneste({ areProgres: () => false });
+  p.apasaInapoi({ detail: 1 });
+  assert.equal(p.win.sessionStorage.getItem('equi5-revenire'), 'bursa');
+  assert.equal(p.win.sessionStorage.getItem('equi5-revenire-focus'), null, 'cu mouse-ul, focusul nu se mută');
+});
+
+test('3D: „Înapoi” cu tastatura (click cu detail 0): pagina principală pune focusul pe „Intră” al jocului', () => {
+  const p = pagina('../../index.html');
+  p.win.sessionStorage = stocare();
+  p.api.porneste({ areProgres: () => false });
+  p.apasaInapoi({ detail: 0 });
+  assert.equal(p.win.sessionStorage.getItem('equi5-revenire-focus'), '1');
+});
+
+test('3D: „Ieși din joc?” → „Ieși” cu tastatura: și atunci focusul revine pe „Intră”', () => {
+  const p = pagina('../../index.html');
+  p.win.sessionStorage = stocare();
+  p.api.porneste({ areProgres: () => true });
+  p.apasaInapoi({ detail: 1 });
+  p.dialog.ascultatori.click(Object.assign({ detail: 0 }, { target: { closest: (sel) => (sel === '[data-inapoi-iesi]' ? {} : null) }, preventDefault() {}, stopPropagation() {} }));
+  assert.equal(p.win.sessionStorage.getItem('equi5-revenire-focus'), '1');
 });

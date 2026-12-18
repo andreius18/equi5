@@ -705,6 +705,13 @@
       }
       window.addEventListener('pointerdown', sari, true);
       window.addEventListener('keydown', sari, true);
+      // Venim din caruselul paginii principale (3D, js/carusel.js): trecerea de acolo s-a încheiat chiar în culoarea
+      // cortinei, deci cortina continuă mișcarea; o grăbim puțin, ca drumul până în joc să nu fie lung
+      try {
+        var din = String(sessionStorage.getItem('equi5-din-carusel') || '').split(':');
+        sessionStorage.removeItem('equi5-din-carusel');
+        if (din[0] === joc && Date.now() - Number(din[1]) < 8000) tl.timeScale(1.35);
+      } catch (e) { /* mod privat */ }
       return tl;
     }
 

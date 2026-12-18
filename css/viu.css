@@ -23,6 +23,18 @@ html.viu-start::after {
   animation: viu-rezerva 0.3s ease 2.5s forwards;
 }
 @keyframes viu-rezerva { to { opacity: 0; visibility: hidden; } }
+/* Ieșirea spre pagina principală (3D, js/inapoi.js): cortina coboară la loc în 0,22 s (marginea de jos curbată),
+   apoi se deschide pagina principală, care începe chiar în culoarea asta și face trecerea inversă (js/carusel.js) */
+html.viu-iese::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 9998;
+  background: var(--viu-cortina);
+  pointer-events: none;
+  animation: viu-iese 0.22s cubic-bezier(0.77, 0, 0.175, 1) both;
+}
+@keyframes viu-iese { from { clip-path: ellipse(150% 0% at 50% 0%); } to { clip-path: ellipse(150% 150% at 50% 0%); } }
 
 .cortina-viu {
   position: fixed;

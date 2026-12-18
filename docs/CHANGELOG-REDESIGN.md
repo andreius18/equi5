@@ -6,6 +6,20 @@ Datele exacte ale etapelor 1–3 nu au fost notate atunci. Pentru ele scrie doar
 
 ---
 
+## 18 decembrie 2026: sesiunea 3D, meniul, trecerea în joc și revenirea
+**Ce s-a schimbat**
+- **Meniul de jos** (`index.html`, `css/acasa.css`, `css/sticla.css`, `js/carusel.js`): fără cutia din jurul jocului curent; un singur strat de sticlă discret (80% + blur); numere mici cu cifre tabulare; rândurile din spate estompate; jocul curent prin greutate și o linie care alunecă; propoziția apare cu estompare; „Intră →” mic, din sticlă albă, cu săgeată SVG. Capturi înainte / după: `docs/capturi/3d/`.
+- **Trecerea în joc** (`js/carusel.js`, GSAP 3.15.1): ecranul din față se îndreaptă, umple pagina, o formă lichidă în culoarea cortinei jocului îl acoperă, jocul începe cu aceeași cortină (~1,6 s; click sau tastă o sar). Fără carusel: estompare de 0,25 s (`js/acasa.js`, `.carusel-voal`).
+- **Revenirea** (`js/inapoi.js`, `js/intro-plan.js` modul „revenire”, `<head>` din `index.html`, `css/viu.css` `viu-iese`): „Înapoi” coboară cortina, pagina principală pornește fără intro, cu jocul din care vii în față, și face trecerea inversă.
+- **Clipurile:** cauza sacadării găsită (doar ~4–8 cadre reale pe secundă, animațiile jocului oprite la înregistrare); textura din carusel se actualizează la fiecare cadru nou; `unelte/clipuri.js` rescris (30 de cadre egale pe secundă, bucla cu trecere, „Înapoi” ascuns); **clipurile reînregistrate: 4,16 MB** (cadre la 33 ms, saltul la buclă 2–7, mp4 și webm de aceeași durată).
+- **Intro-ul scurt pe telefon lent:** caruselul compilează după ce pornește intro-ul; zborul scurt 0,55 s (era 0,7 s).
+- Banking: „… doar pe dispozitivul tău” (doar textul).
+- **Din testul „elevului”:** tap pe un rând din listă pe telefon (nu mergea), propoziția care urca peste titlu la Tab, focusul pe „Intră” după „Înapoi” cu tastatura (\`equi5-revenire-focus\`), indiciul pentru deget pe telefon; „Înapoi” ascuns în clipurile viitoare.
+
+**Teste:** `node --test` 254 / 254. Toate cele 10 e2e trec (`acasa-carusel.e2e.js`: 26 de verificări; `inapoi-ecran.e2e.js` verifică și revenirea). Fps pe telefon (390×844, CPU 4×): 60,2 în rotire, 60,0 în trecere. Prima afișare utilă pe rețea lentă, telefon: cel mai mare element la 2,2–2,4 s. chrome-devtools la 1440×900 și 360×800 („reduce motion”): fără erori. Detectorul Impeccable: nicio problemă nouă.
+
+---
+
 ## 18 decembrie 2026: sesiunea 3C, caruselul cu cele 3 jocuri și clipurile
 **Ce s-a schimbat**
 - **Clipurile** (`assets/clipuri/`): Banking, The Breadwinner, The Maze, câte ~7 s, 600×480, fără sunet; webm (VP9) + mp4 (H.264) + poster jpg; **2,02 MB în total**. Făcute cu `unelte/clipuri.js` (Playwright joacă jocul, Chrome-ul instalat recodează; ffmpeg nu e instalat).
